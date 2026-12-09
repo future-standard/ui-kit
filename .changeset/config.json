@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@future-standard-ui/build-config"]
+  "ignore": ["@future-standard-ui/build-config", "@future-standard-ui/table-testkit"]
 }

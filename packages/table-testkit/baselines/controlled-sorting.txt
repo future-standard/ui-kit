@@ -1,0 +1,61 @@
+# controlled-sorting
+# Controlled sorting: the table reports the change and does not reorder or restyle until the screen passes new state
+
+## initial
+<div class="root" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="groupHeaderRow" data-ui="table-group-header-row">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="1" data-ui="table-group-header-cell" scope="colgroup">
+            "Location"
+        <tr class="headerRow" data-ui="table-header-row">
+          <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Site"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+        <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Concourse B"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+        <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+        <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Atrium"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+
+## click sort: reported, nothing changes
+! sorting [{"id":"name","desc":false}]
+(markup unchanged)
+
+## the screen applies the sort state (data order is the screen’s job)
+@@ line 10
+- <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
++ <th aria-sort="ascending" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sort="asc" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">

@@ -1,6 +1,6 @@
 # Table — Framework-Free Core Plan
 
-Status: **Phase 0 (2026-12-09)** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
+Status: **Phases 0–1 complete (2026-12-09)** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
 Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
@@ -139,17 +139,22 @@ and one commit.
 ### Phase 0 — Housekeeping
 - [x] Commit the pending Figma-track work and the diagram on `feature/table`.
 - [x] Branch `feature/table-framework-free-core`.
-- [ ] This plan committed first.
+- [x] This plan committed first.
 
-### Phase 1 — Safety net
-- [ ] `table-testkit` (private): renderer-neutral scenarios (schema, data, options, scripted
+### Phase 1 — Safety net ✅ 2026-12-09
+- [x] `table-testkit` (private): 12 renderer-neutral scenarios (schema, data, options, scripted
       interactions) covering sorting, selection, expansion, grouping, pins, layouts, status,
-      stacked, row hints and every cell type.
-- [ ] DOM serialiser that normalises generated class names, and a React adapter.
-- [ ] Baselines recorded from today's React output: markup before and after each interaction, and
-      the callbacks fired.
-- [ ] A test that captures the memoisation catch (expected to fail until Phase 4).
-- Exit: any change to rendered markup or behaviour shows up as a test diff.
+      stacked, row hints, labels, custom cells and every standard cell type.
+- [x] DOM serialiser that normalises generated class names, attribute and style order, text runs
+      and input state; a line diff; a React adapter.
+- [x] Baselines recorded from today's React output (`packages/table-testkit/baselines/*.txt`,
+      1,761 lines): the full markup once, then per interaction the callbacks fired and the lines
+      that changed.
+- [x] `useTable.test.tsx` records the memoisation catch as an expected failure until Phase 4.
+- Exit met: any change to rendered markup or behaviour shows up as a baseline diff. Re-record on
+  purpose with `pnpm --filter @future-standard-ui/table-testkit test -- -u` and review the diff.
+- Noted while recording: a switch cell snaps back when the screen does not update the data. That is
+  the controlled behaviour the DOM renderer has to reproduce.
 
 ### Phase 2 — Component slice
 - [ ] Description types and `h()` helper; DOM updater; React interpreter.

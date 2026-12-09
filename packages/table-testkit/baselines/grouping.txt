@@ -1,0 +1,196 @@
+# grouping
+# Rows grouped by a column, collapsible groups, a custom group header, selection inside groups
+
+## initial
+<div class="root" data-density="normal" data-grouped="true" data-layout="contained" data-selection="multiple" data-status="idle" data-sticky-group-header="true" data-sticky-header="true" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="groupHeaderRow" data-ui="table-group-header-row">
+          <th class="utilityHeader" colspan="1" data-utility="group" style="--_pin-offset: 0px">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Location"
+          <th class="groupHeaderCell" colspan="1" data-ui="table-group-header-cell" scope="colgroup">
+            "Traffic"
+        <tr class="headerRow" data-ui="table-header-row">
+          <th class="utilityHeader" data-utility="select" scope="col" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
+          <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Site"
+          <th class="headerCell" data-align="start" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Status"
+          <th aria-sort="none" class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "In"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="groupRow" data-group="Shibuya" data-ui="table-group-row">
+          <td class="groupCell" colspan="5">
+            <button aria-expanded="true" class="groupToggle" type="button">
+              <svg aria-hidden="true" class="groupChevron" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path d="M4 2l4 4-4 4">
+              <span>
+                "Site: Shibuya"
+              <span class="groupCount">
+                "2"
+        <tr aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1280"
+        <tr aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Concourse B"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "310"
+        <tr class="groupRow" data-group="Shinjuku" data-ui="table-group-row">
+          <td class="groupCell" colspan="5">
+            <button aria-expanded="true" class="groupToggle" type="button">
+              <svg aria-hidden="true" class="groupChevron" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path d="M4 2l4 4-4 4">
+              <span>
+                "Site: Shinjuku"
+              <span class="groupCount">
+                "2"
+        <tr aria-selected="false" class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d3" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+        <tr aria-selected="false" class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d4" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Atrium"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2045"
+
+## collapse the first group
+! collapsedGroups {"Shibuya":true}
+@@ line 36
+- <tr class="groupRow" data-group="Shibuya" data-ui="table-group-row">
++ <tr class="groupRow" data-collapsed="true" data-group="Shibuya" data-ui="table-group-row">
+@@ line 38
+- <button aria-expanded="true" class="groupToggle" type="button">
++ <button aria-expanded="false" class="groupToggle" type="button">
+@@ line 45
+- <tr aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+- <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+- <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
+- <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "North gate"
+- <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "Shibuya"
+- <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "online"
+- <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "1280"
+- <tr aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+- <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+- <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
+- <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "Concourse B"
+- <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "Shibuya"
+- <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "degraded"
+- <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "310"
+
+## expand it again
+! collapsedGroups {}
+@@ line 36
+- <tr class="groupRow" data-collapsed="true" data-group="Shibuya" data-ui="table-group-row">
++ <tr class="groupRow" data-group="Shibuya" data-ui="table-group-row">
+@@ line 38
+- <button aria-expanded="false" class="groupToggle" type="button">
++ <button aria-expanded="true" class="groupToggle" type="button">
+@@ line 45
++ <tr aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
++ <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
++ <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
++ <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "North gate"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Shibuya"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "online"
++ <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "1280"
++ <tr aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
++ <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
++ <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
++ <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Concourse B"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Shibuya"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "degraded"
++ <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "310"

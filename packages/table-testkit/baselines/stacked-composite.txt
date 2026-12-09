@@ -1,0 +1,123 @@
+# stacked-composite
+# The stacked card layout switch, a composite column shown until a breakpoint, and the columns it replaces
+
+## initial
+<div class="root" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-stacked-below="sm" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th class="utilityHeader" data-utility="select" scope="col" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
+          <th class="utilityHeader" data-utility="expand" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+            <span class="srOnly">
+              "Expand"
+          <th class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Device"
+          <th class="headerCell" data-align="start" data-column="traffic" data-emphasis="normal" data-ui="table-header-cell" data-visible-until="lg" role="columnheader" scope="col">
+            <span class="headerText">
+              "Traffic"
+          <th class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="lg" role="columnheader" scope="col">
+            <span class="headerText">
+              "In"
+          <th class="headerCell" data-align="end" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="lg" role="columnheader" scope="col">
+            <span class="headerText">
+              "Out"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr aria-expanded="false" aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
+              <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path d="M4 2l4 4-4 4">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="lg" role="cell">
+            <span class="cellContent">
+              <span class="composite">
+                <span class="compositePart">
+                  <span class="compositeLabel">
+                    "In"
+                  "1280"
+                  <span class="unit">
+                    "veh"
+                <span aria-hidden="true" class="compositeSeparator">
+                  "/"
+                <span class="compositePart">
+                  <span class="compositeLabel">
+                    "Out"
+                  "1175"
+                  <span class="unit">
+                    "veh"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="lg" role="cell">
+            <span class="cellContent">
+              "1280"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="lg" role="cell">
+            <span class="cellContent">
+              "1175"
+        <tr aria-expanded="false" aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
+              <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path d="M4 2l4 4-4 4">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Concourse B"
+          <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="lg" role="cell">
+            <span class="cellContent">
+              <span class="composite">
+                <span class="compositePart">
+                  <span class="compositeLabel">
+                    "In"
+                  "310"
+                  <span class="unit">
+                    "veh"
+                <span aria-hidden="true" class="compositeSeparator">
+                  "/"
+                <span class="compositePart">
+                  <span class="compositeLabel">
+                    "Out"
+                  "—"
+                  <span class="unit">
+                    "veh"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="lg" role="cell">
+            <span class="cellContent">
+              "310"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="lg" role="cell">
+            <span class="cellContent">
+        <tr aria-expanded="false" aria-selected="false" class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+            <input :checked="false" aria-label="Select row d3" class="checkbox" data-ui="table-select-row" type="checkbox">
+          <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
+              <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path d="M4 2l4 4-4 4">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="lg" role="cell">
+            <span class="cellContent">
+              <span class="composite">
+                <span class="compositePart">
+                  <span class="compositeLabel">
+                    "In"
+                  "—"
+                  <span class="unit">
+                    "veh"
+                <span aria-hidden="true" class="compositeSeparator">
+                  "/"
+                <span class="compositePart">
+                  <span class="compositeLabel">
+                    "Out"
+                  "—"
+                  <span class="unit">
+                    "veh"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="lg" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="lg" role="cell">
+            <span class="cellContent">

@@ -1,0 +1,338 @@
+# sorting
+# Header groups, alignment, emphasis, widths, breakpoint visibility, zebra, density, sticky header, an unknown cell type falling back to text, and uncontrolled client sorting
+
+## initial
+<div class="root" data-density="compact" data-layout="contained" data-status="idle" data-sticky-header="true" data-table-id="devices" data-ui="table" data-zebra="true" style="--_max-height: 320px">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="groupHeaderRow" data-ui="table-group-header-row">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Location"
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Traffic"
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" data-visible-from="md" scope="colgroup">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Site"
+          <th class="headerCell" data-align="start" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Status"
+          <th aria-sort="none" class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "In"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="end" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Out"
+          <th class="headerCell" data-align="start" data-column="firmware" data-emphasis="low" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+            <span class="headerText">
+              "Firmware"
+          <th class="headerCell" data-align="start" data-column="seen" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Seen"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1280"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1175"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-ui="table-cell" data-visible-from="md" role="cell">
+            <span class="cellContent">
+              "4.2.1"
+          <td class="cell" data-align="start" data-cell-type="not-registered" data-column="seen" data-emphasis="normal" data-label="Seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2026-09-03T09:00:00Z"
+        <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Concourse B"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "310"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-ui="table-cell" data-visible-from="md" role="cell">
+            <span class="cellContent">
+              "4.1.0"
+          <td class="cell" data-align="start" data-cell-type="not-registered" data-column="seen" data-emphasis="normal" data-label="Seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2026-09-03T08:15:00Z"
+        <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-ui="table-cell" data-visible-from="md" role="cell">
+            <span class="cellContent">
+              "3.9.7"
+          <td class="cell" data-align="start" data-cell-type="not-registered" data-column="seen" data-emphasis="normal" data-label="Seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+        <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Atrium"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2045"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1990"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-ui="table-cell" data-visible-from="md" role="cell">
+            <span class="cellContent">
+              "4.2.1"
+          <td class="cell" data-align="start" data-cell-type="not-registered" data-column="seen" data-emphasis="normal" data-label="Seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2026-09-03T09:05:00Z"
+
+## sort by device, ascending
+! sorting [{"id":"name","desc":false}]
+@@ line 14
+- <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
++ <th aria-sort="ascending" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sort="asc" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+@@ line 44
+- <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
++ <tr class="row" data-index="0" data-key="d4" data-ui="table-row" role="row">
+@@ line 47
+- "North gate"
++ "Atrium"
+@@ line 50
+- "Shibuya"
++ "Shinjuku"
+@@ line 56
+- "1280"
++ "2045"
+@@ line 59
+- "1175"
++ "1990"
+@@ line 65
+- "2026-09-03T09:00:00Z"
++ "2026-09-03T09:05:00Z"
+@@ line 106
+- <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
++ <tr class="row" data-index="3" data-key="d1" data-ui="table-row" role="row">
+@@ line 109
+- "Atrium"
++ "North gate"
+@@ line 112
+- "Shinjuku"
++ "Shibuya"
+@@ line 118
+- "2045"
++ "1280"
+@@ line 121
+- "1990"
++ "1175"
+@@ line 127
+- "2026-09-03T09:05:00Z"
++ "2026-09-03T09:00:00Z"
+
+## sort by device, descending
+! sorting [{"id":"name","desc":true}]
+@@ line 14
+- <th aria-sort="ascending" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sort="asc" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
++ <th aria-sort="descending" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sort="desc" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+@@ line 44
+- <tr class="row" data-index="0" data-key="d4" data-ui="table-row" role="row">
++ <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+@@ line 47
+- "Atrium"
++ "North gate"
+@@ line 50
+- "Shinjuku"
++ "Shibuya"
+@@ line 56
+- "2045"
++ "1280"
+@@ line 59
+- "1990"
++ "1175"
+@@ line 65
+- "2026-09-03T09:05:00Z"
+- <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
++ "2026-09-03T09:00:00Z"
++ <tr class="row" data-index="1" data-key="d3" data-ui="table-row" role="row">
+@@ line 69
+- "Concourse B"
++ "Loading dock"
+@@ line 72
+- "Shibuya"
++ "Shinjuku"
+@@ line 75
+- "degraded"
++ "offline"
+@@ line 78
+- "310"
+@@ line 83
+- "4.1.0"
++ "3.9.7"
+@@ line 86
+- "2026-09-03T08:15:00Z"
+- <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
++ <tr class="row" data-index="2" data-key="d2" data-ui="table-row" role="row">
+@@ line 90
+- "Loading dock"
++ "Concourse B"
+@@ line 93
+- "Shinjuku"
++ "Shibuya"
+@@ line 96
+- "offline"
++ "degraded"
+@@ line 99
++ "310"
+@@ line 103
+- "3.9.7"
++ "4.1.0"
+@@ line 106
+- <tr class="row" data-index="3" data-key="d1" data-ui="table-row" role="row">
++ "2026-09-03T08:15:00Z"
++ <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+@@ line 109
+- "North gate"
++ "Atrium"
+@@ line 112
+- "Shibuya"
++ "Shinjuku"
+@@ line 118
+- "1280"
++ "2045"
+@@ line 121
+- "1175"
++ "1990"
+@@ line 127
+- "2026-09-03T09:00:00Z"
++ "2026-09-03T09:05:00Z"
+
+## sort by ingress, empties last
+! sorting [{"id":"ingress","desc":false}]
+@@ line 14
+- <th aria-sort="descending" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sort="desc" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
++ <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+@@ line 27
+- <th aria-sort="none" class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
++ <th aria-sort="ascending" class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-sort="asc" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
+@@ line 44
+- <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
++ <tr class="row" data-index="0" data-key="d2" data-ui="table-row" role="row">
+@@ line 47
+- "North gate"
++ "Concourse B"
+@@ line 53
+- "online"
++ "degraded"
+@@ line 56
+- "1280"
++ "310"
+@@ line 59
+- "1175"
+@@ line 62
+- "4.2.1"
++ "4.1.0"
+@@ line 65
+- "2026-09-03T09:00:00Z"
+- <tr class="row" data-index="1" data-key="d3" data-ui="table-row" role="row">
++ "2026-09-03T08:15:00Z"
++ <tr class="row" data-index="1" data-key="d1" data-ui="table-row" role="row">
+@@ line 69
+- "Loading dock"
++ "North gate"
+@@ line 72
+- "Shinjuku"
++ "Shibuya"
+@@ line 75
+- "offline"
++ "online"
+@@ line 78
++ "1280"
+@@ line 80
++ "1175"
+@@ line 82
+- "3.9.7"
++ "4.2.1"
+@@ line 85
+- <tr class="row" data-index="2" data-key="d2" data-ui="table-row" role="row">
++ "2026-09-03T09:00:00Z"
++ <tr class="row" data-index="2" data-key="d4" data-ui="table-row" role="row">
+@@ line 88
+- "Concourse B"
++ "Atrium"
+@@ line 91
+- "Shibuya"
++ "Shinjuku"
+@@ line 94
+- "degraded"
++ "online"
+@@ line 97
+- "310"
++ "2045"
+@@ line 100
++ "1990"
+@@ line 102
+- "4.1.0"
++ "4.2.1"
+@@ line 105
+- "2026-09-03T08:15:00Z"
+- <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
++ "2026-09-03T09:05:00Z"
++ <tr class="row" data-index="3" data-key="d3" data-ui="table-row" role="row">
+@@ line 109
+- "Atrium"
++ "Loading dock"
+@@ line 115
+- "online"
++ "offline"
+@@ line 118
+- "2045"
+@@ line 121
+- "1990"
+@@ line 124
+- "4.2.1"
++ "3.9.7"
+@@ line 127
+- "2026-09-03T09:05:00Z"

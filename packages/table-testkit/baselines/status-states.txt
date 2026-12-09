@@ -1,0 +1,124 @@
+# status-states
+# Loading, empty and error states as a row and as an overlay, and their slots
+
+## initial
+<div class="root" data-density="normal" data-layout="contained" data-status="loading" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="groupHeaderRow" data-ui="table-group-header-row">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="1" data-ui="table-group-header-cell" scope="colgroup">
+            "Location"
+        <tr class="headerRow" data-ui="table-header-row">
+          <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Site"
+      <tbody aria-busy="true" class="body" data-ui="table-body" role="rowgroup">
+        <tr class="statusRow" data-status="loading" data-ui="table-status">
+          <td class="statusCell" colspan="2">
+            "Loading devices"
+
+## loaded with no rows: empty state
+@@ line 1
+- <div class="root" data-density="normal" data-layout="contained" data-status="loading" data-ui="table">
++ <div class="root" data-density="normal" data-layout="contained" data-status="empty" data-ui="table">
+@@ line 20
+- <tbody aria-busy="true" class="body" data-ui="table-body" role="rowgroup">
+- <tr class="statusRow" data-status="loading" data-ui="table-status">
++ <tbody class="body" data-ui="table-body" role="rowgroup">
++ <tr class="statusRow" data-status="empty" data-ui="table-status">
+@@ line 23
+- "Loading devices"
++ "No devices yet"
+
+## rows arrive
+@@ line 1
+- <div class="root" data-density="normal" data-layout="contained" data-status="empty" data-ui="table">
++ <div class="root" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+@@ line 21
+- <tr class="statusRow" data-status="empty" data-ui="table-status">
+- <td class="statusCell" colspan="2">
+- "No devices yet"
++ <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
++ <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "North gate"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Shibuya"
++ <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
++ <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Concourse B"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Shibuya"
+
+## refetch while rows are shown: overlay
+@@ line 1
+- <div class="root" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
++ <div class="root" data-density="normal" data-layout="contained" data-status="loading" data-ui="table">
+@@ line 20
+- <tbody class="body" data-ui="table-body" role="rowgroup">
++ <tbody aria-busy="true" class="body" data-ui="table-body" role="rowgroup">
+@@ line 35
++ <div class="statusOverlay" data-status="loading" data-ui="table-status">
++ "Loading devices"
+
+## refetch fails: error replaces rows
+@@ line 1
+- <div class="root" data-density="normal" data-layout="contained" data-status="loading" data-ui="table">
++ <div class="root" data-density="normal" data-layout="contained" data-status="error" data-ui="table">
+@@ line 20
+- <tbody aria-busy="true" class="body" data-ui="table-body" role="rowgroup">
+- <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+- <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "North gate"
+- <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "Shibuya"
+- <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+- <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "Concourse B"
+- <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+- <span class="cellContent">
+- "Shibuya"
+- <div class="statusOverlay" data-status="loading" data-ui="table-status">
+- "Loading devices"
++ <tbody class="body" data-ui="table-body" role="rowgroup">
++ <tr class="statusRow" data-status="error" data-ui="table-status">
++ <td class="statusCell" colspan="2">
++ "Could not load devices"
+
+## recovered
+@@ line 1
+- <div class="root" data-density="normal" data-layout="contained" data-status="error" data-ui="table">
++ <div class="root" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+@@ line 21
+- <tr class="statusRow" data-status="error" data-ui="table-status">
+- <td class="statusCell" colspan="2">
+- "Could not load devices"
++ <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
++ <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "North gate"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Shibuya"
++ <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
++ <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Concourse B"
++ <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
++ <span class="cellContent">
++ "Shibuya"
