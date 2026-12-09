@@ -16,6 +16,7 @@ source of truth; these pages explain it.
 | Build a table in Figma with an agent | [Figma table workflow](./playbooks/figma-table-workflow.md) · [Figma build state](./figma/table-build-state.json) |
 | Reconcile design and code values | [Consolidation log](./plans/design-code-consolidation.md) |
 | See the plan and the decisions behind it | [Table plan](./plans/table.md) |
+| See how the framework-free core and the React layers fit, and what is missing without React | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |
 | Add a package or meta-package | [Meta-package strategy](./META_PACKAGES.md) |
 
 ## Layout
@@ -28,6 +29,7 @@ docs/
   plans/                     one plan per initiative, with decisions and phases
   components/<name>/         per-component: README (guide), schema, dom-contract, cells, …
   figma/                     Figma build state (node/variable IDs) for agents resuming Figma work
+  diagrams/                  architecture diagrams (PDF with its HTML source)
 ```
 
 ## Conventions
