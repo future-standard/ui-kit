@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "name": "Camera 1",
+    "location": {
+      "route": "R1",
+      "kmPost": 3,
+      "office": "Kanto"
+    },
+    "status": "online",
+    "kind": "ptz",
+    "ptz": true,
+    "storage": {
+      "usedGb": 0,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 0,
+      "snapshots": 0
+    },
+    "lastSeen": "2026-09-01T08:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Camera 2",
+    "location": {
+      "route": "R2",
+      "kmPost": 7.4,
+      "office": "Kansai"
+    },
+    "status": "online",
+    "kind": "fixed",
+    "ptz": false,
+    "storage": {
+      "usedGb": 37,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 7,
+      "snapshots": 5
+    },
+    "lastSeen": "2026-09-01T09:13:00.000Z"
+  },
+  {
+    "id": 3,
+    "name": "Camera 3",
+    "location": {
+      "route": "R4",
+      "kmPost": 11.7,
+      "office": "Tohoku"
+    },
+    "status": "online",
+    "kind": "fixed",
+    "ptz": false,
+    "storage": {
+      "usedGb": 74,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 14,
+      "snapshots": 10
+    },
+    "lastSeen": "2026-09-01T10:26:00.000Z"
+  },
+  {
+    "id": 4,
+    "name": "Camera 4",
+    "location": {
+      "route": "R16",
+      "kmPost": null,
+      "office": "Kanto"
+    },
+    "status": "degraded",
+    "kind": "ptz",
+    "ptz": true,
+    "storage": {
+      "usedGb": 11,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 21,
+      "snapshots": 15
+    },
+    "lastSeen": "2026-09-01T11:39:00.000Z"
+  },
+  {
+    "id": 5,
+    "name": "Camera 5",
+    "location": {
+      "route": "R1",
+      "kmPost": 20.5,
+      "office": "Kansai"
+    },
+    "status": "offline",
+    "kind": "fixed",
+    "ptz": false,
+    "storage": {
+      "usedGb": 48,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 5,
+      "snapshots": 20
+    },
+    "lastSeen": null
+  },
+  {
+    "id": 6,
+    "name": "Camera 6",
+    "location": {
+      "route": "R2",
+      "kmPost": 24.9,
+      "office": "Tohoku"
+    },
+    "status": "online",
+    "kind": "fixed",
+    "ptz": false,
+    "storage": {
+      "usedGb": 85,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 12,
+      "snapshots": 25
+    },
+    "lastSeen": "2026-09-01T13:05:00.000Z"
+  },
+  {
+    "id": 7,
+    "name": "Camera 7",
+    "location": {
+      "route": "R4",
+      "kmPost": 29.2,
+      "office": "Kanto"
+    },
+    "status": "online",
+    "kind": "ptz",
+    "ptz": true,
+    "storage": {
+      "usedGb": 22,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 19,
+      "snapshots": 30
+    },
+    "lastSeen": "2026-09-01T14:18:00.000Z"
+  },
+  {
+    "id": 8,
+    "name": "Camera 8",
+    "location": {
+      "route": "R16",
+      "kmPost": 33.6,
+      "office": "Kansai"
+    },
+    "status": "online",
+    "kind": "fixed",
+    "ptz": false,
+    "storage": {
+      "usedGb": 59,
+      "totalGb": 100
+    },
+    "counts": {
+      "clips": 3,
+      "snapshots": 4
+    },
+    "lastSeen": "2026-09-01T15:31:00.000Z"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "clip-1000",
+    "displayName": "Incident 1000",
+    "camera": {
+      "id": 1,
+      "displayName": "Camera 1"
+    },
+    "startTime": "2026-09-02T00:00:00.000Z",
+    "createdTime": "2026-09-02T00:05:00.000Z",
+    "durationSec": 30,
+    "sizeBytes": 4000000,
+    "fileStatus": "completed",
+    "thumbnailUrl": "https://picsum.photos/seed/0/96/54"
+  },
+  {
+    "id": "clip-1001",
+    "displayName": "Incident 1001",
+    "camera": {
+      "id": 2,
+      "displayName": "Camera 2"
+    },
+    "startTime": "2026-09-01T23:13:00.000Z",
+    "createdTime": "2026-09-01T23:18:00.000Z",
+    "durationSec": 47,
+    "sizeBytes": 7100000,
+    "fileStatus": "completed",
+    "thumbnailUrl": "https://picsum.photos/seed/1/96/54"
+  },
+  {
+    "id": "clip-1002",
+    "displayName": "Incident 1002",
+    "camera": {
+      "id": 3,
+      "displayName": "Camera 3"
+    },
+    "startTime": "2026-09-01T22:26:00.000Z",
+    "createdTime": "2026-09-01T22:31:00.000Z",
+    "durationSec": 64,
+    "sizeBytes": 10200000,
+    "fileStatus": "completed",
+    "thumbnailUrl": "https://picsum.photos/seed/2/96/54"
+  },
+  {
+    "id": "clip-1003",
+    "displayName": "Incident 1003",
+    "camera": {
+      "id": 4,
+      "displayName": "Camera 4"
+    },
+    "startTime": "2026-09-01T21:39:00.000Z",
+    "createdTime": "2026-09-01T21:44:00.000Z",
+    "durationSec": 81,
+    "sizeBytes": 13300000,
+    "fileStatus": "completed",
+    "thumbnailUrl": "https://picsum.photos/seed/3/96/54"
+  },
+  {
+    "id": "clip-1004",
+    "displayName": "Incident 1004",
+    "camera": {
+      "id": 5,
+      "displayName": "Camera 5"
+    },
+    "startTime": "2026-09-01T20:52:00.000Z",
+    "createdTime": "2026-09-01T20:57:00.000Z",
+    "durationSec": null,
+    "sizeBytes": 0,
+    "fileStatus": "processing",
+    "thumbnailUrl": null
+  }
+]

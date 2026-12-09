@@ -19,7 +19,7 @@ project-specific types. `standardCells` is the default-configured set.
 | `config` | Purpose |
 |---|---|
 | `locale`, `timeZone` | Defaults for numbers and dates (per-column `options.locale` / `options.timeZone` override). |
-| `icons` | `Record<string, ReactNode>` used by `icon` cells and action buttons. The kit has no icon dependency; pass your own. |
+| `icons` | `Record<string, ReactNode>` used by `icon` cells and action buttons. The kit has no icon dependency; pass your own. The kit's standard set is **Lucide**: `icons: { edit: <Pencil size={16} />, delete: <Trash2 size={16} /> }` from `lucide-react` (see `apps/dev/src/examples/table/icons.tsx`). |
 | `placeholder` | Rendered for empty values. Default `—`. |
 | `now` | Injectable clock for relative timestamps. |
 

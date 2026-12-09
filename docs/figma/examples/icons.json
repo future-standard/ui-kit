@@ -1,0 +1,11 @@
+{
+  "$comment": "Schema icon name → Lucide icon name (lucide-static/icons/<name>.svg). Mirrors apps/dev/src/examples/table/icons.tsx. Used by scripts/figma/generate-table.mjs (--icons) and generate-icons.mjs.",
+  "play": "play",
+  "download": "download",
+  "delete": "trash-2",
+  "edit": "pencil",
+  "more": "ellipsis",
+  "camera": "camera",
+  "ptz": "cctv",
+  "createClip": "scissors"
+}
