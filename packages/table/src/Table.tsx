@@ -1,6 +1,8 @@
 import {
   type ColumnSchema,
   compactAttributes,
+  describeHeaderCell,
+  foreign,
   getBodyAttributes,
   getEffectiveStatus,
   getElementAttributes,
@@ -35,7 +37,7 @@ import {
   type TableSlots,
   useTableContext,
 } from './context';
-import { SortIcon } from './SortIcon';
+import { renderView, toReactNode } from './renderView';
 
 const cx = (...classes: Array<string | undefined | false>) => classes.filter(Boolean).join(' ');
 
@@ -249,43 +251,16 @@ export type HeaderCellProps = ComponentPropsWithRef<'th'> & {
   column: ColumnSchema;
 };
 
-export function HeaderCell({ column, children, className, style, ...props }: HeaderCellProps) {
+/**
+ * A column's header cell. Everything it draws (attributes, widths, pin offsets, the sort button
+ * and its click) comes from the core's description; this adds the consumer's own props, and
+ * `children` replace the header text.
+ */
+export function HeaderCell({ column, children, ...props }: HeaderCellProps) {
   const { table } = useTableContext();
-  const attrs = compactAttributes(table.getHeaderCellAttributes(column.id));
-  const pin = table.getColumnPinLayout(column.id);
-  const content = children ?? column.header;
-
-  return (
-    <th
-      scope='col'
-      {...attrs}
-      className={cx(styles.headerCell, className)}
-      style={{
-        width: column.width,
-        // A declared width is a floor: the table grows past its container and scrolls rather than
-        // squeezing columns. Pinned columns are locked exactly, since neighbours' offsets depend
-        // on them.
-        minWidth: column.minWidth ?? column.width,
-        maxWidth: column.maxWidth ?? (pin ? column.width : undefined),
-        ...getPinStyle(pin),
-        ...style,
-      }}
-      {...props}
-    >
-      {column.sortable ? (
-        <button
-          type='button'
-          data-ui={PARTS.sortButton}
-          className={styles.sortButton}
-          onClick={() => table.toggleSort(column.id)}
-        >
-          <span className={styles.headerText}>{content}</span>
-          <SortIcon />
-        </button>
-      ) : (
-        <span className={styles.headerText}>{content}</span>
-      )}
-    </th>
+  return renderView(
+    describeHeaderCell(table, column, children === undefined ? undefined : foreign(children)),
+    props
   );
 }
 
@@ -475,14 +450,16 @@ export function Cell<TRow>({ row, column, children, className, style, ...props }
   const render = resolveCellRenderer(cells, column.cell?.type ?? 'text');
   const content =
     children ??
-    render({
-      value: row.getValue(column.id),
-      row,
-      column,
-      table,
-      options: column.cell?.options ?? {},
-      emit: (action, detail) => onCellAction?.({ action, row, column, detail }),
-    });
+    toReactNode(
+      render({
+        value: row.getValue(column.id),
+        row,
+        column,
+        table,
+        options: column.cell?.options ?? {},
+        emit: (action, detail) => onCellAction?.({ action, row, column, detail }),
+      })
+    );
 
   return (
     <td

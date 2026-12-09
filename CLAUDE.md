@@ -29,7 +29,7 @@ Always use `pnpm` — never `npx`.
 
 ## Structure
 
-- `packages/` — published packages (`button`, `icon-button`, `loading-button`, `theme`, `table-core`, `table`, `table-cells`, `tables`, `ui-kit`, `build-config`)
+- `packages/` — published packages (`button`, `icon-button`, `loading-button`, `theme`, `table-core`, `table`, `table-cells`, `table-dom`, `tables`, `ui-kit`, `build-config`) plus the private `table-testkit` (shared scenarios and the baselines every table renderer must match)
 - `apps/dev/` — dev app for testing components
 - Scope: `@future-standard-ui`
 - Shared Vite build config in `packages/build-config`

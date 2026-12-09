@@ -68,9 +68,9 @@ const pages = [
   },
   {
     id: 'table-vanilla',
-    title: 'Table — vanilla DOM',
+    title: 'Table — plain DOM',
     intro:
-      'The same schema rendered by React and by a plain-DOM renderer that imports only table-core. Sort, select and expand either; then compare the DOM contract both emit.',
+      'One schema drawn by React and by the plain-DOM renderer (table-dom, no framework). Both draw the same descriptions from the core. Sort, select and expand either; then compare the DOM contract both emit.',
     render: () => <VanillaExample />,
   },
   {

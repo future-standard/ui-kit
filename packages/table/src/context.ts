@@ -1,29 +1,32 @@
-import type { ColumnSchema, Row, RowGroup, TableInstance } from '@future-standard-ui/table-core';
+import type {
+  CellActionEvent,
+  Row,
+  RowGroup,
+  RowHints,
+  TableInstance,
+  TableLabels,
+  ViewCellContext,
+  ViewChild,
+} from '@future-standard-ui/table-core';
+
+// These are defined once, in the core, and shared by every renderer.
+export {
+  type CellActionEvent,
+  defaultLabels,
+  type RowHints,
+  type TableLabels,
+} from '@future-standard-ui/table-core';
+
 import { createContext, type ReactNode, useContext } from 'react';
 
-/** Something a cell wants the screen to do — an action button, a switch flip, a link without a URL. */
-export type CellActionEvent<TRow = unknown> = {
-  /** Action id from the cell's schema options (e.g. `'delete'`), or the cell type for implicit ones (`'switch'`). */
-  action: string;
-  row: Row<TRow>;
-  column: ColumnSchema;
-  /** Action-specific payload, e.g. the new checked state of a switch. */
-  detail?: unknown;
-};
+/** Everything a cell renderer can see. The same context framework-free cells receive. */
+export type CellContext<TRow = unknown> = ViewCellContext<TRow>;
 
-/** Everything a cell renderer can see. */
-export type CellContext<TRow = unknown> = {
-  value: unknown;
-  row: Row<TRow>;
-  column: ColumnSchema;
-  table: TableInstance<TRow>;
-  /** `column.cell.options` from the schema, or `{}`. */
-  options: Record<string, unknown>;
-  /** Report an action to the screen's `onCellAction`. No-op when none is registered. */
-  emit: (action: string, detail?: unknown) => void;
-};
-
-export type CellRenderer<TRow = unknown> = (context: CellContext<TRow>) => ReactNode;
+/**
+ * A cell: a function from its context to content. It may return a React node, or a framework-free
+ * description (what the standard cells return), which the table draws.
+ */
+export type CellRenderer<TRow = unknown> = (context: CellContext<TRow>) => ReactNode | ViewChild;
 
 /** Cell type name → renderer. Looked up by `column.cell.type`. */
 export type CellRenderers<TRow = unknown> = Record<string, CellRenderer<TRow>>;
@@ -33,32 +36,6 @@ export type TableSlots = {
   loading?: ReactNode;
   empty?: ReactNode;
   error?: ReactNode;
-};
-
-/** Per-row presentation hints surfaced as `data-tone` / `data-state` on the row. */
-export type RowHints = {
-  tone?: string;
-  state?: string;
-};
-
-/**
- * Accessible names for controls that have no visible text. English defaults are provided
- * because these are never shown; override them for localised products.
- */
-export type TableLabels = {
-  selectAll: string;
-  selectRow: (row: Row<never>) => string;
-  expandRow: string;
-  collapseRow: string;
-  expandColumn: string;
-};
-
-export const defaultLabels: TableLabels = {
-  selectAll: 'Select all rows',
-  selectRow: (row) => `Select row ${row.key}`,
-  expandRow: 'Expand row',
-  collapseRow: 'Collapse row',
-  expandColumn: 'Expand',
 };
 
 export type TableContextValue<TRow = unknown> = {

@@ -45,6 +45,7 @@ export {
   useTableContext,
 } from './context';
 export { DataTable, type DataTableProps } from './DataTable';
+export { renderView, toReactNode, type ViewOverrides } from './renderView';
 // Primitives are exposed through the `Table` namespace (`Table.Root`, `Table.Row`, …) so their
 // names never collide with the core's row-model types when both packages are re-exported together.
 export {

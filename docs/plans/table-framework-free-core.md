@@ -1,6 +1,6 @@
 # Table — Framework-Free Core Plan
 
-Status: **Phases 0–1 complete (2026-12-09)** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
+Status: **Phases 0–2 complete (2026-12-09) — at the review stop** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
 Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
@@ -156,13 +156,35 @@ and one commit.
 - Noted while recording: a switch cell snaps back when the screen does not update the data. That is
   the controlled behaviour the DOM renderer has to reproduce.
 
-### Phase 2 — Component slice
-- [ ] Description types and `h()` helper; DOM updater; React interpreter.
-- [ ] Three cells (`status`, `timestamp`, `actions`) and the header cell with its sort button
-      written once as descriptions, drawn by both renderers, matching the Phase 1 baseline.
-- [ ] A dev-app page showing the slice in React and in plain DOM side by side.
+### Phase 2 — Component slice ✅ 2026-12-09 (awaiting review)
+- [x] Description format and `h()` helper: `packages/table-core/src/view.ts`.
+- [x] The whole table as a description, with handlers: `packages/table-core/src/describe.ts`
+      (`describeTable` plus one function per part). `text` and `composite` cells moved to the core.
+- [x] Plain-DOM renderer, new package `table-dom`: a generic in-place updater (`patch.ts`, keyed
+      moves, focus kept, inputs controlled) and `mountTable`. 14 unit tests.
+- [x] React interpreter: `packages/table/src/renderView.tsx` (generic, about 110 lines). 5 unit tests.
+- [x] `status`, `timestamp` and `actions` written once as descriptions
+      (`packages/table-cells/src/cells/`); `createTableCells` hands them to React unchanged.
+- [x] `Table.HeaderCell` is now a shell over `describeHeaderCell`. The other React primitives are
+      still hand-written and move in Phase 7.
+- [x] Dev app `#/table-vanilla` runs on the packages; the in-app proof renderer is deleted.
+
+**Evidence for the open decision (descriptions for the whole table, or cells only):**
+
+- The plain-DOM renderer draws the whole table from `describeTable` and matches **11 of the 12
+  baselines recorded from React**, markup and callbacks, before and after every scripted
+  interaction. The twelfth (`cells-gallery`) needs the 13 cells that are still React components.
+- React still matches **12 of 12** with the header cell and three cells drawn from descriptions.
+- In a real browser, after identical sort, select and expand actions on both tables of
+  `#/table-vanilla`: 219 elements compared, 0 differences. Focus stays on the sort button and row
+  elements are reused across a re-sort in the DOM renderer.
+- React composition survives for the part converted so far: `Table.HeaderCell` still takes
+  `children`, `className`, `style` and native props. Not yet proven for `Table.Row` / `Table.Cell`
+  children overrides.
+
+Recommendation: descriptions for the whole table. Decision is Leonard's at the review.
+
 - Exit: **review stop.** Leonard reads the framework-free code, the wrapper and the React example.
-  Decision recorded: descriptions for the whole table, or for cells only.
 
 ### Phase 3 — Packaging
 - [ ] `theme`: tokens with no React import; plain theme-switch function; hook moved.

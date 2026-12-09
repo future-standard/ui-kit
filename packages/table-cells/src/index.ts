@@ -1,3 +1,4 @@
+export { createViewCells, type ViewCellsConfig } from './cells';
 export {
   type Condition,
   type CreateTableCellsOptions,

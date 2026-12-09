@@ -18,6 +18,31 @@ export {
   UTILITY_WIDTH_VAR,
 } from './columns';
 export type {
+  CellActionEvent,
+  RowHints,
+  TableLabels,
+  TableViewOptions,
+  ViewCell,
+  ViewCellContext,
+  ViewCells,
+} from './describe';
+// Descriptions of the table and its parts
+export {
+  compositeViewCell,
+  defaultLabels,
+  defaultViewCells,
+  describeBody,
+  describeCell,
+  describeDrawer,
+  describeGroupRow,
+  describeHead,
+  describeHeaderCell,
+  describeRow,
+  describeStatusRow,
+  describeTable,
+  textViewCell,
+} from './describe';
+export type {
   Attributes,
   Part,
   RootAttributeOptions,
@@ -109,3 +134,17 @@ export { createTable } from './table';
 export type { SchemaIssue } from './validate';
 // Validation
 export { assertSchema, SchemaError, validateSchema } from './validate';
+export type {
+  FlatChild,
+  ViewAttributes,
+  ViewChild,
+  ViewElement,
+  ViewEvent,
+  ViewForeign,
+  ViewHandler,
+  ViewHandlers,
+  ViewProps,
+  ViewStyle,
+} from './view';
+// Descriptions: the generic format
+export { flattenChildren, foreign, h, isViewElement, isViewForeign } from './view';

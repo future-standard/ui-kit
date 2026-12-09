@@ -4,7 +4,7 @@
  * unique across packages or a consumer override for one component leaks into another.
  *
  * Scans `packages/<pkg>/src` for:
- *   - literal attributes:  data-ui='button'  /  data-ui="table"
+ *   - literal attributes:  data-ui='button'  /  data-ui="table"  /  'data-ui': 'cell-status'
  *   - part tables:         export const PARTS = { root: 'table', … } as const
  * and fails when the same name is declared by more than one package.
  */
@@ -14,7 +14,7 @@ import { join, relative } from 'node:path';
 const root = new URL('..', import.meta.url).pathname;
 const packagesDir = join(root, 'packages');
 
-const LITERAL = /data-ui\s*[=:]\s*['"]([a-z][a-z0-9-]*)['"]/g;
+const LITERAL = /data-ui['"]?\s*[=:]\s*['"]([a-z][a-z0-9-]*)['"]/g;
 const PARTS_BLOCK = /PARTS\s*=\s*\{([\s\S]*?)\}\s*as const/g;
 const PART_VALUE = /:\s*['"]([a-z][a-z0-9-]*)['"]/g;
 

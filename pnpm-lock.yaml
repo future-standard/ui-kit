@@ -47,6 +47,9 @@ importers:
       '@future-standard-ui/table-core':
         specifier: workspace:*
         version: link:../../packages/table-core
+      '@future-standard-ui/table-dom':
+        specifier: workspace:*
+        version: link:../../packages/table-dom
       '@future-standard-ui/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -265,6 +268,28 @@ importers:
         specifier: 4.1.11
         version: 4.1.11(jsdom@30.0.1)(vite@8.0.0)
 
+  packages/table-dom:
+    dependencies:
+      '@future-standard-ui/table-core':
+        specifier: workspace:*
+        version: link:../table-core
+    devDependencies:
+      '@future-standard-ui/build-config':
+        specifier: workspace:*
+        version: link:../build-config
+      jsdom:
+        specifier: 30.0.1
+        version: 30.0.1
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.0.0
+        version: 8.0.0
+      vitest:
+        specifier: 4.1.11
+        version: 4.1.11(jsdom@30.0.1)(vite@8.0.0)
+
   packages/table-testkit:
     devDependencies:
       '@future-standard-ui/build-config':
@@ -279,6 +304,9 @@ importers:
       '@future-standard-ui/table-core':
         specifier: workspace:*
         version: link:../table-core
+      '@future-standard-ui/table-dom':
+        specifier: workspace:*
+        version: link:../table-dom
       '@testing-library/dom':
         specifier: 10.4.1
         version: 10.4.1

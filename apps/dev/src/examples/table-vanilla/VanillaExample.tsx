@@ -1,8 +1,8 @@
 import { DataTable, type TableSchema } from '@future-standard-ui/table';
-import { createTableCells } from '@future-standard-ui/table-cells';
+import { createTableCells, createViewCells } from '@future-standard-ui/table-cells';
+import { mountTable } from '@future-standard-ui/table-dom';
 import { useEffect, useRef, useState } from 'react';
 import { type Camera, cameras } from '../table/data';
-import { mountTable, type VanillaCellRenderer } from './mountTable';
 
 const schema: TableSchema = {
   id: 'cameras-vanilla',
@@ -50,22 +50,12 @@ const schema: TableSchema = {
 
 const data = cameras.slice(0, 8);
 
-/** Vanilla renderers return DOM nodes or strings; the signature otherwise mirrors React's. */
-const vanillaCells: Record<string, VanillaCellRenderer<Camera>> = {
-  status: ({ value }) => {
-    const wrap = document.createElement('span');
-    wrap.style.cssText = 'display:inline-flex;align-items:center;gap:8px;text-transform:capitalize';
-    const dot = document.createElement('span');
-    const tone = { online: 'var(--success)', degraded: 'var(--warning)', offline: 'var(--error)' }[
-      String(value)
-    ];
-    dot.style.cssText = `width:8px;height:8px;border-radius:999px;background:${tone}`;
-    dot.setAttribute('aria-hidden', 'true');
-    wrap.append(dot, String(value));
-    return wrap;
-  },
-};
-
+/**
+ * The plain-DOM table uses the framework-free standard cells directly. The React table gets the
+ * same cells through `createTableCells`, so the status column below is one implementation drawn
+ * by two renderers.
+ */
+const domCells = createViewCells<Camera>();
 const reactCells = createTableCells<Camera>();
 
 /** Every contract attribute on every part, in document order, for both renderers. */
@@ -86,9 +76,9 @@ function contractSignature(root: Element): string[] {
 }
 
 /**
- * The same schema and data rendered twice: once by React `DataTable`, once by a plain-DOM
- * renderer that only knows `table-core`. Both read the CSS module from the core. Interact with
- * either; then compare the DOM contract they emit.
+ * The same schema and data drawn twice: once by React (`DataTable`), once by the plain-DOM
+ * renderer (`mountTable` from `@future-standard-ui/table-dom`), which involves no framework. Both
+ * draw the descriptions the core produces. Interact with either, then compare what they emit.
  */
 export function VanillaExample() {
   const vanillaHost = useRef<HTMLDivElement>(null);
@@ -101,8 +91,9 @@ export function VanillaExample() {
       schema,
       data,
       clientSorting: true,
-      cells: vanillaCells,
+      cells: domCells,
       slots: { empty: 'No cameras.' },
+      renderDrawer: (row) => `${row.original.name} · ${row.original.location.office}`,
     });
     return () => mounted.destroy();
   }, []);
@@ -122,7 +113,7 @@ export function VanillaExample() {
   return (
     <div style={{ display: 'grid', gap: 24 }}>
       <section>
-        <h3 style={{ margin: '0 0 8px' }}>Vanilla DOM (table-core only)</h3>
+        <h3 style={{ margin: '0 0 8px' }}>Plain DOM (table-dom, no React)</h3>
         <div ref={vanillaHost} />
       </section>
       <section>
@@ -134,6 +125,7 @@ export function VanillaExample() {
             clientSorting
             cells={reactCells}
             slots={{ empty: 'No cameras.' }}
+            renderDrawer={(row) => `${row.original.name} · ${row.original.location.office}`}
           />
         </div>
       </section>

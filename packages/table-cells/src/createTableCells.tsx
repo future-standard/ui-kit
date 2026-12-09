@@ -1,44 +1,18 @@
 import type { CellContext, CellRenderer, CellRenderers } from '@future-standard-ui/table';
 import { compositeCell, textCell } from '@future-standard-ui/table';
-import { resolvePath } from '@future-standard-ui/table-core';
+import {
+  foreign,
+  isViewElement,
+  isViewForeign,
+  resolvePath,
+  type ViewChild,
+} from '@future-standard-ui/table-core';
 import type { ReactNode } from 'react';
 import styles from './Cells.module.css';
-import {
-  fillTemplate,
-  formatBytes,
-  formatDate,
-  formatDuration,
-  formatNumber,
-  formatRelative,
-  formatTime,
-  isEmpty,
-  toDate,
-} from './format';
+import { type Condition, createViewCells, evaluateCondition, type Tone } from './cells';
+import { fillTemplate, formatBytes, formatDuration, formatNumber, isEmpty } from './format';
 
-/** Semantic tones shared by status, progress and actions. */
-export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
-
-/**
- * A JSON-safe condition evaluated against the row: `{ accessor, equals }`, `{ accessor, in: [] }`,
- * `{ accessor, not }`, or `{ accessor, truthy: true }`.
- */
-export type Condition = {
-  accessor: string;
-  equals?: unknown;
-  not?: unknown;
-  in?: unknown[];
-  truthy?: boolean;
-};
-
-export function evaluateCondition(condition: Condition | undefined, row: unknown): boolean {
-  if (!condition) return true;
-  const value = resolvePath(row, condition.accessor);
-  if (condition.truthy !== undefined) return Boolean(value) === condition.truthy;
-  if (condition.equals !== undefined) return value === condition.equals;
-  if (condition.not !== undefined) return value !== condition.not;
-  if (condition.in !== undefined) return condition.in.includes(value);
-  return Boolean(value);
-}
+export { type Condition, evaluateCondition, type Tone };
 
 export type CreateTableCellsOptions = {
   /** Default locale for numbers and dates. Falls back to the browser's. */
@@ -52,6 +26,12 @@ export type CreateTableCellsOptions = {
   /** Injectable clock for relative timestamps (tests). */
   now?: () => number;
 };
+
+/** A React node as content a framework-free cell can carry; descriptions and text pass as is. */
+const toViewChild = (node: ReactNode | ViewChild): ViewChild =>
+  isViewElement(node) || isViewForeign(node) || typeof node === 'string' || typeof node === 'number'
+    ? node
+    : foreign(node);
 
 const str = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined);
 const num = (v: unknown): number | undefined => (typeof v === 'number' ? v : undefined);
@@ -71,6 +51,18 @@ export function createTableCells<TRow = unknown>(
   const empty = <span className={styles.placeholder}>{placeholder}</span>;
   const icon = (name: unknown): ReactNode =>
     typeof name === 'string' && icons[name] !== undefined ? icons[name] : null;
+
+  // The framework-free cells take the same configuration. React nodes (icons, the placeholder)
+  // are passed through for React to place.
+  const view = createViewCells<TRow>({
+    locale,
+    timeZone,
+    now,
+    placeholder: toViewChild(placeholder),
+    icons: Object.fromEntries(
+      Object.entries(icons).map(([name, node]) => [name, toViewChild(node)])
+    ),
+  });
 
   const number: CellRenderer<TRow> = ({ value, options }) => {
     const text = formatNumber(value, {
@@ -97,34 +89,6 @@ export function createTableCells<TRow = unknown>(
   const boolean: CellRenderer<TRow> = ({ value, options }) =>
     value ? (str(options.yes) ?? 'Yes') : (str(options.no) ?? empty);
 
-  const timestamp: CellRenderer<TRow> = ({ value, options }) => {
-    const date = toDate(value);
-    if (!date) return empty;
-    const fmt = {
-      locale: str(options.locale) ?? locale,
-      timeZone: str(options.timeZone) ?? timeZone,
-      time: options.time as Intl.DateTimeFormatOptions | undefined,
-      date: options.date as Intl.DateTimeFormatOptions | undefined,
-    };
-    const primary = options.primary === 'date' ? formatDate(date, fmt) : formatTime(date, fmt);
-    const secondary =
-      options.secondary === 'none'
-        ? undefined
-        : options.secondary === 'relative' || options.relative === true
-          ? formatRelative(date, { locale: fmt.locale, now: now() })
-          : options.primary === 'date'
-            ? formatTime(date, fmt)
-            : formatDate(date, fmt);
-    return (
-      <span className={styles.stack} data-ui='cell-timestamp'>
-        <time dateTime={date.toISOString()} data-emphasis={options.bold ? 'high' : undefined}>
-          {primary}
-        </time>
-        {secondary !== undefined && <span>{secondary}</span>}
-      </span>
-    );
-  };
-
   const multiline: CellRenderer<TRow> = ({ row, options }) => {
     const lines = Array.isArray(options.lines)
       ? (options.lines as Array<{ accessor: string; emphasis?: string; prefix?: string }>)
@@ -140,21 +104,6 @@ export function createTableCells<TRow = unknown>(
             </span>
           );
         })}
-      </span>
-    );
-  };
-
-  const status: CellRenderer<TRow> = ({ value, options }) => {
-    if (isEmpty(value)) return empty;
-    const key = String(value);
-    const tones = (options.tones as Record<string, Tone> | undefined) ?? {};
-    const labels = (options.labels as Record<string, string> | undefined) ?? {};
-    const tone = tones[key] ?? 'neutral';
-    const variant = options.variant === 'badge' ? 'badge' : 'dot';
-    return (
-      <span className={styles.status} data-ui='cell-status' data-tone={tone} data-variant={variant}>
-        <span className={styles.statusDot} aria-hidden='true' />
-        <span className={styles.statusLabel}>{labels[key] ?? key}</span>
       </span>
     );
   };
@@ -206,47 +155,6 @@ export function createTableCells<TRow = unknown>(
       >
         {label}
       </button>
-    );
-  };
-
-  type ActionSpec = {
-    id: string;
-    label: string;
-    icon?: string;
-    design?: 'default' | 'danger';
-    /** Hide the label visually and expose it as the accessible name. */
-    iconOnly?: boolean;
-    enabledWhen?: Condition;
-    visibleWhen?: Condition;
-  };
-
-  const actions: CellRenderer<TRow> = ({ row, options, emit }) => {
-    const specs = Array.isArray(options.actions) ? (options.actions as ActionSpec[]) : [];
-    return (
-      <span className={styles.actions} data-ui='cell-actions'>
-        {specs
-          .filter((spec) => evaluateCondition(spec.visibleWhen, row.original))
-          .map((spec) => {
-            const enabled = evaluateCondition(spec.enabledWhen, row.original);
-            const glyph = icon(spec.icon);
-            return (
-              <button
-                key={spec.id}
-                type='button'
-                className={styles.action}
-                data-action={spec.id}
-                data-design={spec.design}
-                disabled={!enabled}
-                aria-label={spec.iconOnly ? spec.label : undefined}
-                title={spec.iconOnly ? spec.label : undefined}
-                onClick={() => emit(spec.id)}
-              >
-                {glyph && <span className={styles.actionIcon}>{glyph}</span>}
-                {!spec.iconOnly && spec.label}
-              </button>
-            );
-          })}
-      </span>
     );
   };
 
@@ -346,12 +254,12 @@ export function createTableCells<TRow = unknown>(
     bytes,
     duration,
     boolean,
-    timestamp,
+    timestamp: view.timestamp,
     multiline,
-    status,
+    status: view.status,
     thumbnail,
     link,
-    actions,
+    actions: view.actions,
     switch: toggle,
     progress,
     truncate,

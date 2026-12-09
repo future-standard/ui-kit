@@ -1,0 +1,128 @@
+/**
+ * Descriptions — plain data saying which elements to draw.
+ *
+ * The core never touches the page and never imports a framework. It returns descriptions; a
+ * renderer (plain DOM, React, anything else) turns them into real elements. That keeps one
+ * implementation of every part and every cell, and makes "two renderers draw the same thing" a
+ * property of the design instead of something each renderer has to get right by hand.
+ *
+ * Rules:
+ *  - `attrs` use real HTML / SVG attribute names (`class`, `colspan`, `datetime`, `stroke-width`).
+ *    Renderers translate the few their framework spells differently.
+ *  - `style` uses CSS property names (`min-width`, `--_pin-offset`).
+ *  - `props` are the things that are element state rather than attributes.
+ *  - Handlers are told what happened in neutral terms (`ViewEvent`), never given a framework event.
+ *  - `undefined` attributes and styles are dropped by the renderer.
+ *
+ * This module is generic. It lives in `table-core` until a second component needs it.
+ */
+
+/** What a handler is told about the interaction. Filled in by the renderer from its own event. */
+export type ViewEvent = {
+  /** For checkboxes, radios and switches: the state the user just asked for. */
+  checked?: boolean;
+  /** For inputs with a text value. */
+  value?: string;
+};
+
+export type ViewHandler = (event: ViewEvent) => void;
+
+export type ViewHandlers = {
+  click?: ViewHandler;
+  change?: ViewHandler;
+};
+
+/** Element state that is not an attribute. Re-applied on every draw, so inputs stay controlled. */
+export type ViewProps = {
+  checked?: boolean;
+  indeterminate?: boolean;
+  disabled?: boolean;
+};
+
+export type ViewAttributes = Record<string, string | undefined>;
+export type ViewStyle = Record<string, string | undefined>;
+
+export type ViewElement = {
+  tag: string;
+  /** Identity among siblings. Give one to anything that can be reordered, added or removed. */
+  key?: string;
+  attrs?: ViewAttributes;
+  props?: ViewProps;
+  style?: ViewStyle;
+  on?: ViewHandlers;
+  children?: ViewChild[];
+};
+
+/**
+ * Content the core passes through untouched for the matching renderer to place: a React node in
+ * the React renderer, a DOM node in the DOM renderer. This is how project-specific content (a
+ * custom cell, a drawer) stays native to whichever renderer is in use.
+ */
+export type ViewForeign = { foreign: unknown; key?: string };
+
+export type ViewChild =
+  | ViewElement
+  | ViewForeign
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | ViewChild[];
+
+type ElementOptions = Omit<ViewElement, 'tag' | 'children'>;
+
+/** Build an element description: `h('span', { attrs: { class: 'unit' } }, 'km')`. */
+export function h(
+  tag: string,
+  options?: ElementOptions | null,
+  ...children: ViewChild[]
+): ViewElement {
+  const element: ViewElement = { tag, ...options };
+  if (children.length > 0) element.children = children;
+  return element;
+}
+
+/** Wrap renderer-specific content so it can sit inside a description. */
+export function foreign(content: unknown, key?: string): ViewForeign {
+  return key === undefined ? { foreign: content } : { foreign: content, key };
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+export function isViewElement(value: unknown): value is ViewElement {
+  return isObject(value) && typeof value.tag === 'string';
+}
+
+export function isViewForeign(value: unknown): value is ViewForeign {
+  return isObject(value) && Object.hasOwn(value, 'foreign');
+}
+
+/** A child once nesting and empty values are resolved. */
+export type FlatChild = ViewElement | ViewForeign | string;
+
+/**
+ * Resolve a child list for drawing: nested arrays are flattened, `null` / `undefined` / booleans
+ * are dropped, numbers become text and neighbouring text is joined into one run.
+ */
+export function flattenChildren(children: readonly ViewChild[] | undefined): FlatChild[] {
+  const out: FlatChild[] = [];
+  const visit = (child: ViewChild): void => {
+    if (child === null || child === undefined || typeof child === 'boolean') return;
+    if (Array.isArray(child)) {
+      for (const nested of child) visit(nested);
+      return;
+    }
+    if (typeof child === 'string' || typeof child === 'number') {
+      const text = String(child);
+      const last = out[out.length - 1];
+      if (typeof last === 'string') out[out.length - 1] = last + text;
+      else out.push(text);
+      return;
+    }
+    out.push(child);
+  };
+  for (const child of children ?? []) visit(child);
+  return out;
+}
