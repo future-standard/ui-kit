@@ -2,6 +2,9 @@
 
 Status: **phases 0–7 complete (2026-09-03)** · Branch: `feature/table` · Started: 2026-09-02 · Next: Storybook-light, Figma track, Filters + Pagination
 
+Follow-on (2026-12-09): the table is being rebuilt on a framework-free source with thin React and
+plain-DOM renderers. See the [framework-free core plan](./table-framework-free-core.md).
+
 The first big-hitter component for the new UI Kit, and the vehicle for forming the
 process we will use for every component after it. Spec:
 [Responsive Tables (Notion)](https://app.notion.com/p/futurestandard/Responsive-Tables-10bab7b43683804b9fc5c5b370d686b9).
