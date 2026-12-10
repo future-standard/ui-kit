@@ -238,12 +238,12 @@
       <div class="panel">
         <h3><span class="num">1</span>A table part, written once <span class="path">packages/table-core/src/describe.tsx</span></h3>
         <p class="cap">The row. It is JSX, but not React: it returns a plain object saying what to draw. This package imports no React.</p>
-        <pre class="free"><span class="k">export</span> <span class="k">function</span> describeRow&lt;TRow&gt;(
+        <pre class="free"><span class="k">export</span> <span class="k">const</span> describeRow = &lt;TRow,&gt;(
   table: TableInstance&lt;TRow&gt;,
   row: Row&lt;TRow&gt;,
   options: TableViewOptions&lt;TRow&gt; = {},
   children?: ViewChild
-): ViewElement {
+): ViewElement =&gt; {
   <span class="k">const</span> { labels, getRowHints } = resolve(options);
   <span class="k">const</span> features = resolveFeatures(table.getSchema());
   <span class="k">const</span> selectable = features.selection !== <span class="s">'none'</span>;
@@ -274,15 +274,15 @@
       {children === undefined ? cells() : children}
     <span class="t">&lt;/tr</span>&gt;
   );
-}</pre>
+};</pre>
       </div>
       <div class="panel">
         <h3>The React part that draws it <span class="path">packages/table/src/Table.tsx</span></h3>
         <p class="cap">Every <code>Table.*</code> part has this shape. It holds no markup; <code>renderView</code> is generic and 122 lines long.</p>
-        <pre class="react"><span class="k">export</span> <span class="k">function</span> Row&lt;TRow&gt;({ row, children, ...props }: RowProps&lt;TRow&gt;) {
+        <pre class="react"><span class="k">export</span> <span class="k">const</span> Row = &lt;TRow,&gt;({ row, children, ...props }: RowProps&lt;TRow&gt;) =&gt; {
   <span class="k">const</span> { table, view } = useTableContext&lt;TRow&gt;();
   <span class="k">return</span> renderView(describeRow(table, row, view, own(children)), props);
-}</pre>
+};</pre>
       </div>
     </div>
 
@@ -333,7 +333,7 @@ mounted.update({ data: nextPage });</pre>
     </div>
   </div>
 
-  <footer><span>docs/diagrams/table-architecture-options.pdf · page 2 of 4</span><span>Code as committed at 3f766ac on feature/table-framework-free-core, shown unedited. The same row and cell as React components are on page 4.</span></footer>
+  <footer><span>docs/diagrams/table-architecture-options.pdf · page 2 of 4</span><span>Code as committed at 15e62e5 on feature/table-framework-free-core, shown unedited. The same row and cell as React components are on page 4.</span></footer>
 </section>
 
 <section class="page">
@@ -411,9 +411,9 @@ mounted.update({ data: nextPage });</pre>
     <div>
       <div class="eyebrow">Table architecture · two options · 10 December 2026</div>
       <h1><span class="letter">2</span>React only: what the code looks like</h1>
-      <p class="sub">The same row and the same cell as React components, as they were written on <code>feature/table</code> before the framework-free work. <mark>Marked text</mark> is where it differs from page 2.</p>
+      <p class="sub">The same row and cell as React components, from the branch <code>feature/table</code>. <mark>Marked text</mark> is where it differs from page 2.</p>
     </div>
-    <div class="status projection"><b>Where things live</b>Markup of every part: <code>table/src/Table.tsx</code> (618 lines). All 16 cells: <code>table-cells/src/createTableCells.tsx</code> (365 lines).</div>
+    <div class="status projection"><b>Where things live</b>Markup of every part: <code>Table.tsx</code> (618 lines). All 16 cells: <code>createTableCells.tsx</code> (365 lines).</div>
   </header>
   <hr class="top">
 
@@ -421,8 +421,8 @@ mounted.update({ data: nextPage });</pre>
     <div>
       <div class="panel">
         <h3><span class="num">1</span>A table part <span class="path">packages/table/src/Table.tsx</span></h3>
-        <p class="cap">The row is a component that reads the table from context. Its select box is a component too; so are <code>ExpandToggle</code> and <code>Cell</code>, in the same style.</p>
-        <pre class="react"><span class="k">export</span> <span class="k">function</span> Row&lt;TRow&gt;({ row, children, className, ...props }: RowProps&lt;TRow&gt;) {
+        <p class="cap">The row is a component that reads the table from context. So are its select box, <code>ExpandToggle</code> and <code>Cell</code>.</p>
+        <pre class="react"><span class="k">export</span> <span class="k">const</span> Row = &lt;TRow,&gt;({ row, children, className, ...props }: RowProps&lt;TRow&gt;) =&gt; {
   <span class="k">const</span> { table, getRowHints } = <mark>useTableContext&lt;TRow&gt;()</mark>;
   <span class="k">const</span> columns = table.getVisibleColumns();
   <span class="k">const</span> features = resolveFeatures(table.getSchema());
@@ -452,9 +452,15 @@ mounted.update({ data: nextPage });</pre>
       )}
     <span class="t">&lt;/tr</span>&gt;
   );
-}
+};
 
-<span class="k">function</span> SelectRow&lt;TRow&gt;({ row, mode }: { row: RowModelRow&lt;TRow&gt;; mode: <span class="s">'single'</span> | <span class="s">'multiple'</span> }) {
+<span class="k">const</span> SelectRow = &lt;TRow,&gt;({
+  row,
+  mode,
+}: {
+  row: RowModelRow&lt;TRow&gt;;
+  mode: <span class="s">'single'</span> | <span class="s">'multiple'</span>;
+}) =&gt; {
   <span class="k">const</span> { table, labels } = <mark>useTableContext&lt;TRow&gt;()</mark>;
   <span class="k">return</span> (
     <span class="t">&lt;input</span>
@@ -466,14 +472,14 @@ mounted.update({ data: nextPage });</pre>
       onChange={(event) =&gt; table.toggleRowSelected(row.key, <mark>event.currentTarget.checked</mark>)}
     <span class="t">/&gt;</span>
   );
-}</pre>
+};</pre>
       </div>
     </div>
 
     <div>
       <div class="panel">
         <h3><span class="num">2</span>A cell <span class="path">packages/table-cells/src/createTableCells.tsx</span></h3>
-        <p class="cap">A function from the value to React nodes. One line re-wrapped to fit the page.</p>
+        <p class="cap">A function from the value to React nodes. One line is re-wrapped to fit the page.</p>
         <pre class="react"><span class="k">const</span> status: CellRenderer&lt;TRow&gt; = ({ value, options }) =&gt; {
   if (isEmpty(value)) <span class="k">return</span> empty;
   <span class="k">const</span> key = String(value);
@@ -516,7 +522,7 @@ mounted.update({ data: nextPage });</pre>
     </div>
   </div>
 
-  <footer><span>docs/diagrams/table-architecture-options.pdf · page 4 of 4</span><span>Code as on the branch feature/table, the earlier React-drawn version of the table. A React-only table would look like this throughout.</span></footer>
+  <footer><span>docs/diagrams/table-architecture-options.pdf · page 4 of 4</span><span>Code from the branch feature/table, with function declarations rewritten as arrow functions (the kit's style) and re-formatted; nothing else is changed. A React-only table would read like this throughout.</span></footer>
 </section>
 
 </body>
