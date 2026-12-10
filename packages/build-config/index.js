@@ -61,7 +61,9 @@ export function createLibraryConfig({
       },
 
       rolldownOptions: {
-        external: [...reactExternal, ...additionalExternal],
+        // Other kit packages are dependencies, never bundled in: that covers their entry,
+        // their stylesheet (`…/styles.css`) and the core's JSX runtime.
+        external: [...reactExternal, /^@future-standard-ui\//, ...additionalExternal],
       },
     },
     // Vitest reads this block when a package runs `vitest run` against its vite.config.

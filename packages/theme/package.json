@@ -1,6 +1,7 @@
 {
   "name": "@future-standard-ui/theme",
   "version": "0.0.0",
+  "description": "Design tokens as CSS and a framework-free light/dark theme switch. The React hook is in @future-standard-ui/theme/react.",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -15,7 +16,18 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.cjs"
       }
-    }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./styles.css": "./dist/index.css"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -28,8 +40,12 @@
     "typecheck": "tsc --emitDeclarationOnly"
   },
   "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@future-standard-ui/build-config": "workspace:*",

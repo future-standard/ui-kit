@@ -16,7 +16,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -82,115 +82,43 @@ const lucideName = (name) => {
   return mapped;
 };
 
-/** Import the built core without its CSS side-effect import (Node cannot load CSS). */
-async function loadTableCore() {
-  const file = path.join(repoRoot, 'packages/table-core/dist/index.js');
+/**
+ * The built packages, imported as they are: they are framework-free and their JavaScript does not
+ * import CSS, so Node loads them directly.
+ */
+async function loadBuilt(name) {
+  const file = path.join(repoRoot, `packages/${name}/dist/index.js`);
   if (!fs.existsSync(file)) {
-    throw new Error('packages/table-core/dist is missing — run `pnpm build` first.');
+    throw new Error(`packages/${name}/dist is missing — run \`pnpm build\` first.`);
   }
-  const src = fs.readFileSync(file, 'utf8').replace(/^import\s+'\.\/index\.css';/, '');
-  return import(`data:text/javascript;base64,${Buffer.from(src).toString('base64')}`);
+  return import(pathToFileURL(file).href);
 }
-const core = await loadTableCore();
+const core = await loadBuilt('table-core');
 try {
   core.assertSchema(schema);
 } catch (error) {
   console.error(`Schema invalid: ${error.message}`);
   process.exit(1);
 }
-// Conditions and the expand rule come from the core, so Figma decides exactly as the code does.
+// Conditions and the expand rule come from the core, and formatting from the standard cells, so
+// Figma decides and formats exactly as the code does.
 const { resolvePath, evaluateCondition, canRowExpand } = core;
+const {
+  isEmpty,
+  formatNumber,
+  formatBytes,
+  formatDuration,
+  toDate,
+  formatTime,
+  formatDate,
+  formatRelative,
+  parseAspectRatio,
+} = await loadBuilt('table-cells');
 
-// ---- Formatting (mirrors packages/table-cells/src/format.ts) ----------------------------------
-
-const isEmpty = (v) => v === null || v === undefined || v === '';
 const cap = (s) => (typeof s === 'string' && s ? s[0].toUpperCase() + s.slice(1) : s);
 
-function formatNumber(value, { locale, digits, intl } = {}) {
-  if (isEmpty(value)) return undefined;
-  const n = typeof value === 'number' ? value : Number(value);
-  if (Number.isNaN(n)) return String(value);
-  const opts = { ...intl };
-  if (digits !== undefined) {
-    opts.minimumFractionDigits = digits;
-    opts.maximumFractionDigits = digits;
-  }
-  return new Intl.NumberFormat(locale, opts).format(n);
-}
-const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
-function formatBytes(value, { locale, digits = 1 } = {}) {
-  if (isEmpty(value)) return undefined;
-  let n = Number(value);
-  if (Number.isNaN(n)) return String(value);
-  let unit = 0;
-  while (n >= 1000 && unit < BYTE_UNITS.length - 1) {
-    n /= 1000;
-    unit += 1;
-  }
-  const text = new Intl.NumberFormat(locale, {
-    minimumFractionDigits: unit === 0 ? 0 : digits,
-    maximumFractionDigits: unit === 0 ? 0 : digits,
-  }).format(n);
-  return `${text} ${BYTE_UNITS[unit]}`;
-}
-function formatDuration(value) {
-  if (isEmpty(value)) return undefined;
-  const total = Math.max(0, Math.round(Number(value)));
-  if (Number.isNaN(total)) return String(value);
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  const pad = (x) => String(x).padStart(2, '0');
-  return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
-}
-const toDate = (v) => {
-  if (isEmpty(v)) return undefined;
-  const d = new Date(v);
-  return Number.isNaN(d.getTime()) ? undefined : d;
-};
-const formatTime = (d, { locale, timeZone, time }) =>
-  new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone, ...time }).format(
-    d
-  );
-const formatDate = (d, { locale, timeZone, date }) =>
-  new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    timeZone,
-    ...date,
-  }).format(d);
-function formatRelative(d, { locale, now }) {
-  const diff = (d.getTime() - now) / 1000;
-  const abs = Math.abs(diff);
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
-  const steps = [
-    [60, 1, 'second'],
-    [3600, 60, 'minute'],
-    [86400, 3600, 'hour'],
-    [86400 * 30, 86400, 'day'],
-    [86400 * 365, 86400 * 30, 'month'],
-    [Number.POSITIVE_INFINITY, 86400 * 365, 'year'],
-  ];
-  const [, div, unit] = steps.find(([limit]) => abs < limit);
-  return rtf.format(Math.round(diff / div), unit);
-}
+// ---- Thumbnails -------------------------------------------------------------------------------
 
-// ---- Thumbnails (mirrors packages/table-cells/src/cells/thumbnail.ts) ------------------------
-
-/** `'16/9'`, `'4:3'`, `'1'` or `1.5` → a ratio; `undefined` when not usable (default applies). */
-function parseAspectRatio(value) {
-  const positive = (n) => (Number.isFinite(n) && n > 0 ? n : undefined);
-  if (typeof value === 'number') return positive(value);
-  if (typeof value !== 'string') return undefined;
-  const pair = /^\s*(\d+(?:\.\d+)?)\s*[/:]\s*(\d+(?:\.\d+)?)\s*$/.exec(value);
-  if (pair) {
-    const width = positive(Number(pair[1]));
-    const height = positive(Number(pair[2]));
-    return width && height ? width / height : undefined;
-  }
-  return positive(Number(value));
-}
 /**
  * `Cell Content/Thumbnail` has one variant per ratio at width 64: a cell's content slot cannot be
  * resized on an instance, so other sizes fall back to the closest ratio with a warning.

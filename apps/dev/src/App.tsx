@@ -1,5 +1,5 @@
 import { IconButton } from '@future-standard-ui/icon-button';
-import { useThemeToggle } from '@future-standard-ui/theme';
+import { useThemeToggle } from '@future-standard-ui/theme/react';
 import { useEffect, useState } from 'react';
 import { ButtonsExample } from './examples/ButtonsExample';
 import { CamerasExample } from './examples/table/CamerasExample';

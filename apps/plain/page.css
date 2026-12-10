@@ -1,0 +1,55 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.page-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.page-header p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--grey-10);
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar button {
+  font: inherit;
+  color: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--grey-7);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#log {
+  display: block;
+  font-family: var(--font-data);
+  font-size: 13px;
+  color: var(--grey-10);
+  white-space: pre-wrap;
+}
+
+.drawer {
+  padding: 12px 16px;
+  display: grid;
+  gap: 4px;
+}

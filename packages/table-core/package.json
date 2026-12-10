@@ -37,7 +37,8 @@
         "default": "./dist/jsx-dev-runtime.cjs"
       }
     },
-    "./schema.json": "./schema/table.schema.json"
+    "./schema.json": "./schema/table.schema.json",
+    "./styles.css": "./dist/index.css"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

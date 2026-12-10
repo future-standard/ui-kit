@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table without React</title>
+
+    <!-- The design tokens, the table's styles and the standard cells' styles: three files. -->
+    <link rel="stylesheet" href="/packages/theme/dist/index.css" />
+    <link rel="stylesheet" href="/packages/table-core/dist/index.css" />
+    <link rel="stylesheet" href="/packages/table-cells/dist/index.css" />
+    <link rel="stylesheet" href="./page.css" />
+
+    <!--
+      No bundler: the browser loads the built packages as they are. The import map only says
+      where each package's file is.
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@future-standard-ui/theme": "/packages/theme/dist/index.js",
+          "@future-standard-ui/table-core": "/packages/table-core/dist/index.js",
+          "@future-standard-ui/table-core/jsx-runtime": "/packages/table-core/dist/jsx-runtime.js",
+          "@future-standard-ui/table-cells": "/packages/table-cells/dist/index.js",
+          "@future-standard-ui/table-dom": "/packages/table-dom/dist/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div>
+          <h1>Cameras</h1>
+          <p>
+            This page has no React and no build step. The browser loads the kit's built files
+            directly.
+          </p>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="status">Show loading</button>
+          <button type="button" id="empty">Show empty</button>
+          <button type="button" id="theme">Switch theme</button>
+        </div>
+      </header>
+      <div id="cameras"></div>
+      <output id="log" aria-live="polite">Interact with the table; what it reports appears here.</output>
+    </main>
+  </body>
+</html>

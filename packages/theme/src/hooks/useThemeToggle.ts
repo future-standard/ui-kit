@@ -1,49 +1,23 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
+import { getThemeController } from '../theme';
 
-const STORAGE_KEY = 'isDarkThemeEnabled';
-const MATCH_DARK = '(prefers-color-scheme: dark)';
+const subscribe = (listener: () => void) => getThemeController().subscribe(listener);
+const isDark = () => getThemeController().isDark();
+// There is no page to ask while rendering on a server.
+const isDarkOnServer = () => false;
 
-const applyTheme = (isDark: boolean) => {
-  // Modern: data-theme attribute on <html>
-  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-  // Legacy: classes on <body>
-  document.body.classList.toggle('dark-theme', isDark);
-  document.body.classList.toggle('light-theme', !isDark);
-};
-
-const getInitialTheme = (): boolean => {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  const isDark = stored !== null ? stored !== 'false' : window.matchMedia(MATCH_DARK).matches;
-  applyTheme(isDark);
-  return isDark;
-};
-
+/**
+ * The page's light / dark theme in a React component. A thin binding over the framework-free
+ * controller (`getThemeController`), so every component that uses it agrees.
+ */
 export const useThemeToggle = () => {
-  const [isDarkThemeEnabled, setIsDarkThemeEnabled] = useState(getInitialTheme);
+  const isDarkThemeEnabled = useSyncExternalStore(subscribe, isDark, isDarkOnServer);
 
-  const onThemeToggle = useCallback(() => {
-    setIsDarkThemeEnabled((enabled) => {
-      const next = !enabled;
-      localStorage.setItem(STORAGE_KEY, String(next));
-      applyTheme(next);
-      return next;
-    });
+  const setIsDarkThemeEnabled = useCallback((next: boolean | ((previous: boolean) => boolean)) => {
+    const theme = getThemeController();
+    theme.setDark(typeof next === 'function' ? next(theme.isDark()) : next);
   }, []);
-
-  const osThemeToggle = useCallback((event: MediaQueryListEvent) => {
-    if (localStorage.getItem(STORAGE_KEY) !== null) return;
-    const isDark = event.matches;
-    setIsDarkThemeEnabled(() => {
-      applyTheme(isDark);
-      return isDark;
-    });
-  }, []);
-
-  useEffect(() => {
-    const matcher = window.matchMedia(MATCH_DARK);
-    matcher.addEventListener('change', osThemeToggle);
-    return () => matcher.removeEventListener('change', osThemeToggle);
-  }, [osThemeToggle]);
+  const onThemeToggle = useCallback(() => getThemeController().toggle(), []);
 
   return {
     isDarkThemeEnabled,

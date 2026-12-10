@@ -15,6 +15,7 @@
     "version": "changeset version",
     "release": "pnpm build && changeset publish",
     "dev": "pnpm --filter @future-standard-ui/dev dev",
+    "plain": "node scripts/serve-plain.mjs",
     "test": "turbo run test",
     "figma:table": "node scripts/figma/generate-table.mjs",
     "figma:icons": "node scripts/figma/generate-icons.mjs"
