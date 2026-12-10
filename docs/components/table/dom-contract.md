@@ -129,30 +129,37 @@ widths are defined in the CSS module and mirrored in Figma.
 
 ## Writing a renderer
 
-A renderer for any framework needs only `@future-standard-ui/table-core`. The reference
-implementations are the React package and `apps/dev/src/examples/table-vanilla/mountTable.ts`
-(plain DOM, ~300 lines). The recipe:
+A renderer does not build the table. The core already describes every part as plain data
+(`describeTable(table, options)` returns the whole table: elements, attributes, state, handlers),
+so a renderer for another framework only has to draw descriptions. The two that exist are the
+references, and both are generic (neither mentions tables):
 
-1. `createTable(options)` and `subscribe(render)`. Push new props with `setOptions(patch)`
-   (`{ silent: true }` if your framework is already re-rendering).
-2. Import `tableClasses` for the hashed class names; importing the core injects the stylesheet.
-3. Walk `getVisibleColumns()`, `getHeaderGroups()`, `getRowModel()` (`rows`, or `groups` when
-   grouping is on) and emit the parts in the table above.
-4. Spread the attribute helpers — `getRootAttributes()`, `getElementAttributes()`,
-   `getHeadAttributes()`, `getBodyAttributes({ busy })`, `getHeaderCellAttributes(id)`,
-   `getCellAttributes(id)`, `getRowAttributes(row, hints)` — and drop `undefined` values.
-   Set `data-status` from `getEffectiveStatus(table)`.
-5. Set the custom properties: `getPinStyle(getColumnPinLayout(id))` on pinned cells, utility
-   cells at `0px` / `calc(var(--_utility-width) * n)`, `--_max-height` and `--_sticky-top` on the root.
-6. Wire controls to the instance: sort button → `toggleSort(id)`; row checkbox →
-   `toggleRowSelected(key, checked)`; select-all → `toggleAllRowsSelected(checked)` with
-   `indeterminate` from `getSelectionSummary() === 'some'`; expand → `toggleExpanded(key)`;
-   group toggle → `toggleGroupCollapsed(key)`.
-7. Cell renderers are per framework: look up `column.cell.type` in your registry and fall back
-   to text.
+- React: `packages/table/src/renderView.tsx` (an interpreter from descriptions to React elements,
+  about 120 lines).
+- Plain DOM: `packages/table-dom/src/patch.ts` (a keyed updater that changes existing elements in
+  place, about 230 lines).
 
-The dev app's `#/table-vanilla` page renders both implementations from one schema and compares
-every contract attribute they emit.
+The recipe:
+
+1. `createTable(options)` and `subscribe(draw)`. Push new props with `setOptions(patch)`
+   (`{ silent: true }` if your framework is already re-rendering). `getVersion()` tells a binding
+   when its view is out of date.
+2. On each draw, call `describeTable(table, viewOptions)` and turn the description into your
+   framework's elements. A description is `{ tag, key, attrs, props, style, on, children }`:
+   - `attrs` are HTML attribute names; translate the few your framework spells differently;
+   - `props` (`checked`, `indeterminate`, `disabled`) are element state, re-applied on every draw
+     so inputs stay controlled;
+   - `on.click` / `on.change` are called with `{ checked, value }`, never a framework event;
+   - a child `{ foreign: x }` is your framework's own content (what a screen returned from a
+     cell, slot or drawer): place it untouched.
+3. Load the stylesheets (`@future-standard-ui/table-core/styles.css`, and the cells' one). The
+   class names are already in the descriptions.
+4. Add your renderer to the parity suite (`packages/table-testkit`): write a `mount` function and
+   run the scenarios against the recorded baselines. Passing means it draws the same markup and
+   reports the same callbacks as the others, before and after every scripted interaction.
+
+Everything in the tables above (parts, state attributes, custom properties) is produced by the
+core's descriptions; a renderer never writes them by hand.
 
 ## Override example
 

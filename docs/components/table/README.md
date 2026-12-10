@@ -1,25 +1,29 @@
 # Table
 
-Schema-driven, responsive data table. Two packages:
+Schema-driven, responsive data table. One implementation, drawn by two renderers:
 
-| Package | What it is | React? |
+| Package | What it is | Needs React? |
 |---|---|---|
-| `@future-standard-ui/table-core` | Schema, state, row model, DOM contract, **the CSS module** | No |
-| `@future-standard-ui/table` | `DataTable`, composable primitives, `useTable`, CSS module | Yes |
+| `@future-standard-ui/table-core` | Schema, state, row model, DOM contract, the stylesheet, and a **description of every part** (which elements, attributes and handlers) as plain data | No |
+| `@future-standard-ui/table-cells` | The 16 standard cells, written once as descriptions | No |
+| `@future-standard-ui/table-dom` | Plain-DOM renderer: `mountTable(element, options)` | No |
+| `@future-standard-ui/table` | React renderer: `DataTable`, composable `Table.*` parts, `useTable` | Yes |
 
-Status: **Phase 3 of the [table plan](../../plans/table.md)** — core features, React renderer and
-responsive behaviour. The standard cell library (Phase 6) and Storybook pages come later. This page
-follows the format every component page will use.
+Both renderers draw the same descriptions, and a shared test suite holds them to the same recorded
+output, so a change to a part or a cell is made once. Background and decisions:
+[framework-free core plan](../../plans/table-framework-free-core.md). This page follows the format
+every component page will use.
 
 ---
 
 ## Installation
 
 ```bash
-pnpm add @future-standard-ui/table @future-standard-ui/theme
+pnpm add @future-standard-ui/table @future-standard-ui/table-cells @future-standard-ui/theme
 ```
 
-`@future-standard-ui/table-core` is installed as a dependency. The theme package provides the
+`@future-standard-ui/table-core` is installed as a dependency. `@future-standard-ui/tables` is the
+same three table packages in one install. The theme package provides the
 `--table-*` colour aliases; without it the table renders unstyled colours.
 
 ## Import
@@ -28,7 +32,16 @@ pnpm add @future-standard-ui/table @future-standard-ui/theme
 import { DataTable, type TableSchema } from '@future-standard-ui/table';
 ```
 
-CSS is injected on import — no separate stylesheet.
+The table's stylesheet arrives with the React package: no separate import. The standard cells are
+framework-free and do not load their own, so add one line once (the `tables` and `ui-kit`
+meta-packages do it for you):
+
+```ts
+import '@future-standard-ui/table-cells/styles.css';
+```
+
+The theme tokens come with `@future-standard-ui/theme/react` (where `useThemeToggle` lives), or
+import `@future-standard-ui/theme/styles.css` directly.
 
 ## Usage
 
@@ -155,8 +168,13 @@ type CellRenderer<TRow> = (ctx: {
   column: ColumnSchema;
   table: TableInstance<TRow>;
   options: Record<string, unknown>;  // column.cell.options
-}) => ReactNode;
+  emit: (action: string, detail?: unknown) => void;  // reaches onCellAction
+}) => ReactNode | ViewChild;   // a React node, or a framework-free description
 ```
+
+A cell renderer is a plain function: it is called while the table body is being described, so it
+must not call hooks itself. A cell that needs hooks returns a component:
+`custom: (context) => <MyCell {...context} />`.
 
 ## Primitives
 
@@ -185,6 +203,14 @@ Parts: `Table.Root`, `.Scroll`, `.Element`, `.Head`, `.HeaderCell`, `.Body`, `.R
 `.GroupRow`, `.Drawer`, `.Status`. Each accepts its native element's props and renders its default
 children when given none. They are only exposed through the `Table` namespace so their names never
 collide with the core's `Row` / `Cell` model types.
+
+A part does not decide what it contains. It asks the core for the description of that part
+(`describeRow`, `describeHeaderCell`, …), draws it, and layers your props and children on it. So a
+part looks the same whether `DataTable`, your own composition or the plain-DOM renderer drew it.
+
+`useTable` returns a handle to the table whose identity changes whenever the table would draw
+differently (new state, new data, a changed option). Treat it like any React value: pass it to a
+memoised component or list it in a dependency array and it stays up to date.
 
 ## Appearance
 
@@ -258,10 +284,49 @@ Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `ove
 
 ## Without React
 
-Everything a renderer needs lives in `table-core`: state, derived data, attribute helpers and the
-stylesheet (`tableClasses`). The [DOM contract](./dom-contract.md#writing-a-renderer) has the
-recipe; `apps/dev/src/examples/table-vanilla/` is a working plain-DOM renderer, and the
-`#/table-vanilla` example page proves it emits the same contract as `DataTable`.
+The table runs with no framework. `mountTable` takes the same schema, data, state options and
+callbacks as `DataTable`, draws the table into an element, and updates it in place when its state
+changes or you call `update`:
+
+```ts
+import { createTableCells } from '@future-standard-ui/table-cells';
+import { mountTable } from '@future-standard-ui/table-dom';
+
+const mounted = mountTable(document.querySelector('#cameras'), {
+  schema,
+  data,
+  cells: createTableCells(),
+  onCellAction: ({ action, row }) => { /* … */ },
+});
+
+mounted.update({ data: nextPage });   // new data, controlled state, status, slots
+mounted.table.toggleSort('name');     // the core instance: read state or drive it
+mounted.destroy();
+```
+
+**Styles.** The framework-free packages never import CSS from JavaScript, so their files load
+anywhere. Load three stylesheets: `@future-standard-ui/theme/styles.css` (tokens),
+`@future-standard-ui/table-core/styles.css` and `@future-standard-ui/table-cells/styles.css`.
+
+**No bundler.** The built files are plain ES modules. A page can load them with an import map and
+nothing else; `apps/plain/` is that page (`pnpm build && pnpm plain`). It contains no React and has
+no build step.
+
+**Your own content** (a custom cell, a drawer, a slot) can be:
+
+- text;
+- a *description*, built with `h('span', { attrs: { class: 'x' } }, 'text')` or written as JSX in a
+  file that uses the core's JSX (see [cells](./cells.md#writing-your-own)). Descriptions are
+  updated in place;
+- a DOM node you built. It is placed as it is. Return the same node for the same row if it holds
+  state (a form, say): a different node replaces the old one.
+
+**Theme.** `getThemeController()` from `@future-standard-ui/theme` switches light and dark with no
+framework (`toggle`, `setDark`, `isDark`, `subscribe`).
+
+**Keeping the two renderers the same.** `packages/table-testkit` holds 13 scenarios and the output
+recorded for each. Both renderers must reproduce every one, before and after each scripted
+interaction. The `#/table-vanilla` example page draws both side by side.
 
 ## Accessibility
 

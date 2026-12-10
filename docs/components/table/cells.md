@@ -1,7 +1,8 @@
 # Table — Standard Cells
 
-`@future-standard-ui/table-cells` provides the cell renderers real screens need, each configured
-from plain JSON in the column's `cell.options`. Interactions (action buttons, switches, links
+`@future-standard-ui/table-cells` provides the cells real screens need, each configured from plain
+JSON in the column's `cell.options`. The package is framework-free: every cell is written once, as
+a description of its content, and the React table and the plain-DOM table both draw it. Interactions (action buttons, switches, links
 without a URL) reach the screen through one callback, `onCellAction`, so the schema stays
 serialisable and behaviour is wired once.
 
@@ -13,14 +14,18 @@ const cells = createTableCells({ locale: 'ja-JP', timeZone: 'Asia/Tokyo', icons:
 <DataTable schema={schema} data={rows} cells={cells} onCellAction={({ action, row }) => …} />
 ```
 
-`createTableCells(config)` returns a `CellRenderers` map you can spread and extend with
-project-specific types. `standardCells` is the default-configured set.
+`createTableCells(config)` returns a map of cell type → cell that you can spread and extend with
+project-specific types. `standardCells` is the default-configured set. Pass the same map to
+`DataTable` or to `mountTable`.
+
+Styles: `import '@future-standard-ui/table-cells/styles.css'` once (the `tables` and `ui-kit`
+meta-packages do it for you).
 
 | `config` | Purpose |
 |---|---|
 | `locale`, `timeZone` | Defaults for numbers and dates (per-column `options.locale` / `options.timeZone` override). |
-| `icons` | `Record<string, ReactNode>` used by `icon` cells and action buttons. The kit has no icon dependency; pass your own. The kit's standard set is **Lucide**: `icons: { edit: <Pencil size={16} />, delete: <Trash2 size={16} /> }` from `lucide-react` (see `apps/dev/src/examples/table/icons.tsx`). |
-| `placeholder` | Rendered for empty values. Default `—`. |
+| `icons` | Named icons used by `icon` cells and action buttons. With the React table each is any React node; with the plain-DOM table each is a description (`h('svg', …)` or JSX, see below), because one icon is drawn in many rows. The kit has no icon dependency; pass your own. The kit's standard set is **Lucide**: `icons: { edit: <Pencil size={16} />, delete: <Trash2 size={16} /> }` from `lucide-react` (see `apps/dev/src/examples/table/icons.tsx`). |
+| `placeholder` | Rendered for empty values. Default `—`. Text, a description, or a React node with the React table. |
 | `now` | Injectable clock for relative timestamps. |
 
 ## Conditions
@@ -82,12 +87,45 @@ Each cell kind emits `data-ui="cell-<kind>"` (`cell-status`, `cell-actions`, …
 
 ## Writing your own
 
+A cell is a function. It receives `{ value, row, column, table, options, emit }` and returns its
+content. Keep it pure, read options from the schema, and `emit` anything the screen must act on.
+
+**For one React product**, return text or React nodes:
+
 ```tsx
 const cells = {
   ...createTableCells(),
   kilopost: ({ value, options }) => `${Number(value).toFixed(1)} ${options.unit ?? 'km'}`,
+  owner: ({ row }) => <Avatar user={row.original.owner} />,   // hooks go inside the component
 };
 ```
 
-A renderer receives `{ value, row, column, table, options, emit }`. Keep it pure, read options
-from the schema, and `emit` anything the screen must act on.
+**For both renderers** (a cell that belongs in the kit, or in a project that must run without
+React), write it as a description. The standard cells in `packages/table-cells/src/cells/` are all
+written this way. It is JSX, but it is not React: it compiles to plain objects.
+
+```tsx
+// tsconfig.json: "jsx": "react-jsx", "jsxImportSource": "@future-standard-ui/table-core"
+// (or, for one file, a first line of: /** @jsxImportSource @future-standard-ui/table-core */)
+import type { ViewCell } from '@future-standard-ui/table-core';
+
+export const kilopostCell: ViewCell = ({ value, options, emit }) => (
+  <button type='button' class='kilopost' onClick={() => emit('open-map')}>
+    {Number(value).toFixed(1)}
+    <span class='unit'>{String(options.unit ?? 'km')}</span>
+  </button>
+);
+```
+
+What differs from React's JSX, on purpose:
+
+| | In a description | In React |
+|---|---|---|
+| Attribute names | HTML: `class`, `colspan`, `datetime`, `stroke-width` | `className`, `colSpan`, `dateTime`, `strokeWidth` |
+| `style` | CSS property names: `'min-width'`, `'--_width'` | camelCase |
+| Handlers | `onClick`, `onChange`, given `{ checked, value }` | React's event object |
+| State and hooks | None. A function used as a tag is called once with its props | Components with state |
+| Result | A plain object any renderer can draw | A React element |
+
+Without JSX (a page with no build step), the same thing is
+`h('button', { attrs: { type: 'button', class: 'kilopost' }, on: { click } }, …)`.

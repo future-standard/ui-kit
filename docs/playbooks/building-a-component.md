@@ -84,17 +84,42 @@ The new kit runs alongside the old one. Before naming anything:
 - **The DOM contract is part of the core.** Attribute helpers live next to the state so every
   renderer emits identical `data-ui` / `data-*` / `aria-*` attributes. Document it in
   `docs/components/<name>/dom-contract.md`.
+- **The core describes every part.** Beyond state and attributes, the core returns each part as
+  plain data: which element, its attributes, its state, its handlers, its children
+  (`describeRow`, `describeHeaderCell`, …, written as JSX through the core's own JSX runtime, with
+  no framework involved). Markup, click wiring and derived layout then exist once. A renderer
+  draws descriptions and adds nothing of its own.
+- **A version for bindings.** The instance exposes `getVersion()`, which goes up whenever the
+  component would draw differently (state, or an option that affects output; handlers do not
+  count). Bindings use it to know when their view is out of date.
 - **Tests are the spec.** One test file per module plus one for the instance covering
   uncontrolled, controlled, mixed, and memoisation. Use fixtures shaped like real consumer data
   (`*.fixtures.ts`, excluded from declaration emit).
 - **Exit criteria:** `pnpm check`, `typecheck`, `test`, `build` green; schema and DOM contract
   docs written; changeset added.
 
-## 6. Render (React first, contract for others)
+## 6. Render (two thin renderers over one description)
 
+- **Renderers are generic and small.** The React renderer is an interpreter from descriptions to
+  React elements (`renderView`); the plain-DOM renderer is a keyed in-place updater
+  (`createRoot().render`). Neither knows anything about the component. Each React part is a few
+  lines: ask the core for the part's description, draw it, layer the consumer's props and children
+  on top.
+- **One suite holds both renderers to the same output.** Scenarios (schema, data, scripted
+  interactions) live in a private test kit with the output recorded for each. Every renderer must
+  reproduce every recording. Add a scenario when you add a feature; re-record deliberately
+  (`vitest run -u`) and review the diff like code.
 - **Bind, don't wrap.** `useTable` creates the core instance once, syncs props into it silently
-  during render, and subscribes with `useSyncExternalStore`. The core must return a *stable* state
-  snapshot for this to work — memoise it.
+  during render, and subscribes with `useSyncExternalStore` on the core's version. It returns a
+  handle whose identity follows that version, so the table behaves like any React value under
+  `memo`, dependency arrays and the React Compiler. Never hand React one long-lived object whose
+  contents change.
+- **Framework content passes through.** Whatever a screen returns from a cell, slot or drawer that
+  is not a description (a React node, a DOM node) is marked with `toViewChild` and placed by the
+  renderer untouched. That is what keeps React composition working on a framework-free core.
+- **Framework-free packages never import CSS from JavaScript.** They export their stylesheet as
+  `<package>/styles.css`; the React package imports it so React users still get styles with the
+  component. Prove the claim with a page that has no framework and no build step (`apps/plain`).
 - **Two API tiers.** A schema-driven component for the common case (`DataTable`) built entirely
   from composable primitives (`Table.Root` … `Table.Cell`) that consumers can rearrange. Every
   primitive renders sensible default children when given none, and accepts its native element's
@@ -107,11 +132,8 @@ The new kit runs alongside the old one. Before naming anything:
   unknown types degrade to text rather than crash.
 - **Test with Testing Library in jsdom**: roles, labels and `data-*` attributes, not class names.
   Call `cleanup` in `afterEach` explicitly — Vitest globals are off.
-- **The CSS module lives with the core, not the React package.** A second renderer must get the
-  same hashed class names and the same stylesheet from a framework-free import. Write the
-  non-React renderer early (a few hundred lines of plain DOM) and put a parity check in the dev
-  app: render both from one schema and diff every contract attribute. It finds contract leaks
-  (attributes one renderer emits and the other forgets) that unit tests miss.
+- **The CSS module lives with the core, not the React package.** Every renderer must get the same
+  hashed class names and the same stylesheet from a framework-free import.
 
 ## 7. Style on the CSS-modules pattern
 

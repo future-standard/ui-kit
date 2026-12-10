@@ -1,6 +1,6 @@
 # Table — Framework-Free Core Plan
 
-Status: **Phases 0–2 complete; review fixes and the open default applied (2026-12-10) — at the review stop** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
+Status: **All phases complete (2026-12-10)** — awaiting the decision on direction ([comparison](../diagrams/table-architecture-options.pdf)) · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
 Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
@@ -78,7 +78,8 @@ handlers and children.
 ```
 packages/
   table-core/    pure TypeScript: schema, state, row model, DOM contract, descriptions of every
-                 part, formatters. No CSS import, no page access. Ships the stylesheet as a file.
+                 part (written as JSX through its own runtime). No CSS import, no page access.
+                 Ships the stylesheet as a file.
   table-cells/   the 16 standard cells as framework-free descriptions
   table-dom/     plain-DOM renderer: mountTable(container, options), in-place updates
   table/         React renderer: DataTable, Table.*, useTable (public API unchanged)
@@ -236,39 +237,80 @@ the default.
 - Known limits, unchanged: in `page` layout pins are off and a table wider than its container
   overflows it; the Figma library still draws the boxed look (consolidation log row 14).
 
-### Phase 3 — Packaging
-- [ ] `theme`: tokens with no React import; plain theme-switch function; hook moved.
-- [ ] `table-core` JavaScript importable with no CSS; stylesheet exported as a file.
-- [ ] Figma generator imports the built core directly (drop the CSS-stripping workaround).
-- Exit: a page with no React and no bundler loads the tokens and the table styles.
+### Descriptions written as JSX ✅ 2026-12-10
 
-### Phase 4 — Core
-- [ ] Versioned snapshots; `useTable` returns a fresh view; memoisation test passes.
-- [ ] Descriptions with handlers for every part, including select-all, row select, expand, group
-      toggle, status rows and the drawer shell. Leaked helpers move in. Labels become core options.
-- [ ] Formatters move into the core; the Figma generator's copy is deleted.
-- Exit: no renderer contains table logic.
+Added after the review, because how readable the framework-free code is decides whether engineers
+can work in it. The core has its own small JSX runtime (`@future-standard-ui/table-core/jsx-runtime`,
+about 100 lines). JSX in the core and in the cells compiles to the same plain description objects
+`h()` builds: no components with state, no hooks, no React. Every recorded baseline matched without
+re-recording. `h()` stays for code with no build step.
 
-### Phase 5 — Cells
-- [ ] All 16 cells as descriptions in `table-cells`, no React dependency.
-- [ ] Icons in a neutral form generated from SVG; React nodes still accepted by the React renderer.
-- Exit: the cell gallery matches the baseline from one implementation.
+### Phase 3 — Packaging ✅ 2026-12-10
+- [x] `theme`: the root entry is tokens plus a framework-free theme switch (`getThemeController`).
+      The hook moved to `@future-standard-ui/theme/react` and binds to that controller; React is an
+      optional peer.
+- [x] `table-core` and `table-cells` JavaScript never imports CSS; each exports `./styles.css`.
+      The React table imports the core's stylesheet; the `tables` and `ui-kit` meta-packages import
+      the cells' one. **Cost:** a React app that imports `table-cells` on its own adds one
+      stylesheet import.
+- [x] Figma generator imports the built core and cells directly. The CSS-stripping workaround and
+      the copied formatters are deleted (the copy of the relative-time formatter had drifted).
+- Exit met: `apps/plain` is a page with no React and no bundler; the browser loads the built
+  packages through an import map (`pnpm build && pnpm plain`).
 
-### Phase 6 — DOM renderer
-- [ ] `table-dom`: full feature set (drawers, row hints, custom group header, cell actions, slots,
-      labels, sticky offset), in-place updates that keep keyboard focus.
-- [ ] A no-React example page; the built page contains no React.
-- Exit: the DOM renderer passes the same scenarios as React.
+### Phase 4 — Core ✅ 2026-12-10
+- [x] `getVersion()` goes up whenever the table would draw differently (state, or an option that
+      affects output; handlers and a fresh-but-equal `state` object do not count). `useTable`
+      returns a handle whose identity follows it. The memoisation test is now an ordinary passing
+      test.
+- [x] Descriptions with handlers for every part (`describeRoot`, `describeScroll`,
+      `describeElement`, head, header cell, body, row, cell, expand toggle, drawer, group row,
+      status row). Labels are core options.
+- [x] Formatters: stayed in `table-cells`, which is now framework-free, so nothing needed to move.
+- Exit met: no renderer contains table logic.
 
-### Phase 7 — React renderer
-- [ ] `Table.*` primitives as shells over part descriptions; cells through the interpreter.
-- [ ] Public API unchanged; all six example pages unchanged.
-- Exit: parity suite green in CI for both renderers.
+### Phase 5 — Cells ✅ 2026-12-10
+- [x] All 16 cells as descriptions in `table-cells`. No React dependency; `createTableCells` is
+      the one factory for both renderers (`createViewCells` removed).
+- [x] Icons: descriptions for the plain-DOM table; React nodes still accepted by the React table
+      (anything that is not a description is passed through by `toViewChild`). A generated icon
+      set in description form is not built; screens supply their own icons as before.
+- Exit met: the cell gallery matches the baseline in both renderers from one implementation.
 
-### Phase 8 — Docs
-- [ ] Table guide ("Without React" becomes a first-class section), DOM contract, cells reference.
-- [ ] Playbook v2: core describes, two renderers, parity suite, snapshot rule.
-- [ ] Diagram refreshed; `CLAUDE.md`, package lists and changesets.
+### Phase 6 — DOM renderer ✅ 2026-12-10
+- [x] Full feature set through the shared descriptions; in-place updates keep keyboard focus
+      (checked in a real browser: a switch stays the same element and keeps focus across a data
+      update).
+- [x] `apps/plain`: no React on the page; seven JavaScript files and four stylesheets, all built
+      files from this repository.
+- Exit met: plain DOM 13/13 and React 13/13 against the same baselines; in a browser, both tables
+  after the same seven interactions: 219 elements compared, 0 differences.
+- Known limit: a DOM node returned as content is placed as it is, and a different node replaces
+  it. Content that holds state should be a description, or the same node each time.
+
+### Phase 7 — React renderer ✅ 2026-12-10
+- [x] Every `Table.*` part draws the core's description of that part and layers the consumer's
+      props and children on it. The React package's second copy of the markup is gone
+      (`Table.tsx` 573 → 288 lines).
+- [x] Public API unchanged apart from two imports: the theme hook's path
+      (`@future-standard-ui/theme/react`) and the cells' stylesheet. All eight example pages
+      render without errors.
+- Behaviour to know: a cell renderer is called while the body is described, so it must not call
+  hooks itself; a cell that needs hooks returns a component (`(context) => <MyCell {...context} />`).
+
+### Phase 8 — Docs ✅ 2026-12-10
+- [x] Table guide ("Without React" is a first-class section), DOM contract ("Writing a renderer"
+      is now "draw descriptions"), cells reference (writing a cell for both renderers).
+- [x] Playbook: the core describes, two generic renderers, the parity suite, the handle rule.
+- [x] Decision deck refreshed; `CLAUDE.md` and package lists.
+- Not done: changesets (nothing is being released from this branch yet).
+
+### Still open after all phases
+- Browsers: checked in Chromium only. Safari, Firefox and iOS are unchecked (iOS may not honour
+  the fixed-attachment background the open style's sticky surfaces use).
+- The generic description code (format, JSX runtime, both renderers) lives in the table packages.
+  It moves to its own package when a second component uses it.
+- The React Compiler itself is not in the test suite; the memoisation tests stand in for it.
 
 ---
 
