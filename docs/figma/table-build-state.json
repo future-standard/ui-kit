@@ -123,8 +123,14 @@
         "setId": "55:10",
         "variants": {
           "False": "55:2",
-          "True": "55:6"
-        }
+          "True": "55:6",
+          "Disabled": "313:1189"
+        },
+        "props": [
+          "Expanded (variant: False | True)",
+          "Disabled (variant: False | True, added 2026-12-10)"
+        ],
+        "notes": "Variant names since 2026-12-10: \"Expanded=False, Disabled=False\" (55:2), \"Expanded=True, Disabled=False\" (55:6), \"Expanded=False, Disabled=True\" (313:1189, chevron at 30% opacity, table/text/muted; code .expandToggle:disabled). Existing variant keys unchanged."
       },
       ".Icon/Placeholder": {
         "id": "55:11"
@@ -238,10 +244,14 @@
       "Cell Content/Thumbnail": {
         "setId": "96:31",
         "variants": {
-          "State=Image": "96:27",
-          "State=Empty": "96:30"
+          "State=Image, Ratio=16:9": "96:27",
+          "State=Empty, Ratio=16:9": "96:30",
+          "State=Image, Ratio=4:3": "313:1196",
+          "State=Empty, Ratio=4:3": "313:1199",
+          "State=Image, Ratio=1:1": "313:1201",
+          "State=Empty, Ratio=1:1": "313:1204"
         },
-        "notes": "Rebuilt 2026-09-04 as hugging auto-layout around an \"Image\" rectangle 64×36 (width/height bound to table/thumbnail-*), glyph absolute-centred. Image rects 122:23, 122:24. Replace the Image fill with the picture."
+        "notes": "Rebuilt 2026-09-04 as hugging auto-layout around an \"Image\" rectangle 64×36 (width/height bound to table/thumbnail-*), glyph absolute-centred. Image rects 122:23, 122:24. Replace the Image fill with the picture. 2026-12-10: variant property Ratio (16:9 default, 4:3 = 64x48, 1:1 = 64x64; height fixed, width bound to table/thumbnail-width) mirrors the code option aspectRatio. Existing variants (96:27, 96:30) are Ratio=16:9 with unchanged keys. Other sizes cannot be applied on instances (see notes), the generator uses the closest ratio."
       },
       "Cell Content/Link": {
         "setId": "96:301",
@@ -329,7 +339,8 @@
         "Default": "104:0",
         "Cameras": "104:1",
         "Cameras-grouped": "130:0",
-        "Clips": "285:0"
+        "Clips": "285:0",
+        "Review-fixes": "314:0"
       }
     },
     "nodes": {
@@ -348,7 +359,8 @@
       "generated.cameras": "284:714",
       "generated.cameras-grouped": "130:522",
       "generated.cameras-grouped.stacked400": "131:776",
-      "generated.clips": "285:931"
+      "generated.clips": "285:931",
+      "generated.review-fixes": "315:1189"
     },
     "icons": {
       "play": "282:5",
@@ -410,7 +422,8 @@
     "P7.c-header-groups",
     "P7.d-grouping-rows",
     "P7.e-stacked-layout",
-    "P7.f-lucide-icons"
+    "P7.f-lucide-icons",
+    "P7.g-review-fixes"
   ],
   "library": {
     "libraryKey": "lk-bf553b252422d48ca6c83dd1c1f867326a720e18456834233c11725d3979cf23352e08b10896bb7d5200a23f391e95f7788f6fa2eb7083b8b7b7f2857f35fc7f",
@@ -461,9 +474,14 @@
     "Lesson: use_figma runs with skipInvisibleInstanceChildren = true — after setting a nested instance child invisible, reading it (even .name) throws \"node does not exist\". Set the flag false at the start of any script that hides and then touches nodes; rename before hiding.",
     "Lesson: publish gaps are per component — check getPublishStatusAsync() in the library file. On 2026-09-09 Cell Content/Timestamp was UNPUBLISHED (never published) and dot-prefixed components (.Icon/Placeholder) are never published by design. Icons added after a publish need a republish before consumers can import them.",
     "Lesson (2026-09-09): the CCTV view frames are auto-layout (HORIZONTAL) — a table appended to them flows after the Page Layout instance and is clipped away. Consumer mode now sets layoutPositioning = ABSOLUTE on the table when the target parent is auto-layout, then applies (x, y).",
-    "Lesson (2026-09-09): component property names must be unique across property types. Timestamp had a TEXT \"Secondary\" and a VARIANT \"Secondary\"; Figma marked the set invalid and refused to publish it. Check new sets for name collisions before publishing."
+    "Lesson (2026-09-09): component property names must be unique across property types. Timestamp had a TEXT \"Secondary\" and a VARIANT \"Secondary\"; Figma marked the set invalid and refused to publish it. Check new sets for name collisions before publishing.",
+    "Review fixes (2026-12-10, code commit 2d23e4b): Table/Expand Toggle gained variant property Disabled (new variant 313:1189); Cell Content/Thumbnail gained variant property Ratio (16:9 / 4:3 / 1:1, new variants 313:1196, 313:1199, 313:1201, 313:1204). Generator: features.expandable { when } via the core's canRowExpand, thumbnail aspectRatio / width / height pick the Ratio variant, utility columns 40px at every density. Proof: generated.review-fixes 315:1189 (Table Columns mode Review-fixes 314:0). Not yet published.",
+    "Lesson (2026-12-10): content swapped into a cell slot cannot be sized on the instance: resize() of the content, resize() of its Image rect, unbinding then resizing, and re-binding width/height to other FLOAT variables were all ignored (stays 64x36). Only variants (and layoutSizing HUG/FILL) change its size.",
+    "Lesson (2026-12-10, Table Experiment polish): a bound paint keeps its base colour as an override. Re-binding an instance stroke to the same variable the component already uses drops the binding override but keeps a black placeholder base, so the canvas paints black while the API reports the binding. The runtime's bound() now uses the variable's resolved colour as base. Verify colours by pixel, not by reading variables.",
+    "Known (2026-12-10): generated rows draw a 2px divider - the row frame and every cell both have a 1px bottom stroke and cells are 1px shorter than the row (55 in 56), so the lines stack. Decide whether the row frame or the cells own the divider."
   ],
   "pending": [
+    "Publish the library (2026-12-10 review fixes): Table/Expand Toggle (Disabled), Cell Content/Thumbnail (Ratio), Table Columns mode Review-fixes",
     "Code Connect (*.figma.tsx, needs @figma/code-connect dev dep + published library keys)",
     "Blocks page: list page composition",
     "Guidelines / Getting Started pages",
@@ -545,6 +563,17 @@
       "Breakpoints": "a2646248f7eb2a7ae621b4250df086448a2aa283",
       "Table Colors": "a6c9f4e2c672ad11061a4da423ed7c90f5f6b5d3",
       "Table Columns": "8eda40aedc33b923175e01422a586fb4f477b58f"
+    },
+    "variants": {
+      "Table/Expand Toggle/Expanded=False, Disabled=False": "c642eaaf245fcb9ae1ba9a4b6dc40d86b162e001",
+      "Table/Expand Toggle/Expanded=True, Disabled=False": "d9cd4cfd95c38d29365d99897ab4d9e224267e7c",
+      "Table/Expand Toggle/Expanded=False, Disabled=True": "60ec29f91b26c595a2e7c4717b26aef54a4b559d",
+      "Cell Content/Thumbnail/State=Image, Ratio=16:9": "9bfbb6d7a93ed1408545c9825ecc3e6bad9fa2de",
+      "Cell Content/Thumbnail/State=Empty, Ratio=16:9": "1fe24160d74ade97b9326feada800612906b51c9",
+      "Cell Content/Thumbnail/State=Image, Ratio=4:3": "c6e132875d61ac2c1da17b39f0dd16f19b48b1ae",
+      "Cell Content/Thumbnail/State=Empty, Ratio=4:3": "14accf477d4d725a9b083a223601dda2a23683c0",
+      "Cell Content/Thumbnail/State=Image, Ratio=1:1": "8671db8f1cca5b703aac0e1498076c5cdda3d48b",
+      "Cell Content/Thumbnail/State=Empty, Ratio=1:1": "f0d6698dabb3d54c9cdf5160d32db0c3905bfe32"
     }
   },
   "consumers": {
@@ -564,6 +593,33 @@
       "fixtures": "docs/figma/examples/cctv-experiment/",
       "knownGaps": [
         "column.emphasis \"high\" only styles the Cell Value text; swapped content (e.g. Truncate on Clip Name) keeps its own text style, so it is not bold in Figma while it is in code",
+        "old tables are hidden and renamed \"(old table)\", not deleted"
+      ]
+    },
+    "table-experiment": {
+      "fileKey": "VnvDemxyXNzet7GshXfa5Y",
+      "page": "4001:11873 (📹 2a. Cameras)",
+      "library": "UI Kit (v4 AIN) components, icons, variables and styles imported by key (get_libraries listed no subscribed library, imports still worked)",
+      "generated": {
+        "Cameras (4024:47456)": "15006:10486 at (176, 465)",
+        "Cameras - Selection (4034:37265)": "15007:10253 at (176, 462), rows 3 and 6 selected by hand",
+        "Cameras - Tooltip (4085:495617)": "15007:28877 at (176, 465), moved below the tooltip layers",
+        "Cameras - Deleted Camera (6019:90107)": "15007:35407 at (176, 465), moved below the tooltip layer"
+      },
+      "pending": [
+        "Parked section not rebuilt: Cameras - Other States (6165:90198, grouped) and Cameras - Awaiting Upload (6125:94487)",
+        "Decide density: comfortable (56px rows, matches the old design) was used; kit default is normal (48px)",
+        "Row action uses the play icon; the old circled right arrow needs circle-arrow-right added via pnpm figma:icons and a library republish"
+      ],
+      "localCollections": {
+        "Table Columns": "created by the generator in the consumer file; mode Cameras-list"
+      },
+      "fixtures": "docs/figma/examples/table-experiment/",
+      "knownGaps": [
+        "Selected-row fill is hidden behind each Table/Cell's own background, so the fill had to be set on every cell; worth fixing in the kit components",
+        "The generator always draws headers unsorted; the old 'sorted by Camera Name' indicator is not shown",
+        "Timestamp shows the date first and the relative time second, and words it 'now' / '21 days ago' where the old design had 'Just now' / '3 weeks ago'",
+        "No cell type for a value plus a direction (KM Post is plain text)",
         "old tables are hidden and renamed \"(old table)\", not deleted"
       ]
     }

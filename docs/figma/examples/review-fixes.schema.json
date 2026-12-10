@@ -1,0 +1,39 @@
+{
+  "id": "review-fixes",
+  "rowKey": "id",
+  "columns": [
+    {
+      "id": "thumbnail",
+      "header": "Live",
+      "accessor": "thumbnailUrl",
+      "cell": { "type": "thumbnail", "options": { "altAccessor": "name" } },
+      "width": "96px"
+    },
+    {
+      "id": "snapshot",
+      "header": "Snapshot",
+      "accessor": "snapshotUrl",
+      "cell": { "type": "thumbnail", "options": { "aspectRatio": "4/3", "altAccessor": "name" } },
+      "width": "96px"
+    },
+    { "id": "name", "header": "Camera", "sortable": true, "emphasis": "high", "width": "180px" },
+    {
+      "id": "status",
+      "header": "Status",
+      "cell": {
+        "type": "status",
+        "options": {
+          "variant": "badge",
+          "tones": { "online": "success", "degraded": "warning", "offline": "danger" },
+          "labels": { "online": "Online", "degraded": "Degraded", "offline": "Offline" }
+        }
+      },
+      "width": "130px"
+    }
+  ],
+  "features": {
+    "density": "comfortable",
+    "selection": "multiple",
+    "expandable": { "when": { "accessor": "status", "not": "offline" } }
+  }
+}

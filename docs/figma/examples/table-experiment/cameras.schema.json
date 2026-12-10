@@ -1,0 +1,124 @@
+{
+  "id": "cameras-list",
+  "rowKey": "id",
+  "columns": [
+    {
+      "id": "thumbnail",
+      "header": "",
+      "accessor": "thumbnailUrl",
+      "cell": {
+        "type": "thumbnail",
+        "options": {
+          "altAccessor": "name"
+        }
+      },
+      "width": "96px"
+    },
+    {
+      "id": "kind",
+      "header": "",
+      "cell": {
+        "type": "icon",
+        "options": {
+          "icons": {
+            "camera": "camera"
+          },
+          "labels": {
+            "camera": "Camera"
+          }
+        }
+      },
+      "width": "48px"
+    },
+    {
+      "id": "name",
+      "header": "Camera Name",
+      "sortable": true,
+      "width": "252px"
+    },
+    {
+      "id": "kmPost",
+      "header": "KM Post",
+      "sortable": true,
+      "width": "110px"
+    },
+    {
+      "id": "lastUpload",
+      "header": "Last Upload",
+      "accessor": "lastUploadAt",
+      "cell": {
+        "type": "timestamp",
+        "options": {
+          "primary": "date",
+          "secondary": "relative",
+          "date": {
+            "year": "numeric",
+            "month": "2-digit",
+            "day": "2-digit",
+            "hour": "2-digit",
+            "minute": "2-digit"
+          },
+          "locale": "en-ZA"
+        }
+      },
+      "width": "160px"
+    },
+    {
+      "id": "ptz",
+      "header": "PTZ",
+      "cell": {
+        "type": "boolean",
+        "options": {
+          "yes": "Yes",
+          "no": "No"
+        }
+      },
+      "width": "70px"
+    },
+    {
+      "id": "status",
+      "header": "Status",
+      "cell": {
+        "type": "status",
+        "options": {
+          "variant": "badge",
+          "tones": {
+            "recording": "danger",
+            "streaming": "success",
+            "unknown": "neutral"
+          },
+          "labels": {
+            "recording": "Recording",
+            "streaming": "Streaming",
+            "unknown": "Unknown"
+          }
+        }
+      },
+      "sortable": true,
+      "width": "130px"
+    },
+    {
+      "id": "actions",
+      "header": "Actions",
+      "cell": {
+        "type": "actions",
+        "options": {
+          "actions": [
+            {
+              "id": "open",
+              "label": "Open camera",
+              "icon": "play",
+              "iconOnly": true
+            }
+          ]
+        }
+      },
+      "align": "end",
+      "width": "100px"
+    }
+  ],
+  "features": {
+    "density": "comfortable",
+    "selection": "multiple"
+  }
+}

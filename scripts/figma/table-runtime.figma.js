@@ -3,8 +3,9 @@
  * scripts/figma/generate-table.mjs and appended to the emitted `use_figma` script, which then calls
  * `run(PLAN, IDS, figma)`. It is not imported by anything, so it must stay self-contained.
  *
- * PLAN: { name, modeName, density, selection, expandable, columns[], headerGroups[], sections[],
- *         stacked | null, target | null, warnings[] } (see the generator).
+ * PLAN: { name, modeName, density, selection, expandable, columns[], headerGroups[],
+ *         sections[{ label?, count, rows[{ cells[], canExpand }] }], stacked | null,
+ *         target | null, warnings[] } (see the generator).
  * IDS:  the relevant parts of docs/figma/table-build-state.json (node IDs for the library file,
  *       publish keys under `keys` for consumer files).
  */
@@ -104,12 +105,21 @@ async function run(PLAN, IDS, figma) {
   ]) {
     vars[name] = await V(name);
   }
-  const bound = (v) =>
-    figma.variables.setBoundVariableForPaint(
-      { type: 'SOLID', color: { r: 0, g: 0, b: 0 } },
-      'color',
-      v
-    );
+  // A bound paint keeps its base colour as an override. When Figma drops the binding (it does when
+  // the binding equals the component's own one) it paints that base colour, so the base must be
+  // the variable's real value for the node, never a placeholder such as black.
+  const unresolved = new Set();
+  const bound = (v, node) => {
+    let color = { r: 0, g: 0, b: 0 };
+    try {
+      const { value } = v.resolveForConsumer(node);
+      if (value && typeof value.r === 'number') color = { r: value.r, g: value.g, b: value.b };
+      else unresolved.add(v.name);
+    } catch {
+      unresolved.add(v.name);
+    }
+    return figma.variables.setBoundVariableForPaint({ type: 'SOLID', color }, 'color', v);
+  };
 
   // ---- Column widths: one mode per table in the Table Columns collection. A consumer file cannot
   // add modes to a library collection, so it keeps its own local "Table Columns" (created on demand).
@@ -155,11 +165,25 @@ async function run(PLAN, IDS, figma) {
     columnVars[i].setValueForMode(modeId, PLAN.columns[i].widthPx);
   }
 
+  // "Prop=Value, Prop=Value" → { Prop: Value }.
+  const variantProps = (name) =>
+    Object.fromEntries(name.split(',').map((pair) => pair.split('=').map((s) => s.trim())));
+  // Exact variant name first. Otherwise match on the properties the set has: a consumer file whose
+  // library was not yet published with a new property (Disabled, Ratio) gets the closest variant.
   const variantOf = (set, name) => {
     if (set.type !== 'COMPONENT_SET') return set;
-    const found = name ? set.children.find((c) => c.name === name) : null;
-    if (!found && name) warnings.push(`${set.name}: variant "${name}" not found, using default`);
-    return found ?? set.defaultVariant;
+    if (!name) return set.defaultVariant;
+    const exact = set.children.find((c) => c.name === name);
+    if (exact) return exact;
+    const known = set.componentPropertyDefinitions;
+    const wanted = Object.entries(variantProps(name)).filter(([prop]) => known[prop]);
+    const close = set.children.find((c) => {
+      const have = variantProps(c.name);
+      return wanted.every(([prop, value]) => have[prop] === value);
+    });
+    const used = close ?? set.defaultVariant;
+    warnings.push(`${set.name}: variant "${name}" not found, using "${used.name}"`);
+    return used;
   };
   const propsByName = (inst, props) => {
     const keys = Object.keys(inst.componentProperties);
@@ -203,8 +227,8 @@ async function run(PLAN, IDS, figma) {
     root.y = y;
   }
   root.clipsContent = true;
-  root.fills = [bound(vars['table/background'])];
-  root.strokes = [bound(vars['table/border'])];
+  root.fills = [bound(vars['table/background'], root)];
+  root.strokes = [bound(vars['table/border'], root)];
   root.strokeAlign = 'INSIDE';
   for (const k of [
     'strokeTopWeight',
@@ -243,12 +267,12 @@ async function run(PLAN, IDS, figma) {
   const rowFrame = (name, fillVar, strokeVar, heightVar = 'table/row-height') => {
     const f = figma.createAutoLayout('HORIZONTAL', { name });
     root.appendChild(f);
-    f.fills = [bound(fillVar)];
+    f.fills = [bound(fillVar, f)];
     f.resize(200, 48);
     f.primaryAxisSizingMode = 'AUTO';
     f.counterAxisSizingMode = 'FIXED';
     f.setBoundVariable('height', vars[heightVar]);
-    f.strokes = [bound(strokeVar)];
+    f.strokes = [bound(strokeVar, f)];
     f.strokeAlign = 'INSIDE';
     f.strokeTopWeight = 0;
     f.strokeLeftWeight = 0;
@@ -268,7 +292,7 @@ async function run(PLAN, IDS, figma) {
     f.layoutSizingVertical = 'FILL';
     f.setBoundVariable('width', vars['table/utility-width']);
     if (header) {
-      f.strokes = [bound(vars['table/border'])];
+      f.strokes = [bound(vars['table/border'], f)];
       f.strokeAlign = 'INSIDE';
       f.strokeTopWeight = 0;
       f.strokeLeftWeight = 0;
@@ -279,9 +303,11 @@ async function run(PLAN, IDS, figma) {
     created.push(f.id);
     return f;
   };
-  // Utility columns: 'header' (select-all, empty expand), 'body' (select, expand toggle) or
-  // 'spacer' (the header-group row keeps the columns aligned but shows no control).
-  const utilities = async (parent, kind) => {
+  // Utility columns (always table/utility-width, 40px at every density): 'header' (select-all,
+  // empty expand), 'body' (select, expand toggle) or 'spacer' (the header-group row keeps the
+  // columns aligned but shows no control). Every body row of an expandable table gets a toggle;
+  // rows that cannot expand (features.expandable.when fails) get the ghosted Disabled one.
+  const utilities = async (parent, kind, canExpand = true) => {
     if (PLAN.selection !== 'none') {
       const control =
         PLAN.selection === 'multiple' && kind !== 'spacer'
@@ -290,7 +316,8 @@ async function run(PLAN, IDS, figma) {
       await utility(parent, kind === 'body' ? 'Select' : 'Select All', control, kind === 'header');
     }
     if (PLAN.expandable) {
-      const control = kind === 'body' ? ['Table/Expand Toggle', 'Expanded=False'] : null;
+      const variant = `Expanded=False, Disabled=${canExpand ? 'False' : 'True'}`;
+      const control = kind === 'body' ? ['Table/Expand Toggle', variant] : null;
       await utility(parent, 'Expand', control, kind === 'header');
     }
   };
@@ -316,8 +343,8 @@ async function run(PLAN, IDS, figma) {
     );
     if (!slot) return;
     for (const v of slot.findAll((n) => n.type === 'VECTOR' || n.type === 'BOOLEAN_OPERATION')) {
-      if (v.strokes.length) v.strokes = [bound(vars[colorVar])];
-      if (v.fills.length && v.fills[0].type === 'SOLID') v.fills = [bound(vars[colorVar])];
+      if (v.strokes.length) v.strokes = [bound(vars[colorVar], v)];
+      if (v.fills.length && v.fills[0].type === 'SOLID') v.fills = [bound(vars[colorVar], v)];
     }
   };
 
@@ -431,9 +458,9 @@ async function run(PLAN, IDS, figma) {
 
   // ---- Body: sections (group rows) of rows or cards.
 
-  const tableRow = async (specs, r) => {
+  const tableRow = async ({ cells: specs, canExpand }, r) => {
     const row = rowFrame(`Row ${r + 1}`, vars['table/row/background'], vars['table/row/divider']);
-    await utilities(row, 'body');
+    await utilities(row, 'body', canExpand);
     const cells = [];
     for (let i = 0; i < specs.length; i += 1) {
       const c = PLAN.columns[i];
@@ -447,15 +474,15 @@ async function run(PLAN, IDS, figma) {
     }
     return cells;
   };
-  const card = async (specs, r) => {
+  const card = async ({ cells: specs, canExpand }, r) => {
     const f = figma.createAutoLayout('VERTICAL', { name: `Card ${r + 1}`, itemSpacing: 6 });
     root.appendChild(f);
     f.layoutSizingHorizontal = 'FILL';
-    f.fills = [bound(vars['table/row/background'])];
+    f.fills = [bound(vars['table/row/background'], f)];
     for (const k of ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight']) {
       f.setBoundVariable(k, vars['table/cell-padding-x']);
     }
-    f.strokes = [bound(vars['table/row/divider'])];
+    f.strokes = [bound(vars['table/row/divider'], f)];
     f.strokeAlign = 'INSIDE';
     f.strokeTopWeight = 0;
     f.strokeLeftWeight = 0;
@@ -477,6 +504,13 @@ async function run(PLAN, IDS, figma) {
       );
       head.layoutSizingHorizontal = 'FILL';
       created.push(head.id);
+      if (PLAN.expandable && !canExpand) {
+        const toggle = head.findOne(
+          (n) => n.type === 'INSTANCE' && n.mainComponent?.parent?.name === 'Table/Expand Toggle'
+        );
+        if (toggle) toggle.setProperties(propsByName(toggle, { Disabled: 'True' }));
+        else warnings.push(`Card ${r + 1}: no expand toggle in the card header to disable`);
+      }
     }
     const fields = [];
     for (let i = 0; i < specs.length; i += 1) {
@@ -505,8 +539,8 @@ async function run(PLAN, IDS, figma) {
       g.layoutSizingHorizontal = 'FILL';
       created.push(g.id);
     }
-    for (const specs of section.rows) {
-      const cells = stacked ? await card(specs, r) : await tableRow(specs, r);
+    for (const row of section.rows) {
+      const cells = stacked ? await card(row, r) : await tableRow(row, r);
       for (const { inst, spec, c, i, where } of cells) {
         await applyContent(inst, spec, where);
         if (!stacked) {
@@ -520,6 +554,8 @@ async function run(PLAN, IDS, figma) {
     }
   }
 
+  for (const name of unresolved)
+    warnings.push(`${name}: no colour to resolve, base colour is black`);
   await root.screenshot({ scale: 1 });
   return {
     createdNodeIds: created,

@@ -65,6 +65,25 @@ The mockup is an *input*, never the deliverable. The generated frame is the deli
    names (`options.icons`, `actions[].icon`) to Lucide names, mirroring the code's `icons` object; the table
    generator swaps icon cells and action buttons to those components and binds their strokes to the table
    text variables. Unknown names fall back to the placeholder with a warning.
+   **Review fixes (2026-12-10).** These mirror the code (commit `2d23e4b`):
+   - **Utility columns.** The select and expand columns are 40px at every density. They are bound to
+     `table/utility-width`, which has a single mode.
+   - **Expand toggles.** `features.expandable` may be `true` or `{ "when": Condition }`. Every row
+     gets a toggle. Rows for which the core's `canRowExpand` is false get
+     `Table/Expand Toggle` `Expanded=False, Disabled=True`, a ghosted chevron at 30% opacity in
+     `table/text/muted`. In stacked cards, the card header's nested toggle is set to `Disabled=True`.
+   - **Thumbnails.** The `aspectRatio`, `width` and `height` options follow the code rule:
+     `height = height ?? round(width / ratio)`, with width 64 and ratio 16:9 by default. They select
+     the `Cell Content/Thumbnail` variant `Ratio=16:9 | 4:3 | 1:1` (all 64px wide). A cell's content
+     slot cannot be resized on an instance (resize, unbinding and re-binding size variables were all
+     tried), so any other size is drawn with the closest ratio and a warning.
+   - **Variant fallback.** Variant lookups match on the properties a set has. A consumer file whose
+     library is not yet published with `Disabled` or `Ratio` gets the closest variant and a warning.
+   - **Bound paints.** Every bound paint carries the variable's resolved colour as its base. If
+     Figma drops a binding that equals the component's own binding, it paints that base colour, and
+     with a placeholder base it painted black.
+
+   Example: `review-fixes.schema.json` / `.rows.json` (comfortable density, one offline row).
    **Limits (prototype):** row tones/states are not applied; sticky header is not modelled (parked); non-`px` widths fall back to 160;
    a schema may have at most 12 columns (`column/1..12/width`); the mode-per-table approach depends on the
    plan's variable-mode limit.

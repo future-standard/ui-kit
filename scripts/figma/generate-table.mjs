@@ -9,7 +9,9 @@
  * way `@future-standard-ui/table-cells` would, and emits a `use_figma` script that assembles the
  * table on the Figma "Table" page from the kit components (starting-frame pattern, column widths
  * bound to the `Table Columns` variables, header groups, group rows, and the stacked card layout
- * when `--container` is below `features.stacked.below`). IDs come from
+ * when `--container` is below `features.stacked.below`). `features.expandable` may be `true` or
+ * `{ when }` (rows failing it get the disabled toggle, via the core's `canRowExpand`); thumbnail
+ * `aspectRatio` / `width` / `height` pick the `Ratio` variant. IDs come from
  * docs/figma/table-build-state.json. Process: docs/playbooks/figma-table-workflow.md.
  */
 import fs from 'node:fs';
@@ -96,7 +98,8 @@ try {
   console.error(`Schema invalid: ${error.message}`);
   process.exit(1);
 }
-const { resolvePath } = core;
+// Conditions and the expand rule come from the core, so Figma decides exactly as the code does.
+const { resolvePath, evaluateCondition, canRowExpand } = core;
 
 // ---- Formatting (mirrors packages/table-cells/src/format.ts) ----------------------------------
 
@@ -172,14 +175,44 @@ function formatRelative(d, { locale, now }) {
   const [, div, unit] = steps.find(([limit]) => abs < limit);
   return rtf.format(Math.round(diff / div), unit);
 }
-function evaluateCondition(condition, row) {
-  if (!condition) return true;
-  const value = resolvePath(row, condition.accessor);
-  if (condition.truthy !== undefined) return Boolean(value) === condition.truthy;
-  if (condition.equals !== undefined) return value === condition.equals;
-  if (condition.not !== undefined) return value !== condition.not;
-  if (condition.in !== undefined) return condition.in.includes(value);
-  return Boolean(value);
+
+// ---- Thumbnails (mirrors packages/table-cells/src/cells/thumbnail.ts) ------------------------
+
+/** `'16/9'`, `'4:3'`, `'1'` or `1.5` → a ratio; `undefined` when not usable (default applies). */
+function parseAspectRatio(value) {
+  const positive = (n) => (Number.isFinite(n) && n > 0 ? n : undefined);
+  if (typeof value === 'number') return positive(value);
+  if (typeof value !== 'string') return undefined;
+  const pair = /^\s*(\d+(?:\.\d+)?)\s*[/:]\s*(\d+(?:\.\d+)?)\s*$/.exec(value);
+  if (pair) {
+    const width = positive(Number(pair[1]));
+    const height = positive(Number(pair[2]));
+    return width && height ? width / height : undefined;
+  }
+  return positive(Number(value));
+}
+/**
+ * `Cell Content/Thumbnail` has one variant per ratio at width 64: a cell's content slot cannot be
+ * resized on an instance, so other sizes fall back to the closest ratio with a warning.
+ */
+const THUMBNAIL_RATIOS = [
+  ['16:9', 16 / 9],
+  ['4:3', 4 / 3],
+  ['1:1', 1],
+];
+function thumbnailRatio(column, opts) {
+  const num = (v) => (typeof v === 'number' ? v : undefined);
+  const width = num(opts.width) ?? 64;
+  const ratio = parseAspectRatio(opts.aspectRatio) ?? 16 / 9;
+  const height = num(opts.height) ?? Math.round(width / ratio);
+  const exact = THUMBNAIL_RATIOS.find(([, r]) => width === 64 && Math.round(64 / r) === height);
+  if (exact) return exact[0];
+  const distance = ([, r]) => Math.abs(Math.log(r / (width / height)));
+  const [closest] = THUMBNAIL_RATIOS.reduce((best, v) => (distance(v) < distance(best) ? v : best));
+  warnings.push(
+    `${column.id}: thumbnail ${width}×${height} has no Figma variant; drawn as Ratio=${closest} at 64px wide`
+  );
+  return closest;
 }
 
 // ---- Plan -------------------------------------------------------------------------------------
@@ -303,8 +336,14 @@ function cellSpec(column, row) {
         Label: opts.labels?.[key] ?? key,
       });
     }
-    case 'thumbnail':
-      return content('Cell Content/Thumbnail', isEmpty(value) ? 'State=Empty' : 'State=Image', {});
+    case 'thumbnail': {
+      const state = isEmpty(value) ? 'Empty' : 'Image';
+      return content(
+        'Cell Content/Thumbnail',
+        `State=${state}, Ratio=${thumbnailRatio(column, opts)}`,
+        {}
+      );
+    }
     case 'link':
       return isEmpty(value)
         ? text(value)
@@ -447,13 +486,17 @@ const plan = {
   modeName: options.mode ?? cap(schema.id ?? 'table'),
   density: cap(schema.features?.density ?? 'normal'),
   selection: schema.features?.selection ?? 'none',
+  // `true` or `{ when }`: every row gets a toggle; rows failing `when` get the disabled one.
   expandable: Boolean(schema.features?.expandable),
   columns,
   headerGroups,
   sections: sections.map((sec) => ({
     label: sec.label,
     count: sec.rows.length,
-    rows: sec.rows.map((row) => columns.map((_, i) => cellSpec(visibleColumns[i], row))),
+    rows: sec.rows.map((row) => ({
+      cells: columns.map((_, i) => cellSpec(visibleColumns[i], row)),
+      canExpand: canRowExpand(schema, row),
+    })),
   })),
   stacked: stacked
     ? {

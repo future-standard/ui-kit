@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cam-1",
+    "thumbnailUrl": "https://example.invalid/cam-1.jpg",
+    "kind": "camera",
+    "name": "Above Gate",
+    "kmPost": "1km 下",
+    "lastUploadAt": "2026-08-26T14:32:00+09:00",
+    "ptz": true,
+    "status": "recording"
+  },
+  {
+    "id": "cam-2",
+    "thumbnailUrl": "https://example.invalid/cam-2.jpg",
+    "kind": "camera",
+    "name": "Roadway",
+    "kmPost": "12km 下",
+    "lastUploadAt": "2026-08-26T14:32:00+09:00",
+    "ptz": false,
+    "status": "recording"
+  },
+  {
+    "id": "cam-3",
+    "thumbnailUrl": "https://example.invalid/cam-3.jpg",
+    "kind": "camera",
+    "name": "Reservoir East",
+    "kmPost": "17km 上",
+    "lastUploadAt": "2026-08-26T14:31:00+09:00",
+    "ptz": true,
+    "status": "recording"
+  },
+  {
+    "id": "cam-4",
+    "thumbnailUrl": "https://example.invalid/cam-4.jpg",
+    "kind": "camera",
+    "name": "Water Level",
+    "kmPost": "19km 上",
+    "lastUploadAt": "2026-08-26T14:30:00+09:00",
+    "ptz": false,
+    "status": "recording"
+  },
+  {
+    "id": "cam-5",
+    "thumbnailUrl": "https://example.invalid/cam-5.jpg",
+    "kind": "camera",
+    "name": "Spillway Crest",
+    "kmPost": "32km 下",
+    "lastUploadAt": "2026-08-26T14:28:00+09:00",
+    "ptz": true,
+    "status": "streaming"
+  },
+  {
+    "id": "cam-6",
+    "thumbnailUrl": "https://example.invalid/cam-6.jpg",
+    "kind": "camera",
+    "name": "Gate House",
+    "kmPost": "34km 下",
+    "lastUploadAt": "2026-08-26T14:26:00+09:00",
+    "ptz": false,
+    "status": "streaming"
+  },
+  {
+    "id": "cam-7",
+    "thumbnailUrl": "https://example.invalid/cam-7.jpg",
+    "kind": "camera",
+    "name": "Intake Tower",
+    "kmPost": "76km 上",
+    "lastUploadAt": "2026-08-26T14:23:00+09:00",
+    "ptz": true,
+    "status": "streaming"
+  },
+  {
+    "id": "cam-8",
+    "thumbnailUrl": "https://example.invalid/cam-8.jpg",
+    "kind": "camera",
+    "name": "Downstream Channel",
+    "kmPost": "81km 下",
+    "lastUploadAt": "2026-08-24T09:14:00+09:00",
+    "ptz": false,
+    "status": "unknown"
+  },
+  {
+    "id": "cam-9",
+    "thumbnailUrl": "https://example.invalid/cam-9.jpg",
+    "kind": "camera",
+    "name": "Access Road",
+    "kmPost": "82km 上",
+    "lastUploadAt": "2026-08-05T11:02:00+09:00",
+    "ptz": false,
+    "status": "unknown"
+  },
+  {
+    "id": "cam-10",
+    "thumbnailUrl": "https://example.invalid/cam-10.jpg",
+    "kind": "camera",
+    "name": "Crest Walkway",
+    "kmPost": "89km 下",
+    "lastUploadAt": "2026-08-05T10:58:00+09:00",
+    "ptz": true,
+    "status": "unknown"
+  }
+]
