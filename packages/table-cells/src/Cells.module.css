@@ -98,6 +98,14 @@
 
   /* ---- thumbnail ------------------------------------------------------- */
 
+  /* Thumbnails keep a little air above and below, scaled with the density, so a thumbnail as
+     tall as the row (4:3 at the default width in a normal row, or the default in a compact row)
+     makes the row taller and never touches its neighbours. */
+  .thumbnail,
+  .thumbnailPlaceholder {
+    margin-block: calc(var(--_cell-padding-x, 12px) / 4);
+  }
+
   .thumbnail {
     --_width: 64px;
     --_height: 36px;

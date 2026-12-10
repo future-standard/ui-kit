@@ -204,8 +204,12 @@ Three issues seen in the dev app (and mirrored in Figma), fixed before Phase 3.
       framework-free description, so this exists once.
 - Baselines re-recorded on purpose for `selection-expansion` (one row cannot expand) and
   `cells-gallery` (a 4:3 thumbnail column); both renderers match.
-- Not done here: the Figma library and generator do not know about `aspectRatio` or disabled
-  toggles yet.
+- [x] Thumbnails keep a small vertical margin that scales with density, so one as tall as its row
+      (4:3 at the default width in a normal row) makes the row taller and never touches the next.
+- Figma (2026-12-10, uncommitted in the working tree, library not yet published): the kit library
+  has a `Disabled` property on `Table/Expand Toggle` and a `Ratio` property (16:9, 4:3, 1:1) on
+  `Cell Content/Thumbnail`; the generator reads `features.expandable.when` and `aspectRatio`.
+  Proof table: node `315:1189` in the library file.
 
 ### Phase 3 — Packaging
 - [ ] `theme`: tokens with no React import; plain theme-switch function; hook moved.
