@@ -1,0 +1,150 @@
+{
+  "id": "clips",
+  "rowKey": "id",
+  "columns": [
+    {
+      "id": "thumbnail",
+      "header": "",
+      "accessor": "thumbnailUrl",
+      "cell": {
+        "type": "thumbnail",
+        "options": {
+          "altAccessor": "displayName"
+        }
+      },
+      "width": "80px"
+    },
+    {
+      "id": "displayName",
+      "header": "Clip name",
+      "cell": {
+        "type": "truncate",
+        "options": {
+          "maxWidth": "220px"
+        }
+      },
+      "sortable": true,
+      "emphasis": "high",
+      "width": "220px"
+    },
+    {
+      "id": "camera",
+      "header": "Camera",
+      "accessor": "camera.displayName",
+      "cell": {
+        "type": "link",
+        "options": {
+          "href": "/cameras/{camera.id}/overview"
+        }
+      },
+      "sortable": true,
+      "width": "140px"
+    },
+    {
+      "id": "fileStatus",
+      "header": "Status",
+      "cell": {
+        "type": "status",
+        "options": {
+          "variant": "badge",
+          "tones": {
+            "completed": "success",
+            "processing": "info",
+            "failed": "danger"
+          },
+          "labels": {
+            "completed": "Ready",
+            "processing": "Processing",
+            "failed": "Failed"
+          }
+        }
+      },
+      "width": "130px"
+    },
+    {
+      "id": "startTime",
+      "header": "Clip start",
+      "cell": {
+        "type": "timestamp",
+        "options": {
+          "bold": true
+        }
+      },
+      "sortable": true,
+      "width": "130px"
+    },
+    {
+      "id": "duration",
+      "header": "Length",
+      "accessor": "durationSec",
+      "cell": {
+        "type": "duration"
+      },
+      "align": "end",
+      "sortable": true,
+      "width": "90px"
+    },
+    {
+      "id": "size",
+      "header": "Size",
+      "accessor": "sizeBytes",
+      "cell": {
+        "type": "bytes"
+      },
+      "align": "end",
+      "sortable": true,
+      "width": "100px",
+      "visibleFrom": "md"
+    },
+    {
+      "id": "actions",
+      "header": "",
+      "cell": {
+        "type": "actions",
+        "options": {
+          "actions": [
+            {
+              "id": "play",
+              "label": "Play",
+              "icon": "play",
+              "iconOnly": true,
+              "enabledWhen": {
+                "accessor": "fileStatus",
+                "equals": "completed"
+              }
+            },
+            {
+              "id": "download",
+              "label": "Download",
+              "icon": "download",
+              "iconOnly": true,
+              "enabledWhen": {
+                "accessor": "fileStatus",
+                "equals": "completed"
+              }
+            },
+            {
+              "id": "delete",
+              "label": "Delete",
+              "icon": "delete",
+              "iconOnly": true,
+              "design": "danger",
+              "visibleWhen": {
+                "accessor": "fileStatus",
+                "not": "processing"
+              }
+            }
+          ]
+        }
+      },
+      "align": "end",
+      "width": "110px",
+      "pin": "end"
+    }
+  ],
+  "features": {
+    "density": "normal",
+    "selection": "multiple",
+    "stickyHeader": true
+  }
+}

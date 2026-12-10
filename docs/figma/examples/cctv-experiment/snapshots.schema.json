@@ -1,0 +1,111 @@
+{
+  "id": "cctv-camera-snapshots",
+  "rowKey": "id",
+  "columns": [
+    {
+      "id": "thumbnail",
+      "header": "",
+      "accessor": "thumbnailUrl",
+      "cell": {
+        "type": "thumbnail"
+      },
+      "width": "88px"
+    },
+    {
+      "id": "kind",
+      "header": "",
+      "cell": {
+        "type": "icon",
+        "options": {
+          "icons": {
+            "snapshot": "camera"
+          }
+        }
+      },
+      "width": "44px"
+    },
+    {
+      "id": "name",
+      "header": "Snapshot Name",
+      "cell": {
+        "type": "truncate"
+      },
+      "sortable": true,
+      "emphasis": "high",
+      "width": "396px"
+    },
+    {
+      "id": "createdAt",
+      "header": "Created At",
+      "cell": {
+        "type": "timestamp",
+        "options": {
+          "primary": "date",
+          "secondary": "relative",
+          "date": {
+            "year": "numeric",
+            "month": "2-digit",
+            "day": "2-digit"
+          },
+          "locale": "en-ZA"
+        }
+      },
+      "sortable": true,
+      "width": "150px"
+    },
+    {
+      "id": "snapshotTime",
+      "header": "Snapshot Time",
+      "cell": {
+        "type": "timestamp",
+        "options": {
+          "primary": "date",
+          "secondary": "time",
+          "date": {
+            "year": "numeric",
+            "month": "2-digit",
+            "day": "2-digit"
+          },
+          "time": {
+            "hour": "2-digit",
+            "minute": "2-digit"
+          },
+          "locale": "en-ZA"
+        }
+      },
+      "sortable": true,
+      "width": "170px"
+    },
+    {
+      "id": "actions",
+      "header": "Actions",
+      "cell": {
+        "type": "actions",
+        "options": {
+          "actions": [
+            {
+              "id": "download",
+              "label": "Download",
+              "icon": "download",
+              "iconOnly": true
+            },
+            {
+              "id": "delete",
+              "label": "Delete",
+              "icon": "delete",
+              "iconOnly": true,
+              "design": "danger"
+            }
+          ]
+        }
+      },
+      "align": "end",
+      "width": "120px",
+      "pin": "end"
+    }
+  ],
+  "features": {
+    "density": "normal",
+    "selection": "multiple"
+  }
+}

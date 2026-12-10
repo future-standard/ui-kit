@@ -1,0 +1,82 @@
+[
+  {
+    "id": "snap-0",
+    "thumbnailUrl": "https://example.invalid/snap-0.jpg",
+    "kind": "snapshot",
+    "name": "mima-ic1_20240606_1155.png",
+    "createdAt": "2024-06-09T03:33:30.000Z",
+    "snapshotTime": "2024-06-06T11:55:00+09:00"
+  },
+  {
+    "id": "snap-1",
+    "thumbnailUrl": "https://example.invalid/snap-1.jpg",
+    "kind": "snapshot",
+    "name": "mima-ic1_20240606_1150.png",
+    "createdAt": "2024-06-09T03:24:00.000Z",
+    "snapshotTime": "2024-06-06T11:50:00+09:00"
+  },
+  {
+    "id": "snap-2",
+    "thumbnailUrl": "https://example.invalid/snap-2.jpg",
+    "kind": "snapshot",
+    "name": "kurihayashi_20240606_1145.png",
+    "createdAt": "2024-06-09T01:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:45:00+09:00"
+  },
+  {
+    "id": "snap-3",
+    "thumbnailUrl": "https://example.invalid/snap-3.jpg",
+    "kind": "snapshot",
+    "name": "sakamoto1_20240606_1140.png",
+    "createdAt": "2024-06-08T03:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:40:00+09:00"
+  },
+  {
+    "id": "snap-4",
+    "thumbnailUrl": "https://example.invalid/snap-4.jpg",
+    "kind": "snapshot",
+    "name": "Debris Check 1135",
+    "createdAt": "2024-06-08T02:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:35:00+09:00"
+  },
+  {
+    "id": "snap-5",
+    "thumbnailUrl": "https://example.invalid/snap-5.jpg",
+    "kind": "snapshot",
+    "name": "sakamoto1_20240606_1130.png",
+    "createdAt": "2024-06-08T01:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:30:00+09:00"
+  },
+  {
+    "id": "snap-6",
+    "thumbnailUrl": "https://example.invalid/snap-6.jpg",
+    "kind": "snapshot",
+    "name": "sakamoto1_20240606_1125.png",
+    "createdAt": "2024-06-02T03:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:25:00+09:00"
+  },
+  {
+    "id": "snap-7",
+    "thumbnailUrl": "https://example.invalid/snap-7.jpg",
+    "kind": "snapshot",
+    "name": "sakamoto1_20240606_1120.png",
+    "createdAt": "2024-04-09T03:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:20:00+09:00"
+  },
+  {
+    "id": "snap-8",
+    "thumbnailUrl": "https://example.invalid/snap-8.jpg",
+    "kind": "snapshot",
+    "name": "sakamoto1_20240606_1115.png",
+    "createdAt": "2024-03-09T03:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:15:00+09:00"
+  },
+  {
+    "id": "snap-9",
+    "thumbnailUrl": "https://example.invalid/snap-9.jpg",
+    "kind": "snapshot",
+    "name": "sakamoto1_20240606_1110.png",
+    "createdAt": "2024-03-08T03:34:00.000Z",
+    "snapshotTime": "2024-06-06T11:10:00+09:00"
+  }
+]

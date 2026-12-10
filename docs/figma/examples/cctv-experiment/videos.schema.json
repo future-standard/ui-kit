@@ -1,0 +1,80 @@
+{
+  "id": "cctv-camera-videos",
+  "rowKey": "id",
+  "columns": [
+    {
+      "id": "thumbnail",
+      "header": "",
+      "accessor": "thumbnailUrl",
+      "cell": {
+        "type": "thumbnail"
+      },
+      "width": "88px"
+    },
+    {
+      "id": "kind",
+      "header": "",
+      "cell": {
+        "type": "icon",
+        "options": {
+          "icons": {
+            "video": "play"
+          }
+        }
+      },
+      "width": "44px"
+    },
+    {
+      "id": "time",
+      "header": "Time",
+      "sortable": true,
+      "width": "90px"
+    },
+    {
+      "id": "date",
+      "header": "Date",
+      "sortable": true,
+      "width": "150px"
+    },
+    {
+      "id": "size",
+      "header": "Video Size",
+      "accessor": "sizeBytes",
+      "cell": {
+        "type": "bytes"
+      },
+      "align": "end",
+      "sortable": true,
+      "width": "128px"
+    },
+    {
+      "id": "actions",
+      "header": "Actions",
+      "cell": {
+        "type": "actions",
+        "options": {
+          "actions": [
+            {
+              "id": "download",
+              "label": "Download",
+              "icon": "download",
+              "iconOnly": true
+            },
+            {
+              "id": "createClip",
+              "label": "Create clip",
+              "icon": "createClip",
+              "iconOnly": true
+            }
+          ]
+        }
+      },
+      "align": "end",
+      "width": "100px"
+    }
+  ],
+  "features": {
+    "density": "normal",
+    "selection": "multiple"
+  }
+}

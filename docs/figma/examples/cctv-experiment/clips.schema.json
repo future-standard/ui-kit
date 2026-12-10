@@ -1,0 +1,139 @@
+{
+  "id": "cctv-camera-clips",
+  "rowKey": "id",
+  "columns": [
+    {
+      "id": "thumbnail",
+      "header": "",
+      "accessor": "thumbnailUrl",
+      "cell": {
+        "type": "thumbnail"
+      },
+      "width": "88px"
+    },
+    {
+      "id": "kind",
+      "header": "",
+      "cell": {
+        "type": "icon",
+        "options": {
+          "icons": {
+            "clip": "play"
+          }
+        }
+      },
+      "width": "44px"
+    },
+    {
+      "id": "name",
+      "header": "Clip Name",
+      "cell": {
+        "type": "truncate"
+      },
+      "sortable": true,
+      "emphasis": "high",
+      "width": "220px"
+    },
+    {
+      "id": "createdAt",
+      "header": "Created At",
+      "cell": {
+        "type": "timestamp",
+        "options": {
+          "primary": "date",
+          "secondary": "relative",
+          "date": {
+            "year": "numeric",
+            "month": "2-digit",
+            "day": "2-digit"
+          },
+          "locale": "en-ZA"
+        }
+      },
+      "sortable": true,
+      "width": "150px"
+    },
+    {
+      "id": "startTime",
+      "header": "Clip Start Time",
+      "cell": {
+        "type": "timestamp",
+        "options": {
+          "primary": "date",
+          "secondary": "time",
+          "date": {
+            "year": "numeric",
+            "month": "2-digit",
+            "day": "2-digit"
+          },
+          "time": {
+            "hour": "2-digit",
+            "minute": "2-digit"
+          },
+          "locale": "en-ZA"
+        }
+      },
+      "sortable": true,
+      "width": "170px"
+    },
+    {
+      "id": "size",
+      "header": "Size",
+      "accessor": "sizeBytes",
+      "cell": {
+        "type": "bytes"
+      },
+      "align": "end",
+      "sortable": true,
+      "width": "90px"
+    },
+    {
+      "id": "length",
+      "header": "Length",
+      "accessor": "durationSec",
+      "cell": {
+        "type": "duration"
+      },
+      "align": "end",
+      "sortable": true,
+      "width": "96px"
+    },
+    {
+      "id": "actions",
+      "header": "Actions",
+      "cell": {
+        "type": "actions",
+        "options": {
+          "actions": [
+            {
+              "id": "play",
+              "label": "Play",
+              "icon": "play",
+              "iconOnly": true
+            },
+            {
+              "id": "download",
+              "label": "Download",
+              "icon": "download",
+              "iconOnly": true
+            },
+            {
+              "id": "delete",
+              "label": "Delete",
+              "icon": "delete",
+              "iconOnly": true,
+              "design": "danger"
+            }
+          ]
+        }
+      },
+      "align": "end",
+      "width": "110px",
+      "pin": "end"
+    }
+  ],
+  "features": {
+    "density": "normal",
+    "selection": "multiple"
+  }
+}
