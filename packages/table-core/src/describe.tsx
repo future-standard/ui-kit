@@ -1,13 +1,15 @@
+/** @jsxImportSource . */
 /**
  * The table as a description: every part, with its attributes, state and handlers, as plain data.
  *
- * A renderer draws what these functions return and adds nothing of its own. All structure, all
- * wiring (which click does what) and all derived layout (pin offsets, column spans, which group
- * header may hide) live here, once.
+ * The JSX in this file is not React. It compiles to plain objects (see `jsx-runtime.ts`); a
+ * renderer draws them later and adds nothing of its own. All structure, all wiring (which click
+ * does what) and all derived layout (pin offsets, column spans, which group header may hide) live
+ * here, once.
  *
- * `describeTable` returns the whole table. The part functions are exported too so a renderer can
+ * `describeTable` returns the whole table. Every part has its own function too, so a renderer can
  * offer composable pieces (React's `Table.Row`, `Table.HeaderCell`, …) built from the same
- * descriptions.
+ * descriptions. A part function that takes `children` draws its usual content when none is given.
  */
 
 import { resolvePath } from './accessor';
@@ -31,7 +33,7 @@ import { type ColumnSchema, resolveFeatures } from './schema';
 import { getEffectiveStatus } from './status';
 import { tableClasses as c } from './styles';
 import type { TableInstance } from './table';
-import { h, type ViewAttributes, type ViewChild, type ViewElement } from './view';
+import type { ViewAttributes, ViewChild, ViewElement } from './view';
 
 // ---------------------------------------------------------------------------
 // Cells
@@ -78,31 +80,28 @@ type CompositePart = { accessor: string; label?: string; unit?: string };
 export const compositeViewCell: ViewCell = ({ row, options }) => {
   const parts = Array.isArray(options.parts) ? (options.parts as CompositePart[]) : [];
   const separator = typeof options.separator === 'string' ? options.separator : undefined;
-  return h(
-    'span',
-    { attrs: { class: c.composite } },
-    parts.map((part, index) => {
-      const value = resolvePath(row.original, part.accessor);
-      return [
-        index > 0 &&
-          separator !== undefined &&
-          h(
-            'span',
-            {
-              key: `separator:${part.accessor}`,
-              attrs: { class: c.compositeSeparator, 'aria-hidden': 'true' },
-            },
-            separator
+  return (
+    <span class={c.composite}>
+      {parts.map((part, index) => {
+        const value = resolvePath(row.original, part.accessor);
+        return [
+          index > 0 && separator !== undefined && (
+            <span
+              key={`separator:${part.accessor}`}
+              class={c.compositeSeparator}
+              aria-hidden='true'
+            >
+              {separator}
+            </span>
           ),
-        h(
-          'span',
-          { key: part.accessor, attrs: { class: c.compositePart } },
-          part.label !== undefined && h('span', { attrs: { class: c.compositeLabel } }, part.label),
-          value === null || value === undefined ? '—' : String(value),
-          part.unit !== undefined && h('span', { attrs: { class: c.unit } }, part.unit)
-        ),
-      ];
-    })
+          <span key={part.accessor} class={c.compositePart}>
+            {part.label !== undefined && <span class={c.compositeLabel}>{part.label}</span>}
+            {value === null || value === undefined ? '—' : String(value)}
+            {part.unit !== undefined && <span class={c.unit}>{part.unit}</span>}
+          </span>,
+        ];
+      })}
+    </span>
   );
 };
 
@@ -178,7 +177,7 @@ function resolve<TRow>(options: TableViewOptions<TRow>): Resolved<TRow> {
 // Shared pieces
 // ---------------------------------------------------------------------------
 
-const SVG_STROKE = {
+const STROKE = {
   width: '12',
   height: '12',
   viewBox: '0 0 12 12',
@@ -187,25 +186,22 @@ const SVG_STROKE = {
   'stroke-width': '1.5',
   'stroke-linecap': 'round',
   'stroke-linejoin': 'round',
-  'aria-hidden': 'true',
   focusable: 'false',
 };
 
-const chevron = (className?: string): ViewElement =>
-  h(
-    'svg',
-    { attrs: { class: className, ...SVG_STROKE } },
-    h('path', { attrs: { d: 'M4 2l4 4-4 4' } })
-  );
+const Chevron = ({ class: className }: { class?: string }) => (
+  <svg class={className} aria-hidden='true' {...STROKE}>
+    <path d='M4 2l4 4-4 4' />
+  </svg>
+);
 
 /** Two stacked chevrons; the active one is emphasised through `[data-sort]` on the header cell. */
-const sortIcon = (): ViewElement =>
-  h(
-    'svg',
-    { attrs: { class: c.sortIcon, ...SVG_STROKE } },
-    h('path', { attrs: { class: c.sortIconUp, d: 'M3 5l3-3 3 3' } }),
-    h('path', { attrs: { class: c.sortIconDown, d: 'M3 7l3 3 3-3' } })
-  );
+const SortIcon = () => (
+  <svg class={c.sortIcon} aria-hidden='true' {...STROKE}>
+    <path class={c.sortIconUp} d='M3 5l3-3 3 3' />
+    <path class={c.sortIconDown} d='M3 7l3 3 3-3' />
+  </svg>
+);
 
 /**
  * Utility (select / expand) cells stick to the start edge like pinned columns; their offset is a
@@ -215,17 +211,19 @@ const utility = (
   kind: 'select' | 'expand' | 'group',
   index: number,
   className: string,
-  attrs: ViewAttributes = {}
+  attributes: ViewAttributes = {}
 ) => ({
   key: `utility:${kind}`,
-  attrs: { class: className, 'data-utility': kind, ...attrs },
+  class: className,
+  'data-utility': kind,
+  ...attributes,
   style: {
     [PIN_OFFSET_VAR]: index === 0 ? '0px' : `calc(var(${UTILITY_WIDTH_VAR}) * ${index})`,
   },
 });
 
 /** Columns plus the leading utility columns: what a full-width cell has to span. */
-const fullSpan = <TRow>(table: TableInstance<TRow>): string =>
+const fullSpan = <TRow,>(table: TableInstance<TRow>): string =>
   String(table.getVisibleColumns().length + getUtilityColumnCount(table.getSchema()));
 
 /**
@@ -251,13 +249,14 @@ export function describeHeaderCell<TRow>(
   content: ViewChild = column.header
 ): ViewElement {
   const pin = table.getColumnPinLayout(column.id);
-  const label = h('span', { attrs: { class: c.headerText } }, content);
-  return h(
-    'th',
-    {
-      key: column.id,
-      attrs: { scope: 'col', ...table.getHeaderCellAttributes(column.id), class: c.headerCell },
-      style: {
+  const label = <span class={c.headerText}>{content}</span>;
+  return (
+    <th
+      key={column.id}
+      scope='col'
+      {...table.getHeaderCellAttributes(column.id)}
+      class={c.headerCell}
+      style={{
         width: column.width,
         // A declared width is a floor: the table grows past its container and scrolls rather than
         // squeezing columns. Pinned columns are locked exactly, since neighbours' offsets depend
@@ -265,43 +264,46 @@ export function describeHeaderCell<TRow>(
         'min-width': column.minWidth ?? column.width,
         'max-width': column.maxWidth ?? (pin ? column.width : undefined),
         ...getPinStyle(pin),
-      },
-    },
-    column.sortable
-      ? h(
-          'button',
-          {
-            attrs: { type: 'button', 'data-ui': PARTS.sortButton, class: c.sortButton },
-            on: { click: () => table.toggleSort(column.id) },
-          },
-          label,
-          sortIcon()
-        )
-      : label
+      }}
+    >
+      {column.sortable ? (
+        <button
+          type='button'
+          data-ui={PARTS.sortButton}
+          class={c.sortButton}
+          onClick={() => table.toggleSort(column.id)}
+        >
+          {label}
+          <SortIcon />
+        </button>
+      ) : (
+        label
+      )}
+    </th>
   );
 }
 
-function describeSelectAll<TRow>(table: TableInstance<TRow>, labels: TableLabels): ViewElement {
+function SelectAll<TRow>({ table, labels }: { table: TableInstance<TRow>; labels: TableLabels }) {
   const summary = table.getSelectionSummary();
-  return h('input', {
-    attrs: {
-      type: 'checkbox',
-      'data-ui': PARTS.selectAll,
-      class: c.checkbox,
-      'aria-label': labels.selectAll,
-    },
-    props: {
-      checked: summary === 'all',
-      indeterminate: summary === 'some',
-      disabled: table.getRowModel().rows.length === 0,
-    },
-    on: { change: ({ checked }) => table.toggleAllRowsSelected(checked) },
-  });
+  return (
+    <input
+      type='checkbox'
+      data-ui={PARTS.selectAll}
+      class={c.checkbox}
+      aria-label={labels.selectAll}
+      checked={summary === 'all'}
+      indeterminate={summary === 'some'}
+      disabled={table.getRowModel().rows.length === 0}
+      onChange={({ checked }) => table.toggleAllRowsSelected(checked)}
+    />
+  );
 }
 
+/** The header: the group row when columns declare groups, then the column headers. */
 export function describeHead<TRow>(
   table: TableInstance<TRow>,
-  options: TableViewOptions<TRow> = {}
+  options: TableViewOptions<TRow> = {},
+  children?: ViewChild
 ): ViewElement {
   const { labels } = resolve(options);
   const columns = table.getVisibleColumns();
@@ -309,63 +311,52 @@ export function describeHead<TRow>(
   const utilityCount = getUtilityColumnCount(table.getSchema());
   const selectable = features.selection !== 'none';
 
-  const groupRow =
-    hasHeaderGroups(columns) &&
-    h(
-      'tr',
-      { key: 'groups', attrs: { 'data-ui': PARTS.groupHeaderRow, class: c.groupHeaderRow } },
-      utilityCount > 0 &&
-        h('th', utility('group', 0, c.utilityHeader, { colspan: String(utilityCount) })),
-      table.getHeaderGroups().map((group) => {
-        const visibility = sharedVisibility(
-          group.columnIds.map((id) => columns.find((column) => column.id === id))
-        );
-        return h(
-          'th',
-          {
-            key: group.columnIds.join('|'),
-            attrs: {
-              'data-ui': PARTS.groupHeaderCell,
-              'data-empty': group.title === undefined ? 'true' : undefined,
-              'data-visible-from': visibility.visibleFrom,
-              'data-visible-until': visibility.visibleUntil,
-              colspan: String(group.span),
-              scope: 'colgroup',
-              class: c.groupHeaderCell,
-            },
-          },
-          group.title
-        );
-      })
-    );
+  const rows = () => [
+    hasHeaderGroups(columns) && (
+      <tr key='groups' data-ui={PARTS.groupHeaderRow} class={c.groupHeaderRow}>
+        {utilityCount > 0 && (
+          <th {...utility('group', 0, c.utilityHeader, { colspan: String(utilityCount) })} />
+        )}
+        {table.getHeaderGroups().map((group) => {
+          const visibility = sharedVisibility(
+            group.columnIds.map((id) => columns.find((column) => column.id === id))
+          );
+          return (
+            <th
+              key={group.columnIds.join('|')}
+              data-ui={PARTS.groupHeaderCell}
+              data-empty={group.title === undefined ? 'true' : undefined}
+              data-visible-from={visibility.visibleFrom}
+              data-visible-until={visibility.visibleUntil}
+              colspan={String(group.span)}
+              scope='colgroup'
+              class={c.groupHeaderCell}
+            >
+              {group.title}
+            </th>
+          );
+        })}
+      </tr>
+    ),
+    <tr key='columns' data-ui={PARTS.headerRow} class={c.headerRow}>
+      {selectable && (
+        <th {...utility('select', 0, c.utilityHeader, { scope: 'col' })}>
+          {features.selection === 'multiple' && <SelectAll table={table} labels={labels} />}
+        </th>
+      )}
+      {features.expandable && (
+        <th {...utility('expand', selectable ? 1 : 0, c.utilityHeader, { scope: 'col' })}>
+          <span class={c.srOnly}>{labels.expandColumn}</span>
+        </th>
+      )}
+      {columns.map((column) => describeHeaderCell(table, column))}
+    </tr>,
+  ];
 
-  const selectHeader =
-    selectable &&
-    h(
-      'th',
-      utility('select', 0, c.utilityHeader, { scope: 'col' }),
-      features.selection === 'multiple' && describeSelectAll(table, labels)
-    );
-
-  const expandHeader =
-    features.expandable &&
-    h(
-      'th',
-      utility('expand', selectable ? 1 : 0, c.utilityHeader, { scope: 'col' }),
-      h('span', { attrs: { class: c.srOnly } }, labels.expandColumn)
-    );
-
-  return h(
-    'thead',
-    { attrs: { ...getHeadAttributes(), class: c.head } },
-    groupRow,
-    h(
-      'tr',
-      { key: 'columns', attrs: { 'data-ui': PARTS.headerRow, class: c.headerRow } },
-      selectHeader,
-      expandHeader,
-      columns.map((column) => describeHeaderCell(table, column))
-    )
+  return (
+    <thead {...getHeadAttributes()} class={c.head}>
+      {children === undefined ? rows() : children}
+    </thead>
   );
 }
 
@@ -383,27 +374,26 @@ export function describeCell<TRow>(
 ): ViewElement {
   const { cells, onCellAction } = resolve(options);
   const draw = cells[column.cell?.type ?? 'text'] ?? cells.text ?? (textViewCell as ViewCell<TRow>);
-  return h(
-    'td',
-    {
-      key: column.id,
-      attrs: { ...table.getCellAttributes(column.id), class: c.cell },
-      style: getPinStyle(table.getColumnPinLayout(column.id)),
-    },
-    h(
-      'span',
-      { attrs: { class: c.cellContent } },
-      content !== undefined
-        ? content
-        : draw({
-            value: row.getValue(column.id),
-            row,
-            column,
-            table,
-            options: column.cell?.options ?? {},
-            emit: (action, detail) => onCellAction?.({ action, row, column, detail }),
-          })
-    )
+  return (
+    <td
+      key={column.id}
+      {...table.getCellAttributes(column.id)}
+      class={c.cell}
+      style={getPinStyle(table.getColumnPinLayout(column.id))}
+    >
+      <span class={c.cellContent}>
+        {content !== undefined
+          ? content
+          : draw({
+              value: row.getValue(column.id),
+              row,
+              column,
+              table,
+              options: column.cell?.options ?? {},
+              emit: (action, detail) => onCellAction?.({ action, row, column, detail }),
+            })}
+      </span>
+    </td>
   );
 }
 
@@ -418,66 +408,57 @@ export function describeExpandToggle<TRow>(
   labels: Partial<TableLabels> = {}
 ): ViewElement {
   const names = { ...defaultLabels, ...labels };
-  return h(
-    'button',
-    {
-      attrs: {
-        type: 'button',
-        'data-ui': PARTS.expandToggle,
-        class: c.expandToggle,
-        'aria-expanded': String(row.isExpanded),
-        'aria-label': row.isExpanded ? names.collapseRow : names.expandRow,
-      },
-      props: { disabled: !row.canExpand },
-      on: { click: () => table.toggleExpanded(row.key) },
-    },
-    chevron()
+  return (
+    <button
+      type='button'
+      data-ui={PARTS.expandToggle}
+      class={c.expandToggle}
+      aria-expanded={String(row.isExpanded)}
+      aria-label={row.isExpanded ? names.collapseRow : names.expandRow}
+      disabled={!row.canExpand}
+      onClick={() => table.toggleExpanded(row.key)}
+    >
+      <Chevron />
+    </button>
   );
 }
 
+/** A data row: the select and expand cells when the table has them, then one cell per column. */
 export function describeRow<TRow>(
   table: TableInstance<TRow>,
   row: Row<TRow>,
-  options: TableViewOptions<TRow> = {}
+  options: TableViewOptions<TRow> = {},
+  children?: ViewChild
 ): ViewElement {
   const { labels, getRowHints } = resolve(options);
   const features = resolveFeatures(table.getSchema());
   const selectable = features.selection !== 'none';
 
-  const selectCell =
-    selectable &&
-    h(
-      'td',
-      utility('select', 0, c.utilityCell),
-      h('input', {
-        attrs: {
-          type: features.selection === 'single' ? 'radio' : 'checkbox',
-          'data-ui': PARTS.selectRow,
-          class: c.checkbox,
-          'aria-label': labels.selectRow(row as Row<never>),
-        },
-        props: { checked: row.isSelected },
-        on: { change: ({ checked }) => table.toggleRowSelected(row.key, checked) },
-      })
-    );
+  const cells = () => [
+    selectable && (
+      <td {...utility('select', 0, c.utilityCell)}>
+        <input
+          type={features.selection === 'single' ? 'radio' : 'checkbox'}
+          data-ui={PARTS.selectRow}
+          class={c.checkbox}
+          aria-label={labels.selectRow(row as Row<never>)}
+          checked={row.isSelected}
+          onChange={({ checked }) => table.toggleRowSelected(row.key, checked)}
+        />
+      </td>
+    ),
+    features.expandable && (
+      <td {...utility('expand', selectable ? 1 : 0, c.utilityCell)}>
+        {describeExpandToggle(table, row, labels)}
+      </td>
+    ),
+    table.getVisibleColumns().map((column) => describeCell(table, row, column, options)),
+  ];
 
-  const expandCell =
-    features.expandable &&
-    h(
-      'td',
-      utility('expand', selectable ? 1 : 0, c.utilityCell),
-      describeExpandToggle(table, row, labels)
-    );
-
-  return h(
-    'tr',
-    {
-      key: `row:${row.key}`,
-      attrs: { ...table.getRowAttributes(row, getRowHints?.(row)), class: c.row },
-    },
-    selectCell,
-    expandCell,
-    table.getVisibleColumns().map((column) => describeCell(table, row, column, options))
+  return (
+    <tr key={`row:${row.key}`} {...table.getRowAttributes(row, getRowHints?.(row))} class={c.row}>
+      {children === undefined ? cells() : children}
+    </tr>
   );
 }
 
@@ -487,60 +468,54 @@ export function describeDrawer<TRow>(
   row: Row<TRow>,
   content: ViewChild
 ): ViewElement {
-  return h(
-    'tr',
-    {
-      key: `drawer:${row.key}`,
-      attrs: { 'data-ui': PARTS.drawer, 'data-key': row.key, class: c.drawer },
-    },
-    h(
-      'td',
-      { attrs: { colspan: fullSpan(table), class: c.drawerCell } },
-      // The wrapper keeps the content in view when the table scrolls sideways.
-      h('div', { attrs: { class: c.drawerContent } }, content)
-    )
+  return (
+    <tr key={`drawer:${row.key}`} data-ui={PARTS.drawer} data-key={row.key} class={c.drawer}>
+      <td colspan={fullSpan(table)} class={c.drawerCell}>
+        {/* The wrapper keeps the content in view when the table scrolls sideways. */}
+        <div class={c.drawerContent}>{content}</div>
+      </td>
+    </tr>
   );
 }
 
+/** The row that heads a group. `content` replaces the group's label. */
 export function describeGroupRow<TRow>(
   table: TableInstance<TRow>,
   group: RowGroup<TRow>,
-  options: TableViewOptions<TRow> = {}
+  options: TableViewOptions<TRow> = {},
+  content?: ViewChild
 ): ViewElement {
   const collapsible = table.getSchema().features?.grouping?.collapsible ?? false;
-  const label = h('span', null, options.renderGroupHeader?.(group) ?? String(group.value));
-  const count = h('span', { attrs: { class: c.groupCount } }, group.rows.length);
-  return h(
-    'tr',
-    {
-      key: `group:${group.key}`,
-      attrs: {
-        'data-ui': PARTS.groupRow,
-        'data-group': group.key,
-        'data-collapsed': group.isCollapsed ? 'true' : undefined,
-        class: c.groupRow,
-      },
-    },
-    h(
-      'td',
-      { attrs: { colspan: fullSpan(table), class: c.groupCell } },
-      collapsible
-        ? h(
-            'button',
-            {
-              attrs: {
-                type: 'button',
-                class: c.groupToggle,
-                'aria-expanded': String(!group.isCollapsed),
-              },
-              on: { click: () => table.toggleGroupCollapsed(group.key) },
-            },
-            chevron(c.groupChevron),
-            label,
-            count
-          )
-        : h('span', { attrs: { class: c.groupToggle } }, label, count)
-    )
+  const label = <span>{content ?? options.renderGroupHeader?.(group) ?? String(group.value)}</span>;
+  const count = <span class={c.groupCount}>{group.rows.length}</span>;
+  return (
+    <tr
+      key={`group:${group.key}`}
+      data-ui={PARTS.groupRow}
+      data-group={group.key}
+      data-collapsed={group.isCollapsed ? 'true' : undefined}
+      class={c.groupRow}
+    >
+      <td colspan={fullSpan(table)} class={c.groupCell}>
+        {collapsible ? (
+          <button
+            type='button'
+            class={c.groupToggle}
+            aria-expanded={String(!group.isCollapsed)}
+            onClick={() => table.toggleGroupCollapsed(group.key)}
+          >
+            <Chevron class={c.groupChevron} />
+            {label}
+            {count}
+          </button>
+        ) : (
+          <span class={c.groupToggle}>
+            {label}
+            {count}
+          </span>
+        )}
+      </td>
+    </tr>
   );
 }
 
@@ -550,26 +525,22 @@ export function describeStatusRow<TRow>(
   status: TableStatus,
   content: ViewChild
 ): ViewElement {
-  return h(
-    'tr',
-    {
-      key: `status:${status}`,
-      attrs: { 'data-ui': PARTS.status, 'data-status': status, class: c.statusRow },
-    },
-    h(
-      'td',
-      { attrs: { colspan: fullSpan(table), class: c.statusCell } },
-      h('div', { attrs: { class: c.statusContent } }, content)
-    )
+  return (
+    <tr key={`status:${status}`} data-ui={PARTS.status} data-status={status} class={c.statusRow}>
+      <td colspan={fullSpan(table)} class={c.statusCell}>
+        <div class={c.statusContent}>{content}</div>
+      </td>
+    </tr>
   );
 }
 
+/** The body: a status row, or the rows (under their group rows when grouped) with open drawers. */
 export function describeBody<TRow>(
   table: TableInstance<TRow>,
-  options: TableViewOptions<TRow> = {}
+  options: TableViewOptions<TRow> = {},
+  children?: ViewChild
 ): ViewElement {
   const { slots, renderDrawer } = resolve(options);
-  const model = table.getRowModel();
   const status = getEffectiveStatus(table);
 
   const withDrawer = (row: Row<TRow>): ViewChild => [
@@ -577,22 +548,24 @@ export function describeBody<TRow>(
     row.isExpanded && renderDrawer && describeDrawer(table, row, renderDrawer(row)),
   ];
 
-  let content: ViewChild;
-  if (status === 'error' || (status !== 'idle' && model.rows.length === 0)) {
-    content = describeStatusRow(table, status, slots[status as keyof typeof slots]);
-  } else if (model.groups) {
-    content = model.groups.map((group) => [
-      describeGroupRow(table, group, options),
-      !group.isCollapsed && group.rows.map(withDrawer),
-    ]);
-  } else {
-    content = model.rows.map(withDrawer);
-  }
+  const rows = (): ViewChild => {
+    const model = table.getRowModel();
+    if (status === 'error' || (status !== 'idle' && model.rows.length === 0)) {
+      return describeStatusRow(table, status, slots[status as keyof typeof slots]);
+    }
+    if (model.groups) {
+      return model.groups.map((group) => [
+        describeGroupRow(table, group, options),
+        !group.isCollapsed && group.rows.map(withDrawer),
+      ]);
+    }
+    return model.rows.map(withDrawer);
+  };
 
-  return h(
-    'tbody',
-    { attrs: { ...getBodyAttributes({ busy: status === 'loading' }), class: c.body } },
-    content
+  return (
+    <tbody {...getBodyAttributes({ busy: status === 'loading' })} class={c.body}>
+      {children === undefined ? rows() : children}
+    </tbody>
   );
 }
 
@@ -600,41 +573,60 @@ export function describeBody<TRow>(
 // Table
 // ---------------------------------------------------------------------------
 
+/** The `<table>` element. */
+export function describeElement(children: ViewChild): ViewElement {
+  return (
+    <table {...getElementAttributes()} class={c.table}>
+      {children}
+    </table>
+  );
+}
+
+/** The wrapper that scrolls the table sideways (and vertically, when it has a maximum height). */
+export function describeScroll(children: ViewChild): ViewElement {
+  return (
+    <div data-ui={PARTS.scroll} class={c.scroll}>
+      {children}
+    </div>
+  );
+}
+
+/** The root: the table's attributes and sizing, its content, and the loading overlay. */
+export function describeRoot<TRow>(
+  table: TableInstance<TRow>,
+  options: TableViewOptions<TRow>,
+  children: ViewChild
+): ViewElement {
+  const { slots } = resolve(options);
+  const status = getEffectiveStatus(table);
+  const showOverlay = status === 'loading' && table.getRowModel().rows.length > 0;
+  return (
+    <div
+      {...table.getRootAttributes()}
+      data-status={status}
+      class={c.root}
+      style={{ '--_max-height': options.maxHeight, '--_sticky-top': options.stickyTop }}
+    >
+      {children}
+      {showOverlay && (
+        <div key='overlay' data-ui={PARTS.status} data-status='loading' class={c.statusOverlay}>
+          {slots.loading}
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** The whole table, ready to draw. */
 export function describeTable<TRow>(
   table: TableInstance<TRow>,
   options: TableViewOptions<TRow> = {}
 ): ViewElement {
-  const { slots } = resolve(options);
-  const status = getEffectiveStatus(table);
-  const hasRows = table.getRowModel().rows.length > 0;
-
-  const element = h(
-    'table',
-    { attrs: { ...getElementAttributes(), class: c.table } },
-    describeHead(table, options),
-    describeBody(table, options)
-  );
-
-  return h(
-    'div',
-    {
-      attrs: { ...table.getRootAttributes(), 'data-status': status, class: c.root },
-      style: { '--_max-height': options.maxHeight, '--_sticky-top': options.stickyTop },
-    },
-    // `page` layout drops the horizontal scroll wrapper so a sticky header can stick to the page.
-    table.getOptions().layout === 'page'
-      ? element
-      : h('div', { attrs: { 'data-ui': PARTS.scroll, class: c.scroll } }, element),
-    status === 'loading' &&
-      hasRows &&
-      h(
-        'div',
-        {
-          key: 'overlay',
-          attrs: { 'data-ui': PARTS.status, 'data-status': 'loading', class: c.statusOverlay },
-        },
-        slots.loading
-      )
+  const element = describeElement([describeHead(table, options), describeBody(table, options)]);
+  // `page` layout drops the scroll wrapper so a sticky header can stick to the page.
+  return describeRoot(
+    table,
+    options,
+    table.getOptions().layout === 'page' ? element : describeScroll(element)
   );
 }

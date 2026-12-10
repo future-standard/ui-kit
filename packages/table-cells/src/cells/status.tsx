@@ -1,4 +1,5 @@
-import { h, type ViewCell } from '@future-standard-ui/table-core';
+/** @jsxImportSource @future-standard-ui/table-core */
+import type { ViewCell } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 import { isEmpty } from '../format';
 import type { CellKit, Tone } from './shared';
@@ -15,17 +16,15 @@ export const statusCell =
     const key = String(value);
     const tones = (options.tones as Record<string, Tone> | undefined) ?? {};
     const labels = (options.labels as Record<string, string> | undefined) ?? {};
-    return h(
-      'span',
-      {
-        attrs: {
-          class: styles.status,
-          'data-ui': 'cell-status',
-          'data-tone': tones[key] ?? 'neutral',
-          'data-variant': options.variant === 'badge' ? 'badge' : 'dot',
-        },
-      },
-      h('span', { attrs: { class: styles.statusDot, 'aria-hidden': 'true' } }),
-      h('span', { attrs: { class: styles.statusLabel } }, labels[key] ?? key)
+    return (
+      <span
+        class={styles.status}
+        data-ui='cell-status'
+        data-tone={tones[key] ?? 'neutral'}
+        data-variant={options.variant === 'badge' ? 'badge' : 'dot'}
+      >
+        <span class={styles.statusDot} aria-hidden='true' />
+        <span class={styles.statusLabel}>{labels[key] ?? key}</span>
+      </span>
     );
   };

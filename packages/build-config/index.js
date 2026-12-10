@@ -7,12 +7,17 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css';
  * Shared Vite library config for every published package.
  *
  * @param {{
- *   entry?: string;
+ *   entry?: string | Record<string, string>;
  *   dirname: string;
  *   additionalExternal?: string[];
  *   react?: boolean;
+ *   injectCss?: boolean;
  *   test?: Record<string, unknown>;
  * }} options
+ *   - `entry`: one entry file, or `{ name: file }` for several (each becomes `dist/<name>.js`).
+ *   - `injectCss` (default `true`): make the built JavaScript import its stylesheet, so a bundler
+ *     loads the CSS with the component. Set to `false` for framework-free packages, whose
+ *     JavaScript must be importable with no bundler; their stylesheet is a file of its own.
  *   - `react` (default `true`): include the React plugin and externalise React. Set to
  *     `false` for framework-free packages such as `table-core`.
  *   - `test`: extra Vitest options merged over the defaults (e.g. `setupFiles`).
@@ -22,12 +27,13 @@ export function createLibraryConfig({
   dirname,
   additionalExternal = [],
   react: withReact = true,
+  injectCss = true,
   test = {},
 }) {
   const reactExternal = withReact ? ['react', 'react-dom', 'react/jsx-runtime'] : [];
 
   return defineConfig({
-    plugins: [withReact && react(), libInjectCss()].filter(Boolean),
+    plugins: [withReact && react(), injectCss && libInjectCss()].filter(Boolean),
     css: {
       modules: {
         localsConvention: 'camelCaseOnly',
@@ -35,9 +41,15 @@ export function createLibraryConfig({
     },
     build: {
       lib: {
-        entry: resolve(dirname, entry),
+        entry:
+          typeof entry === 'string'
+            ? resolve(dirname, entry)
+            : Object.fromEntries(
+                Object.entries(entry).map(([name, file]) => [name, resolve(dirname, file)])
+              ),
         formats: ['es', 'cjs'],
-        fileName: 'index',
+        fileName: (format, name) => `${name}.${format === 'es' ? 'js' : 'cjs'}`,
+        cssFileName: 'index',
       },
 
       rolldownOptions: {
