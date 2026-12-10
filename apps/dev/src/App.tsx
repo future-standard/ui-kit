@@ -7,6 +7,7 @@ import { CellsGalleryExample } from './examples/table/CellsGalleryExample';
 import { ClipsExample } from './examples/table/ClipsExample';
 import { PrimitivesExample } from './examples/table/PrimitivesExample';
 import { ResponsiveExample } from './examples/table/ResponsiveExample';
+import { ContextExample } from './examples/table-context/ContextExample';
 import { VanillaExample } from './examples/table-vanilla/VanillaExample';
 
 const MoonIcon = () => (
@@ -65,6 +66,13 @@ const pages = [
     intro:
       'Pinned start/end columns with schema-derived offsets, ingress/egress collapsing into one composite column below the lg breakpoint, and a header that sticks to the table or to the page.',
     render: () => <ResponsiveExample />,
+  },
+  {
+    id: 'table-context',
+    title: 'Table — in product context',
+    intro:
+      'The camera list from the Figma work inside a stand-in for the product screen, to compare table styles in place. "Open" is the kit table restyled through its override hooks only; switch to "Boxed" for the kit default.',
+    render: () => <ContextExample />,
   },
   {
     id: 'table-vanilla',

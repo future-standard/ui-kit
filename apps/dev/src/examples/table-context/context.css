@@ -1,0 +1,166 @@
+/* A stand-in for the product's screen, so table styles can be judged in context. None of this is
+   kit code: the shell, filters and pagination are static mock-ups. */
+.ctx-screen {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  min-height: 860px;
+  overflow: hidden;
+  border: 1px solid var(--grey-4);
+  border-radius: 8px;
+  background: var(--main-background-gradient);
+  color: var(--grey-11);
+  font-family: var(--font-ui);
+}
+
+.ctx-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 24px 0;
+  border-right: 1px solid var(--grey-3);
+  background: var(--grey-a2);
+}
+
+.ctx-rail-item {
+  display: grid;
+  place-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  color: var(--grey-9);
+
+  &[data-active] {
+    background: var(--primary-9);
+    color: var(--grey-1);
+  }
+}
+
+.ctx-rail-end {
+  margin-top: auto;
+}
+
+.ctx-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+  height: 56px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--grey-3);
+  color: var(--grey-10);
+}
+
+.ctx-guest {
+  padding: 3px 8px;
+  border: 1px solid var(--success-9);
+  border-radius: 3px;
+  color: var(--success-9);
+  font-size: 13px;
+}
+
+.ctx-content {
+  padding: 56px 72px 48px;
+}
+
+.ctx-title {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 80px;
+  color: var(--grey-12);
+
+  & h3 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+  }
+}
+
+.ctx-label {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ctx-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+.ctx-field,
+.ctx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--grey-5);
+  border-radius: 3px;
+  background: var(--grey-a2);
+  color: var(--grey-11);
+  font-size: 13px;
+}
+
+.ctx-field {
+  width: 320px;
+  color: var(--grey-9);
+}
+
+.ctx-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 64px;
+  font-size: 12px;
+
+  & span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  & div {
+    display: flex;
+    gap: 24px;
+  }
+}
+
+.ctx-pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 44px;
+  font-size: 14px;
+  font-weight: 700;
+
+  & .ctx-chip {
+    height: 40px;
+    font-weight: 400;
+  }
+
+  & b {
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--primary-9);
+    color: var(--grey-1);
+    font-size: 11px;
+  }
+}
+
+.ctx-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+
+  & label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
