@@ -176,12 +176,9 @@
   }
 }
 
-/* The frame whose width the preview's slider sets. The dashed edge shows where the table's
-   container ends; it is part of the preview, not of the table. */
+/* The frame whose width the preview's slider sets. It draws nothing, so only the table shows. */
 .ctx-resizable {
   max-width: 100%;
-  outline: 1px dashed var(--grey-6);
-  outline-offset: 8px;
 }
 
 /* How a project tints selected rows in an open table: two tokens, in the overrides layer. */

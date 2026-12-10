@@ -23,9 +23,11 @@ const rows: Row[] = Array.from({ length: 30 }, (_, index) => {
 
 const cells = createCells<Row>();
 
-type Header = 'table' | 'page' | 'none';
-
-const createSchema = (appearance: Appearance, header: Header, stacked: boolean): TableSchema => ({
+const createSchema = (
+  appearance: Appearance,
+  stickyHeader: boolean,
+  stacked: boolean
+): TableSchema => ({
   id: 'cameras-responsive',
   rowKey: 'id',
   features: {
@@ -34,7 +36,7 @@ const createSchema = (appearance: Appearance, header: Header, stacked: boolean):
     selection: 'multiple',
     // Cameras in an unknown state have nothing to show: their toggle is ghosted.
     expandable: { when: { accessor: 'status', not: 'unknown' } },
-    stickyHeader: header !== 'none',
+    stickyHeader,
     stacked: stacked ? { below: 'sm' } : undefined,
   },
   columns: [
@@ -145,18 +147,25 @@ const createSchema = (appearance: Appearance, header: Header, stacked: boolean):
 
 /**
  * The same camera table with everything that makes a table hard to style switched on: columns
- * pinned to both edges, a sticky header, columns that appear at wider sizes, expandable rows and
- * the stacked layout for phones. Drag the width down and scroll sideways and down: the pinned and
- * sticky parts must stay solid while the open table keeps showing the page behind it.
+ * pinned to both edges, columns that appear at wider sizes, expandable rows and the stacked layout
+ * for phones.
+ *
+ * By default the table is as tall as its rows and the page scrolls, which is how it will mostly be
+ * used; when it is narrower than its columns it scrolls sideways under the pinned columns.
+ * "Scroll inside the table" gives it a fixed height (the `maxHeight` option) so the rows scroll
+ * under a header that stays put. A header cannot stick to the page and keep pinned columns at the
+ * same time, so that is a separate switch (`layout: 'page'`).
  */
 export function ResponsiveContextExample() {
   const [appearance, setAppearance] = useState<Appearance>('open');
   const [width, setWidth] = useState(1000);
-  const [header, setHeader] = useState<Header>('table');
+  const [scrollInside, setScrollInside] = useState(false);
+  const [stickToPage, setStickToPage] = useState(false);
   const [stacked, setStacked] = useState(true);
+  const pageLayout = stickToPage && !scrollInside;
   const schema = useMemo(
-    () => createSchema(appearance, header, stacked),
-    [appearance, header, stacked]
+    () => createSchema(appearance, scrollInside || pageLayout, stacked),
+    [appearance, scrollInside, pageLayout, stacked]
   );
 
   return (
@@ -185,12 +194,21 @@ export function ResponsiveContextExample() {
           <output>{width}px</output>
         </label>
         <label>
-          Header
-          <select value={header} onChange={(event) => setHeader(event.target.value as Header)}>
-            <option value='table'>Sticks inside the table (table scrolls)</option>
-            <option value='page'>Sticks to the page (page scrolls, no pins)</option>
-            <option value='none'>Does not stick</option>
-          </select>
+          <input
+            type='checkbox'
+            checked={scrollInside}
+            onChange={(event) => setScrollInside(event.target.checked)}
+          />
+          Scroll inside the table (fixed height, header stays put)
+        </label>
+        <label>
+          <input
+            type='checkbox'
+            checked={stickToPage}
+            disabled={scrollInside}
+            onChange={(event) => setStickToPage(event.target.checked)}
+          />
+          Header sticks to the page (turns pinned columns off)
         </label>
         <label>
           <input
@@ -209,8 +227,8 @@ export function ResponsiveContextExample() {
             data={rows}
             cells={cells}
             clientSorting
-            layout={header === 'page' ? 'page' : 'contained'}
-            maxHeight={header === 'table' ? '520px' : undefined}
+            layout={pageLayout ? 'page' : 'contained'}
+            maxHeight={scrollInside ? '520px' : undefined}
             initialState={{ rowSelection: { 'cam-3': true }, expanded: { 'cam-2': true } }}
             renderDrawer={(row) => (
               <span>

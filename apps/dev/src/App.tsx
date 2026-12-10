@@ -79,7 +79,7 @@ const pages = [
     id: 'table-context-responsive',
     title: 'Table — in context, responsive',
     intro:
-      'The open table under stress: columns pinned to both edges, a sticky header, columns that appear at wider sizes, expandable rows and stacked cards. Narrow it with the slider, then scroll sideways and down.',
+      'The open table under stress: columns pinned to both edges, columns that appear at wider sizes, expandable rows and stacked cards. It is as tall as its rows and the page scrolls; narrow it with the slider and scroll it sideways. Scrolling inside the table is a switch.',
     render: () => <ResponsiveContextExample />,
   },
   {
