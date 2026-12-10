@@ -55,10 +55,10 @@ export type TableContextValue<TRow = unknown> = {
 // biome-ignore lint/suspicious/noExplicitAny: the row type is erased at the context boundary and re-applied by useTableContext<TRow>().
 export const TableContext = createContext<TableContextValue<any> | null>(null);
 
-export function useTableContext<TRow = unknown>(): TableContextValue<TRow> {
+export const useTableContext = <TRow = unknown>(): TableContextValue<TRow> => {
   const value = useContext(TableContext);
   if (!value) {
     throw new Error('Table primitives must be rendered inside <Table.Root>.');
   }
   return value as TableContextValue<TRow>;
-}
+};

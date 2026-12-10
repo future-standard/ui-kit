@@ -33,15 +33,15 @@ const keyOf = (view: FlatChild): string | undefined =>
   typeof view === 'string' ? undefined : view.key;
 
 /** Can the node drawn for `a` be reused to show `b`? */
-function sameKind(a: FlatChild, b: FlatChild): boolean {
+const sameKind = (a: FlatChild, b: FlatChild): boolean => {
   if (typeof a === 'string' || typeof b === 'string') return typeof a === typeof b;
   if (isViewForeign(a) || isViewForeign(b)) {
     return isViewForeign(a) && isViewForeign(b) && a.foreign === b.foreign;
   }
   return a.tag === b.tag;
-}
+};
 
-function applyProps(element: Element, props: ViewProps = {}, previous: ViewProps = {}): void {
+const applyProps = (element: Element, props: ViewProps = {}, previous: ViewProps = {}): void => {
   const input = element as HTMLInputElement;
   // Always written, even when unchanged: the browser may have toggled the input since the last draw.
   if (props.checked !== undefined) input.checked = props.checked;
@@ -51,9 +51,9 @@ function applyProps(element: Element, props: ViewProps = {}, previous: ViewProps
   if (props.disabled !== undefined || previous.disabled !== undefined) {
     input.disabled = props.disabled ?? false;
   }
-}
+};
 
-function dispatch(event: Event): void {
+const dispatch = (event: Event): void => {
   const element = event.currentTarget as Element;
   const handler = drawnFrom.get(element)?.on?.[event.type as EventType];
   if (handler) {
@@ -67,9 +67,9 @@ function dispatch(event: Event): void {
   // If the handler changed state, the table has already been redrawn and this is a no-op.
   const latest = drawnFrom.get(element);
   if (latest?.props) applyProps(element, latest.props);
-}
+};
 
-function applyElement(element: Element, previous: ViewElement | undefined, next: ViewElement) {
+const applyElement = (element: Element, previous: ViewElement | undefined, next: ViewElement) => {
   const before = compactAttributes(previous?.attrs ?? {});
   const after = compactAttributes(next.attrs ?? {});
   for (const name of Object.keys(before)) {
@@ -105,9 +105,9 @@ function applyElement(element: Element, previous: ViewElement | undefined, next:
     }
   }
   drawnFrom.set(element, next);
-}
+};
 
-function create(view: FlatChild, namespace: string | undefined): Drawn {
+const create = (view: FlatChild, namespace: string | undefined): Drawn => {
   if (typeof view === 'string') {
     return { view, node: document.createTextNode(view), children: [] };
   }
@@ -128,9 +128,9 @@ function create(view: FlatChild, namespace: string | undefined): Drawn {
     node: element,
     children: reconcile(element, [], flattenChildren(view.children), ns),
   };
-}
+};
 
-function update(drawn: Drawn, view: FlatChild, namespace: string | undefined): Drawn {
+const update = (drawn: Drawn, view: FlatChild, namespace: string | undefined): Drawn => {
   if (typeof view === 'string') {
     if (drawn.view !== view) drawn.node.nodeValue = view;
     return { view, node: drawn.node, children: [] };
@@ -144,18 +144,18 @@ function update(drawn: Drawn, view: FlatChild, namespace: string | undefined): D
     node: element,
     children: reconcile(element, drawn.children, flattenChildren(view.children), ns),
   };
-}
+};
 
 /**
  * Make `parent`'s children match `next`. Keyed children are matched by key wherever they are;
  * unkeyed children are matched in order while they are the same kind.
  */
-function reconcile(
+const reconcile = (
   parent: Element,
   previous: Drawn[],
   next: FlatChild[],
   namespace: string | undefined
-): Drawn[] {
+): Drawn[] => {
   const keyed = new Map<string, Drawn>();
   const unkeyed: Drawn[] = [];
   for (const drawn of previous) {
@@ -194,7 +194,7 @@ function reconcile(
     else parent.insertBefore(drawn.node, expected);
   }
   return result;
-}
+};
 
 export type ViewRoot = {
   /** Draw a description, or update what is there to match a new one. */
@@ -204,7 +204,7 @@ export type ViewRoot = {
 };
 
 /** Take over `container`: its existing content is replaced on the first render. */
-export function createRoot(container: Element): ViewRoot {
+export const createRoot = (container: Element): ViewRoot => {
   let drawn: Drawn[] | undefined;
   return {
     render: (view) => {
@@ -228,4 +228,4 @@ export function createRoot(container: Element): ViewRoot {
       drawn = undefined;
     },
   };
-}
+};

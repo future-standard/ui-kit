@@ -1,19 +1,18 @@
 import { type ColumnSchema, type PinSide, resolveFeatures, type TableSchema } from './schema';
 import type { TableState } from './state';
 
-export function getColumnById(schema: TableSchema, id: string): ColumnSchema | undefined {
-  return schema.columns.find((column) => column.id === id);
-}
+export const getColumnById = (schema: TableSchema, id: string): ColumnSchema | undefined =>
+  schema.columns.find((column) => column.id === id);
 
 /** Runtime pin side for a column, from state (which is seeded from the schema). */
-export function getColumnPin(
+export const getColumnPin = (
   columnId: string,
   pinning: TableState['columnPinning']
-): PinSide | undefined {
+): PinSide | undefined => {
   if (pinning.start.includes(columnId)) return 'start';
   if (pinning.end.includes(columnId)) return 'end';
   return undefined;
-}
+};
 
 /**
  * Columns to render, in render order: pinned-start (in pinning order), unpinned (in schema
@@ -21,10 +20,10 @@ export function getColumnPin(
  * Breakpoint visibility (`visibleFrom` / `visibleUntil`) is *not* applied here — it is CSS-driven
  * so the same DOM serves every container width.
  */
-export function getVisibleColumns(
+export const getVisibleColumns = (
   schema: TableSchema,
   state: Pick<TableState, 'columnVisibility' | 'columnPinning'>
-): ColumnSchema[] {
+): ColumnSchema[] => {
   const visible = schema.columns.filter((column) => state.columnVisibility[column.id] !== false);
   const byId = new Map(visible.map((column) => [column.id, column]));
   const pick = (ids: readonly string[]) =>
@@ -36,7 +35,7 @@ export function getVisibleColumns(
   const middle = visible.filter((column) => !pinned.has(column.id));
 
   return [...start, ...middle, ...end];
-}
+};
 
 export type HeaderGroup = {
   /** `undefined` for columns without a group; they still occupy a slot with `span: 1`. */
@@ -49,7 +48,7 @@ export type HeaderGroup = {
  * Merge adjacent columns sharing a `group` title into one header group. Order follows the
  * columns given, so pass the output of `getVisibleColumns`.
  */
-export function getHeaderGroups(columns: readonly ColumnSchema[]): HeaderGroup[] {
+export const getHeaderGroups = (columns: readonly ColumnSchema[]): HeaderGroup[] => {
   const groups: HeaderGroup[] = [];
   for (const column of columns) {
     const last = groups[groups.length - 1];
@@ -61,11 +60,10 @@ export function getHeaderGroups(columns: readonly ColumnSchema[]): HeaderGroup[]
     }
   }
   return groups;
-}
+};
 
-export function hasHeaderGroups(columns: readonly ColumnSchema[]): boolean {
-  return columns.some((column) => column.group !== undefined);
-}
+export const hasHeaderGroups = (columns: readonly ColumnSchema[]): boolean =>
+  columns.some((column) => column.group !== undefined);
 
 /** Name of the CSS custom property renderers set on pinned cells; the CSS module reads it. */
 export const PIN_OFFSET_VAR = '--_pin-offset';
@@ -81,10 +79,10 @@ export type PinLayout = {
 };
 
 /** Number of leading utility columns (selection, expand) a schema renders. */
-export function getUtilityColumnCount(schema: TableSchema): number {
+export const getUtilityColumnCount = (schema: TableSchema): number => {
   const features = resolveFeatures(schema);
   return (features.selection !== 'none' ? 1 : 0) + (features.expandable ? 1 : 0);
-}
+};
 
 const sum = (terms: readonly string[]): string =>
   terms.length === 0 ? '0px' : terms.length === 1 ? terms[0] : `calc(${terms.join(' + ')})`;
@@ -95,10 +93,10 @@ const sum = (terms: readonly string[]): string =>
  * column before this one; end offsets accumulate the pinned-end columns after it. The validator
  * guarantees those widths exist.
  */
-export function getPinLayout(
+export const getPinLayout = (
   schema: TableSchema,
   state: Pick<TableState, 'columnVisibility' | 'columnPinning'>
-): Map<string, PinLayout> {
+): Map<string, PinLayout> => {
   const visible = getVisibleColumns(schema, state);
   const utility = getUtilityColumnCount(schema);
   const layout = new Map<string, PinLayout>();
@@ -123,9 +121,8 @@ export function getPinLayout(
   }
 
   return layout;
-}
+};
 
 /** Inline style a renderer applies to a pinned cell. `undefined` for unpinned columns. */
-export function getPinStyle(layout: PinLayout | undefined): Record<string, string> | undefined {
-  return layout ? { [PIN_OFFSET_VAR]: layout.offset } : undefined;
-}
+export const getPinStyle = (layout: PinLayout | undefined): Record<string, string> | undefined =>
+  layout ? { [PIN_OFFSET_VAR]: layout.offset } : undefined;

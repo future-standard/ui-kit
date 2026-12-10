@@ -73,38 +73,35 @@ export type ViewChild =
 type ElementOptions = Omit<ViewElement, 'tag' | 'children'>;
 
 /** Build an element description: `h('span', { attrs: { class: 'unit' } }, 'km')`. */
-export function h(
+export const h = (
   tag: string,
   options?: ElementOptions | null,
   ...children: ViewChild[]
-): ViewElement {
+): ViewElement => {
   const element: ViewElement = { tag, ...options };
   if (children.length > 0) element.children = children;
   return element;
-}
+};
 
 /** Wrap renderer-specific content so it can sit inside a description. */
-export function foreign(content: unknown, key?: string): ViewForeign {
-  return key === undefined ? { foreign: content } : { foreign: content, key };
-}
+export const foreign = (content: unknown, key?: string): ViewForeign =>
+  key === undefined ? { foreign: content } : { foreign: content, key };
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
-export function isViewElement(value: unknown): value is ViewElement {
-  return isObject(value) && typeof value.tag === 'string';
-}
+export const isViewElement = (value: unknown): value is ViewElement =>
+  isObject(value) && typeof value.tag === 'string';
 
-export function isViewForeign(value: unknown): value is ViewForeign {
-  return isObject(value) && Object.hasOwn(value, 'foreign');
-}
+export const isViewForeign = (value: unknown): value is ViewForeign =>
+  isObject(value) && Object.hasOwn(value, 'foreign');
 
 /**
  * Content from outside the core, as a child a description can hold. Descriptions and text pass as
  * they are. Anything else is taken to be the renderer's own kind of content (a React node, a DOM
  * node) and is marked so the renderer places it untouched.
  */
-export function toViewChild(content: unknown): ViewChild {
+export const toViewChild = (content: unknown): ViewChild => {
   if (content === null || content === undefined) return content;
   if (typeof content !== 'object') {
     return typeof content === 'string' ||
@@ -115,7 +112,7 @@ export function toViewChild(content: unknown): ViewChild {
   }
   if (Array.isArray(content)) return content.map(toViewChild);
   return isViewElement(content) || isViewForeign(content) ? content : foreign(content);
-}
+};
 
 /** A child once nesting and empty values are resolved. */
 export type FlatChild = ViewElement | ViewForeign | string;
@@ -124,7 +121,7 @@ export type FlatChild = ViewElement | ViewForeign | string;
  * Resolve a child list for drawing: nested arrays are flattened, `null` / `undefined` / booleans
  * are dropped, numbers become text and neighbouring text is joined into one run.
  */
-export function flattenChildren(children: readonly ViewChild[] | undefined): FlatChild[] {
+export const flattenChildren = (children: readonly ViewChild[] | undefined): FlatChild[] => {
   const out: FlatChild[] = [];
   const visit = (child: ViewChild): void => {
     if (child === null || child === undefined || typeof child === 'boolean') return;
@@ -143,4 +140,4 @@ export function flattenChildren(children: readonly ViewChild[] | undefined): Fla
   };
   for (const child of children ?? []) visit(child);
   return out;
-}
+};

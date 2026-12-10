@@ -7,7 +7,7 @@ export type IconButtonProps = Omit<ButtonProps, 'children'> & {
   'aria-label': string;
 };
 
-export function IconButton({ icon, className, ref, ...props }: IconButtonProps) {
+export const IconButton = ({ icon, className, ref, ...props }: IconButtonProps) => {
   const classes = [styles.iconButton, className].filter(Boolean).join(' ');
 
   return (
@@ -15,4 +15,4 @@ export function IconButton({ icon, className, ref, ...props }: IconButtonProps) 
       {icon}
     </Button>
   );
-}
+};

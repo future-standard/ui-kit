@@ -86,13 +86,13 @@ const lucideName = (name) => {
  * The built packages, imported as they are: they are framework-free and their JavaScript does not
  * import CSS, so Node loads them directly.
  */
-async function loadBuilt(name) {
+const loadBuilt = async (name) => {
   const file = path.join(repoRoot, `packages/${name}/dist/index.js`);
   if (!fs.existsSync(file)) {
     throw new Error(`packages/${name}/dist is missing — run \`pnpm build\` first.`);
   }
   return import(pathToFileURL(file).href);
-}
+};
 const core = await loadBuilt('table-core');
 try {
   core.assertSchema(schema);
@@ -128,7 +128,7 @@ const THUMBNAIL_RATIOS = [
   ['4:3', 4 / 3],
   ['1:1', 1],
 ];
-function thumbnailRatio(column, opts) {
+const thumbnailRatio = (column, opts) => {
   const num = (v) => (typeof v === 'number' ? v : undefined);
   const width = num(opts.width) ?? 64;
   const ratio = parseAspectRatio(opts.aspectRatio) ?? 16 / 9;
@@ -141,7 +141,7 @@ function thumbnailRatio(column, opts) {
     `${column.id}: thumbnail ${width}×${height} has no Figma variant; drawn as Ratio=${closest} at 64px wide`
   );
   return closest;
-}
+};
 
 // ---- Plan -------------------------------------------------------------------------------------
 
@@ -158,7 +158,7 @@ const content = (set, variant, props, extra = {}) => ({
 const tone = (t) => cap(t ?? 'neutral');
 
 /** One cell of the plan: plain text or a Cell Content/* component with its properties. */
-function cellSpec(column, row) {
+const cellSpec = (column, row) => {
   const type = column.cell?.type ?? 'text';
   const opts = column.cell?.options ?? {};
   const value = resolvePath(row, column.accessor ?? column.id);
@@ -336,16 +336,16 @@ function cellSpec(column, row) {
       warnings.push(`${column.id}: unknown cell type "${type}", rendered as text`);
       return text(value);
   }
-}
+};
 
-function widthPx(column) {
+const widthPx = (column) => {
   const m = typeof column.width === 'string' ? /^(\d+(?:\.\d+)?)px$/.exec(column.width) : null;
   if (m) return Number(m[1]);
   if (column.width !== undefined) {
     warnings.push(`${column.id}: width "${column.width}" is not px; using 160`);
   }
   return 160;
-}
+};
 
 // Container: column visibility and the stacked (card) layout follow the table's container breakpoints.
 const BREAKPOINT_PX = { sm: 480, md: 720, lg: 960, xl: 1200 };

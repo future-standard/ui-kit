@@ -20,7 +20,7 @@ const cells = createTableCells<Camera>({ icons });
  * Uncontrolled, client-sorted table. Everything visible here is driven by the JSON schema
  * shown beneath it — the controls edit the schema, not the component.
  */
-export function CamerasExample() {
+export const CamerasExample = () => {
   const [controls, setControls] = useState<Controls>({
     density: 'normal',
     zebra: false,
@@ -290,4 +290,4 @@ export function CamerasExample() {
       </details>
     </div>
   );
-}
+};

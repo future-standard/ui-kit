@@ -23,20 +23,20 @@ const owners = new Map();
 /** @type {Map<string, string[]>} name → file:line evidence */
 const where = new Map();
 
-function record(name, pkg, file) {
+const record = (name, pkg, file) => {
   if (!owners.has(name)) owners.set(name, new Set());
   owners.get(name).add(pkg);
   if (!where.has(name)) where.set(name, []);
   where.get(name).push(`${pkg} (${relative(root, file)})`);
-}
+};
 
-function walk(dir, visit) {
+const walk = (dir, visit) => {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) walk(path, visit);
     else if (/\.(ts|tsx|js|jsx)$/.test(entry) && !/\.(test|fixtures)\./.test(entry)) visit(path);
   }
-}
+};
 
 for (const pkg of readdirSync(packagesDir)) {
   const src = join(packagesDir, pkg, 'src');

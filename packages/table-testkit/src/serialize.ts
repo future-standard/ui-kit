@@ -28,7 +28,7 @@ const normaliseStyle = (value: string): string =>
 
 const PROPERTY_ONLY = new Set(['checked', 'value']);
 
-function describeElement(element: Element): string {
+const describeElement = (element: Element): string => {
   const attributes: Array<[string, string]> = [];
   for (const attribute of Array.from(element.attributes)) {
     if (PROPERTY_ONLY.has(attribute.name)) continue;
@@ -46,9 +46,9 @@ function describeElement(element: Element): string {
   attributes.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const text = attributes.map(([name, value]) => ` ${name}=${JSON.stringify(value)}`).join('');
   return `<${element.tagName.toLowerCase()}${text}>`;
-}
+};
 
-function walk(node: Node, depth: number, lines: string[]): void {
+const walk = (node: Node, depth: number, lines: string[]): void => {
   const indent = '  '.repeat(depth);
   let pendingText = '';
   const flushText = () => {
@@ -65,20 +65,20 @@ function walk(node: Node, depth: number, lines: string[]): void {
     }
   }
   flushText();
-}
+};
 
 /** One line per element or text run, indented by depth. */
-export function serialize(root: Node): string[] {
+export const serialize = (root: Node): string[] => {
   const lines: string[] = [];
   walk(root, 0, lines);
   return lines;
-}
+};
 
 /**
  * Minimal line diff (longest common subsequence). Returns only the changed lines, prefixed with
  * `-` / `+`, each change block headed by the 1-based line it starts at in `before`.
  */
-export function diffLines(before: readonly string[], after: readonly string[]): string[] {
+export const diffLines = (before: readonly string[], after: readonly string[]): string[] => {
   const rows = before.length;
   const cols = after.length;
   const lcs: number[][] = Array.from({ length: rows + 1 }, () =>
@@ -114,4 +114,4 @@ export function diffLines(before: readonly string[], after: readonly string[]): 
     }
   }
   return out;
-}
+};

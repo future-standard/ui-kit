@@ -18,7 +18,7 @@ export type Condition = {
 };
 
 /** `true` when there is no condition. */
-export function evaluateCondition(condition: Condition | undefined, row: unknown): boolean {
+export const evaluateCondition = (condition: Condition | undefined, row: unknown): boolean => {
   if (!condition) return true;
   const value = resolvePath(row, condition.accessor);
   if (condition.truthy !== undefined) return Boolean(value) === condition.truthy;
@@ -26,4 +26,4 @@ export function evaluateCondition(condition: Condition | undefined, row: unknown
   if (condition.not !== undefined) return value !== condition.not;
   if (condition.in !== undefined) return condition.in.includes(value);
   return Boolean(value);
-}
+};

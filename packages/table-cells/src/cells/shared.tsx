@@ -40,7 +40,7 @@ export type CellKit = {
   icon: (name: unknown) => ViewChild;
 };
 
-export function createCellKit(config: CreateTableCellsOptions = {}): CellKit {
+export const createCellKit = (config: CreateTableCellsOptions = {}): CellKit => {
   const { locale, timeZone, icons = {}, now = () => Date.now() } = config;
   const placeholder = toViewChild(config.placeholder ?? '—');
   return {
@@ -52,7 +52,7 @@ export function createCellKit(config: CreateTableCellsOptions = {}): CellKit {
     icon: (name) =>
       typeof name === 'string' && icons[name] !== undefined ? toViewChild(icons[name]) : null,
   };
-}
+};
 
 export const str = (value: unknown): string | undefined =>
   typeof value === 'string' ? value : undefined;

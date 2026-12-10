@@ -4,12 +4,10 @@
  */
 import { Fragment, type JSX, jsx, type ViewComponent } from './jsx-runtime';
 
-export function jsxDEV(
+export const jsxDEV = (
   type: string | ViewComponent,
   config: Record<string, unknown>,
   key?: string | number
-) {
-  return jsx(type, config, key);
-}
+) => jsx(type, config, key);
 
 export { Fragment, type JSX };

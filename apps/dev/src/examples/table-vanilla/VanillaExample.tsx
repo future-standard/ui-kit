@@ -54,8 +54,8 @@ const data = cameras.slice(0, 8);
 const cells = createTableCells<Camera>();
 
 /** Every contract attribute on every part, in document order, for both renderers. */
-function contractSignature(root: Element): string[] {
-  return [...root.querySelectorAll('[data-ui]')].map((node) => {
+const contractSignature = (root: Element): string[] =>
+  [...root.querySelectorAll('[data-ui]')].map((node) => {
     const attrs = [...node.attributes]
       .filter(
         (a) =>
@@ -68,14 +68,13 @@ function contractSignature(root: Element): string[] {
       .sort();
     return `${node.tagName.toLowerCase()} ${attrs.join(' ')}`;
   });
-}
 
 /**
  * The same schema and data drawn twice: once by React (`DataTable`), once by the plain-DOM
  * renderer (`mountTable` from `@future-standard-ui/table-dom`), which involves no framework. Both
  * draw the descriptions the core produces. Interact with either, then compare what they emit.
  */
-export function VanillaExample() {
+export const VanillaExample = () => {
   const vanillaHost = useRef<HTMLDivElement>(null);
   const reactHost = useRef<HTMLDivElement>(null);
   const [parity, setParity] = useState<{ ok: boolean; count: number; diff: string[] } | null>(null);
@@ -139,4 +138,4 @@ export function VanillaExample() {
       </section>
     </div>
   );
-}
+};

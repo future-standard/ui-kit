@@ -8,12 +8,12 @@ export type SelectionSummary = 'none' | 'some' | 'all';
  * Toggle (or set) one row. In `single` mode the new selection replaces any other. Unselected
  * keys are removed rather than stored as `false`, so the record stays a clean list of selected keys.
  */
-export function toggleRowSelection(
+export const toggleRowSelection = (
   selection: RowSelectionState,
   key: string,
   value: boolean = !selection[key],
   mode: SelectionMode = 'multiple'
-): RowSelectionState {
+): RowSelectionState => {
   if (mode === 'none') return selection;
   if (!value) {
     if (!selection[key]) return selection;
@@ -23,29 +23,29 @@ export function toggleRowSelection(
   if (mode === 'single') return { [key]: true };
   if (selection[key]) return selection;
   return { ...selection, [key]: true };
-}
+};
 
 /**
  * Select or deselect a set of keys, leaving keys outside the set untouched. Passing the keys of
  * the *current* rows gives "select all on this page"; passing every known key gives "select all".
  */
-export function setSelectionForKeys(
+export const setSelectionForKeys = (
   selection: RowSelectionState,
   keys: readonly string[],
   value: boolean
-): RowSelectionState {
+): RowSelectionState => {
   const next: RowSelectionState = { ...selection };
   for (const key of keys) {
     if (value) next[key] = true;
     else delete next[key];
   }
   return next;
-}
+};
 
-export function getSelectionSummary(
+export const getSelectionSummary = (
   keys: readonly string[],
   selection: RowSelectionState
-): SelectionSummary {
+): SelectionSummary => {
   if (keys.length === 0) return 'none';
   let count = 0;
   for (const key of keys) {
@@ -53,8 +53,7 @@ export function getSelectionSummary(
   }
   if (count === 0) return 'none';
   return count === keys.length ? 'all' : 'some';
-}
+};
 
-export function getSelectedKeys(selection: RowSelectionState): string[] {
-  return Object.keys(selection).filter((key) => selection[key]);
-}
+export const getSelectedKeys = (selection: RowSelectionState): string[] =>
+  Object.keys(selection).filter((key) => selection[key]);

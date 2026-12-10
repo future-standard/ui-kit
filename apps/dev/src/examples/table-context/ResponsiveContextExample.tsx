@@ -156,7 +156,7 @@ const createSchema = (
  * under a header that stays put. A header cannot stick to the page and keep pinned columns at the
  * same time, so that is a separate switch (`layout: 'page'`).
  */
-export function ResponsiveContextExample() {
+export const ResponsiveContextExample = () => {
   const [appearance, setAppearance] = useState<Appearance>('open');
   const [width, setWidth] = useState(1000);
   const [scrollInside, setScrollInside] = useState(false);
@@ -241,4 +241,4 @@ export function ResponsiveContextExample() {
       </Screen>
     </div>
   );
-}
+};

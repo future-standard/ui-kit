@@ -9,13 +9,13 @@ const StarIcon = () => (
   </svg>
 );
 
-export function ButtonsExample() {
+export const ButtonsExample = () => {
   const [loading, setLoading] = useState(false);
 
-  function handleLoadingClick() {
+  const handleLoadingClick = () => {
     setLoading(true);
     setTimeout(() => setLoading(false), 2000);
-  }
+  };
 
   return (
     <>
@@ -61,13 +61,11 @@ export function ButtonsExample() {
       </Section>
     </>
   );
-}
+};
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section style={{ marginBottom: '2rem' }}>
-      <h3 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>{title}</h3>
-      <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>{children}</div>
-    </section>
-  );
-}
+const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <section style={{ marginBottom: '2rem' }}>
+    <h3 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>{title}</h3>
+    <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>{children}</div>
+  </section>
+);

@@ -51,7 +51,7 @@ const VIEW_KEYS = [
   'stickyTop',
 ] as const satisfies readonly (keyof DomViewOptions<unknown>)[];
 
-function split<TRow>(options: Partial<MountTableOptions<TRow>>) {
+const split = <TRow>(options: Partial<MountTableOptions<TRow>>) => {
   const core: Record<string, unknown> = {};
   const view: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(options)) {
@@ -62,13 +62,13 @@ function split<TRow>(options: Partial<MountTableOptions<TRow>>) {
     core: core as Partial<TableOptions<TRow>>,
     view: view as DomViewOptions<TRow>,
   };
-}
+};
 
 /** A DOM node is not a description; mark it so the renderer places it as is. */
 const content = (value: DomContent): ViewChild =>
   typeof Node !== 'undefined' && value instanceof Node ? foreign(value) : (value as ViewChild);
 
-function toViewOptions<TRow>(options: DomViewOptions<TRow>): TableViewOptions<TRow> {
+const toViewOptions = <TRow>(options: DomViewOptions<TRow>): TableViewOptions<TRow> => {
   const { cells, slots, renderDrawer, renderGroupHeader, ...rest } = options;
   return {
     ...rest,
@@ -85,7 +85,7 @@ function toViewOptions<TRow>(options: DomViewOptions<TRow>): TableViewOptions<TR
     renderDrawer: renderDrawer && ((row) => content(renderDrawer(row))),
     renderGroupHeader: renderGroupHeader && ((group) => content(renderGroupHeader(group))),
   };
-}
+};
 
 /**
  * Draw a table into `container` with no framework. The table redraws itself, in place, whenever
@@ -96,10 +96,10 @@ function toViewOptions<TRow>(options: DomViewOptions<TRow>): TableViewOptions<TR
  * mounted.update({ data: nextPage });
  * ```
  */
-export function mountTable<TRow = unknown>(
+export const mountTable = <TRow = unknown>(
   container: Element,
   options: MountTableOptions<TRow>
-): MountedTable<TRow> {
+): MountedTable<TRow> => {
   const initial = split(options);
   let viewOptions = initial.view;
   const table = createTable<TRow>(initial.core as TableOptions<TRow>);
@@ -123,4 +123,4 @@ export function mountTable<TRow = unknown>(
       root.destroy();
     },
   };
-}
+};

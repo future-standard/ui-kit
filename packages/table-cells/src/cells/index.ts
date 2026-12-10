@@ -24,9 +24,9 @@ export { parseAspectRatio } from './thumbnail';
  * The same set works with every renderer: pass it as `cells` to the React `DataTable` or to the
  * plain-DOM `mountTable`. Cell types and their options: `docs/components/table/cells.md`.
  */
-export function createTableCells<TRow = unknown>(
+export const createTableCells = <TRow = unknown>(
   config: CreateTableCellsOptions = {}
-): ViewCells<TRow> {
+): ViewCells<TRow> => {
   const kit = createCellKit(config);
   return {
     text: textViewCell as ViewCells<TRow>[string],
@@ -46,7 +46,7 @@ export function createTableCells<TRow = unknown>(
     truncate: truncateCell<TRow>(kit),
     icon: iconCell<TRow>(kit),
   };
-}
+};
 
 /** The standard set with default configuration. */
 export const standardCells: ViewCells = createTableCells();

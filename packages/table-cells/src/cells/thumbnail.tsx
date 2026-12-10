@@ -10,7 +10,7 @@ const DEFAULT_ASPECT_RATIO = 16 / 9;
  * An aspect ratio as a number: `'16/9'`, `'4:3'`, `'1'` or `1.5`. `undefined` when the value is
  * not a usable ratio, so the caller can fall back to the default.
  */
-export function parseAspectRatio(value: unknown): number | undefined {
+export const parseAspectRatio = (value: unknown): number | undefined => {
   const positive = (n: number) => (Number.isFinite(n) && n > 0 ? n : undefined);
   if (typeof value === 'number') return positive(value);
   if (typeof value !== 'string') return undefined;
@@ -21,7 +21,7 @@ export function parseAspectRatio(value: unknown): number | undefined {
     return width && height ? width / height : undefined;
   }
   return positive(Number(value));
-}
+};
 
 /**
  * A small image, or a placeholder block of the same size when there is no URL.

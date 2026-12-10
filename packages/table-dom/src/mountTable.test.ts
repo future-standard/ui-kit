@@ -21,11 +21,11 @@ const schema: TableSchema = {
 
 const part = (name: string) => `[data-ui="${name}"]`;
 
-function setup() {
+const setup = () => {
   const container = document.createElement('div');
   document.body.append(container);
   return container;
-}
+};
 
 const names = (container: Element) =>
   Array.from(container.querySelectorAll('tbody tr[data-key]')).map(

@@ -17,10 +17,10 @@ export type Camera = {
 };
 
 /** A stand-in photo: a small landscape drawn as an SVG data URI, so the page needs no network. */
-function photo(sky: string, hill: string, ground: string): string {
+const photo = (sky: string, hill: string, ground: string): string => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48"><rect width="64" height="48" fill="${sky}"/><path d="M0 30 Q16 14 30 26 T64 20 V48 H0Z" fill="${hill}"/><path d="M0 38 Q22 30 40 37 T64 34 V48 H0Z" fill="${ground}"/></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
+};
 
 const photos = [
   photo('#9fb3c8', '#4c6b3f', '#7a7f85'),
@@ -151,7 +151,7 @@ const cells = createCells<Camera>();
  * is `features.appearance: 'boxed'` in the schema. Tinting selected rows is a two-token override
  * (see `context.css`).
  */
-export function ContextExample() {
+export const ContextExample = () => {
   const [appearance, setAppearance] = useState<Appearance>('open');
   const [selectedRows, setSelectedRows] = useState<SelectedRows>('checkbox');
   const schema = useMemo(() => createSchema(appearance), [appearance]);
@@ -195,4 +195,4 @@ export function ContextExample() {
       </Screen>
     </div>
   );
-}
+};

@@ -11,12 +11,12 @@ describe('useTable', () => {
     const handles: TableInstance<User>[] = [];
     let renders = 0;
 
-    function Probe({ data }: { data: User[] }) {
+    const Probe = ({ data }: { data: User[] }) => {
       renders += 1;
       const table = useTable<User>({ schema: userSchema, data });
       handles.push(table);
       return <span>{table.getRowModel().rows.length}</span>;
-    }
+    };
 
     const { rerender, container } = render(<Probe data={users} />);
     expect(container.textContent).toBe('3');
@@ -34,7 +34,7 @@ describe('useTable', () => {
   it('hands out the same handle until the table would draw differently', () => {
     const handles: TableInstance<User>[] = [];
 
-    function Probe({ data, label }: { data: User[]; label: string }) {
+    const Probe = ({ data, label }: { data: User[]; label: string }) => {
       const [sorting, setSorting] = useState<SortingState>([]);
       // A fresh `state` object and a fresh handler on every render, as screens usually write them.
       const table = useTable<User>({
@@ -45,7 +45,7 @@ describe('useTable', () => {
       });
       handles.push(table);
       return <span>{label}</span>;
-    }
+    };
 
     const { rerender } = render(<Probe data={users} label='a' />);
     rerender(<Probe data={users} label='b' />);
@@ -64,15 +64,15 @@ describe('useTable', () => {
 
   it('updates a memoised component that takes the table as a prop', () => {
     let instance: TableInstance<User> | undefined;
-    const Count = memo(function Count({ table }: { table: TableInstance<User> }) {
-      return <output>{table.getState().sorting.length}</output>;
-    });
+    const Count = memo(({ table }: { table: TableInstance<User> }) => (
+      <output>{table.getState().sorting.length}</output>
+    ));
 
-    function Screen() {
+    const Screen = () => {
       const table = useTable<User>({ schema: userSchema, data: users });
       instance = table;
       return <Count table={table} />;
-    }
+    };
 
     const { container } = render(<Screen />);
     expect(container.textContent).toBe('0');
@@ -85,7 +85,7 @@ describe('useTable', () => {
   it('keeps memoised table parts in step with the table state', () => {
     let instance: TableInstance<User> | undefined;
 
-    function Screen() {
+    const Screen = () => {
       const table = useTable<User>({ schema: userSchema, data: users, clientSorting: true });
       instance = table;
       const parts = useMemo(
@@ -98,7 +98,7 @@ describe('useTable', () => {
         []
       );
       return <Table.Root table={table}>{parts}</Table.Root>;
-    }
+    };
 
     const { container } = render(<Screen />);
     const names = () =>

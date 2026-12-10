@@ -49,10 +49,10 @@ export const TABLE_STATE_KEYS: readonly TableStateKey[] = [
  * Initial state for a schema. Pinning is seeded from the columns' `pin` declarations so the
  * schema is the default and runtime state can move columns later.
  */
-export function createInitialState(
+export const createInitialState = (
   schema: TableSchema,
   overrides: Partial<TableState> = {}
-): TableState {
+): TableState => {
   const start = schema.columns.filter((c) => c.pin === 'start').map((c) => c.id);
   const end = schema.columns.filter((c) => c.pin === 'end').map((c) => c.id);
   return {
@@ -64,4 +64,4 @@ export function createInitialState(
     collapsedGroups: {},
     ...overrides,
   };
-}
+};

@@ -42,7 +42,7 @@ const camelCase = (name: string) =>
 
 const cx = (...classes: unknown[]) => classes.filter(Boolean).join(' ');
 
-function toProps(view: ViewElement): Record<string, unknown> {
+const toProps = (view: ViewElement): Record<string, unknown> => {
   const props: Record<string, unknown> = {};
   if (view.key !== undefined) props.key = view.key;
 
@@ -76,10 +76,10 @@ function toProps(view: ViewElement): Record<string, unknown> {
       change({ checked: event.currentTarget.checked, value: event.currentTarget.value });
   }
   return props;
-}
+};
 
 /** Children as a flat list of React nodes, so React never sees an unkeyed nested array. */
-function collect(children: readonly unknown[] | undefined, out: ReactNode[] = []): ReactNode[] {
+const collect = (children: readonly unknown[] | undefined, out: ReactNode[] = []): ReactNode[] => {
   for (const child of children ?? []) {
     if (Array.isArray(child)) collect(child, out);
     else if (isViewForeign(child)) out.push(child.foreign as ReactNode);
@@ -87,7 +87,7 @@ function collect(children: readonly unknown[] | undefined, out: ReactNode[] = []
     else out.push(child as ReactNode);
   }
   return out;
-}
+};
 
 /** What a React component layers over the element a description draws. */
 export type ViewOverrides = {
@@ -100,23 +100,23 @@ export type ViewOverrides = {
  * One described element, and everything inside it, as React elements. `overrides` are the
  * consumer's own props for that element: `className` and `style` are merged, the rest win.
  */
-export function renderView(view: ViewElement, overrides: ViewOverrides = {}): ReactElement {
+export const renderView = (view: ViewElement, overrides: ViewOverrides = {}): ReactElement => {
   const { className, style, ...rest } = overrides;
   const props = toProps(view);
   if (className) props.className = cx(props.className, className);
   if (style) props.style = { ...(props.style as CSSProperties | undefined), ...style };
   Object.assign(props, rest);
   return createElement(view.tag, props, ...collect(view.children));
-}
+};
 
 /**
  * Anything a cell, slot or drawer may return, as a React node. Descriptions are drawn; React
  * nodes pass through untouched, so framework-free cells and hand-written React cells can be
  * registered side by side.
  */
-export function toReactNode(content: ReactNode | ViewChild): ReactNode {
+export const toReactNode = (content: ReactNode | ViewChild): ReactNode => {
   if (isViewElement(content)) return renderView(content);
   if (isViewForeign(content)) return content.foreign as ReactNode;
   if (Array.isArray(content)) return createElement(Fragment, null, ...collect(content));
   return content as ReactNode;
-}
+};

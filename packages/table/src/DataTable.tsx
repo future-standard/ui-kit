@@ -27,7 +27,7 @@ const CORE_OPTION_KEYS = [
   'allowSortClear',
 ] as const satisfies readonly (keyof CoreOptions<unknown>)[];
 
-function splitProps<TRow>(props: DataTableProps<TRow>) {
+const splitProps = <TRow,>(props: DataTableProps<TRow>) => {
   const core: Record<string, unknown> = {};
   const root: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(props)) {
@@ -38,7 +38,7 @@ function splitProps<TRow>(props: DataTableProps<TRow>) {
     core: core as unknown as CoreOptions<TRow>,
     root: root as unknown as Omit<RootProps<TRow>, 'table' | 'children'>,
   };
-}
+};
 
 /**
  * The schema-driven table for the common case: pass a schema and data, wire up the state you
@@ -48,7 +48,7 @@ function splitProps<TRow>(props: DataTableProps<TRow>) {
  * `layout: 'page'` drops the horizontal scroll wrapper so a sticky header can stick to the page
  * (or any scrolling ancestor); pinned columns are ignored in that mode.
  */
-export function DataTable<TRow>(props: DataTableProps<TRow>) {
+export const DataTable = <TRow,>(props: DataTableProps<TRow>) => {
   const { core, root } = splitProps(props);
   const table = useTable<TRow>(core);
 
@@ -64,4 +64,4 @@ export function DataTable<TRow>(props: DataTableProps<TRow>) {
       {core.layout === 'page' ? element : <Table.Scroll>{element}</Table.Scroll>}
     </Table.Root>
   );
-}
+};

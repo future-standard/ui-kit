@@ -80,7 +80,7 @@ describe('DataTable', () => {
 
     it('supports controlled sorting without reordering data itself', () => {
       const onSortingChange = vi.fn();
-      function Controlled() {
+      const Controlled = () => {
         const [sorting, setSorting] = useState<SortingState>([]);
         return (
           <DataTable
@@ -93,7 +93,7 @@ describe('DataTable', () => {
             }}
           />
         );
-      }
+      };
       render(<Controlled />);
       const nameHeader = headerCells().find((h) => h.dataset.column === 'name') as HTMLElement;
       fireEvent.click(within(nameHeader).getByRole('button'));

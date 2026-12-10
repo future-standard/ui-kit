@@ -11,7 +11,7 @@
  */
 
 // biome-ignore lint/correctness/noUnusedVariables: consumed as text by generate-table.mjs
-async function run(PLAN, IDS, figma) {
+const run = async (PLAN, IDS, figma) => {
   const warnings = [...(PLAN.warnings ?? [])];
   // Hidden instance children must stay reachable (use_figma skips them by default).
   figma.skipInvisibleInstanceChildren = false;
@@ -565,4 +565,4 @@ async function run(PLAN, IDS, figma) {
     height: root.height,
     warnings,
   };
-}
+};

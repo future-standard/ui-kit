@@ -140,13 +140,14 @@ export const DEFAULT_FEATURES: Required<Omit<TableFeatures, 'grouping' | 'stacke
 };
 
 /** Feature flags with defaults applied. */
-export function resolveFeatures(schema: TableSchema): TableFeatures & typeof DEFAULT_FEATURES {
-  return { ...DEFAULT_FEATURES, ...schema.features };
-}
+export const resolveFeatures = (schema: TableSchema): TableFeatures & typeof DEFAULT_FEATURES => ({
+  ...DEFAULT_FEATURES,
+  ...schema.features,
+});
 
 /** Whether a row may open its drawer under this schema. */
-export function canRowExpand(schema: TableSchema, row: unknown): boolean {
+export const canRowExpand = (schema: TableSchema, row: unknown): boolean => {
   const expandable = schema.features?.expandable;
   if (!expandable) return false;
   return expandable === true ? true : evaluateCondition(expandable.when, row);
-}
+};

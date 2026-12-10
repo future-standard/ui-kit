@@ -12,8 +12,8 @@ import { type AnyRow, ICON, type Mount, type ScenarioOptions } from './scenario'
 
 const json = (value: unknown) => JSON.stringify(value);
 
-function reactIcons(icons: Record<string, string> = {}): Record<string, ReactNode> {
-  return Object.fromEntries(
+const reactIcons = (icons: Record<string, string> = {}): Record<string, ReactNode> =>
+  Object.fromEntries(
     Object.entries(icons).map(([name, d]) => [
       name,
       <svg
@@ -30,7 +30,6 @@ function reactIcons(icons: Record<string, string> = {}): Record<string, ReactNod
       </svg>,
     ])
   );
-}
 
 /** Mount a scenario with the React renderer (`DataTable`). */
 export const mountReact: Mount = (scenario, report) => {

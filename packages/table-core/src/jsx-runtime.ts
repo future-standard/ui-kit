@@ -40,11 +40,11 @@ const STATE: ReadonlySet<string> = new Set<keyof ViewProps>([
   'disabled',
 ]);
 
-export function jsx(
+export const jsx = (
   type: string | ViewComponent,
   config: Record<string, unknown>,
   key?: string | number
-): ViewElement {
+): ViewElement => {
   if (typeof type === 'function') {
     const props = key === undefined ? config : { ...config, key: String(key) };
     return (type as (props: unknown) => ViewChild)(props) as ViewElement;
@@ -77,15 +77,13 @@ export function jsx(
     }
   }
   return element;
-}
+};
 
 /** Several children: the compiler passes them as an array, which a description already allows. */
 export const jsxs = jsx;
 
 /** `<>…</>`: just the children, with no element around them. */
-export function Fragment(props: { children?: ViewChild }): ViewChild {
-  return props.children ?? null;
-}
+export const Fragment = (props: { children?: ViewChild }): ViewChild => props.children ?? null;
 
 // The JSX namespace is how TypeScript learns what tags and props are allowed.
 export declare namespace JSX {

@@ -136,7 +136,7 @@ const cells = createTableCells<Clip>({ locale: 'ja-JP', timeZone: 'Asia/Tokyo', 
  * The mlit-cctv pattern: sorting and selection are owned by the screen, the server sorts, and
  * the table only reports. Selecting rows swaps the toolbar for an actions bar.
  */
-export function ClipsExample() {
+export const ClipsExample = () => {
   const [sorting, setSorting] = useState<SortingState>([{ id: 'startTime', desc: true }]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [data, setData] = useState<Clip[]>([]);
@@ -216,4 +216,4 @@ export function ClipsExample() {
       />
     </div>
   );
-}
+};

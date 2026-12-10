@@ -273,7 +273,7 @@ const schema: TableSchema = {
 
 const cells = createTableCells<Sample>({ icons });
 
-export function CellsGalleryExample() {
+export const CellsGalleryExample = () => {
   const [enabled, setEnabled] = useState<Record<string, boolean>>({});
   const [lastAction, setLastAction] = useState<string | null>(null);
   const data = samples.map((s) =>
@@ -308,4 +308,4 @@ export function CellsGalleryExample() {
       </section>
     </div>
   );
-}
+};

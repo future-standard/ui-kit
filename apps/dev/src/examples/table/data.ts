@@ -72,10 +72,10 @@ export const clips: Clip[] = Array.from({ length: 40 }, (_, i) => {
 });
 
 /** Simulates a server that sorts and pages. */
-export function fetchClips(params: {
+export const fetchClips = (params: {
   sort?: { id: string; desc: boolean };
   signal?: AbortSignal;
-}): Promise<Clip[]> {
+}): Promise<Clip[]> => {
   const accessors: Record<string, (c: Clip) => unknown> = {
     displayName: (c) => c.displayName,
     camera: (c) => c.camera.displayName,
@@ -109,4 +109,4 @@ export function fetchClips(params: {
       reject(new DOMException('Aborted', 'AbortError'));
     });
   });
-}
+};

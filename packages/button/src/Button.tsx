@@ -18,7 +18,7 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
   loading?: boolean;
 };
 
-export function Button({
+export const Button = ({
   design = 'primary',
   size = 'normal',
   shadow = false,
@@ -29,24 +29,22 @@ export function Button({
   className,
   ref,
   ...props
-}: ButtonProps) {
-  return (
-    <button
-      ref={ref}
-      type={type}
-      // Stable, un-hashed hook for targeted consumer overrides.
-      data-ui='button'
-      // Theme-driven design — selected in the theme package via [data-design].
-      data-design={design}
-      // Component-owned size scale.
-      data-size={size}
-      // Booleans as presence attributes (omitted when false).
-      data-shadow={shadow || undefined}
-      data-no-padding={noPadding || undefined}
-      data-loading={loading || undefined}
-      disabled={disabled || loading}
-      className={[styles.button, className].filter(Boolean).join(' ')}
-      {...props}
-    />
-  );
-}
+}: ButtonProps) => (
+  <button
+    ref={ref}
+    type={type}
+    // Stable, un-hashed hook for targeted consumer overrides.
+    data-ui='button'
+    // Theme-driven design — selected in the theme package via [data-design].
+    data-design={design}
+    // Component-owned size scale.
+    data-size={size}
+    // Booleans as presence attributes (omitted when false).
+    data-shadow={shadow || undefined}
+    data-no-padding={noPadding || undefined}
+    data-loading={loading || undefined}
+    disabled={disabled || loading}
+    className={[styles.button, className].filter(Boolean).join(' ')}
+    {...props}
+  />
+);

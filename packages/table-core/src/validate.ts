@@ -42,7 +42,7 @@ const isOneOf = <T extends readonly string[]>(value: unknown, options: T): value
  * Validate a schema and return every issue found. An empty array means the schema is valid.
  * Unknown properties are ignored so schemas stay forward compatible.
  */
-export function validateSchema(schema: unknown): SchemaIssue[] {
+export const validateSchema = (schema: unknown): SchemaIssue[] => {
   const issues: SchemaIssue[] = [];
   const issue = (path: string, message: string) => issues.push({ path, message });
 
@@ -223,12 +223,17 @@ export function validateSchema(schema: unknown): SchemaIssue[] {
   }
 
   return issues;
-}
+};
 
-/** Throw a `SchemaError` listing every issue if the schema is invalid. */
-export function assertSchema(schema: unknown): asserts schema is TableSchema {
+/**
+ * Throw a `SchemaError` listing every issue if the schema is invalid.
+ *
+ * The type is written on the constant because TypeScript only narrows through an assertion
+ * function whose name has an explicit type.
+ */
+export const assertSchema: (schema: unknown) => asserts schema is TableSchema = (schema) => {
   const issues = validateSchema(schema);
   if (issues.length > 0) {
     throw new SchemaError(issues);
   }
-}
+};

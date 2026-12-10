@@ -85,9 +85,8 @@ export type Mounted = {
 export type Mount = (scenario: Scenario, report: (event: string) => void) => Mounted;
 
 /** Keep the row type while authoring; erase it for the shared list. */
-export function defineScenario<TRow>(scenario: Scenario<TRow>): Scenario {
-  return scenario as unknown as Scenario;
-}
+export const defineScenario = <TRow>(scenario: Scenario<TRow>): Scenario =>
+  scenario as unknown as Scenario;
 
 /**
  * The icon markup every adapter must produce for a named icon: an `<svg>` with these attributes,

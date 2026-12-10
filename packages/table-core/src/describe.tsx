@@ -164,14 +164,12 @@ type Resolved<TRow> = Omit<TableViewOptions<TRow>, 'cells' | 'labels' | 'slots'>
   slots: NonNullable<TableViewOptions<TRow>['slots']>;
 };
 
-function resolve<TRow>(options: TableViewOptions<TRow>): Resolved<TRow> {
-  return {
-    ...options,
-    cells: { ...(defaultViewCells as ViewCells<TRow>), ...options.cells },
-    labels: { ...defaultLabels, ...options.labels },
-    slots: options.slots ?? {},
-  };
-}
+const resolve = <TRow,>(options: TableViewOptions<TRow>): Resolved<TRow> => ({
+  ...options,
+  cells: { ...(defaultViewCells as ViewCells<TRow>), ...options.cells },
+  labels: { ...defaultLabels, ...options.labels },
+  slots: options.slots ?? {},
+});
 
 // ---------------------------------------------------------------------------
 // Shared pieces
@@ -231,23 +229,23 @@ const fullSpan = <TRow,>(table: TableInstance<TRow>): string =>
  * agrees. A merged `colspan` cannot respond to container queries, so a group mixing visibilities
  * keeps its full span at every width.
  */
-function sharedVisibility(columns: Array<ColumnSchema | undefined>) {
+const sharedVisibility = (columns: Array<ColumnSchema | undefined>) => {
   const first = columns[0];
   const same = (key: 'visibleFrom' | 'visibleUntil') =>
     columns.every((column) => column?.[key] === first?.[key]) ? first?.[key] : undefined;
   return { visibleFrom: same('visibleFrom'), visibleUntil: same('visibleUntil') };
-}
+};
 
 // ---------------------------------------------------------------------------
 // Head
 // ---------------------------------------------------------------------------
 
 /** A column's header cell. `content` replaces the header text (a renderer's custom children). */
-export function describeHeaderCell<TRow>(
+export const describeHeaderCell = <TRow,>(
   table: TableInstance<TRow>,
   column: ColumnSchema,
   content: ViewChild = column.header
-): ViewElement {
+): ViewElement => {
   const pin = table.getColumnPinLayout(column.id);
   const label = <span class={c.headerText}>{content}</span>;
   return (
@@ -281,9 +279,15 @@ export function describeHeaderCell<TRow>(
       )}
     </th>
   );
-}
+};
 
-function SelectAll<TRow>({ table, labels }: { table: TableInstance<TRow>; labels: TableLabels }) {
+const SelectAll = <TRow,>({
+  table,
+  labels,
+}: {
+  table: TableInstance<TRow>;
+  labels: TableLabels;
+}) => {
   const summary = table.getSelectionSummary();
   return (
     <input
@@ -297,14 +301,14 @@ function SelectAll<TRow>({ table, labels }: { table: TableInstance<TRow>; labels
       onChange={({ checked }) => table.toggleAllRowsSelected(checked)}
     />
   );
-}
+};
 
 /** The header: the group row when columns declare groups, then the column headers. */
-export function describeHead<TRow>(
+export const describeHead = <TRow,>(
   table: TableInstance<TRow>,
   options: TableViewOptions<TRow> = {},
   children?: ViewChild
-): ViewElement {
+): ViewElement => {
   const { labels } = resolve(options);
   const columns = table.getVisibleColumns();
   const features = resolveFeatures(table.getSchema());
@@ -358,20 +362,20 @@ export function describeHead<TRow>(
       {children === undefined ? rows() : children}
     </thead>
   );
-}
+};
 
 // ---------------------------------------------------------------------------
 // Body
 // ---------------------------------------------------------------------------
 
 /** One body cell. `content` replaces what the column's cell type would draw. */
-export function describeCell<TRow>(
+export const describeCell = <TRow,>(
   table: TableInstance<TRow>,
   row: Row<TRow>,
   column: ColumnSchema,
   options: TableViewOptions<TRow> = {},
   content?: ViewChild
-): ViewElement {
+): ViewElement => {
   const { cells, onCellAction } = resolve(options);
   const draw = cells[column.cell?.type ?? 'text'] ?? cells.text ?? (textViewCell as ViewCell<TRow>);
   return (
@@ -395,18 +399,18 @@ export function describeCell<TRow>(
       </span>
     </td>
   );
-}
+};
 
 /**
  * The button that opens and closes a row's drawer. Every row gets one when the table is
  * expandable, so the column stays aligned; on a row that cannot expand it is disabled, which the
  * stylesheet draws ghosted.
  */
-export function describeExpandToggle<TRow>(
+export const describeExpandToggle = <TRow,>(
   table: TableInstance<TRow>,
   row: Row<TRow>,
   labels: Partial<TableLabels> = {}
-): ViewElement {
+): ViewElement => {
   const names = { ...defaultLabels, ...labels };
   return (
     <button
@@ -421,15 +425,15 @@ export function describeExpandToggle<TRow>(
       <Chevron />
     </button>
   );
-}
+};
 
 /** A data row: the select and expand cells when the table has them, then one cell per column. */
-export function describeRow<TRow>(
+export const describeRow = <TRow,>(
   table: TableInstance<TRow>,
   row: Row<TRow>,
   options: TableViewOptions<TRow> = {},
   children?: ViewChild
-): ViewElement {
+): ViewElement => {
   const { labels, getRowHints } = resolve(options);
   const features = resolveFeatures(table.getSchema());
   const selectable = features.selection !== 'none';
@@ -460,31 +464,29 @@ export function describeRow<TRow>(
       {children === undefined ? cells() : children}
     </tr>
   );
-}
+};
 
 /** The full-width row under an expanded row. */
-export function describeDrawer<TRow>(
+export const describeDrawer = <TRow,>(
   table: TableInstance<TRow>,
   row: Row<TRow>,
   content: ViewChild
-): ViewElement {
-  return (
-    <tr key={`drawer:${row.key}`} data-ui={PARTS.drawer} data-key={row.key} class={c.drawer}>
-      <td colspan={fullSpan(table)} class={c.drawerCell}>
-        {/* The wrapper keeps the content in view when the table scrolls sideways. */}
-        <div class={c.drawerContent}>{content}</div>
-      </td>
-    </tr>
-  );
-}
+): ViewElement => (
+  <tr key={`drawer:${row.key}`} data-ui={PARTS.drawer} data-key={row.key} class={c.drawer}>
+    <td colspan={fullSpan(table)} class={c.drawerCell}>
+      {/* The wrapper keeps the content in view when the table scrolls sideways. */}
+      <div class={c.drawerContent}>{content}</div>
+    </td>
+  </tr>
+);
 
 /** The row that heads a group. `content` replaces the group's label. */
-export function describeGroupRow<TRow>(
+export const describeGroupRow = <TRow,>(
   table: TableInstance<TRow>,
   group: RowGroup<TRow>,
   options: TableViewOptions<TRow> = {},
   content?: ViewChild
-): ViewElement {
+): ViewElement => {
   const collapsible = table.getSchema().features?.grouping?.collapsible ?? false;
   const label = <span>{content ?? options.renderGroupHeader?.(group) ?? String(group.value)}</span>;
   const count = <span class={c.groupCount}>{group.rows.length}</span>;
@@ -517,29 +519,27 @@ export function describeGroupRow<TRow>(
       </td>
     </tr>
   );
-}
+};
 
 /** The row shown in place of data while loading, empty or failed. */
-export function describeStatusRow<TRow>(
+export const describeStatusRow = <TRow,>(
   table: TableInstance<TRow>,
   status: TableStatus,
   content: ViewChild
-): ViewElement {
-  return (
-    <tr key={`status:${status}`} data-ui={PARTS.status} data-status={status} class={c.statusRow}>
-      <td colspan={fullSpan(table)} class={c.statusCell}>
-        <div class={c.statusContent}>{content}</div>
-      </td>
-    </tr>
-  );
-}
+): ViewElement => (
+  <tr key={`status:${status}`} data-ui={PARTS.status} data-status={status} class={c.statusRow}>
+    <td colspan={fullSpan(table)} class={c.statusCell}>
+      <div class={c.statusContent}>{content}</div>
+    </td>
+  </tr>
+);
 
 /** The body: a status row, or the rows (under their group rows when grouped) with open drawers. */
-export function describeBody<TRow>(
+export const describeBody = <TRow,>(
   table: TableInstance<TRow>,
   options: TableViewOptions<TRow> = {},
   children?: ViewChild
-): ViewElement {
+): ViewElement => {
   const { slots, renderDrawer } = resolve(options);
   const status = getEffectiveStatus(table);
 
@@ -567,36 +567,32 @@ export function describeBody<TRow>(
       {children === undefined ? rows() : children}
     </tbody>
   );
-}
+};
 
 // ---------------------------------------------------------------------------
 // Table
 // ---------------------------------------------------------------------------
 
 /** The `<table>` element. */
-export function describeElement(children: ViewChild): ViewElement {
-  return (
-    <table {...getElementAttributes()} class={c.table}>
-      {children}
-    </table>
-  );
-}
+export const describeElement = (children: ViewChild): ViewElement => (
+  <table {...getElementAttributes()} class={c.table}>
+    {children}
+  </table>
+);
 
 /** The wrapper that scrolls the table sideways (and vertically, when it has a maximum height). */
-export function describeScroll(children: ViewChild): ViewElement {
-  return (
-    <div data-ui={PARTS.scroll} class={c.scroll}>
-      {children}
-    </div>
-  );
-}
+export const describeScroll = (children: ViewChild): ViewElement => (
+  <div data-ui={PARTS.scroll} class={c.scroll}>
+    {children}
+  </div>
+);
 
 /** The root: the table's attributes and sizing, its content, and the loading overlay. */
-export function describeRoot<TRow>(
+export const describeRoot = <TRow,>(
   table: TableInstance<TRow>,
   options: TableViewOptions<TRow>,
   children: ViewChild
-): ViewElement {
+): ViewElement => {
   const { slots } = resolve(options);
   const status = getEffectiveStatus(table);
   const showOverlay = status === 'loading' && table.getRowModel().rows.length > 0;
@@ -615,13 +611,13 @@ export function describeRoot<TRow>(
       )}
     </div>
   );
-}
+};
 
 /** The whole table, ready to draw. */
-export function describeTable<TRow>(
+export const describeTable = <TRow,>(
   table: TableInstance<TRow>,
   options: TableViewOptions<TRow> = {}
-): ViewElement {
+): ViewElement => {
   const element = describeElement([describeHead(table, options), describeBody(table, options)]);
   // `page` layout drops the scroll wrapper so a sticky header can stick to the page.
   return describeRoot(
@@ -629,4 +625,4 @@ export function describeTable<TRow>(
     options,
     table.getOptions().layout === 'page' ? element : describeScroll(element)
   );
-}
+};

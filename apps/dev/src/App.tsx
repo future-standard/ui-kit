@@ -99,7 +99,7 @@ const pages = [
 
 const readHash = () => window.location.hash.replace(/^#\/?/, '') || pages[0].id;
 
-export function App() {
+export const App = () => {
   const { isDarkThemeEnabled, onThemeToggle } = useThemeToggle();
   const [pageId, setPageId] = useState(readHash);
 
@@ -146,4 +146,4 @@ export function App() {
       {page.render()}
     </div>
   );
-}
+};

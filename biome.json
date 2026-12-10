@@ -8,6 +8,7 @@
   "files": {
     "includes": ["**", "!**/dist", "!**/node_modules", "!**/.turbo"]
   },
+  "plugins": ["./biome-plugins/arrow-functions.grit"],
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -15,7 +16,13 @@
     "lineWidth": 100,
     "lineEnding": "lf"
   },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -30,7 +37,9 @@
         "noExplicitAny": "error",
         "noConsole": {
           "level": "error",
-          "options": { "allow": ["warn", "error", "info", "debug"] }
+          "options": {
+            "allow": ["warn", "error", "info", "debug"]
+          }
         }
       },
       "style": {

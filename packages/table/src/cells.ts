@@ -20,9 +20,7 @@ export const compositeCell: CellRenderer = compositeViewCell;
 export const defaultCellRenderers: CellRenderers = defaultViewCells;
 
 /** Look up a renderer, falling back to `text` so an unknown type degrades to readable output. */
-export function resolveCellRenderer<TRow>(
+export const resolveCellRenderer = <TRow>(
   cells: CellRenderers<TRow>,
   type: string
-): CellRenderer<TRow> {
-  return cells[type] ?? cells.text ?? (textCell as CellRenderer<TRow>);
-}
+): CellRenderer<TRow> => cells[type] ?? cells.text ?? (textCell as CellRenderer<TRow>);

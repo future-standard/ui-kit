@@ -54,28 +54,27 @@ export type RowModelOptions<TRow = unknown> = {
 };
 
 /** Build column accessors once per model build: runtime override → schema path → column id. */
-export function buildAccessors<TRow>(
+export const buildAccessors = <TRow>(
   schema: TableSchema,
   overrides: Record<string, Accessor<TRow>> = {}
-): Map<string, Accessor<TRow>> {
-  return new Map(
+): Map<string, Accessor<TRow>> =>
+  new Map(
     schema.columns.map((column) => [
       column.id,
       overrides[column.id] ?? createAccessor<TRow>(column.accessor ?? column.id),
     ])
   );
-}
 
 /**
  * Turn raw data into rows with resolved cell values and derived flags. Pure: the same inputs
  * produce an equivalent model. Data is never mutated.
  */
-export function buildRowModel<TRow>(
+export const buildRowModel = <TRow>(
   data: readonly TRow[],
   schema: TableSchema,
   state: Pick<TableState, 'sorting' | 'rowSelection' | 'expanded' | 'collapsedGroups'>,
   options: RowModelOptions<TRow> = {}
-): RowModel<TRow> {
+): RowModel<TRow> => {
   const accessors = buildAccessors(schema, options.accessors);
   const read = (row: TRow, columnId: string) => accessors.get(columnId)?.(row);
 
@@ -113,18 +112,18 @@ export function buildRowModel<TRow>(
     keys: rows.map((row) => row.key),
     groups: grouping ? groupAdjacentRows(rows, grouping.by, state.collapsedGroups) : undefined,
   };
-}
+};
 
 /**
  * Group *adjacent* rows by a column's value. Rows are expected to be sorted by that column
  * (that is what "sorted by a category" means in the spec); unsorted data yields fragmented groups
  * by design rather than silently reordering the consumer's data.
  */
-export function groupAdjacentRows<TRow>(
+export const groupAdjacentRows = <TRow>(
   rows: readonly Row<TRow>[],
   columnId: string,
   collapsed: TableState['collapsedGroups']
-): RowGroup<TRow>[] {
+): RowGroup<TRow>[] => {
   const groups: RowGroup<TRow>[] = [];
   for (const row of rows) {
     const value = row.getValue(columnId);
@@ -137,4 +136,4 @@ export function groupAdjacentRows<TRow>(
     }
   }
   return groups;
-}
+};

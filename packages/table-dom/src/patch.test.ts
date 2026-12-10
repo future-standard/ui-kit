@@ -2,11 +2,11 @@ import { foreign, h, type ViewChild } from '@future-standard-ui/table-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createRoot } from './patch';
 
-function setup() {
+const setup = () => {
   const container = document.createElement('div');
   document.body.append(container);
   return { container, root: createRoot(container) };
-}
+};
 
 afterEach(() => {
   document.body.replaceChildren();

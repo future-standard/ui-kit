@@ -65,10 +65,10 @@ export type RootAttributeOptions = {
   layout?: TableLayout;
 };
 
-export function getRootAttributes(
+export const getRootAttributes = (
   schema: TableSchema,
   { status = 'idle', layout = 'contained' }: RootAttributeOptions = {}
-): Attributes {
+): Attributes => {
   const features = resolveFeatures(schema);
   return {
     'data-ui': PARTS.root,
@@ -85,45 +85,41 @@ export function getRootAttributes(
     'data-stacked-below': features.stacked?.below,
     'data-status': status,
   };
-}
+};
 
 /** The `<table>` element. */
-export function getElementAttributes(): Attributes {
-  return { 'data-ui': PARTS.element, role: 'table' };
-}
+export const getElementAttributes = (): Attributes => ({ 'data-ui': PARTS.element, role: 'table' });
 
 /** The `<thead>`. */
-export function getHeadAttributes(): Attributes {
-  return { 'data-ui': PARTS.head, role: 'rowgroup' };
-}
+export const getHeadAttributes = (): Attributes => ({ 'data-ui': PARTS.head, role: 'rowgroup' });
 
 /** The `<tbody>`; `busy` while data is loading. */
-export function getBodyAttributes({ busy = false }: { busy?: boolean } = {}): Attributes {
-  return { 'data-ui': PARTS.body, role: 'rowgroup', 'aria-busy': flag(busy) };
-}
+export const getBodyAttributes = ({ busy = false }: { busy?: boolean } = {}): Attributes => ({
+  'data-ui': PARTS.body,
+  role: 'rowgroup',
+  'aria-busy': flag(busy),
+});
 
 /** Attributes shared by a column's header cell and body cells. */
-function getColumnAttributes(
+const getColumnAttributes = (
   column: ColumnSchema,
   pinning: TableState['columnPinning'],
   pin: PinLayout | undefined
-): Attributes {
-  return {
-    'data-column': column.id,
-    'data-align': column.align ?? 'start',
-    'data-emphasis': column.emphasis ?? 'normal',
-    'data-pin': pin?.side ?? getColumnPin(column.id, pinning),
-    'data-pin-edge': flag(pin?.edge),
-    'data-visible-from': column.visibleFrom,
-    'data-visible-until': column.visibleUntil,
-  };
-}
+): Attributes => ({
+  'data-column': column.id,
+  'data-align': column.align ?? 'start',
+  'data-emphasis': column.emphasis ?? 'normal',
+  'data-pin': pin?.side ?? getColumnPin(column.id, pinning),
+  'data-pin-edge': flag(pin?.edge),
+  'data-visible-from': column.visibleFrom,
+  'data-visible-until': column.visibleUntil,
+});
 
-export function getHeaderCellAttributes(
+export const getHeaderCellAttributes = (
   column: ColumnSchema,
   state: Pick<TableState, 'sorting' | 'columnPinning'>,
   pin?: PinLayout
-): Attributes {
+): Attributes => {
   const sort = getColumnSort(state.sorting, column.id);
   const direction = sort ? (sort.desc ? 'desc' : 'asc') : undefined;
   return {
@@ -142,22 +138,20 @@ export function getHeaderCellAttributes(
           : 'none'
       : undefined,
   };
-}
+};
 
-export function getCellAttributes(
+export const getCellAttributes = (
   column: ColumnSchema,
   state: Pick<TableState, 'columnPinning'>,
   pin?: PinLayout
-): Attributes {
-  return {
-    'data-ui': PARTS.cell,
-    role: 'cell',
-    ...getColumnAttributes(column, state.columnPinning, pin),
-    'data-cell-type': column.cell?.type ?? 'text',
-    // Stacked (card) layout shows this beside the value via CSS `attr(data-label)`.
-    'data-label': column.header,
-  };
-}
+): Attributes => ({
+  'data-ui': PARTS.cell,
+  role: 'cell',
+  ...getColumnAttributes(column, state.columnPinning, pin),
+  'data-cell-type': column.cell?.type ?? 'text',
+  // Stacked (card) layout shows this beside the value via CSS `attr(data-label)`.
+  'data-label': column.header,
+});
 
 export type RowAttributeOptions = {
   /**
@@ -169,11 +163,11 @@ export type RowAttributeOptions = {
   state?: string;
 };
 
-export function getRowAttributes<TRow>(
+export const getRowAttributes = <TRow>(
   row: Row<TRow>,
   schema: TableSchema,
   { tone, state }: RowAttributeOptions = {}
-): Attributes {
+): Attributes => {
   const selectable = resolveFeatures(schema).selection !== 'none';
   return {
     'data-ui': PARTS.row,
@@ -188,13 +182,13 @@ export function getRowAttributes<TRow>(
     // Only rows that can open a drawer are announced as expandable.
     'aria-expanded': row.canExpand ? String(row.isExpanded) : undefined,
   };
-}
+};
 
 /** Remove `undefined` values so renderers can spread the result straight onto an element. */
-export function compactAttributes(attributes: Attributes): Record<string, string> {
+export const compactAttributes = (attributes: Attributes): Record<string, string> => {
   const out: Record<string, string> = {};
   for (const [key, value] of Object.entries(attributes)) {
     if (value !== undefined) out[key] = value;
   }
   return out;
-}
+};

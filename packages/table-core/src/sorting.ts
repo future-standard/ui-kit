@@ -28,19 +28,18 @@ export type ToggleSortOptions = {
   allowClear?: boolean;
 };
 
-export function getColumnSort(sorting: SortingState, columnId: string): ColumnSort | undefined {
-  return sorting.find((sort) => sort.id === columnId);
-}
+export const getColumnSort = (sorting: SortingState, columnId: string): ColumnSort | undefined =>
+  sorting.find((sort) => sort.id === columnId);
 
 /**
  * Compute the next sorting state after a header click.
  * Unsorted → ascending → descending → (ascending, or cleared when `allowClear`).
  */
-export function toggleColumnSort(
+export const toggleColumnSort = (
   sorting: SortingState,
   columnId: string,
   { multi = false, allowClear = false }: ToggleSortOptions = {}
-): SortingState {
+): SortingState => {
   const current = getColumnSort(sorting, columnId);
   const others = multi ? sorting.filter((sort) => sort.id !== columnId) : [];
 
@@ -48,7 +47,7 @@ export function toggleColumnSort(
   if (!current.desc) return [...others, { id: columnId, desc: true }];
   if (allowClear) return others;
   return [...others, { id: columnId, desc: false }];
-}
+};
 
 /**
  * Stable, multi-key sort of `rows` by `sorting`. Values are read through `getValue` so the
@@ -58,12 +57,12 @@ export function toggleColumnSort(
  * Empty values always sink to the bottom regardless of direction — a descending "last seen"
  * column should still show the cameras that were never seen at the end.
  */
-export function sortRows<TRow>(
+export const sortRows = <TRow>(
   rows: readonly TRow[],
   sorting: SortingState,
   getValue: (row: TRow, columnId: string) => unknown,
   comparators: Record<string, Comparator> = {}
-): TRow[] {
+): TRow[] => {
   if (sorting.length === 0) return [...rows];
 
   const indexed = rows.map((row, index) => ({ row, index }));
@@ -82,4 +81,4 @@ export function sortRows<TRow>(
     return a.index - b.index;
   });
   return indexed.map((entry) => entry.row);
-}
+};

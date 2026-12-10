@@ -26,7 +26,7 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css';
  *     `false` for framework-free packages such as `table-core`.
  *   - `test`: extra Vitest options merged over the defaults (e.g. `setupFiles`).
  */
-export function createLibraryConfig({
+export const createLibraryConfig = ({
   entry = 'src/index.ts',
   dirname,
   additionalExternal = [],
@@ -34,7 +34,7 @@ export function createLibraryConfig({
   injectCss = true,
   jsxImportSource,
   test = {},
-}) {
+}) => {
   const reactExternal = withReact ? ['react', 'react-dom', 'react/jsx-runtime'] : [];
 
   return defineConfig({
@@ -74,4 +74,4 @@ export function createLibraryConfig({
       ...test,
     },
   });
-}
+};

@@ -5,7 +5,7 @@ import { diffLines, serialize } from './serialize';
  * Mount a scenario, perform its steps, and return the transcript: the full markup once, then for
  * every step the callbacks fired and the lines of markup that changed.
  */
-export function runScenario(scenario: Scenario, mount: Mount): string {
+export const runScenario = (scenario: Scenario, mount: Mount): string => {
   const events: string[] = [];
   const mounted = mount(scenario, (event) => events.push(event));
   const out: string[] = [`# ${scenario.id}`, `# ${scenario.covers}`, '', '## initial'];
@@ -37,4 +37,4 @@ export function runScenario(scenario: Scenario, mount: Mount): string {
 
   mounted.unmount();
   return `${out.join('\n')}\n`;
-}
+};

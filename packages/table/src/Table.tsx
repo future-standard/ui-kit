@@ -85,7 +85,7 @@ export type RootProps<TRow> = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
  * from a cell, a slot or a drawer is passed through for React to place, unless it is already a
  * description.
  */
-function toViewOptions<TRow>(props: {
+const toViewOptions = <TRow,>(props: {
   cells?: CellRenderers<TRow>;
   slots?: TableSlots;
   labels?: Partial<TableLabels>;
@@ -95,7 +95,7 @@ function toViewOptions<TRow>(props: {
   onCellAction?: (event: CellActionEvent<TRow>) => void;
   maxHeight?: string;
   stickyTop?: string;
-}): TableViewOptions<TRow> {
+}): TableViewOptions<TRow> => {
   const { cells, slots, renderDrawer, renderGroupHeader, ...rest } = props;
   return {
     ...rest,
@@ -112,9 +112,9 @@ function toViewOptions<TRow>(props: {
     renderDrawer: renderDrawer && ((row) => toViewChild(renderDrawer(row))),
     renderGroupHeader: renderGroupHeader && ((group) => toViewChild(renderGroupHeader(group))),
   };
-}
+};
 
-export function Root<TRow>({
+export const Root = <TRow,>({
   table,
   cells,
   slots,
@@ -127,7 +127,7 @@ export function Root<TRow>({
   stickyTop,
   children,
   ...props
-}: RootProps<TRow>) {
+}: RootProps<TRow>) => {
   const value = useMemo<TableContextValue<TRow>>(
     () => ({
       table,
@@ -169,49 +169,47 @@ export function Root<TRow>({
       {renderView(describeRoot(table, value.view, foreign(children)), props)}
     </TableContext>
   );
-}
+};
 
 // ---------------------------------------------------------------------------
 // Scroll / Element
 // ---------------------------------------------------------------------------
 
-export function Scroll({ children, ...props }: ComponentPropsWithRef<'div'>) {
-  return renderView(describeScroll(foreign(children)), props);
-}
+export const Scroll = ({ children, ...props }: ComponentPropsWithRef<'div'>) =>
+  renderView(describeScroll(foreign(children)), props);
 
-export function Element({ children, ...props }: ComponentPropsWithRef<'table'>) {
-  return renderView(describeElement(foreign(children)), props);
-}
+export const Element = ({ children, ...props }: ComponentPropsWithRef<'table'>) =>
+  renderView(describeElement(foreign(children)), props);
 
 // ---------------------------------------------------------------------------
 // Head
 // ---------------------------------------------------------------------------
 
 /** The header. Without children: the group row (when columns declare groups) and the column headers. */
-export function Head({ children, ...props }: ComponentPropsWithRef<'thead'>) {
+export const Head = ({ children, ...props }: ComponentPropsWithRef<'thead'>) => {
   const { table, view } = useTableContext();
   return renderView(describeHead(table, view, own(children)), props);
-}
+};
 
 export type HeaderCellProps = ComponentPropsWithRef<'th'> & {
   column: ColumnSchema;
 };
 
 /** A column's header cell, with its sort button when the column sorts. Children replace the header text. */
-export function HeaderCell({ column, children, ...props }: HeaderCellProps) {
+export const HeaderCell = ({ column, children, ...props }: HeaderCellProps) => {
   const { table } = useTableContext();
   return renderView(describeHeaderCell(table, column, own(children)), props);
-}
+};
 
 // ---------------------------------------------------------------------------
 // Body
 // ---------------------------------------------------------------------------
 
 /** The body. Without children: the rows (under their group rows when grouped), drawers and status. */
-export function Body({ children, ...props }: ComponentPropsWithRef<'tbody'>) {
+export const Body = ({ children, ...props }: ComponentPropsWithRef<'tbody'>) => {
   const { table, view } = useTableContext();
   return renderView(describeBody(table, view, own(children)), props);
-}
+};
 
 // ---------------------------------------------------------------------------
 // Row / Cell
@@ -222,10 +220,10 @@ export type RowProps<TRow> = ComponentPropsWithRef<'tr'> & {
 };
 
 /** A data row. Without children: the select and expand cells, then one cell per column. */
-export function Row<TRow>({ row, children, ...props }: RowProps<TRow>) {
+export const Row = <TRow,>({ row, children, ...props }: RowProps<TRow>) => {
   const { table, view } = useTableContext<TRow>();
   return renderView(describeRow(table, row, view, own(children)), props);
-}
+};
 
 export type CellProps<TRow> = ComponentPropsWithRef<'td'> & {
   row: RowModelRow<TRow>;
@@ -233,10 +231,10 @@ export type CellProps<TRow> = ComponentPropsWithRef<'td'> & {
 };
 
 /** One body cell. Without children: whatever the column's cell type draws. */
-export function Cell<TRow>({ row, column, children, ...props }: CellProps<TRow>) {
+export const Cell = <TRow,>({ row, column, children, ...props }: CellProps<TRow>) => {
   const { table, view } = useTableContext<TRow>();
   return renderView(describeCell(table, row, column, view, own(children)), props);
-}
+};
 
 // ---------------------------------------------------------------------------
 // Group row / Drawer / Status
@@ -247,30 +245,30 @@ export type GroupRowProps<TRow> = ComponentPropsWithRef<'tr'> & {
 };
 
 /** The row that heads a group. Children replace the group's label. */
-export function GroupRow<TRow>({ group, children, ...props }: GroupRowProps<TRow>) {
+export const GroupRow = <TRow,>({ group, children, ...props }: GroupRowProps<TRow>) => {
   const { table, view } = useTableContext<TRow>();
   return renderView(describeGroupRow(table, group, view, own(children)), props);
-}
+};
 
 export type DrawerProps<TRow> = ComponentPropsWithRef<'tr'> & {
   row: RowModelRow<TRow>;
 };
 
 /** The full-width row under an expanded row. Children are its content. */
-export function Drawer<TRow>({ row, children, ...props }: DrawerProps<TRow>) {
+export const Drawer = <TRow,>({ row, children, ...props }: DrawerProps<TRow>) => {
   const { table } = useTableContext<TRow>();
   return renderView(describeDrawer(table, row, foreign(children)), props);
-}
+};
 
 export type StatusProps = ComponentPropsWithRef<'tr'> & {
   status: TableStatus;
 };
 
 /** The row shown in place of data while loading, empty or failed. Children are its content. */
-export function Status({ status, children, ...props }: StatusProps) {
+export const Status = ({ status, children, ...props }: StatusProps) => {
   const { table } = useTableContext();
   return renderView(describeStatusRow(table, status, foreign(children)), props);
-}
+};
 
 /** Compound export so consumers can write `<Table.Root>…<Table.Body/>…`. */
 export const Table = {

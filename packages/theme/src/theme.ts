@@ -15,13 +15,13 @@ const STORAGE_KEY = 'isDarkThemeEnabled';
 const MATCH_DARK = '(prefers-color-scheme: dark)';
 
 /** Put a theme on the page without remembering it. */
-export function applyTheme(isDark: boolean): void {
+export const applyTheme = (isDark: boolean): void => {
   // Modern: data-theme attribute on <html>
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
   // Legacy: classes on <body>
   document.body.classList.toggle('dark-theme', isDark);
   document.body.classList.toggle('light-theme', !isDark);
-}
+};
 
 export type ThemeController = {
   /** Whether the dark theme is on. */
@@ -34,7 +34,7 @@ export type ThemeController = {
   subscribe: (listener: (isDark: boolean) => void) => () => void;
 };
 
-function createThemeController(): ThemeController {
+const createThemeController = (): ThemeController => {
   const stored = localStorage.getItem(STORAGE_KEY);
   const system = window.matchMedia(MATCH_DARK);
   let isDark = stored !== null ? stored !== 'false' : system.matches;
@@ -69,12 +69,12 @@ function createThemeController(): ThemeController {
       };
     },
   };
-}
+};
 
 let controller: ThemeController | undefined;
 
 /** The page's theme controller. Created, and the theme applied, the first time it is asked for. */
-export function getThemeController(): ThemeController {
+export const getThemeController = (): ThemeController => {
   controller ??= createThemeController();
   return controller;
-}
+};

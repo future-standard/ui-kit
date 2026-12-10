@@ -26,6 +26,7 @@ Always use `pnpm` — never `npx`.
 - Single quotes everywhere (JS, JSX)
 - 2-space indent, 100 char line width, LF line endings
 - Semicolons always, trailing commas (ES5)
+- Arrow functions, not `function` declarations: `export const name = (…) => { … };` for components, hooks and helpers alike. `pnpm run check` fails on a `function` declaration (rule in `biome-plugins/arrow-functions.grit`); generators are the only exception
 
 ## Structure
 

@@ -142,7 +142,7 @@ const schema: TableSchema = {
 
 const cells = createTableCells<Device>({ icons });
 
-export function ResponsiveExample() {
+export const ResponsiveExample = () => {
   const [layout, setLayout] = useState<TableLayout>('contained');
   const [contained, setContained] = useState(true);
   const [narrow, setNarrow] = useState(false);
@@ -211,4 +211,4 @@ export function ResponsiveExample() {
       </p>
     </div>
   );
-}
+};

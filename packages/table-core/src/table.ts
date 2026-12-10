@@ -129,7 +129,7 @@ export type TableInstance<TRow = unknown> = {
  * controlled `state` object is compared slice by slice, so a screen that passes a fresh
  * `state={{ sorting }}` object on every render does not count as a change.
  */
-function drawsDifferently<TRow>(a: TableOptions<TRow>, b: TableOptions<TRow>): boolean {
+const drawsDifferently = <TRow>(a: TableOptions<TRow>, b: TableOptions<TRow>): boolean => {
   for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
     if (key.startsWith('on') || key === 'initialState') continue;
     if (key === 'state') {
@@ -141,7 +141,7 @@ function drawsDifferently<TRow>(a: TableOptions<TRow>, b: TableOptions<TRow>): b
     }
   }
   return false;
-}
+};
 
 const capitalize = <K extends string>(key: K) =>
   (key.charAt(0).toUpperCase() + key.slice(1)) as Capitalize<K>;
@@ -151,9 +151,9 @@ const capitalize = <K extends string>(key: K) =>
  * and `setOptions`. All derived data (`getRowModel`, `getVisibleColumns`) is memoised on the
  * identity of its inputs, so calling the getters repeatedly is cheap.
  */
-export function createTable<TRow = unknown>(
+export const createTable = <TRow = unknown>(
   initialOptions: TableOptions<TRow>
-): TableInstance<TRow> {
+): TableInstance<TRow> => {
   if (!initialOptions.skipValidation) assertSchema(initialOptions.schema);
 
   let options = initialOptions;
@@ -416,4 +416,4 @@ export function createTable<TRow = unknown>(
       getCellAttributes(requireColumn(columnId), resolveState(), getPinLayoutMemo().get(columnId)),
     getRowAttributes: (row, rowOptions) => getRowAttributes(row, options.schema, rowOptions),
   };
-}
+};

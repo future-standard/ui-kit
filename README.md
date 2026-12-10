@@ -35,9 +35,7 @@ npm install @future-standard-ui/ui-kit
 ```tsx
 import { Button } from '@future-standard-ui/button';
 
-function App() {
-  return <Button variant='primary'>Click me</Button>;
-}
+const App = () => <Button variant='primary'>Click me</Button>;
 ```
 
 With the kitchen-sink package:

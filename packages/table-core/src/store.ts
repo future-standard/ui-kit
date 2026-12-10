@@ -9,15 +9,14 @@ export type Store<T> = {
   subscribe: (listener: Listener<T>) => () => void;
 };
 
-export function resolveUpdater<T>(updater: Updater<T>, previous: T): T {
-  return typeof updater === 'function' ? (updater as (previous: T) => T)(previous) : updater;
-}
+export const resolveUpdater = <T>(updater: Updater<T>, previous: T): T =>
+  typeof updater === 'function' ? (updater as (previous: T) => T)(previous) : updater;
 
 /**
  * The smallest observable container that does the job. No selectors, no middleware: the table
  * instance is the only thing that talks to it, and React binds through `subscribe`.
  */
-export function createStore<T>(initial: T): Store<T> {
+export const createStore = <T>(initial: T): Store<T> => {
   let state = initial;
   const listeners = new Set<Listener<T>>();
 
@@ -39,4 +38,4 @@ export function createStore<T>(initial: T): Store<T> {
       };
     },
   };
-}
+};

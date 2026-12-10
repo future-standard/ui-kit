@@ -6,14 +6,14 @@ export type LoadingButtonProps = ComponentPropsWithRef<typeof Button> & {
   loading?: boolean;
 };
 
-export function LoadingButton({
+export const LoadingButton = ({
   loading = false,
   disabled,
   children,
   className,
   ref,
   ...props
-}: LoadingButtonProps) {
+}: LoadingButtonProps) => {
   const classes = [loading ? styles.loading : '', className].filter(Boolean).join(' ');
 
   return (
@@ -22,4 +22,4 @@ export function LoadingButton({
       {children}
     </Button>
   );
-}
+};

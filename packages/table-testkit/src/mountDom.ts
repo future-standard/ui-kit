@@ -5,8 +5,8 @@ import { type AnyRow, ICON, type Mount } from './scenario';
 
 const json = (value: unknown) => JSON.stringify(value);
 
-function describedIcons(icons: Record<string, string> = {}): Record<string, ViewChild> {
-  return Object.fromEntries(
+const describedIcons = (icons: Record<string, string> = {}): Record<string, ViewChild> =>
+  Object.fromEntries(
     Object.entries(icons).map(([name, d]) => [
       name,
       h(
@@ -16,7 +16,6 @@ function describedIcons(icons: Record<string, string> = {}): Record<string, View
       ),
     ])
   );
-}
 
 /** Mount a scenario with the plain-DOM renderer (`mountTable`). No framework is involved. */
 export const mountDom: Mount = (scenario, report) => {

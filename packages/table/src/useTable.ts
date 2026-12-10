@@ -14,10 +14,10 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
  * Controlled slices work the React way: pass `state.sorting` + `onSortingChange` and the table
  * reports changes without touching your state.
  */
-export function useTable<TRow>(options: TableOptions<TRow>): TableInstance<TRow> {
+export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow> => {
   const [table] = useState(() => createTable(options));
   table.setOptions(options, { silent: true });
   const version = useSyncExternalStore(table.subscribe, table.getVersion, table.getVersion);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the version is the reason for a new handle.
   return useMemo(() => ({ ...table }), [table, version]);
-}
+};

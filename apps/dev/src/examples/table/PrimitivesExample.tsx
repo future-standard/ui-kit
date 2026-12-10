@@ -26,7 +26,7 @@ const schema: TableSchema = {
  */
 const cells = createTableCells<Camera>();
 
-export function PrimitivesExample() {
+export const PrimitivesExample = () => {
   const table = useTable<Camera>({ schema, data: cameras.slice(0, 12) });
   const model = table.getRowModel();
   const offices = [...new Set(model.rows.map((r) => r.original.location.office))];
@@ -53,4 +53,4 @@ export function PrimitivesExample() {
       </Table.Scroll>
     </Table.Root>
   );
-}
+};

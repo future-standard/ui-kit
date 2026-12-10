@@ -9,7 +9,7 @@ export type Accessor<TRow = unknown, TValue = unknown> = (row: TRow) => TValue;
  *
  * `resolvePath({ a: { b: [1, 2] } }, 'a.b.1')` → `2`
  */
-export function resolvePath(value: unknown, path: string): unknown {
+export const resolvePath = (value: unknown, path: string): unknown => {
   if (path === '') return value;
   let current: unknown = value;
   for (const segment of path.split('.')) {
@@ -18,10 +18,10 @@ export function resolvePath(value: unknown, path: string): unknown {
     current = (current as Record<string, unknown>)[segment];
   }
   return current;
-}
+};
 
 /** Build a reusable accessor for a path. */
-export function createAccessor<TRow = unknown>(path: string): Accessor<TRow> {
+export const createAccessor = <TRow = unknown>(path: string): Accessor<TRow> => {
   const segments = path.split('.');
   return (row: TRow) => {
     let current: unknown = row;
@@ -33,14 +33,14 @@ export function createAccessor<TRow = unknown>(path: string): Accessor<TRow> {
     }
     return current;
   };
-}
+};
 
 /**
  * Resolve the row key for a row. Keys are always strings so they can be used as record keys
  * and DOM attribute values. Throws when the key is missing — a silent fallback to the index is
  * how the old kit ended up with unstable selection.
  */
-export function getRowKey<TRow>(row: TRow, schema: Pick<TableSchema, 'rowKey'>): string {
+export const getRowKey = <TRow>(row: TRow, schema: Pick<TableSchema, 'rowKey'>): string => {
   const value = resolvePath(row, schema.rowKey);
   if (value === null || value === undefined || value === '') {
     throw new Error(
@@ -48,4 +48,4 @@ export function getRowKey<TRow>(row: TRow, schema: Pick<TableSchema, 'rowKey'>):
     );
   }
   return String(value);
-}
+};
