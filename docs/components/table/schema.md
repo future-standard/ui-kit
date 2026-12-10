@@ -59,6 +59,7 @@ in sync with the TypeScript by a test. Agents should start from the
 | `stickyHeader` | `boolean` | `false` |
 | `zebra` | `boolean` | `false` |
 | `density` | `'compact' \| 'normal' \| 'comfortable'` | `'normal'` |
+| `appearance` | `'open' \| 'boxed'` | `'open'` |
 | `grouping` | `{ by: columnId, collapsible?, stickyGroupHeader? }` | — |
 | `stacked` | `{ below: 'sm' \| 'md' \| 'lg' \| 'xl' }` | — |
 
@@ -69,6 +70,10 @@ is not announced as expandable, and a request to open it is ignored. A **conditi
 test against the row: `{ accessor, equals }`, `{ accessor, not }`, `{ accessor, in: [] }`,
 `{ accessor, truthy }`, or just `{ accessor }` for "is truthy". The same conditions drive
 `enabledWhen` / `visibleWhen` in the standard cells.
+
+`appearance: 'open'` (the default) draws the table with no container or surface of its own: the
+page shows through and rows are separated by hairlines. `appearance: 'boxed'` draws a bordered box
+with its own surface. See [Appearance](./README.md#appearance) in the guide.
 
 The select and expand columns have a fixed width (40px). They never shrink or grow, so the offsets
 of pinned columns, which are computed from that width, always line up.

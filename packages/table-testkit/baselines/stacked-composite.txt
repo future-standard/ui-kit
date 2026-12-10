@@ -2,7 +2,7 @@
 # The stacked card layout switch, a composite column shown until a breakpoint, and the columns it replaces
 
 ## initial
-<div class="root" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-stacked-below="sm" data-status="idle" data-ui="table">
+<div class="root" data-appearance="open" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-stacked-below="sm" data-status="idle" data-ui="table">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
@@ -12,16 +12,16 @@
           <th class="utilityHeader" data-utility="expand" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 1)">
             <span class="srOnly">
               "Expand"
-          <th class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Device"
-          <th class="headerCell" data-align="start" data-column="traffic" data-emphasis="normal" data-ui="table-header-cell" data-visible-until="lg" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-ui="table-header-cell" data-visible-until="lg" role="columnheader" scope="col">
             <span class="headerText">
               "Traffic"
-          <th class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="lg" role="columnheader" scope="col">
+          <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="lg" role="columnheader" scope="col">
             <span class="headerText">
               "In"
-          <th class="headerCell" data-align="end" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="lg" role="columnheader" scope="col">
+          <th class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="lg" role="columnheader" scope="col">
             <span class="headerText">
               "Out"
       <tbody class="body" data-ui="table-body" role="rowgroup">

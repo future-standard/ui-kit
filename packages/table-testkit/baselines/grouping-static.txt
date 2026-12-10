@@ -2,7 +2,7 @@
 # Groups that cannot collapse, with the default group header
 
 ## initial
-<div class="root" data-density="normal" data-grouped="true" data-layout="contained" data-status="idle" data-ui="table">
+<div class="root" data-appearance="open" data-density="normal" data-grouped="true" data-layout="contained" data-status="idle" data-ui="table">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
@@ -11,14 +11,14 @@
           <th class="groupHeaderCell" colspan="1" data-ui="table-group-header-cell" scope="colgroup">
             "Location"
         <tr class="headerRow" data-ui="table-header-row">
-          <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
+          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 200px; width: 200px">
             <button class="sortButton" data-ui="table-sort-button" type="button">
               <span class="headerText">
                 "Device"
               <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path class="sortIconUp" d="M3 5l3-3 3 3">
                 <path class="sortIconDown" d="M3 7l3 3 3-3">
-          <th class="headerCell" data-align="start" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Site"
       <tbody class="body" data-ui="table-body" role="rowgroup">

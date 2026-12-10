@@ -4,11 +4,13 @@ import { formatDate, formatRelative, formatTime, toDate } from '../format';
 import { type CellKit, str } from './shared';
 
 /**
- * A point in time on two lines: a primary line (time by default) and a secondary line (the date,
- * the time, or "3 minutes ago").
+ * A point in time on two lines: a primary line and a secondary line, each one of the time, the
+ * date, or how long ago it was ("3 minutes ago").
  *
- * Options: `primary: 'time' | 'date'`, `secondary: 'relative' | 'none'`, `bold`, `locale`,
- * `timeZone`, and `time` / `date` (`Intl.DateTimeFormat` options).
+ * Options: `primary: 'time' | 'date' | 'relative'` (default `'time'`), `secondary: 'relative' |
+ * 'none'` (by default the secondary line is the date under a time, the time under a date, and the
+ * date under a relative time), `bold`, `locale`, `timeZone`, and `time` / `date`
+ * (`Intl.DateTimeFormat` options; give `date` an hour and minute to show both on one line).
  */
 export const timestampCell =
   <TRow = unknown>(kit: CellKit): ViewCell<TRow> =>
@@ -21,16 +23,25 @@ export const timestampCell =
       time: options.time as Intl.DateTimeFormatOptions | undefined,
       date: options.date as Intl.DateTimeFormatOptions | undefined,
     };
-    const dateFirst = options.primary === 'date';
-    const primary = dateFirst ? formatDate(date, format) : formatTime(date, format);
+    const relative = () => formatRelative(date, { locale: format.locale, now: kit.now() });
+    const first =
+      options.primary === 'date' || options.primary === 'relative' ? options.primary : 'time';
+    const primary =
+      first === 'relative'
+        ? relative()
+        : first === 'date'
+          ? formatDate(date, format)
+          : formatTime(date, format);
     const secondary =
       options.secondary === 'none'
         ? undefined
-        : options.secondary === 'relative' || options.relative === true
-          ? formatRelative(date, { locale: format.locale, now: kit.now() })
-          : dateFirst
-            ? formatTime(date, format)
-            : formatDate(date, format);
+        : first === 'relative'
+          ? formatDate(date, format)
+          : options.secondary === 'relative' || options.relative === true
+            ? relative()
+            : first === 'date'
+              ? formatTime(date, format)
+              : formatDate(date, format);
     return h(
       'span',
       { attrs: { class: styles.stack, 'data-ui': 'cell-timestamp' } },

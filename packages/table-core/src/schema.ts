@@ -26,6 +26,13 @@ export type Emphasis = (typeof EMPHASES)[number];
 export const DENSITIES = ['compact', 'normal', 'comfortable'] as const;
 export type Density = (typeof DENSITIES)[number];
 
+/**
+ * How the table sits on the page. `open` (default): no container or surface of its own, the page
+ * shows through and rows are separated by hairlines. `boxed`: a bordered box with its own surface.
+ */
+export const APPEARANCES = ['open', 'boxed'] as const;
+export type Appearance = (typeof APPEARANCES)[number];
+
 /** Row selection behaviour. `none` renders no selection column. */
 export const SELECTION_MODES = ['none', 'single', 'multiple'] as const;
 export type SelectionMode = (typeof SELECTION_MODES)[number];
@@ -106,6 +113,8 @@ export type TableFeatures = {
   stickyHeader?: boolean;
   zebra?: boolean;
   density?: Density;
+  /** `open` (default) or `boxed`. */
+  appearance?: Appearance;
   grouping?: GroupingSchema;
 };
 
@@ -127,6 +136,7 @@ export const DEFAULT_FEATURES: Required<Omit<TableFeatures, 'grouping' | 'stacke
   stickyHeader: false,
   zebra: false,
   density: 'normal',
+  appearance: 'open',
 };
 
 /** Feature flags with defaults applied. */

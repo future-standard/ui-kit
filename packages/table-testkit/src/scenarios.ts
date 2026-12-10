@@ -207,6 +207,19 @@ const pinned = defineScenario<Device>({
   maxHeight: '240px',
 });
 
+const boxed = defineScenario<Device>({
+  id: 'appearance-boxed',
+  covers:
+    'The boxed appearance: the only difference from the default open table is one attribute on the root',
+  schema: {
+    rowKey: 'id',
+    features: { appearance: 'boxed', selection: 'multiple' },
+    columns: deviceColumns.slice(0, 2),
+  },
+  data: devices.slice(0, 2),
+  cells: false,
+});
+
 const pageLayout = defineScenario<Device>({
   id: 'layout-page',
   covers: 'The page layout: no scroll wrapper, pins ignored, sticky offset on the root',
@@ -441,6 +454,12 @@ const cellsGallery = defineScenario<Clip>({
         cell: { type: 'timestamp', options: { primary: 'date', secondary: 'none' } },
       },
       {
+        id: 'ago',
+        header: 'Ago',
+        accessor: 'start',
+        cell: { type: 'timestamp', options: { primary: 'relative' } },
+      },
+      {
         id: 'frames',
         header: 'Frames',
         align: 'end',
@@ -562,6 +581,7 @@ export const scenarios: Scenario[] = [
   grouping,
   plainGrouping,
   pinned,
+  boxed,
   pageLayout,
   status,
   stacked,

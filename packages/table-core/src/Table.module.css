@@ -10,6 +10,10 @@
  *  - The old kit's CSS is unlayered and beats this layer, so every property our own anchors,
  *    buttons and inputs rely on is set explicitly.
  *
+ * Appearance: the rules below are written for the `open` appearance (the default): no container,
+ * no surface, hairline dividers. `boxed` is one block on the root that remaps tokens and a few
+ * structure variables, plus the checkbox reset next to the checkbox rules.
+ *
  * Container breakpoints (fixed; container queries cannot read custom properties):
  *   sm 480px · md 720px · lg 960px · xl 1200px
  */
@@ -19,13 +23,20 @@
     --_row-height: 48px;
     --_cell-padding-x: 12px;
     --_font-size: 14px;
-    --_header-font-size: 13px;
+    --_header-font-size: 14px;
+    --_header-letter-spacing: 0.4px;
+    --_cell-font-weight: 400;
     --_utility-width: 40px;
     --_max-height: none;
     --_sticky-top: 0px;
     --_header-height: var(--_row-height);
-    --_radius: 4px;
+    --_radius: 0px;
     --_border-width: 1px;
+    /* The outer frame. Open tables have none; the 1px stays, transparent, so switching
+       appearance never shifts the layout. */
+    --_frame-color: transparent;
+    /* What sits behind the table. Sticky parts paint it so scrolled content cannot show through. */
+    --_surface: var(--table-surface-background);
 
     position: relative;
     container: table / inline-size;
@@ -33,7 +44,7 @@
     width: 100%;
     color: var(--table-text-color);
     background: var(--table-background);
-    border: var(--_border-width) solid var(--table-border-color);
+    border: var(--_border-width) solid var(--_frame-color);
     border-radius: var(--_radius);
     font-family: var(--font-data);
     font-size: var(--_font-size);
@@ -48,6 +59,32 @@
     &[data-density="comfortable"] {
       --_row-height: 56px;
       --_cell-padding-x: 16px;
+    }
+
+    /* Boxed: a bordered box with its own surface. */
+    &[data-appearance="boxed"] {
+      --_header-font-size: 13px;
+      --_header-letter-spacing: 0.02em;
+      --_cell-font-weight: 500;
+      --_radius: 4px;
+      --_frame-color: var(--table-border-color);
+      --_surface: var(--table-background);
+
+      --table-background: var(--table-boxed-background);
+      --table-border-color: var(--table-boxed-border-color);
+      --table-text-color: var(--table-boxed-text-color);
+      --table-sort-icon-color: var(--table-boxed-sort-icon-color);
+      --table-header-background: var(--table-boxed-header-background);
+      --table-row-background: var(--table-boxed-row-background);
+      --table-row-alt-background: var(--table-boxed-row-alt-background);
+      --table-row-hover-background: var(--table-boxed-row-hover-background);
+      --table-row-selected-background: var(--table-boxed-row-selected-background);
+      --table-row-selected-hover-background: var(--table-boxed-row-selected-hover-background);
+      --table-row-divider-color: var(--table-boxed-row-divider-color);
+      --table-group-row-background: var(--table-boxed-group-row-background);
+      --table-drawer-background: var(--table-boxed-drawer-background);
+      --table-status-background: var(--table-boxed-status-background);
+      --table-status-overlay-background: var(--table-boxed-status-overlay-background);
     }
 
     &[data-status="loading"] {
@@ -74,9 +111,12 @@
     font-family: var(--font-ui);
   }
 
+  /* A row carries its colour in `--_row-background`; cells are clear and let it show. Only cells
+     that stay put while others scroll paint anything themselves (see "Sticky surfaces"). */
   .headerRow,
   .groupHeaderRow {
-    background: var(--table-header-background);
+    --_row-background: var(--table-header-background);
+    background: var(--_row-background);
   }
 
   .headerCell,
@@ -86,11 +126,11 @@
     height: var(--_row-height);
     padding: 0 var(--_cell-padding-x);
     border-bottom: var(--_border-width) solid var(--table-border-color);
-    background: var(--table-header-background);
+    background: transparent;
     color: var(--table-header-text-color);
     font-size: var(--_header-font-size);
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: var(--_header-letter-spacing);
     text-align: start;
     vertical-align: middle;
     white-space: nowrap;
@@ -261,15 +301,36 @@
     height: var(--_row-height);
     padding: 0 var(--_cell-padding-x);
     border-bottom: var(--_border-width) solid var(--table-row-divider-color);
-    background: inherit;
+    background: transparent;
     color: var(--table-text-color);
-    font-weight: 500;
+    font-weight: var(--_cell-font-weight);
     text-align: start;
     vertical-align: middle;
   }
 
   .row:last-child .cell,
   .row:last-child .utilityCell {
+    border-bottom-color: transparent;
+  }
+
+  /* Media columns (thumbnail, icon) are tight: half the usual side padding, in the header too,
+     so a picture and an icon side by side do not drift apart. The column's `width` sets the
+     spacing; an icon sits in the middle of its column unless the column says otherwise. */
+  :is(.cell, .headerCell):is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
+    padding-inline: calc(var(--_cell-padding-x) / 2);
+  }
+
+  .cell[data-cell-type="icon"] {
+    text-align: center;
+  }
+
+  /* Open: the row line starts at the first text column. The select and expand columns, and any
+     media columns before the first text column, carry no line (in the header too). */
+  .root[data-appearance="open"] :is(.utilityCell, .utilityHeader),
+  .root[data-appearance="open"]
+    :is(.cell, .headerCell):is([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+      :is(.cell, .headerCell):not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+    ) {
     border-bottom-color: transparent;
   }
 
@@ -331,14 +392,56 @@
     z-index: 3;
   }
 
+  /* Select controls: outlined, filled with the accent colour when ticked. */
   .checkbox {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
     box-sizing: border-box;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     margin: 0;
+    border: 2px solid var(--table-control-border-color);
+    border-radius: 5px;
+    background: transparent;
     vertical-align: middle;
-    accent-color: var(--table-accent-color);
     cursor: pointer;
+
+    &[type="radio"] {
+      border-radius: 999px;
+    }
+
+    &:checked,
+    &:indeterminate {
+      border-color: var(--table-accent-color);
+      background: var(--table-accent-color);
+    }
+
+    &:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border: solid var(--table-accent-contrast-color);
+      border-width: 0 0 2px 2px;
+      transform: translateY(-1px) rotate(-45deg);
+    }
+
+    &[type="radio"]:checked::after {
+      width: 8px;
+      height: 8px;
+      border: none;
+      border-radius: 999px;
+      background: var(--table-accent-contrast-color);
+      transform: none;
+    }
+
+    &:indeterminate::after {
+      content: "";
+      width: 8px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--table-accent-contrast-color);
+    }
 
     &:disabled {
       cursor: not-allowed;
@@ -348,6 +451,22 @@
     &:focus-visible {
       outline: 2px solid var(--table-focus-ring-color);
       outline-offset: 2px;
+    }
+  }
+
+  /* Boxed keeps the browser's own checkbox, tinted with the accent colour. */
+  .root[data-appearance="boxed"] .checkbox {
+    appearance: auto;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: none;
+    border-radius: 0;
+    background: none;
+    accent-color: var(--table-accent-color);
+
+    &::after {
+      content: none;
     }
   }
 
@@ -393,7 +512,8 @@
   /* ---- Group rows ------------------------------------------------------ */
 
   .groupRow {
-    background: var(--table-group-row-background);
+    --_row-background: var(--table-group-row-background);
+    background: var(--_row-background);
   }
 
   .groupCell {
@@ -408,6 +528,9 @@
   }
 
   .groupToggle {
+    /* Stays in view while the table scrolls sideways. */
+    position: sticky;
+    left: var(--_cell-padding-x);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -466,9 +589,25 @@
   }
 
   .drawerCell {
-    padding: var(--_cell-padding-x);
+    padding: 0;
     border-bottom: var(--_border-width) solid var(--table-row-divider-color);
     color: var(--table-text-color);
+  }
+
+  /* A drawer spans the whole table, which may be wider than what is visible. Its content is as
+     wide as the table's container and sticks to the start, so it stays in view while the columns
+     scroll sideways underneath. (`cqi` is the width of the table root, the query container.) */
+  .drawerContent,
+  .statusContent {
+    position: sticky;
+    left: 0;
+    box-sizing: border-box;
+    width: 100cqi;
+    max-width: 100%;
+  }
+
+  .drawerContent {
+    padding: var(--_cell-padding-x);
   }
 
   /* ---- Status ---------------------------------------------------------- */
@@ -478,8 +617,12 @@
   }
 
   .statusCell {
-    padding: calc(var(--_row-height) * 1.5) var(--_cell-padding-x);
+    padding: 0;
     color: var(--table-text-color-muted);
+  }
+
+  .statusContent {
+    padding: calc(var(--_row-height) * 1.5) var(--_cell-padding-x);
     text-align: center;
   }
 
@@ -572,6 +715,22 @@
   /* Pinned header cells sit above both the sticky header and pinned body cells. */
   .root[data-sticky-header] .headerCell[data-pin] {
     z-index: 3;
+  }
+
+  /* ---- Sticky surfaces --------------------------------------------------
+     Whatever stays put while the rest scrolls must be opaque, or the scrolled content shows
+     through it. Those cells paint the surface the table sits on, with their row's colour over
+     it, so they look exactly like the clear cells beside them. The surface is `fixed` so that a
+     gradient page background lines up with the page's own (which is fixed too); for a plain
+     colour the keyword changes nothing. */
+  .root[data-sticky-header] :is(.headerCell, .utilityHeader, .groupHeaderCell),
+  .root[data-sticky-group-header] .groupCell,
+  :is(.headerCell, .cell)[data-pin],
+  .utilityHeader,
+  .utilityCell {
+    background:
+      linear-gradient(var(--_row-background), var(--_row-background)),
+      var(--_surface) fixed;
   }
 
   .root[data-layout="page"] [data-pin],
@@ -692,18 +851,35 @@
         justify-content: flex-end;
       }
 
-      .cell[data-label=""]::before,
-      .cell[data-emphasis="high"]::before {
-        display: none;
+      /* The card's header line: the controls, then any picture or icon at its own size, then the
+         title. The title is the high-emphasis column, or the first text column when no column
+         is marked. None of these show a label. */
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
+        order: -2;
+        flex: 0 0 auto;
       }
 
-      /* The high-emphasis column is the card title, sharing the header line with the controls. */
-      .cell[data-emphasis="high"] {
+      .cell[data-emphasis="high"],
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        ) {
         order: -2;
-        flex: 1 1 auto;
+        flex: 1 1 0;
         justify-content: flex-start;
+        min-width: 0;
         font-size: 1.07em;
         text-align: start;
+      }
+
+      .cell[data-label=""]::before,
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
+      .cell[data-emphasis="high"]::before,
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        )::before {
+        display: none;
       }
 
       .groupCell,
@@ -712,6 +888,13 @@
         display: block;
         height: auto;
         position: static;
+      }
+
+      .drawerContent,
+      .statusContent,
+      .groupToggle {
+        position: static;
+        width: auto;
       }
 
       .groupRow,
@@ -800,18 +983,35 @@
         justify-content: flex-end;
       }
 
-      .cell[data-label=""]::before,
-      .cell[data-emphasis="high"]::before {
-        display: none;
+      /* The card's header line: the controls, then any picture or icon at its own size, then the
+         title. The title is the high-emphasis column, or the first text column when no column
+         is marked. None of these show a label. */
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
+        order: -2;
+        flex: 0 0 auto;
       }
 
-      /* The high-emphasis column is the card title, sharing the header line with the controls. */
-      .cell[data-emphasis="high"] {
+      .cell[data-emphasis="high"],
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        ) {
         order: -2;
-        flex: 1 1 auto;
+        flex: 1 1 0;
         justify-content: flex-start;
+        min-width: 0;
         font-size: 1.07em;
         text-align: start;
+      }
+
+      .cell[data-label=""]::before,
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
+      .cell[data-emphasis="high"]::before,
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        )::before {
+        display: none;
       }
 
       .groupCell,
@@ -820,6 +1020,13 @@
         display: block;
         height: auto;
         position: static;
+      }
+
+      .drawerContent,
+      .statusContent,
+      .groupToggle {
+        position: static;
+        width: auto;
       }
 
       .groupRow,
@@ -908,18 +1115,35 @@
         justify-content: flex-end;
       }
 
-      .cell[data-label=""]::before,
-      .cell[data-emphasis="high"]::before {
-        display: none;
+      /* The card's header line: the controls, then any picture or icon at its own size, then the
+         title. The title is the high-emphasis column, or the first text column when no column
+         is marked. None of these show a label. */
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
+        order: -2;
+        flex: 0 0 auto;
       }
 
-      /* The high-emphasis column is the card title, sharing the header line with the controls. */
-      .cell[data-emphasis="high"] {
+      .cell[data-emphasis="high"],
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        ) {
         order: -2;
-        flex: 1 1 auto;
+        flex: 1 1 0;
         justify-content: flex-start;
+        min-width: 0;
         font-size: 1.07em;
         text-align: start;
+      }
+
+      .cell[data-label=""]::before,
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
+      .cell[data-emphasis="high"]::before,
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        )::before {
+        display: none;
       }
 
       .groupCell,
@@ -928,6 +1152,13 @@
         display: block;
         height: auto;
         position: static;
+      }
+
+      .drawerContent,
+      .statusContent,
+      .groupToggle {
+        position: static;
+        width: auto;
       }
 
       .groupRow,
@@ -1016,18 +1247,35 @@
         justify-content: flex-end;
       }
 
-      .cell[data-label=""]::before,
-      .cell[data-emphasis="high"]::before {
-        display: none;
+      /* The card's header line: the controls, then any picture or icon at its own size, then the
+         title. The title is the high-emphasis column, or the first text column when no column
+         is marked. None of these show a label. */
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
+        order: -2;
+        flex: 0 0 auto;
       }
 
-      /* The high-emphasis column is the card title, sharing the header line with the controls. */
-      .cell[data-emphasis="high"] {
+      .cell[data-emphasis="high"],
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        ) {
         order: -2;
-        flex: 1 1 auto;
+        flex: 1 1 0;
         justify-content: flex-start;
+        min-width: 0;
         font-size: 1.07em;
         text-align: start;
+      }
+
+      .cell[data-label=""]::before,
+      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
+      .cell[data-emphasis="high"]::before,
+      .row:not(:has(.cell[data-emphasis="high"]))
+        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
+          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
+        )::before {
+        display: none;
       }
 
       .groupCell,
@@ -1036,6 +1284,13 @@
         display: block;
         height: auto;
         position: static;
+      }
+
+      .drawerContent,
+      .statusContent,
+      .groupToggle {
+        position: static;
+        width: auto;
       }
 
       .groupRow,

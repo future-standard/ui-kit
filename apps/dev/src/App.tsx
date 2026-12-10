@@ -8,6 +8,7 @@ import { ClipsExample } from './examples/table/ClipsExample';
 import { PrimitivesExample } from './examples/table/PrimitivesExample';
 import { ResponsiveExample } from './examples/table/ResponsiveExample';
 import { ContextExample } from './examples/table-context/ContextExample';
+import { ResponsiveContextExample } from './examples/table-context/ResponsiveContextExample';
 import { VanillaExample } from './examples/table-vanilla/VanillaExample';
 
 const MoonIcon = () => (
@@ -71,8 +72,15 @@ const pages = [
     id: 'table-context',
     title: 'Table — in product context',
     intro:
-      'The camera list from the Figma work inside a stand-in for the product screen, to compare table styles in place. "Open" is the kit table restyled through its override hooks only; switch to "Boxed" for the kit default.',
+      'The camera list from the Figma work inside a stand-in for the product screen, to compare the two appearances in place. Open is the kit default; boxed is one schema option.',
     render: () => <ContextExample />,
+  },
+  {
+    id: 'table-context-responsive',
+    title: 'Table — in context, responsive',
+    intro:
+      'The open table under stress: columns pinned to both edges, a sticky header, columns that appear at wider sizes, expandable rows and stacked cards. Narrow it with the slider, then scroll sideways and down.',
+    render: () => <ResponsiveContextExample />,
   },
   {
     id: 'table-vanilla',

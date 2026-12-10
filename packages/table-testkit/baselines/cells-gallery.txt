@@ -2,72 +2,75 @@
 # Every standard cell type from JSON options, with typical, threshold-tripping and empty values, and the actions cells report
 
 ## initial
-<div class="root" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
-          <th class="headerCell" data-align="start" data-column="thumb" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Preview"
-          <th class="headerCell" data-align="start" data-column="still" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Still"
-          <th class="headerCell" data-align="start" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Clip"
-          <th class="headerCell" data-align="start" data-column="camera" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Camera"
-          <th class="headerCell" data-align="start" data-column="open" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="link" data-column="open" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Open"
-          <th class="headerCell" data-align="start" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Status"
-          <th class="headerCell" data-align="start" data-column="state" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "State"
-          <th class="headerCell" data-align="start" data-column="start" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Start"
-          <th class="headerCell" data-align="start" data-column="started" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Started"
-          <th class="headerCell" data-align="start" data-column="day" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Day"
-          <th class="headerCell" data-align="end" data-column="frames" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Ago"
+          <th class="headerCell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Frames"
-          <th class="headerCell" data-align="end" data-column="sizeBytes" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Size"
-          <th class="headerCell" data-align="end" data-column="durationSec" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Length"
-          <th class="headerCell" data-align="start" data-column="starred" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Starred"
-          <th class="headerCell" data-align="start" data-column="summary" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Summary"
-          <th class="headerCell" data-align="start" data-column="pair" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Pair"
-          <th class="headerCell" data-align="start" data-column="enabled" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Enabled"
-          <th class="headerCell" data-align="start" data-column="storage" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Storage"
-          <th class="headerCell" data-align="start" data-column="note" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Note"
-          <th class="headerCell" data-align="start" data-column="kind" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Kind"
-          <th class="headerCell" data-align="start" data-column="actions" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 160px; min-width: 160px; width: 160px">
+          <th class="headerCell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 160px; min-width: 160px; width: 160px">
             <span class="headerText">
               "Actions"
       <tbody class="body" data-ui="table-body" role="rowgroup">
@@ -119,6 +122,13 @@
             <span class="cellContent">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-03T09:00:00.000Z">
+                  "03/09/2026"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="Ago" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-03T09:00:00.000Z">
+                  "3 hours ago"
+                <span>
                   "03/09/2026"
           <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="Frames" data-ui="table-cell" role="cell">
             <span class="cellContent">
@@ -234,6 +244,13 @@
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-02T23:30:00.000Z">
                   "02/09/2026"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="Ago" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-02T23:30:00.000Z">
+                  "12 hours ago"
+                <span>
+                  "02/09/2026"
           <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="Frames" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "12"
@@ -329,6 +346,10 @@
               <span class="placeholder">
                 "—"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="Day" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="Ago" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <span class="placeholder">
                 "—"

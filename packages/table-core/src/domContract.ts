@@ -75,6 +75,7 @@ export function getRootAttributes(
     'data-layout': layout,
     'data-table-id': schema.id,
     'data-density': features.density,
+    'data-appearance': features.appearance,
     'data-selection': features.selection === 'none' ? undefined : features.selection,
     'data-zebra': flag(features.zebra),
     'data-sticky-header': flag(features.stickyHeader),
@@ -129,6 +130,8 @@ export function getHeaderCellAttributes(
     'data-ui': PARTS.headerCell,
     role: 'columnheader',
     ...getColumnAttributes(column, state.columnPinning, pin),
+    // The kind of cell this column holds, so a header can be styled to match its column.
+    'data-cell-type': column.cell?.type ?? 'text',
     'data-sortable': flag(column.sortable),
     'data-sort': direction,
     'aria-sort': column.sortable

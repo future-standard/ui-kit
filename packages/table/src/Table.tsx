@@ -528,7 +528,7 @@ export function Drawer<TRow>({ row, children, className, ...props }: DrawerProps
       {...props}
     >
       <td colSpan={colSpan} className={styles.drawerCell}>
-        {children}
+        <div className={styles.drawerContent}>{children}</div>
       </td>
     </tr>
   );
@@ -551,7 +551,7 @@ export function Status({ status, children, className, ...props }: StatusProps) {
       {...props}
     >
       <td colSpan={colSpan} className={styles.statusCell}>
-        {children}
+        <div className={styles.statusContent}>{children}</div>
       </td>
     </tr>
   );

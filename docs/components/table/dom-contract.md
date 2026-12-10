@@ -56,6 +56,7 @@ ungrouped columns.
 | `data-layout` | `contained` `page` | `TableOptions.layout` (default `contained`) |
 | `data-table-id` | schema `id` | `schema.id` |
 | `data-density` | `compact` `normal` `comfortable` | `features.density` (default `normal`) |
+| `data-appearance` | `open` `boxed` | `features.appearance` (default `open`); always present |
 | `data-selection` | `single` `multiple` (omitted for `none`) | `features.selection` |
 | `data-zebra` | presence | `features.zebra` |
 | `data-sticky-header` | presence | `features.stickyHeader` |
@@ -70,6 +71,7 @@ ungrouped columns.
 | Attribute | Values | From |
 |---|---|---|
 | `data-column` | column id | |
+| `data-cell-type` | the cell type name (`text` by default) | on header cells too, so a header can be styled to match its column |
 | `data-align` | `start` `center` `end` | `column.align` (default `start`) |
 | `data-emphasis` | `low` `normal` `high` | `column.emphasis` (default `normal`) |
 | `data-pin` | `start` `end` (omitted when unpinned) | runtime `columnPinning` state, seeded from `column.pin` |

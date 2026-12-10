@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ALIGNMENTS, BREAKPOINTS, DENSITIES, EMPHASES, PIN_SIDES, SELECTION_MODES } from './schema';
+import {
+  ALIGNMENTS,
+  APPEARANCES,
+  BREAKPOINTS,
+  DENSITIES,
+  EMPHASES,
+  PIN_SIDES,
+  SELECTION_MODES,
+} from './schema';
 import { cameraSchema } from './table.fixtures';
 import { validateSchema } from './validate';
 
@@ -24,6 +32,7 @@ describe('table.schema.json', () => {
     expect(json.$defs.Column.properties.pin.enum).toEqual([...PIN_SIDES]);
     expect(json.$defs.Features.properties.selection.enum).toEqual([...SELECTION_MODES]);
     expect(json.$defs.Features.properties.density.enum).toEqual([...DENSITIES]);
+    expect(json.$defs.Features.properties.appearance.enum).toEqual([...APPEARANCES]);
   });
 
   it('knows every column and feature property the validator knows', () => {
@@ -47,7 +56,16 @@ describe('table.schema.json', () => {
       ].sort()
     );
     expect(Object.keys(json.$defs.Features.properties).sort()).toEqual(
-      ['selection', 'expandable', 'stickyHeader', 'zebra', 'density', 'grouping', 'stacked'].sort()
+      [
+        'selection',
+        'expandable',
+        'stickyHeader',
+        'zebra',
+        'density',
+        'appearance',
+        'grouping',
+        'stacked',
+      ].sort()
     );
     expect(json.required).toEqual(['rowKey', 'columns']);
   });

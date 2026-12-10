@@ -2,15 +2,15 @@
 # Project-registered cell types looked up by name alongside the built-in text cell
 
 ## initial
-<div class="root" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
-          <th class="headerCell" data-align="start" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Device"
-          <th class="headerCell" data-align="start" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+          <th class="headerCell" data-align="start" data-cell-type="shout" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Status"
       <tbody class="body" data-ui="table-body" role="rowgroup">

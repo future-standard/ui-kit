@@ -148,6 +148,12 @@
           "enum": ["compact", "normal", "comfortable"],
           "default": "normal"
         },
+        "appearance": {
+          "type": "string",
+          "enum": ["open", "boxed"],
+          "default": "open",
+          "description": "How the table sits on the page. open: no container or surface of its own; the page shows through and rows are separated by hairlines. boxed: a bordered box with its own surface."
+        },
         "grouping": {
           "type": "object",
           "required": ["by"],

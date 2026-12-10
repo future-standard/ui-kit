@@ -71,6 +71,7 @@ export type { Cell, Row, RowGroup, RowModel, RowModelOptions } from './rowModel'
 export { buildAccessors, buildRowModel, groupAdjacentRows } from './rowModel';
 export type {
   Align,
+  Appearance,
   Breakpoint,
   CellSchema,
   ColumnSchema,
@@ -86,6 +87,7 @@ export type {
 } from './schema';
 export {
   ALIGNMENTS,
+  APPEARANCES,
   BREAKPOINTS,
   canRowExpand,
   DEFAULT_CELL,

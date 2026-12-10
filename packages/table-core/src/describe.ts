@@ -493,7 +493,12 @@ export function describeDrawer<TRow>(
       key: `drawer:${row.key}`,
       attrs: { 'data-ui': PARTS.drawer, 'data-key': row.key, class: c.drawer },
     },
-    h('td', { attrs: { colspan: fullSpan(table), class: c.drawerCell } }, content)
+    h(
+      'td',
+      { attrs: { colspan: fullSpan(table), class: c.drawerCell } },
+      // The wrapper keeps the content in view when the table scrolls sideways.
+      h('div', { attrs: { class: c.drawerContent } }, content)
+    )
   );
 }
 
@@ -551,7 +556,11 @@ export function describeStatusRow<TRow>(
       key: `status:${status}`,
       attrs: { 'data-ui': PARTS.status, 'data-status': status, class: c.statusRow },
     },
-    h('td', { attrs: { colspan: fullSpan(table), class: c.statusCell } }, content)
+    h(
+      'td',
+      { attrs: { colspan: fullSpan(table), class: c.statusCell } },
+      h('div', { attrs: { class: c.statusContent } }, content)
+    )
   );
 }
 

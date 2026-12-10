@@ -18,11 +18,18 @@ describe('getRootAttributes', () => {
       'data-layout': 'contained',
       'data-table-id': 'cameras',
       'data-density': 'normal',
+      'data-appearance': 'open',
       'data-selection': 'multiple',
       'data-zebra': 'true',
       'data-expandable': 'true',
       'data-status': 'loading',
     });
+  });
+
+  it('says how the table sits on the page: open unless the schema asks for boxed', () => {
+    expect(getRootAttributes(cameraSchema)['data-appearance']).toBe('open');
+    const boxed = { ...cameraSchema, features: { appearance: 'boxed' as const } };
+    expect(getRootAttributes(boxed)['data-appearance']).toBe('boxed');
   });
 
   it('emits the stacked breakpoint', () => {

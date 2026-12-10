@@ -39,6 +39,24 @@
     color: var(--table-text-color-muted);
   }
 
+  /* Open appearance: a two-line timestamp is two small lines, the first one carrying the weight.
+     (The table root always carries `data-appearance`, so cells can follow it.) */
+  [data-appearance="open"] .stack[data-ui="cell-timestamp"] {
+    gap: 2px;
+
+    & > :first-child:not(:only-child) {
+      color: var(--table-text-color-strong);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    & > :nth-child(n + 2) {
+      color: var(--table-text-color-secondary);
+      font-size: 12px;
+      font-weight: 400;
+    }
+  }
+
   /* ---- status ---------------------------------------------------------- */
 
   .status {
@@ -94,6 +112,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* Open appearance: a quiet label; the dot carries the colour. */
+  [data-appearance="open"] .status[data-variant="badge"] {
+    color: var(--table-text-color-strong);
+    font-size: 12px;
+    font-weight: 400;
   }
 
   /* ---- thumbnail ------------------------------------------------------- */
@@ -199,6 +224,11 @@
     display: inline-flex;
     width: 16px;
     height: 16px;
+  }
+
+  /* Open appearance: body text is bright, so actions step back. */
+  [data-appearance="open"] .action {
+    color: var(--table-text-color-secondary);
   }
 
   /* ---- switch ---------------------------------------------------------- */
@@ -351,5 +381,10 @@
   .icon svg {
     width: 16px;
     height: 16px;
+  }
+
+  /* Open appearance: icons step forward to match the brighter body text. */
+  [data-appearance="open"] .icon {
+    color: var(--table-text-color-strong);
   }
 }

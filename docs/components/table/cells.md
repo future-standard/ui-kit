@@ -43,7 +43,7 @@ Several options accept a **condition**, a JSON-safe test against the row:
 | `bytes` | bytes | `digits`, `locale` → `61.8 MB` (1000-based) | |
 | `duration` | seconds | — → `05:05` / `1:02:05` | |
 | `boolean` | boolean | `yes`, `no` labels | |
-| `timestamp` | ISO string / epoch / Date | `primary: 'time' \| 'date'`, `secondary: 'date' \| 'time' \| 'relative' \| 'none'`, `bold`, `time` / `date` (`Intl.DateTimeFormat` options), `locale`, `timeZone`. Renders a `<time datetime>`. | |
+| `timestamp` | ISO string / epoch / Date | `primary: 'time' \| 'date' \| 'relative'`, `secondary: 'date' \| 'time' \| 'relative' \| 'none'` (under a relative first line the second line is the date), `bold`, `time` / `date` (`Intl.DateTimeFormat` options), `locale`, `timeZone`. Renders a `<time datetime>`. | |
 | `multiline` | (row) | `lines: [{ accessor, emphasis?, prefix? }]` | |
 | `composite` | (row) | `parts: [{ accessor, label?, unit? }]`, `separator` | |
 | `status` | string key | `tones: { key: tone }`, `labels: { key: text }`, `variant: 'dot' \| 'badge'` | |

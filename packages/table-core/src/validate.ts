@@ -1,5 +1,6 @@
 import {
   ALIGNMENTS,
+  APPEARANCES,
   BREAKPOINTS,
   DENSITIES,
   EMPHASES,
@@ -184,6 +185,9 @@ export function validateSchema(schema: unknown): SchemaIssue[] {
       }
       if (f.density !== undefined && !isOneOf(f.density, DENSITIES)) {
         issue('features.density', `must be one of ${DENSITIES.join(', ')}`);
+      }
+      if (f.appearance !== undefined && !isOneOf(f.appearance, APPEARANCES)) {
+        issue('features.appearance', `must be one of ${APPEARANCES.join(', ')}`);
       }
       if (isRecord(f.expandable)) {
         const when = f.expandable.when;

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { evaluateCondition } from './conditions';
 import { describeExpandToggle } from './describe';
-import { getRowAttributes } from './domContract';
+import { getHeaderCellAttributes, getRowAttributes } from './domContract';
 import { canRowExpand, type TableSchema } from './schema';
 import { createTable } from './table';
 import { validateSchema } from './validate';
@@ -95,5 +95,25 @@ describe('features.expandable', () => {
     expect(validateSchema(schema({ when: { equals: 1 } })).map((issue) => issue.path)).toEqual([
       'features.expandable.when',
     ]);
+  });
+});
+
+describe('header cells', () => {
+  it('carry the cell type of their column, so a header can be styled to match its column', () => {
+    const withIcon: TableSchema = {
+      rowKey: 'id',
+      columns: [
+        { id: 'kind', header: '', cell: { type: 'icon' } },
+        { id: 'name', header: 'Name' },
+      ],
+    };
+    const state = { sorting: [], columnPinning: { start: [], end: [] } };
+    expect(getHeaderCellAttributes(withIcon.columns[0], state)['data-cell-type']).toBe('icon');
+    expect(getHeaderCellAttributes(withIcon.columns[1], state)['data-cell-type']).toBe('text');
+  });
+
+  it('reject an unknown appearance', () => {
+    const bad = { ...schema(true), features: { appearance: 'floating' } } as unknown as TableSchema;
+    expect(validateSchema(bad).map((issue) => issue.path)).toEqual(['features.appearance']);
   });
 });

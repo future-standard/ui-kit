@@ -575,44 +575,72 @@
 [data-theme="light"],
 .dark-theme,
 [data-theme="dark"] {
-  --table-background: var(--grey-1);
-  --table-border-color: var(--grey-5);
-  --table-text-color: var(--grey-11);
+  /* What an open table sits on. Sticky parts (header, pinned and utility columns) paint it so
+     scrolled content does not show through them. Set it to the panel colour when a table sits on
+     something other than the page. */
+  --table-surface-background: var(--main-background-gradient);
+
+  /* Open appearance (the default): no surface of its own. */
+  --table-background: transparent;
+  --table-border-color: var(--grey-4);
+  --table-text-color: var(--grey-12);
   --table-text-color-strong: var(--grey-12);
+  --table-text-color-secondary: var(--grey-11);
   --table-text-color-muted: var(--grey-9);
   --table-link-color: var(--primary-11);
   --table-accent-color: var(--primary-9);
+  --table-accent-contrast-color: var(--grey-1);
   --table-focus-ring-color: var(--primary-8);
+  --table-control-border-color: var(--grey-8);
 
-  --table-header-background: var(--grey-2);
+  --table-header-background: transparent;
   --table-header-text-color: var(--grey-11);
   --table-header-hover-text-color: var(--grey-12);
   --table-header-group-line-color: var(--grey-6);
   --table-group-header-text-color: var(--grey-a11);
-  --table-sort-icon-color: var(--grey-9);
+  --table-sort-icon-color: var(--grey-11);
   --table-sort-active-color: var(--primary-9);
 
-  --table-row-background: var(--grey-1);
-  --table-row-alt-background: var(--grey-2);
-  --table-row-hover-background: var(--grey-3);
-  --table-row-selected-background: var(--primary-3);
-  --table-row-selected-hover-background: var(--primary-4);
-  --table-row-divider-color: var(--grey-4);
+  --table-row-background: transparent;
+  --table-row-alt-background: var(--grey-a2);
+  --table-row-hover-background: var(--grey-a2);
+  /* Selection shows in the checkbox. Give these a colour to tint selected rows as well. */
+  --table-row-selected-background: transparent;
+  --table-row-selected-hover-background: var(--grey-a2);
+  --table-row-divider-color: var(--grey-6);
 
   --table-row-tone-info: var(--info-3);
   --table-row-tone-success: var(--success-3);
   --table-row-tone-warning: var(--caution-3);
   --table-row-tone-danger: var(--warning-3);
 
-  --table-group-row-background: var(--grey-2);
+  --table-group-row-background: var(--grey-a2);
   --table-group-row-text-color: var(--grey-11);
   --table-badge-background: var(--grey-a4);
   --table-badge-text-color: var(--grey-11);
 
-  --table-drawer-background: var(--grey-2);
-  --table-status-background: var(--grey-1);
-  --table-status-overlay-background: color-mix(in srgb, var(--grey-1) 70%, transparent);
+  --table-drawer-background: var(--grey-a2);
+  --table-status-background: transparent;
+  --table-status-overlay-background: color-mix(in srgb, var(--grey-2) 70%, transparent);
   --table-pinned-shadow-color: var(--black-a4);
+
+  /* Boxed appearance: a bordered box with its own surface. The component maps these onto the
+     tokens above when `features.appearance` is `boxed`. */
+  --table-boxed-background: var(--grey-1);
+  --table-boxed-border-color: var(--grey-5);
+  --table-boxed-text-color: var(--grey-11);
+  --table-boxed-sort-icon-color: var(--grey-9);
+  --table-boxed-header-background: var(--grey-2);
+  --table-boxed-row-background: var(--grey-1);
+  --table-boxed-row-alt-background: var(--grey-2);
+  --table-boxed-row-hover-background: var(--grey-3);
+  --table-boxed-row-selected-background: var(--primary-3);
+  --table-boxed-row-selected-hover-background: var(--primary-4);
+  --table-boxed-row-divider-color: var(--grey-4);
+  --table-boxed-group-row-background: var(--grey-2);
+  --table-boxed-drawer-background: var(--grey-2);
+  --table-boxed-status-background: var(--grey-1);
+  --table-boxed-status-overlay-background: color-mix(in srgb, var(--grey-1) 70%, transparent);
 
   /* Standard cells (@future-standard-ui/table-cells) */
   --table-cell-tone-neutral: var(--grey-9);

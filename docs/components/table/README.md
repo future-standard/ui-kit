@@ -186,6 +186,50 @@ Parts: `Table.Root`, `.Scroll`, `.Element`, `.Head`, `.HeaderCell`, `.Body`, `.R
 children when given none. They are only exposed through the `Table` namespace so their names never
 collide with the core's `Row` / `Cell` model types.
 
+## Appearance
+
+A table has two appearances, chosen in the schema with `features.appearance`.
+
+| | `open` (default) | `boxed` |
+|---|---|---|
+| Container | none: no border, no radius | bordered box with rounded corners |
+| Surface | none: the page shows through | its own, with a header band |
+| Lines | hairline under the header and between rows, starting at the first text column | full-width row lines |
+| Selected rows | shown by the checkbox | checkbox and a tinted row |
+| Controls and text | outlined checkboxes, lighter body text, quiet status badges | the browser's checkboxes, heavier text, coloured badges |
+
+Both use the same markup; the only difference is `data-appearance` on the root.
+
+**What an open table sits on.** Parts that stay put while the rest scrolls (a sticky header, pinned
+columns, the select and expand columns) have to be opaque, or scrolled content would show through
+them. They paint `--table-surface-background`, which defaults to the page background
+(`--main-background-gradient`). When a table sits on something else, say so:
+
+```css
+@layer overrides {
+  .my-panel [data-ui='table'] {
+    --table-surface-background: var(--grey-2);
+  }
+}
+```
+
+**Tinting selected rows in an open table** is two tokens:
+
+```css
+@layer overrides {
+  [data-ui='table'][data-appearance='open'] {
+    --table-row-selected-background: var(--primary-a3);
+    --table-row-selected-hover-background: var(--primary-a4);
+  }
+}
+```
+
+**Media columns.** `thumbnail` and `icon` columns have half the usual side padding (in the header
+too) and an icon sits in the middle of its column, so the column's `width` alone sets the spacing.
+
+To restyle the boxed appearance, override the `--table-boxed-*` tokens; the component maps them
+onto the working tokens when `appearance` is `boxed`.
+
 ## Overriding styles
 
 Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `overrides` layer:

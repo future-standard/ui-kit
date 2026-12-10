@@ -2,7 +2,7 @@
 # Pinned start and end columns with schema-derived offsets behind two utility columns, a column hidden through state, in the contained layout
 
 ## initial
-<div class="root" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-status="idle" data-sticky-header="true" data-ui="table" style="--_max-height: 240px">
+<div class="root" data-appearance="open" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-status="idle" data-sticky-header="true" data-ui="table" style="--_max-height: 240px">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
@@ -12,23 +12,23 @@
           <th class="utilityHeader" data-utility="expand" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 1)">
             <span class="srOnly">
               "Expand"
-          <th class="headerCell" data-align="start" data-column="id" data-emphasis="normal" data-pin="start" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 2); max-width: 72px; min-width: 72px; width: 72px">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="id" data-emphasis="normal" data-pin="start" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 2); max-width: 72px; min-width: 72px; width: 72px">
             <span class="headerText">
               "ID"
-          <th aria-sort="none" class="headerCell" data-align="start" data-column="name" data-emphasis="normal" data-pin="start" data-pin-edge="true" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 2 + 72px); max-width: 180px; min-width: 180px; width: 180px">
+          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-pin="start" data-pin-edge="true" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 2 + 72px); max-width: 180px; min-width: 180px; width: 180px">
             <button class="sortButton" data-ui="table-sort-button" type="button">
               <span class="headerText">
                 "Device"
               <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path class="sortIconUp" d="M3 5l3-3 3 3">
                 <path class="sortIconDown" d="M3 7l3 3 3-3">
-          <th class="headerCell" data-align="start" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
             <span class="headerText">
               "Site"
-          <th class="headerCell" data-align="end" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="max-width: 160px; min-width: 120px; width: 120px">
+          <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="max-width: 160px; min-width: 120px; width: 120px">
             <span class="headerText">
               "In"
-          <th class="headerCell" data-align="start" data-column="status" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 120px; min-width: 120px; width: 120px">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 120px; min-width: 120px; width: 120px">
             <span class="headerText">
               "Status"
       <tbody class="body" data-ui="table-body" role="rowgroup">

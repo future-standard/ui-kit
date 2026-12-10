@@ -1,6 +1,6 @@
 # Table — Framework-Free Core Plan
 
-Status: **Phases 0–2 complete, review fixes applied (2026-12-10) — at the review stop** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
+Status: **Phases 0–2 complete; review fixes and the open default applied (2026-12-10) — at the review stop** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
 Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
@@ -210,6 +210,30 @@ Three issues seen in the dev app (and mirrored in Figma), fixed before Phase 3.
   has a `Disabled` property on `Table/Expand Toggle` and a `Ratio` property (16:9, 4:3, 1:1) on
   `Cell Content/Thumbnail`; the generator reads `features.expandable.when` and `aspectRatio`.
   Proof table: node `315:1189` in the library file.
+
+### Open appearance becomes the default ✅ 2026-12-10
+Leonard explored the open look in Figma and in a dev-app page, then decided: keep boxed, make open
+the default.
+- [x] `features.appearance: 'open' | 'boxed'` (default `open`), emitted as `data-appearance` on the
+      root. The stylesheet is written for open; boxed is one block of remapped tokens.
+- [x] Theme: open values on the `--table-*` tokens, boxed values on `--table-boxed-*`, and
+      `--table-surface-background` for what an open table sits on.
+- [x] Sticky surfaces: sticky header cells, pinned cells and the select and expand columns paint the
+      surface with their row's colour over it, so an open table stays see-through where nothing
+      scrolls underneath and solid where something does.
+- [x] Media columns (thumbnail, icon) are tight and icons centre in their column; header cells now
+      carry `data-cell-type`.
+- [x] Timestamp cell: `primary: 'relative'`.
+- [x] Found with the responsive preview and fixed: drawer, group and status content scrolled out
+      of view when the table scrolled sideways (now stays in view); stacked cards had no title and
+      stranded pictures and icons on their own lines (now a header line of controls, media and
+      title, the title falling back to the first text column).
+- [x] Dev app: `#/table-context` (both appearances in a product-like screen) and
+      `#/table-context-responsive` (pins, sticky header, breakpoint columns, drawers, stacked).
+- Checked in Chromium only. Not yet checked: Safari and Firefox; iOS Safari in particular may not
+  honour `background-attachment: fixed`, which the gradient surface relies on to line up.
+- Known limits, unchanged: in `page` layout pins are off and a table wider than its container
+  overflows it; the Figma library still draws the boxed look (consolidation log row 14).
 
 ### Phase 3 — Packaging
 - [ ] `theme`: tokens with no React import; plain theme-switch function; hook moved.

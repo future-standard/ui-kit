@@ -336,3 +336,55 @@ describe('thumbnail', () => {
     expect(parseAspectRatio(undefined)).toBeUndefined();
   });
 });
+
+describe('timestamp', () => {
+  const lines = (options: Record<string, unknown>) => {
+    const { container } = render(
+      <DataTable
+        schema={{
+          rowKey: 'id',
+          columns: [{ id: 'at', header: 'At', cell: { type: 'timestamp', options } }],
+        }}
+        data={[{ id: 'a', at: '2026-09-03T09:00:00Z' }]}
+        cells={createTableCells({
+          locale: 'en-GB',
+          timeZone: 'UTC',
+          now: () => Date.parse('2026-09-03T09:05:00Z'),
+        })}
+      />
+    );
+    const stack = container.querySelector('[data-ui="cell-timestamp"]') as HTMLElement;
+    return Array.from(stack.children).map((line) => `${line.tagName}:${line.textContent}`);
+  };
+
+  it('puts the time first by default, the date under it', () => {
+    expect(lines({})).toEqual(['TIME:09:00', 'SPAN:03/09/2026']);
+  });
+
+  it('can put how long ago first, with the date under it', () => {
+    expect(lines({ primary: 'relative' })).toEqual(['TIME:5 minutes ago', 'SPAN:03/09/2026']);
+    expect(lines({ primary: 'relative', secondary: 'none' })).toEqual(['TIME:5 minutes ago']);
+  });
+
+  it('keeps the machine-readable time on the first line whatever it shows', () => {
+    const { container } = render(
+      <DataTable
+        schema={{
+          rowKey: 'id',
+          columns: [
+            {
+              id: 'at',
+              header: 'At',
+              cell: { type: 'timestamp', options: { primary: 'relative' } },
+            },
+          ],
+        }}
+        data={[{ id: 'a', at: '2026-09-03T09:00:00Z' }]}
+        cells={createTableCells()}
+      />
+    );
+    expect(container.querySelector('time')?.getAttribute('datetime')).toBe(
+      '2026-09-03T09:00:00.000Z'
+    );
+  });
+});

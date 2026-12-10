@@ -4,10 +4,12 @@
   display: grid;
   grid-template-columns: 80px 1fr;
   min-height: 860px;
-  overflow: hidden;
+  /* `clip`, not `hidden`: clipping must not turn this into a scroll container, or a header that
+     sticks to the page would have nothing to stick to. */
+  overflow: clip;
   border: 1px solid var(--grey-4);
   border-radius: 8px;
-  background: var(--main-background-gradient);
+  /* No background of its own: the page's shows through, as it would in the product. */
   color: var(--grey-11);
   font-family: var(--font-ui);
 }
@@ -57,6 +59,10 @@
   border-radius: 3px;
   color: var(--success-9);
   font-size: 13px;
+}
+
+.ctx-main {
+  min-width: 0;
 }
 
 .ctx-content {
@@ -162,5 +168,26 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
+  }
+
+  & output {
+    min-width: 5ch;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The frame whose width the preview's slider sets. The dashed edge shows where the table's
+   container ends; it is part of the preview, not of the table. */
+.ctx-resizable {
+  max-width: 100%;
+  outline: 1px dashed var(--grey-6);
+  outline-offset: 8px;
+}
+
+/* How a project tints selected rows in an open table: two tokens, in the overrides layer. */
+@layer overrides {
+  [data-selected-rows="highlight"] [data-ui="table"][data-appearance="open"] {
+    --table-row-selected-background: var(--primary-a3);
+    --table-row-selected-hover-background: var(--primary-a4);
   }
 }
