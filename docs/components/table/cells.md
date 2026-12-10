@@ -47,7 +47,7 @@ Several options accept a **condition**, a JSON-safe test against the row:
 | `multiline` | (row) | `lines: [{ accessor, emphasis?, prefix? }]` | |
 | `composite` | (row) | `parts: [{ accessor, label?, unit? }]`, `separator` | |
 | `status` | string key | `tones: { key: tone }`, `labels: { key: text }`, `variant: 'dot' \| 'badge'` | |
-| `thumbnail` | URL | `width`, `height`, `altAccessor`. Empty → placeholder block. | |
+| `thumbnail` | URL | `width` (px, default 64), `aspectRatio` (default `"16/9"`; also `"4/3"`, `"1/1"`, `"4:3"` or a number), `height` (px; wins over `aspectRatio` when given), `altAccessor`. Empty → placeholder block of the same size. | |
 | `link` | label text | `href` template (`'/cameras/{camera.id}'`, dot paths in braces, URL-encoded), `target`, `action`. Without `href` renders a button. | `action` or `navigate:<columnId>` |
 | `actions` | (row) | `actions: [{ id, label, icon?, design?: 'default' \| 'danger', iconOnly?, enabledWhen?, visibleWhen? }]` | the action `id` |
 | `switch` | boolean | `label`, `enabledWhen`, `action` | `action` or `switch`, `detail` = new checked state |

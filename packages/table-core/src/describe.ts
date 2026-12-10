@@ -407,6 +407,34 @@ export function describeCell<TRow>(
   );
 }
 
+/**
+ * The button that opens and closes a row's drawer. Every row gets one when the table is
+ * expandable, so the column stays aligned; on a row that cannot expand it is disabled, which the
+ * stylesheet draws ghosted.
+ */
+export function describeExpandToggle<TRow>(
+  table: TableInstance<TRow>,
+  row: Row<TRow>,
+  labels: Partial<TableLabels> = {}
+): ViewElement {
+  const names = { ...defaultLabels, ...labels };
+  return h(
+    'button',
+    {
+      attrs: {
+        type: 'button',
+        'data-ui': PARTS.expandToggle,
+        class: c.expandToggle,
+        'aria-expanded': String(row.isExpanded),
+        'aria-label': row.isExpanded ? names.collapseRow : names.expandRow,
+      },
+      props: { disabled: !row.canExpand },
+      on: { click: () => table.toggleExpanded(row.key) },
+    },
+    chevron()
+  );
+}
+
 export function describeRow<TRow>(
   table: TableInstance<TRow>,
   row: Row<TRow>,
@@ -438,20 +466,7 @@ export function describeRow<TRow>(
     h(
       'td',
       utility('expand', selectable ? 1 : 0, c.utilityCell),
-      h(
-        'button',
-        {
-          attrs: {
-            type: 'button',
-            'data-ui': PARTS.expandToggle,
-            class: c.expandToggle,
-            'aria-expanded': String(row.isExpanded),
-            'aria-label': row.isExpanded ? labels.collapseRow : labels.expandRow,
-          },
-          on: { click: () => table.toggleExpanded(row.key) },
-        },
-        chevron()
-      )
+      describeExpandToggle(table, row, labels)
     );
 
   return h(

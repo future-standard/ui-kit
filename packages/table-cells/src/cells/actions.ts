@@ -1,6 +1,11 @@
-import { h, type ViewCell } from '@future-standard-ui/table-core';
+import {
+  type Condition,
+  evaluateCondition,
+  h,
+  type ViewCell,
+} from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
-import { type CellKit, type Condition, evaluateCondition } from './shared';
+import type { CellKit } from './shared';
 
 type ActionSpec = {
   id: string;

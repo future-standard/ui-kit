@@ -55,12 +55,23 @@ in sync with the TypeScript by a test. Agents should start from the
 | Property | Type | Default |
 |---|---|---|
 | `selection` | `'none' \| 'single' \| 'multiple'` | `'none'` |
-| `expandable` | `boolean` | `false` |
+| `expandable` | `boolean \| { when?: Condition }` | `false` |
 | `stickyHeader` | `boolean` | `false` |
 | `zebra` | `boolean` | `false` |
 | `density` | `'compact' \| 'normal' \| 'comfortable'` | `'normal'` |
 | `grouping` | `{ by: columnId, collapsible?, stickyGroupHeader? }` | — |
 | `stacked` | `{ below: 'sm' \| 'md' \| 'lg' \| 'xl' }` | — |
+
+`expandable: true` lets every row open a drawer. `expandable: { when: condition }` lets only the
+rows that pass: `{ "when": { "accessor": "status", "not": "offline" } }`. Every row still shows the
+toggle, so the column stays aligned; on rows that fail it is disabled and drawn ghosted, the row
+is not announced as expandable, and a request to open it is ignored. A **condition** is a JSON
+test against the row: `{ accessor, equals }`, `{ accessor, not }`, `{ accessor, in: [] }`,
+`{ accessor, truthy }`, or just `{ accessor }` for "is truthy". The same conditions drive
+`enabledWhen` / `visibleWhen` in the standard cells.
+
+The select and expand columns have a fixed width (40px). They never shrink or grow, so the offsets
+of pinned columns, which are computed from that width, always line up.
 
 `stacked` turns each row into a card below the given **container** breakpoint (mobile layout):
 column headers become inline labels, the `emphasis: 'high'` column becomes the card title, and

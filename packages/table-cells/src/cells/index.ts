@@ -2,6 +2,7 @@ import type { ViewCells } from '@future-standard-ui/table-core';
 import { actionsCell } from './actions';
 import { createCellKit, type ViewCellsConfig } from './shared';
 import { statusCell } from './status';
+import { thumbnailCell } from './thumbnail';
 import { timestampCell } from './timestamp';
 
 export {
@@ -11,6 +12,7 @@ export {
   type Tone,
   type ViewCellsConfig,
 } from './shared';
+export { parseAspectRatio } from './thumbnail';
 
 /**
  * The standard cells that are already framework-free, configured once. Any renderer can draw what
@@ -22,5 +24,6 @@ export function createViewCells<TRow = unknown>(config: ViewCellsConfig = {}): V
     status: statusCell<TRow>(kit),
     timestamp: timestampCell<TRow>(kit),
     actions: actionsCell<TRow>(kit),
+    thumbnail: thumbnailCell<TRow>(kit),
   };
 }

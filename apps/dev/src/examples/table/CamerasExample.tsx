@@ -142,7 +142,8 @@ export function CamerasExample() {
         zebra: controls.zebra,
         stickyHeader: controls.stickyHeader,
         selection: controls.selection,
-        expandable: controls.expandable,
+        // Offline cameras have nothing to show: their toggle stays in place, disabled and ghosted.
+        expandable: controls.expandable ? { when: { accessor: 'status', not: 'offline' } } : false,
         grouping: controls.grouped
           ? { by: 'status', collapsible: true, stickyGroupHeader: true }
           : undefined,

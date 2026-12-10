@@ -1,6 +1,7 @@
 import { type CellActionEvent, DataTable, type TableSchema } from '@future-standard-ui/table';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { parseAspectRatio } from './cells';
 import { createTableCells, evaluateCondition } from './createTableCells';
 
 type Clip = {
@@ -275,5 +276,63 @@ describe('evaluateCondition', () => {
     expect(evaluateCondition({ accessor: 'b', in: ['x', 'y'] }, row)).toBe(true);
     expect(evaluateCondition({ accessor: 'c', truthy: false }, row)).toBe(true);
     expect(evaluateCondition({ accessor: 'c' }, row)).toBe(false);
+  });
+});
+
+describe('thumbnail', () => {
+  const sized = (options: Record<string, unknown>) => {
+    const { container } = render(
+      <DataTable
+        schema={{
+          rowKey: 'id',
+          columns: [{ id: 'thumb', header: 'Preview', cell: { type: 'thumbnail', options } }],
+        }}
+        data={[
+          { id: 'a', thumb: 'https://example.test/a.jpg' },
+          { id: 'b', thumb: null },
+        ]}
+        cells={createTableCells()}
+      />
+    );
+    const image = container.querySelector('img') as HTMLImageElement;
+    const placeholder = container.querySelector('tr[data-key="b"] td span span') as HTMLElement;
+    return {
+      image: [image.getAttribute('width'), image.getAttribute('height')],
+      imageBox: [
+        image.style.getPropertyValue('--_width'),
+        image.style.getPropertyValue('--_height'),
+      ],
+      placeholderBox: [
+        placeholder.style.getPropertyValue('--_width'),
+        placeholder.style.getPropertyValue('--_height'),
+      ],
+    };
+  };
+
+  it('is 64 by 36 (16:9) by default, for the image and for the placeholder', () => {
+    expect(sized({})).toEqual({
+      image: ['64', '36'],
+      imageBox: ['64px', '36px'],
+      placeholderBox: ['64px', '36px'],
+    });
+  });
+
+  it('follows aspectRatio from the width, and lets an explicit height win', () => {
+    expect(sized({ aspectRatio: '4/3' }).image).toEqual(['64', '48']);
+    expect(sized({ aspectRatio: '1:1', width: 40 }).image).toEqual(['40', '40']);
+    expect(sized({ aspectRatio: 2, width: 80 }).placeholderBox).toEqual(['80px', '40px']);
+    expect(sized({ aspectRatio: '4/3', height: 30 }).image).toEqual(['64', '30']);
+    expect(sized({ aspectRatio: 'wide' }).image).toEqual(['64', '36']);
+  });
+
+  it('reads ratios written as W/H, W:H or a number', () => {
+    expect(parseAspectRatio('16/9')).toBeCloseTo(16 / 9);
+    expect(parseAspectRatio('4:3')).toBeCloseTo(4 / 3);
+    expect(parseAspectRatio(' 1 / 1 ')).toBe(1);
+    expect(parseAspectRatio(1.5)).toBe(1.5);
+    expect(parseAspectRatio('2')).toBe(2);
+    expect(parseAspectRatio('0/3')).toBeUndefined();
+    expect(parseAspectRatio('wide')).toBeUndefined();
+    expect(parseAspectRatio(undefined)).toBeUndefined();
   });
 });

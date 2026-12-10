@@ -123,6 +123,8 @@ Pinning is meaningless in a stack and is switched off while stacked.
 ### Drawers, grouping, header groups
 
 - `features.expandable: true` + `renderDrawer={(row) => …}` gives each row a toggle and a drawer.
+  `expandable: { when: { accessor: 'hasDetails' } }` limits it to some rows: the others keep a
+  disabled, ghosted toggle so the column stays aligned and it is obvious there is nothing to open.
 - `features.grouping: { by: 'status', collapsible: true }` renders section rows between adjacent
   rows sharing a value. Pass data sorted by that column.
 - `group: 'Location'` on adjacent columns merges their headers under one title.

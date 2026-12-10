@@ -1,6 +1,7 @@
 import {
   type ColumnSchema,
   compactAttributes,
+  describeExpandToggle,
   describeHeaderCell,
   foreign,
   getBodyAttributes,
@@ -409,33 +410,10 @@ function SelectRow<TRow>({ row, mode }: { row: RowModelRow<TRow>; mode: 'single'
   );
 }
 
+/** The row's drawer toggle, drawn from the core's description (including its disabled state). */
 function ExpandToggle<TRow>({ row }: { row: RowModelRow<TRow> }) {
   const { table, labels } = useTableContext<TRow>();
-  return (
-    <button
-      type='button'
-      data-ui={PARTS.expandToggle}
-      className={styles.expandToggle}
-      aria-expanded={row.isExpanded}
-      aria-label={row.isExpanded ? labels.collapseRow : labels.expandRow}
-      onClick={() => table.toggleExpanded(row.key)}
-    >
-      <svg
-        width='12'
-        height='12'
-        viewBox='0 0 12 12'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='1.5'
-        strokeLinecap='round'
-        strokeLinejoin='round'
-        aria-hidden='true'
-        focusable='false'
-      >
-        <path d='M4 2l4 4-4 4' />
-      </svg>
-    </button>
-  );
+  return renderView(describeExpandToggle(table, row, labels));
 }
 
 export type CellProps<TRow> = ComponentPropsWithRef<'td'> & {

@@ -78,7 +78,7 @@ export function getRootAttributes(
     'data-selection': features.selection === 'none' ? undefined : features.selection,
     'data-zebra': flag(features.zebra),
     'data-sticky-header': flag(features.stickyHeader),
-    'data-expandable': flag(features.expandable),
+    'data-expandable': flag(Boolean(features.expandable)),
     'data-grouped': flag(features.grouping !== undefined),
     'data-sticky-group-header': flag(features.grouping?.stickyGroupHeader),
     'data-stacked-below': features.stacked?.below,
@@ -182,7 +182,8 @@ export function getRowAttributes<TRow>(
     'data-tone': tone,
     'data-state': state,
     'aria-selected': selectable ? String(row.isSelected) : undefined,
-    'aria-expanded': schema.features?.expandable ? String(row.isExpanded) : undefined,
+    // Only rows that can open a drawer are announced as expandable.
+    'aria-expanded': row.canExpand ? String(row.isExpanded) : undefined,
   };
 }
 

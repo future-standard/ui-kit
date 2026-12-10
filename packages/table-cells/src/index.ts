@@ -1,4 +1,4 @@
-export { createViewCells, type ViewCellsConfig } from './cells';
+export { createViewCells, parseAspectRatio, type ViewCellsConfig } from './cells';
 export {
   type Condition,
   type CreateTableCellsOptions,

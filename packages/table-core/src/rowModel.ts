@@ -1,5 +1,5 @@
 import { type Accessor, createAccessor, getRowKey } from './accessor';
-import type { ColumnSchema, TableSchema } from './schema';
+import { type ColumnSchema, canRowExpand, type TableSchema } from './schema';
 import { type Comparator, sortRows } from './sorting';
 import type { TableState } from './state';
 
@@ -18,6 +18,9 @@ export type Row<TRow = unknown> = {
   cells: Cell[];
   getValue: (columnId: string) => unknown;
   isSelected: boolean;
+  /** Whether this row may open a drawer (`features.expandable`, including its `when`). */
+  canExpand: boolean;
+  /** Open right now. Always `false` for a row that cannot expand. */
   isExpanded: boolean;
 };
 
@@ -82,6 +85,7 @@ export function buildRowModel<TRow>(
 
   const rows: Row<TRow>[] = ordered.map((original, index) => {
     const key = getRowKey(original, schema);
+    const canExpand = canRowExpand(schema, original);
     const values = new Map<string, unknown>();
     const cells: Cell[] = schema.columns.map((column) => {
       const value = read(original, column.id);
@@ -95,7 +99,8 @@ export function buildRowModel<TRow>(
       cells,
       getValue: (columnId) => values.get(columnId),
       isSelected: state.rowSelection[key] === true,
-      isExpanded: state.expanded[key] === true,
+      canExpand,
+      isExpanded: canExpand && state.expanded[key] === true,
     };
   });
 

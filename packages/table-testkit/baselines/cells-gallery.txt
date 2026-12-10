@@ -10,6 +10,9 @@
           <th class="headerCell" data-align="start" data-column="thumb" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Preview"
+          <th class="headerCell" data-align="start" data-column="still" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Still"
           <th class="headerCell" data-align="start" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Clip"
@@ -72,6 +75,9 @@
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="https://example.test/c1.jpg" style="--_height: 36px; --_width: 64px" width="64">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="https://example.test/c1.jpg" style="--_height: 36px; --_width: 48px" width="48">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "Incident 1000"
@@ -183,6 +189,9 @@
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="https://example.test/c2.jpg" style="--_height: 36px; --_width: 64px" width="64">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="https://example.test/c2.jpg" style="--_height: 36px; --_width: 48px" width="48">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "Incident 1001"
@@ -290,6 +299,9 @@
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <span aria-hidden="true" class="thumbnailPlaceholder" style="--_height: 36px; --_width: 64px">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span aria-hidden="true" class="thumbnailPlaceholder" style="--_height: 36px; --_width: 48px">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
           <td class="cell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">

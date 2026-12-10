@@ -8,6 +8,8 @@
  * views and Figma can all produce or consume.
  */
 
+import { type Condition, evaluateCondition } from './conditions';
+
 /** Named container-width breakpoints, smallest to largest. Values are defined by the CSS module. */
 export const BREAKPOINTS = ['sm', 'md', 'lg', 'xl'] as const;
 export type Breakpoint = (typeof BREAKPOINTS)[number];
@@ -86,12 +88,21 @@ export type StackedSchema = {
   below: Breakpoint;
 };
 
+/** Which rows can open a drawer. Without `when`, every row can. */
+export type ExpandableSchema = {
+  /**
+   * Rows that pass can expand. Every row still shows the toggle so the column stays aligned; on
+   * rows that fail it is disabled and drawn ghosted.
+   */
+  when?: Condition;
+};
+
 export type TableFeatures = {
   selection?: SelectionMode;
   /** Stack rows into cards below a container breakpoint. */
   stacked?: StackedSchema;
-  /** Rows can open a drawer beneath them. */
-  expandable?: boolean;
+  /** Rows can open a drawer beneath them: `true` for every row, or `{ when }` for some. */
+  expandable?: boolean | ExpandableSchema;
   stickyHeader?: boolean;
   zebra?: boolean;
   density?: Density;
@@ -121,4 +132,11 @@ export const DEFAULT_FEATURES: Required<Omit<TableFeatures, 'grouping' | 'stacke
 /** Feature flags with defaults applied. */
 export function resolveFeatures(schema: TableSchema): TableFeatures & typeof DEFAULT_FEATURES {
   return { ...DEFAULT_FEATURES, ...schema.features };
+}
+
+/** Whether a row may open its drawer under this schema. */
+export function canRowExpand(schema: TableSchema, row: unknown): boolean {
+  const expandable = schema.features?.expandable;
+  if (!expandable) return false;
+  return expandable === true ? true : evaluateCondition(expandable.when, row);
 }

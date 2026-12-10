@@ -98,10 +98,13 @@ const sorting = defineScenario<Device>({
 const selection = defineScenario<Device>({
   id: 'selection-expansion',
   covers:
-    'Multiple selection with select-all and indeterminate, expandable rows with drawer content, row hints, translated labels',
+    'Multiple selection with select-all and indeterminate, expandable rows with drawer content, a row that cannot expand (its toggle is disabled), row hints, translated labels',
   schema: {
     rowKey: 'id',
-    features: { selection: 'multiple', expandable: true },
+    features: {
+      selection: 'multiple',
+      expandable: { when: { accessor: 'status', not: 'offline' } },
+    },
     columns: deviceColumns.slice(0, 3),
   },
   data: devices,
@@ -122,6 +125,11 @@ const selection = defineScenario<Device>({
     { click: part(PARTS.selectAll), label: 'clear the selection' },
     { click: part(PARTS.expandToggle), nth: 0, label: 'expand the first row' },
     { click: part(PARTS.expandToggle), nth: 0, label: 'collapse the first row' },
+    {
+      click: part(PARTS.expandToggle),
+      nth: 2,
+      label: 'click the toggle of the offline row, which cannot expand: nothing happens',
+    },
   ],
 });
 
@@ -378,6 +386,12 @@ const cellsGallery = defineScenario<Clip>({
         id: 'thumb',
         header: 'Preview',
         cell: { type: 'thumbnail', options: { altAccessor: 'name' } },
+      },
+      {
+        id: 'still',
+        header: 'Still',
+        accessor: 'thumb',
+        cell: { type: 'thumbnail', options: { aspectRatio: '4/3', width: 48 } },
       },
       { id: 'name', header: 'Clip' },
       {

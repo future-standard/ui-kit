@@ -7,7 +7,7 @@ import { scenarios } from './scenarios';
  * The React renderer against the recorded baselines. The same scenarios and the same baseline
  * files are used for every renderer, so "matches the baseline" is what parity means.
  *
- * Re-record deliberately with `pnpm --filter @future-standard-ui/table-testkit test -- -u` and
+ * Re-record deliberately with `pnpm --filter @future-standard-ui/table-testkit exec vitest run -u` and
  * review the diff: a changed baseline is a change to what consumers get.
  */
 describe('React renderer', () => {

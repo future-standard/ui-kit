@@ -308,9 +308,23 @@
     position: sticky;
     left: var(--_pin-offset, 0px);
     z-index: 1;
-    width: var(--_utility-width);
+    /* Fixed, never flexible. An auto-layout table treats `width` as a hint: a squeezed table
+       squashed these columns down to their controls (while pinned columns kept offsets computed
+       from the full width, leaving a gap), and a roomy table stretched them. `min-width` stops
+       the squash. The near-zero percentage stops the stretch: a percentage column takes its
+       share and no spare room, and here that share is always below the minimum. */
+    box-sizing: border-box;
+    width: 0.01%;
+    min-width: var(--_utility-width);
+    max-width: var(--_utility-width);
     padding: 0;
     text-align: center;
+  }
+
+  /* The cell above the utility columns in a grouped header spans all of them. */
+  .utilityHeader[data-utility="group"] {
+    min-width: 0;
+    max-width: none;
   }
 
   .root[data-sticky-header] .utilityHeader {
@@ -360,6 +374,14 @@
 
     &[aria-expanded="true"] {
       transform: rotate(90deg);
+    }
+
+    /* A row that cannot expand keeps its toggle, ghosted, so the column stays aligned and it is
+       obvious there is nothing to open. */
+    &:disabled {
+      color: var(--table-text-color-muted);
+      cursor: not-allowed;
+      opacity: 0.3;
     }
 
     &:focus-visible {
@@ -627,6 +649,8 @@
         position: static;
         order: -3;
         width: auto;
+        min-width: 0;
+        max-width: none;
         height: auto;
         padding: 0;
         border: none;
@@ -733,6 +757,8 @@
         position: static;
         order: -3;
         width: auto;
+        min-width: 0;
+        max-width: none;
         height: auto;
         padding: 0;
         border: none;
@@ -839,6 +865,8 @@
         position: static;
         order: -3;
         width: auto;
+        min-width: 0;
+        max-width: none;
         height: auto;
         padding: 0;
         border: none;
@@ -945,6 +973,8 @@
         position: static;
         order: -3;
         width: auto;
+        min-width: 0;
+        max-width: none;
         height: auto;
         padding: 0;
         border: none;

@@ -1,6 +1,6 @@
 # Table — Framework-Free Core Plan
 
-Status: **Phases 0–2 complete (2026-12-09) — at the review stop** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
+Status: **Phases 0–2 complete, review fixes applied (2026-12-10) — at the review stop** · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
 Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
@@ -152,7 +152,7 @@ and one commit.
       that changed.
 - [x] `useTable.test.tsx` records the memoisation catch as an expected failure until Phase 4.
 - Exit met: any change to rendered markup or behaviour shows up as a baseline diff. Re-record on
-  purpose with `pnpm --filter @future-standard-ui/table-testkit test -- -u` and review the diff.
+  purpose with `pnpm --filter @future-standard-ui/table-testkit exec vitest run -u` and review the diff.
 - Noted while recording: a switch cell snaps back when the screen does not update the data. That is
   the controlled behaviour the DOM renderer has to reproduce.
 
@@ -185,6 +185,27 @@ and one commit.
 Recommendation: descriptions for the whole table. Decision is Leonard's at the review.
 
 - Exit: **review stop.** Leonard reads the framework-free code, the wrapper and the React example.
+
+### Fixes from Leonard's review ✅ 2026-12-10
+Three issues seen in the dev app (and mirrored in Figma), fixed before Phase 3.
+- [x] **Select and expand columns are a fixed 40px.** In a table wider than its container they
+      shrank to their controls (16px and 24px) while pinned columns kept sticky offsets computed
+      from 40px each, which squashed the checkbox column and left a gap before the first pinned
+      column (the "padding left of the icon column"). One CSS rule in the core; both renderers.
+      Checked in Chromium at full width and at 700px and 300px containers; Safari and Firefox not
+      yet checked.
+- [x] **Rows that cannot expand keep a ghosted toggle.** `features.expandable` accepts
+      `{ when: Condition }`. Every row shows the toggle so the column stays aligned; rows that
+      fail get it disabled, are not announced as expandable, and ignore a request to open.
+      `Condition` and `evaluateCondition` moved from `table-cells` to the core. The toggle is
+      described once in the core (`describeExpandToggle`) and React draws that.
+- [x] **Thumbnail aspect ratio.** `aspectRatio` option (`"16/9"` default, `"4/3"`, `"1/1"`,
+      `"4:3"`, or a number); an explicit `height` still wins. The thumbnail cell moved to a
+      framework-free description, so this exists once.
+- Baselines re-recorded on purpose for `selection-expansion` (one row cannot expand) and
+  `cells-gallery` (a 4:3 thumbnail column); both renderers match.
+- Not done here: the Figma library and generator do not know about `aspectRatio` or disabled
+  toggles yet.
 
 ### Phase 3 — Packaging
 - [ ] `theme`: tokens with no React import; plain theme-switch function; hook moved.

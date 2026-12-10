@@ -5,33 +5,14 @@
  * Nothing in `cells/` imports a framework. A cell is a function from what it can see (value, row,
  * column options) to a description of its content, which any renderer can draw.
  */
-import { h, resolvePath, type ViewChild, type ViewElement } from '@future-standard-ui/table-core';
+import { h, type ViewChild, type ViewElement } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 
 /** Semantic tones shared by status, progress and actions. */
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
-/**
- * A JSON-safe condition evaluated against the row: `{ accessor, equals }`, `{ accessor, in: [] }`,
- * `{ accessor, not }`, or `{ accessor, truthy: true }`.
- */
-export type Condition = {
-  accessor: string;
-  equals?: unknown;
-  not?: unknown;
-  in?: unknown[];
-  truthy?: boolean;
-};
-
-export function evaluateCondition(condition: Condition | undefined, row: unknown): boolean {
-  if (!condition) return true;
-  const value = resolvePath(row, condition.accessor);
-  if (condition.truthy !== undefined) return Boolean(value) === condition.truthy;
-  if (condition.equals !== undefined) return value === condition.equals;
-  if (condition.not !== undefined) return value !== condition.not;
-  if (condition.in !== undefined) return condition.in.includes(value);
-  return Boolean(value);
-}
+// Conditions are defined in the core (the table uses them too, e.g. `features.expandable.when`).
+export { type Condition, evaluateCondition } from '@future-standard-ui/table-core';
 
 export type ViewCellsConfig = {
   /** Default locale for numbers and dates. Falls back to the browser's. */

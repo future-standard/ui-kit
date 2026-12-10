@@ -108,29 +108,6 @@ export function createTableCells<TRow = unknown>(
     );
   };
 
-  const thumbnail: CellRenderer<TRow> = ({ value, row, options }) => {
-    const width = num(options.width) ?? 64;
-    const height = num(options.height) ?? 36;
-    const vars = { '--_width': `${width}px`, '--_height': `${height}px` } as React.CSSProperties;
-    if (isEmpty(value)) {
-      return <span className={styles.thumbnailPlaceholder} style={vars} aria-hidden='true' />;
-    }
-    const altAccessor = str(options.altAccessor);
-    const alt = altAccessor ? String(resolvePath(row.original, altAccessor) ?? '') : '';
-    return (
-      <img
-        className={styles.thumbnail}
-        data-ui='cell-thumbnail'
-        src={String(value)}
-        alt={alt}
-        width={width}
-        height={height}
-        loading='lazy'
-        style={vars}
-      />
-    );
-  };
-
   const link: CellRenderer<TRow> = ({ value, row, column, options, emit }) => {
     if (isEmpty(value)) return empty;
     const label = String(value);
@@ -257,7 +234,7 @@ export function createTableCells<TRow = unknown>(
     timestamp: view.timestamp,
     multiline,
     status: view.status,
-    thumbnail,
+    thumbnail: view.thumbnail,
     link,
     actions: view.actions,
     switch: toggle,

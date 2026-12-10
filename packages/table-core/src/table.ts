@@ -322,8 +322,10 @@ export function createTable<TRow = unknown>(
 
     toggleExpanded: (key, value) => {
       if (!options.schema.features?.expandable) return;
+      // A row that cannot expand can still be closed (its state may predate the rule), never opened.
+      const canExpand = getRowModel().rowsByKey.get(key)?.canExpand ?? true;
       updateSlice('expanded', (expanded) => {
-        const next = value ?? !expanded[key];
+        const next = canExpand ? (value ?? !expanded[key]) : false;
         if (next === (expanded[key] === true)) return expanded;
         if (!next) {
           const { [key]: _removed, ...rest } = expanded;

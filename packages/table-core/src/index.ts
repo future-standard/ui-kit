@@ -17,6 +17,9 @@ export {
   PIN_OFFSET_VAR,
   UTILITY_WIDTH_VAR,
 } from './columns';
+export type { Condition } from './conditions';
+// Conditions
+export { evaluateCondition } from './conditions';
 export type {
   CellActionEvent,
   RowHints,
@@ -34,6 +37,7 @@ export {
   describeBody,
   describeCell,
   describeDrawer,
+  describeExpandToggle,
   describeGroupRow,
   describeHead,
   describeHeaderCell,
@@ -72,6 +76,7 @@ export type {
   ColumnSchema,
   Density,
   Emphasis,
+  ExpandableSchema,
   GroupingSchema,
   PinSide,
   SelectionMode,
@@ -82,6 +87,7 @@ export type {
 export {
   ALIGNMENTS,
   BREAKPOINTS,
+  canRowExpand,
   DEFAULT_CELL,
   DEFAULT_FEATURES,
   DENSITIES,

@@ -111,7 +111,7 @@
       "type": "object",
       "required": ["accessor"],
       "additionalProperties": false,
-      "description": "JSON-safe test against the row, used by actions/switch options (enabledWhen, visibleWhen).",
+      "description": "JSON-safe test against the row, used by features.expandable.when and by actions/switch options (enabledWhen, visibleWhen).",
       "properties": {
         "accessor": { "type": "string" },
         "equals": {},
@@ -130,9 +130,16 @@
           "default": "none"
         },
         "expandable": {
-          "type": "boolean",
           "default": false,
-          "description": "Rows get a toggle and a drawer (content supplied at runtime via renderDrawer)."
+          "description": "Rows get a toggle and a drawer (content supplied at runtime via renderDrawer). true: every row can expand. { when }: only rows passing the condition can; the others keep a disabled, ghosted toggle.",
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "when": { "$ref": "#/$defs/Condition" } }
+            }
+          ]
         },
         "stickyHeader": { "type": "boolean", "default": false },
         "zebra": { "type": "boolean", "default": false },

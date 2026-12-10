@@ -41,7 +41,7 @@ attributes.
 | `table-row` | `tr` | A data row. |
 | `table-cell` | `td` | A data cell. |
 | `table-select-row` | `input[type=checkbox|radio]` | Per-row selection control. |
-| `table-expand-toggle` | `button` | Opens/closes the row's drawer. |
+| `table-expand-toggle` | `button` | Opens/closes the row's drawer. Present on every row of an expandable table; `disabled` on rows that cannot expand. |
 | `table-drawer` | `tr > td[colspan]` | Expanded content beneath a row. |
 | `table-status` | `tr > td[colspan]` or `div` | Loading / empty / error slot. |
 
@@ -106,7 +106,7 @@ Body cells add:
 | `data-tone` | consumer string, e.g. `warning` `muted` | semantic colouring; the CSS module styles a small set, projects add more in an override layer |
 | `data-state` | consumer string, e.g. `pending` `disabled` | lifecycle hint; replaces per-cell dimming hacks |
 | `aria-selected` | `true` `false` | only when selection is enabled |
-| `aria-expanded` | `true` `false` | only when `expandable` |
+| `aria-expanded` | `true` `false` | only on rows that can expand (`features.expandable`, including its `when`) |
 
 ## Custom properties renderers must set
 

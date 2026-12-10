@@ -185,7 +185,18 @@ export function validateSchema(schema: unknown): SchemaIssue[] {
       if (f.density !== undefined && !isOneOf(f.density, DENSITIES)) {
         issue('features.density', `must be one of ${DENSITIES.join(', ')}`);
       }
-      for (const prop of ['expandable', 'stickyHeader', 'zebra'] as const) {
+      if (isRecord(f.expandable)) {
+        const when = f.expandable.when;
+        if (when !== undefined && !(isRecord(when) && typeof when.accessor === 'string')) {
+          issue(
+            'features.expandable.when',
+            'must be a condition with an accessor, e.g. { "accessor": "hasDetails" }'
+          );
+        }
+      } else if (f.expandable !== undefined && typeof f.expandable !== 'boolean') {
+        issue('features.expandable', 'must be a boolean or { when: condition }');
+      }
+      for (const prop of ['stickyHeader', 'zebra'] as const) {
         if (f[prop] !== undefined && typeof f[prop] !== 'boolean') {
           issue(`features.${prop}`, 'must be a boolean');
         }

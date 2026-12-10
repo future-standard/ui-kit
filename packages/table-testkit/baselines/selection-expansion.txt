@@ -1,5 +1,5 @@
 # selection-expansion
-# Multiple selection with select-all and indeterminate, expandable rows with drawer content, row hints, translated labels
+# Multiple selection with select-all and indeterminate, expandable rows with drawer content, a row that cannot expand (its toggle is disabled), row hints, translated labels
 
 ## initial
 <div class="root" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-status="idle" data-ui="table">
@@ -63,11 +63,11 @@
           <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "degraded"
-        <tr aria-expanded="false" aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
+        <tr aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
           <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
             <input :checked="false" aria-label="Select Loading dock" class="checkbox" data-ui="table-select-row" type="checkbox">
           <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
-            <button aria-expanded="false" aria-label="Show details" class="expandToggle" data-ui="table-expand-toggle" type="button">
+            <button aria-expanded="false" aria-label="Show details" class="expandToggle" data-ui="table-expand-toggle" disabled="" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
@@ -120,8 +120,8 @@
 - <input :checked="false" aria-label="Select North gate" class="checkbox" data-ui="table-select-row" type="checkbox">
 + <input :checked="true" aria-label="Select North gate" class="checkbox" data-ui="table-select-row" type="checkbox">
 @@ line 62
-- <tr aria-expanded="false" aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
-+ <tr aria-expanded="false" aria-selected="true" class="row" data-index="2" data-key="d3" data-selected="true" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
+- <tr aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
++ <tr aria-selected="true" class="row" data-index="2" data-key="d3" data-selected="true" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
 @@ line 64
 - <input :checked="false" aria-label="Select Loading dock" class="checkbox" data-ui="table-select-row" type="checkbox">
 + <input :checked="true" aria-label="Select Loading dock" class="checkbox" data-ui="table-select-row" type="checkbox">
@@ -150,8 +150,8 @@
 - <input :checked="true" aria-label="Select Concourse B" class="checkbox" data-ui="table-select-row" type="checkbox">
 + <input :checked="false" aria-label="Select Concourse B" class="checkbox" data-ui="table-select-row" type="checkbox">
 @@ line 62
-- <tr aria-expanded="false" aria-selected="true" class="row" data-index="2" data-key="d3" data-selected="true" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
-+ <tr aria-expanded="false" aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
+- <tr aria-selected="true" class="row" data-index="2" data-key="d3" data-selected="true" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
++ <tr aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
 @@ line 64
 - <input :checked="true" aria-label="Select Loading dock" class="checkbox" data-ui="table-select-row" type="checkbox">
 + <input :checked="false" aria-label="Select Loading dock" class="checkbox" data-ui="table-select-row" type="checkbox">
@@ -187,3 +187,6 @@
 - <tr class="drawer" data-key="d1" data-ui="table-drawer">
 - <td class="drawerCell" colspan="5">
 - "Firmware 4.2.1"
+
+## click the toggle of the offline row, which cannot expand: nothing happens
+(markup unchanged)

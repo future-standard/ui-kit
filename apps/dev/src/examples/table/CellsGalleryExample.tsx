@@ -171,6 +171,13 @@ const schema: TableSchema = {
       width: '90px',
     },
     {
+      id: 'still',
+      header: 'thumbnail 4:3',
+      accessor: 'image',
+      cell: { type: 'thumbnail', options: { altAccessor: 'label', aspectRatio: '4/3' } },
+      width: '90px',
+    },
+    {
       id: 'link',
       header: 'link',
       accessor: 'target.slug',
