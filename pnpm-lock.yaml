@@ -209,9 +209,6 @@ importers:
 
   packages/table-cells:
     dependencies:
-      '@future-standard-ui/table':
-        specifier: workspace:*
-        version: link:../table
       '@future-standard-ui/table-core':
         specifier: workspace:*
         version: link:../table-core
@@ -219,6 +216,9 @@ importers:
       '@future-standard-ui/build-config':
         specifier: workspace:*
         version: link:../build-config
+      '@future-standard-ui/table':
+        specifier: workspace:*
+        version: link:../table
       '@testing-library/dom':
         specifier: 10.4.1
         version: 10.4.1

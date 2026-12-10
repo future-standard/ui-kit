@@ -99,6 +99,24 @@ export function isViewForeign(value: unknown): value is ViewForeign {
   return isObject(value) && Object.hasOwn(value, 'foreign');
 }
 
+/**
+ * Content from outside the core, as a child a description can hold. Descriptions and text pass as
+ * they are. Anything else is taken to be the renderer's own kind of content (a React node, a DOM
+ * node) and is marked so the renderer places it untouched.
+ */
+export function toViewChild(content: unknown): ViewChild {
+  if (content === null || content === undefined) return content;
+  if (typeof content !== 'object') {
+    return typeof content === 'string' ||
+      typeof content === 'number' ||
+      typeof content === 'boolean'
+      ? content
+      : null;
+  }
+  if (Array.isArray(content)) return content.map(toViewChild);
+  return isViewElement(content) || isViewForeign(content) ? content : foreign(content);
+}
+
 /** A child once nesting and empty values are resolved. */
 export type FlatChild = ViewElement | ViewForeign | string;
 

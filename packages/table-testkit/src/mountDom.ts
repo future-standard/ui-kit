@@ -1,4 +1,4 @@
-import { createViewCells } from '@future-standard-ui/table-cells';
+import { createTableCells } from '@future-standard-ui/table-cells';
 import { h, type TableLabels, type ViewChild } from '@future-standard-ui/table-core';
 import { mountTable } from '@future-standard-ui/table-dom';
 import { type AnyRow, ICON, type Mount } from './scenario';
@@ -26,7 +26,7 @@ export const mountDom: Mount = (scenario, report) => {
   const config = scenario.cells || undefined;
   const now = config?.now;
   const standard = config
-    ? createViewCells<AnyRow>({
+    ? createTableCells<AnyRow>({
         locale: config.locale,
         timeZone: config.timeZone,
         now: now === undefined ? undefined : () => now,

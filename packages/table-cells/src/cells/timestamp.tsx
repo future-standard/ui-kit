@@ -1,4 +1,4 @@
-import { h, type ViewCell } from '@future-standard-ui/table-core';
+import type { ViewCell } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 import { formatDate, formatRelative, formatTime, toDate } from '../format';
 import { type CellKit, str } from './shared';
@@ -42,19 +42,12 @@ export const timestampCell =
             : first === 'date'
               ? formatTime(date, format)
               : formatDate(date, format);
-    return h(
-      'span',
-      { attrs: { class: styles.stack, 'data-ui': 'cell-timestamp' } },
-      h(
-        'time',
-        {
-          attrs: {
-            datetime: date.toISOString(),
-            'data-emphasis': options.bold ? 'high' : undefined,
-          },
-        },
-        primary
-      ),
-      secondary !== undefined && h('span', null, secondary)
+    return (
+      <span class={styles.stack} data-ui='cell-timestamp'>
+        <time datetime={date.toISOString()} data-emphasis={options.bold ? 'high' : undefined}>
+          {primary}
+        </time>
+        {secondary !== undefined && <span>{secondary}</span>}
+      </span>
     );
   };

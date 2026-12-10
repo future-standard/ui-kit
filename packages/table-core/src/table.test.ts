@@ -183,6 +183,34 @@ describe('createTable', () => {
       expect(table.getRootAttributes()['data-status']).toBe('idle');
     });
 
+    it('has a version that goes up only when the table would draw differently', () => {
+      const sorting: SortingState = [];
+      const onSortingChange = vi.fn();
+      const table = make({ state: { sorting }, onSortingChange });
+      const start = table.getVersion();
+
+      // The same things said again, as a screen does on every render: a fresh `state` object
+      // holding the same slice, and a fresh handler.
+      table.setOptions({ state: { sorting }, onSortingChange: vi.fn() }, { silent: true });
+      table.setOptions({ data: cameras }, { silent: true });
+      expect(table.getVersion()).toBe(start);
+
+      // Internal state.
+      table.toggleRowSelected('cam-1', true);
+      const selected = table.getVersion();
+      expect(selected).toBeGreaterThan(start);
+
+      // A controlled slice, new data and a changed option each count, silent or not.
+      table.setOptions({ state: { sorting: [{ id: 'name', desc: false }] } }, { silent: true });
+      const sorted = table.getVersion();
+      expect(sorted).toBeGreaterThan(selected);
+      table.setOptions({ data: cameras.slice(0, 1) });
+      const fewer = table.getVersion();
+      expect(fewer).toBeGreaterThan(sorted);
+      table.setOptions({ status: 'loading' }, { silent: true });
+      expect(table.getVersion()).toBeGreaterThan(fewer);
+    });
+
     it('returns the same row model while inputs are unchanged', () => {
       const table = make();
       const a = table.getRowModel();

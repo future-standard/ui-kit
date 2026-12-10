@@ -5,6 +5,7 @@ import type {
   RowHints,
   TableInstance,
   TableLabels,
+  TableViewOptions,
   ViewCellContext,
   ViewChild,
 } from '@future-standard-ui/table-core';
@@ -40,6 +41,8 @@ export type TableSlots = {
 
 export type TableContextValue<TRow = unknown> = {
   table: TableInstance<TRow>;
+  /** Everything below in the core's terms: what the parts pass to the core's descriptions. */
+  view: TableViewOptions<TRow>;
   cells: CellRenderers<TRow>;
   slots: TableSlots;
   labels: TableLabels;

@@ -78,6 +78,14 @@ export type TableInstance<TRow = unknown> = {
   setState: (updater: Updater<TableState>) => void;
   /** Notified after any state or option change. */
   subscribe: (listener: Listener<TableState>) => () => void;
+  /**
+   * A number that goes up whenever the table would draw differently: after a state change, and
+   * after a change to an option that affects what is drawn (data, schema, status, controlled
+   * state, …). Handlers do not count. A binding uses it to know when its view is out of date:
+   * React's `useTable` hands out a new table handle each time it changes, so memoised components
+   * update.
+   */
+  getVersion: () => number;
 
   getRowModel: () => RowModel<TRow>;
   getVisibleColumns: () => ColumnSchema[];
@@ -116,6 +124,25 @@ export type TableInstance<TRow = unknown> = {
   getRowAttributes: (row: Row<TRow>, options?: RowAttributeOptions) => Attributes;
 };
 
+/**
+ * Whether two sets of options could make the table draw differently. Handlers never do, and a
+ * controlled `state` object is compared slice by slice, so a screen that passes a fresh
+ * `state={{ sorting }}` object on every render does not count as a change.
+ */
+function drawsDifferently<TRow>(a: TableOptions<TRow>, b: TableOptions<TRow>): boolean {
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (key.startsWith('on') || key === 'initialState') continue;
+    if (key === 'state') {
+      if (TABLE_STATE_KEYS.some((slice) => !Object.is(a.state?.[slice], b.state?.[slice]))) {
+        return true;
+      }
+    } else if (!Object.is(a[key as keyof TableOptions<TRow>], b[key as keyof TableOptions<TRow>])) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const capitalize = <K extends string>(key: K) =>
   (key.charAt(0).toUpperCase() + key.slice(1)) as Capitalize<K>;
 
@@ -136,6 +163,7 @@ export function createTable<TRow = unknown>(
   const listeners = new Set<Listener<TableState>>();
 
   let lastState: TableState | undefined;
+  let version = 0;
 
   /**
    * Resolved state = internal state with controlled slices laid over it. Memoised on the identity
@@ -174,7 +202,10 @@ export function createTable<TRow = unknown>(
     for (const listener of listeners) listener(next, previous);
   };
 
-  internal.subscribe(notify);
+  internal.subscribe(() => {
+    version += 1;
+    notify();
+  });
 
   /**
    * The one write path. Computes the slice's next value, reports it to the consumer, and updates
@@ -265,10 +296,13 @@ export function createTable<TRow = unknown>(
       if (patch.schema && patch.schema !== options.schema && !patch.skipValidation) {
         assertSchema(nextSchema);
       }
-      options = { ...options, ...patch };
+      const next = { ...options, ...patch };
+      if (drawsDifferently(options, next)) version += 1;
+      options = next;
       if (silent) lastState = resolveState();
       else notify();
     },
+    getVersion: () => version,
 
     getState: resolveState,
     setState: (updater) => {

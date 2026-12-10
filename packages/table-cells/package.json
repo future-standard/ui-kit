@@ -1,7 +1,7 @@
 {
   "name": "@future-standard-ui/table-cells",
   "version": "0.0.0",
-  "description": "Standard cell renderers for @future-standard-ui/table, configured from JSON schema options.",
+  "description": "Standard table cells for @future-standard-ui tables, configured from JSON schema options. Framework-free: the same cells are drawn by the React table and the plain-DOM table.",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -30,15 +30,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@future-standard-ui/table": "workspace:*",
     "@future-standard-ui/table-core": "workspace:*"
-  },
-  "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@future-standard-ui/build-config": "workspace:*",
+    "@future-standard-ui/table": "workspace:*",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",

@@ -1,28 +1,29 @@
 /**
  * What every standard cell shares: the configuration a screen passes once, small option readers,
- * and the JSON-safe conditions action buttons and switches understand.
+ * and the tones cells colour themselves with.
  *
- * Nothing in `cells/` imports a framework. A cell is a function from what it can see (value, row,
- * column options) to a description of its content, which any renderer can draw.
+ * Nothing in this package imports a framework. A cell is a function from what it can see (value,
+ * row, column options) to a description of its content, written as JSX, which any renderer draws.
  */
-import { h, type ViewChild, type ViewElement } from '@future-standard-ui/table-core';
+import { toViewChild, type ViewChild, type ViewElement } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 
 /** Semantic tones shared by status, progress and actions. */
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
-// Conditions are defined in the core (the table uses them too, e.g. `features.expandable.when`).
-export { type Condition, evaluateCondition } from '@future-standard-ui/table-core';
-
-export type ViewCellsConfig = {
+export type CreateTableCellsOptions = {
   /** Default locale for numbers and dates. Falls back to the browser's. */
   locale?: string;
   /** Default time zone for timestamps. */
   timeZone?: string;
-  /** Named icons for the `icon` cell and action buttons, as descriptions (or renderer content). */
-  icons?: Record<string, ViewChild>;
-  /** Shown for empty values. Default `'—'`. */
-  placeholder?: ViewChild;
+  /**
+   * Named icons for the `icon` cell and action buttons. Each is a description (JSX in a file that
+   * uses the core's JSX), or content that belongs to your renderer: a React node with the React
+   * table. With the plain-DOM table use descriptions, because one icon is drawn in many rows.
+   */
+  icons?: Record<string, unknown>;
+  /** Shown for empty values. Default `'—'`. Text, a description, or your renderer's own content. */
+  placeholder?: unknown;
   /** Injectable clock for relative timestamps (tests). */
   now?: () => number;
 };
@@ -39,15 +40,17 @@ export type CellKit = {
   icon: (name: unknown) => ViewChild;
 };
 
-export function createCellKit(config: ViewCellsConfig = {}): CellKit {
-  const { locale, timeZone, icons = {}, placeholder = '—', now = () => Date.now() } = config;
+export function createCellKit(config: CreateTableCellsOptions = {}): CellKit {
+  const { locale, timeZone, icons = {}, now = () => Date.now() } = config;
+  const placeholder = toViewChild(config.placeholder ?? '—');
   return {
     locale,
     timeZone,
     now,
     placeholder,
-    empty: h('span', { attrs: { class: styles.placeholder } }, placeholder),
-    icon: (name) => (typeof name === 'string' && icons[name] !== undefined ? icons[name] : null),
+    empty: <span class={styles.placeholder}>{placeholder}</span>,
+    icon: (name) =>
+      typeof name === 'string' && icons[name] !== undefined ? toViewChild(icons[name]) : null,
   };
 }
 

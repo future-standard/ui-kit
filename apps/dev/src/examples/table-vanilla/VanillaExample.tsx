@@ -1,5 +1,5 @@
 import { DataTable, type TableSchema } from '@future-standard-ui/table';
-import { createTableCells, createViewCells } from '@future-standard-ui/table-cells';
+import { createTableCells } from '@future-standard-ui/table-cells';
 import { mountTable } from '@future-standard-ui/table-dom';
 import { useEffect, useRef, useState } from 'react';
 import { type Camera, cameras } from '../table/data';
@@ -50,13 +50,8 @@ const schema: TableSchema = {
 
 const data = cameras.slice(0, 8);
 
-/**
- * The plain-DOM table uses the framework-free standard cells directly. The React table gets the
- * same cells through `createTableCells`, so the status column below is one implementation drawn
- * by two renderers.
- */
-const domCells = createViewCells<Camera>();
-const reactCells = createTableCells<Camera>();
+/** One set of cells for both tables: the standard cells are framework-free descriptions. */
+const cells = createTableCells<Camera>();
 
 /** Every contract attribute on every part, in document order, for both renderers. */
 function contractSignature(root: Element): string[] {
@@ -91,7 +86,7 @@ export function VanillaExample() {
       schema,
       data,
       clientSorting: true,
-      cells: domCells,
+      cells,
       slots: { empty: 'No cameras.' },
       renderDrawer: (row) => `${row.original.name} · ${row.original.location.office}`,
     });
@@ -123,7 +118,7 @@ export function VanillaExample() {
             schema={schema}
             data={data}
             clientSorting
-            cells={reactCells}
+            cells={cells}
             slots={{ empty: 'No cameras.' }}
             renderDrawer={(row) => `${row.original.name} · ${row.original.location.office}`}
           />

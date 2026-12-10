@@ -1,12 +1,13 @@
-export { createViewCells, parseAspectRatio, type ViewCellsConfig } from './cells';
+// Conditions are defined in the core (the table uses them too, e.g. `features.expandable.when`).
+export { type Condition, evaluateCondition } from '@future-standard-ui/table-core';
 export {
-  type Condition,
+  type CellKit,
   type CreateTableCellsOptions,
   createTableCells,
-  evaluateCondition,
+  parseAspectRatio,
   standardCells,
   type Tone,
-} from './createTableCells';
+} from './cells';
 export {
   fillTemplate,
   formatBytes,

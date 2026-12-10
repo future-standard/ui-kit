@@ -1,8 +1,9 @@
+/** @jsxImportSource react */
 import { type CellActionEvent, DataTable, type TableSchema } from '@future-standard-ui/table';
+import { evaluateCondition } from '@future-standard-ui/table-core';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { parseAspectRatio } from './cells';
-import { createTableCells, evaluateCondition } from './createTableCells';
+import { createTableCells, parseAspectRatio } from './cells';
 
 type Clip = {
   id: string;

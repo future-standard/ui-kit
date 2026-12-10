@@ -1,4 +1,4 @@
-import { h, resolvePath, type ViewCell } from '@future-standard-ui/table-core';
+import { resolvePath, type ViewCell } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 import { isEmpty } from '../format';
 import { type CellKit, num, str } from './shared';
@@ -38,22 +38,19 @@ export const thumbnailCell =
     const size = { '--_width': `${width}px`, '--_height': `${height}px` };
 
     if (isEmpty(value)) {
-      return h('span', {
-        attrs: { class: styles.thumbnailPlaceholder, 'aria-hidden': 'true' },
-        style: size,
-      });
+      return <span class={styles.thumbnailPlaceholder} aria-hidden='true' style={size} />;
     }
     const altAccessor = str(options.altAccessor);
-    return h('img', {
-      attrs: {
-        class: styles.thumbnail,
-        'data-ui': 'cell-thumbnail',
-        src: String(value),
-        alt: altAccessor ? String(resolvePath(row.original, altAccessor) ?? '') : '',
-        width: String(width),
-        height: String(height),
-        loading: 'lazy',
-      },
-      style: size,
-    });
+    return (
+      <img
+        class={styles.thumbnail}
+        data-ui='cell-thumbnail'
+        src={String(value)}
+        alt={altAccessor ? String(resolvePath(row.original, altAccessor) ?? '') : ''}
+        width={String(width)}
+        height={String(height)}
+        loading='lazy'
+        style={size}
+      />
+    );
   };

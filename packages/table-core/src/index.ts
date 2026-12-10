@@ -37,11 +37,14 @@ export {
   describeBody,
   describeCell,
   describeDrawer,
+  describeElement,
   describeExpandToggle,
   describeGroupRow,
   describeHead,
   describeHeaderCell,
+  describeRoot,
   describeRow,
+  describeScroll,
   describeStatusRow,
   describeTable,
   textViewCell,
@@ -155,4 +158,11 @@ export type {
   ViewStyle,
 } from './view';
 // Descriptions: the generic format
-export { flattenChildren, foreign, h, isViewElement, isViewForeign } from './view';
+export {
+  flattenChildren,
+  foreign,
+  h,
+  isViewElement,
+  isViewForeign,
+  toViewChild,
+} from './view';
