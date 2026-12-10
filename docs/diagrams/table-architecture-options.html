@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Table architecture: three options</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --ink: #1b2230;
+    --muted: #586170;
+    --rule: #d5dbe4;
+    --panel: #f5f6f9;
+    --free: #12806f;
+    --free-ink: #0b5c50;
+    --free-bg: #e6f4f1;
+    --react: #5053c4;
+    --react-ink: #37399b;
+    --react-bg: #ededfb;
+    --limit: #c2371c;
+    --limit-bg: #fdeeea;
+    --amber-bg: #fff4d6;
+    --amber-ink: #7a5600;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 8.3pt;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  code { font-family: Menlo, 'SF Mono', Consolas, monospace; font-size: 7.1pt; letter-spacing: -0.01em; }
+  .page {
+    width: 297mm;
+    height: 210mm;
+    padding: 9mm 11mm 7mm;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    background: #fff;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- header ---------- */
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+  .eyebrow { font-size: 7.2pt; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 16.5pt; line-height: 1.12; margin: 1mm 0 0; font-weight: 700; letter-spacing: -0.012em; }
+  h1 .letter { display: inline-block; min-width: 8mm; padding: 0 2mm; margin-right: 2.5mm; border-radius: 1.4mm; background: var(--ink); color: #fff; text-align: center; }
+  .sub { margin: 1.4mm 0 0; color: var(--muted); font-size: 9.2pt; max-width: 185mm; }
+  .status { flex: none; width: 62mm; padding: 2mm 2.6mm; border-radius: 1.4mm; font-size: 7.8pt; }
+  .status b { display: block; font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5mm; }
+  .status.built { background: var(--free-bg); color: var(--free-ink); }
+  .status.progress { background: var(--amber-bg); color: var(--amber-ink); }
+  .status.projection { background: var(--panel); color: var(--muted); border: 0.3mm dashed var(--muted); }
+  hr.top { border: 0; border-top: 0.3mm solid var(--ink); margin: 2.6mm 0 2.8mm; }
+
+  /* ---------- body ---------- */
+  .body { display: grid; grid-template-columns: 1.32fr 1fr; gap: 7mm; flex: 1; min-height: 0; }
+  h2 { font-size: 7.4pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.6mm; font-weight: 700; }
+
+  /* diagram */
+  .diagram { display: grid; gap: 0; }
+  .lane { display: grid; gap: 3mm; }
+  .lane.two { grid-template-columns: 1fr 1fr; }
+  .lane.wide-narrow { grid-template-columns: 1.6fr 1fr; }
+  .box { border-radius: 1.5mm; padding: 1.8mm 2.4mm; position: relative; }
+  .box h3 { margin: 0; font-size: 9pt; font-weight: 700; line-height: 1.2; }
+  .box p { margin: 0.8mm 0 0; }
+  .box.free { background: var(--free-bg); border: 0.4mm solid var(--free); }
+  .box.free h3 { color: var(--free-ink); }
+  .box.react { background: var(--react-bg); border: 0.4mm solid var(--react); }
+  .box.react h3 { color: var(--react-ink); }
+  .box.proof { background: #fff; border: 0.4mm dashed var(--free); }
+  .box.proof h3 { color: var(--free-ink); }
+  .box.gap { background: var(--limit-bg); border: 0.4mm dashed var(--limit); }
+  .box.gap h3 { color: var(--limit); }
+  .box.plain { background: var(--panel); border: 0.3mm solid var(--rule); }
+  .box.slim { padding: 1.2mm 2.4mm; }
+  .tag { display: inline-block; font-size: 6.4pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3mm 1.4mm; border-radius: 0.8mm; vertical-align: 0.3mm; margin-left: 1mm; }
+  .tag.free { background: var(--free); color: #fff; }
+  .tag.react { background: var(--react); color: #fff; }
+  .tag.limit { background: #fff; color: var(--limit); border: 0.25mm solid var(--limit); }
+  .arrow { display: flex; align-items: center; justify-content: center; gap: 2mm; height: 5mm; color: var(--muted); font-size: 7.2pt; }
+  .arrow::before { content: "▼"; font-size: 6pt; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; margin-top: 1.2mm; }
+  .chip { background: #fff; border: 0.25mm solid #9fd0c7; border-radius: 1mm; padding: 0.5mm 1.6mm; font-size: 7.6pt; color: var(--free-ink); font-weight: 600; }
+  .chip.new { border: 0.35mm solid var(--free); background: var(--free); color: #fff; }
+  .chip.react { border-color: #b9bbef; color: var(--react-ink); }
+  .legend { display: flex; gap: 4mm; margin-top: 1.6mm; font-size: 7.2pt; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 1.4mm; }
+  .sw { width: 3.8mm; height: 2.6mm; border-radius: 0.7mm; display: inline-block; }
+  .sw.free { background: var(--free-bg); border: 0.3mm solid var(--free); }
+  .sw.react { background: var(--react-bg); border: 0.3mm solid var(--react); }
+  .sw.proof { background: #fff; border: 0.3mm dashed var(--free); }
+
+  /* code table */
+  table { width: 100%; border-collapse: collapse; }
+  .code { margin-top: 2.6mm; }
+  .code th { white-space: nowrap; text-align: left; font-size: 6.8pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 1.4mm 0.9mm; border-bottom: 0.3mm solid var(--ink); }
+  .code td { padding: 0.9mm 1.4mm; border-bottom: 0.2mm solid var(--rule); vertical-align: top; }
+  .code td:first-child { white-space: nowrap; font-weight: 600; }
+  .code td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .code .note { color: var(--muted); }
+
+  /* facts */
+  .facts { display: grid; gap: 0; align-content: start; }
+  .fact { display: grid; grid-template-columns: 25mm 1fr; gap: 2.4mm; padding: 1.5mm 0; border-bottom: 0.2mm solid var(--rule); }
+  .fact:first-of-type { padding-top: 0; }
+  .fact dt { font-weight: 700; font-size: 8pt; }
+  .fact dd { margin: 0; }
+  .fact.choose { border-bottom: 0; }
+  .fact.choose dd { font-weight: 600; }
+  dl { margin: 0; }
+
+  /* at-a-glance strip */
+  .glance { margin-top: 2.6mm; border-top: 0.3mm solid var(--ink); padding-top: 1.8mm; }
+  .glance h2 { margin-bottom: 1mm; }
+  .glance table { table-layout: fixed; }
+  .glance th, .glance td { padding: 0.75mm 1.8mm; text-align: left; vertical-align: top; font-size: 7.7pt; }
+  .glance th { font-size: 7.7pt; font-weight: 700; }
+  .glance th:first-child, .glance td:first-child { width: 43mm; color: var(--muted); font-weight: 600; }
+  .glance tr + tr td { border-top: 0.2mm solid var(--rule); }
+  .glance .here { background: var(--panel); font-weight: 600; }
+  .glance th.here { border-top: 0.6mm solid var(--ink); }
+  footer { margin-top: auto; padding-top: 1.6mm; display: flex; justify-content: space-between; color: var(--muted); font-size: 6.8pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================== OPTION A ============================== -->
+<section class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Table architecture · three options · 10 December 2026</div>
+      <h1><span class="letter">A</span>Framework-free logic, React draws it</h1>
+      <p class="sub">What we had before. The core holds the logic and the stylesheet; the markup is written in React. Running without React is possible in principle but not shipped.</p>
+    </div>
+    <div class="status built"><b>Status: built</b>Branch <code>feature/table</code>, draft pull request 13. All experiment phases complete.</div>
+  </header>
+  <hr class="top">
+
+  <div class="body">
+    <div>
+      <h2>How the pieces fit</h2>
+      <div class="diagram">
+        <div class="lane wide-narrow">
+          <div class="box plain slim"><h3>A React screen</h3><p><code>&lt;DataTable schema={…} data={…} cells={…} /&gt;</code></p></div>
+          <div class="box plain slim"><h3>A screen without React</h3><p>Nothing shipped for it.</p></div>
+        </div>
+        <div class="arrow">schema and rows</div>
+        <div class="lane wide-narrow">
+          <div class="lane two">
+            <div class="box react"><h3>React renderer <span class="tag react">React</span></h3><p><code>packages/table</code>. The markup of every part is hand-written JSX (<code>Table.tsx</code>, 618 lines).</p></div>
+            <div class="box react"><h3>16 cells <span class="tag react">React</span></h3><p><code>packages/table-cells</code>. Each cell is a React component.</p></div>
+          </div>
+          <div class="box proof"><h3>Plain-DOM proof <span class="tag limit">not shipped</span></h3><p>370 lines in the dev app: a second hand-written copy of the markup. No tests, no cells.</p></div>
+        </div>
+        <div class="arrow">state, rows, attributes and class names</div>
+        <div class="box free">
+          <h3>Table core <span class="tag free">no React</span> <code style="font-weight:400">packages/table-core</code></h3>
+          <div class="chips"><span class="chip">Schema and validation</span><span class="chip">State</span><span class="chip">Row model</span><span class="chip">Sorting, selection, pinning</span><span class="chip">Attributes for each part</span><span class="chip">Stylesheet</span></div>
+        </div>
+      </div>
+      <div class="legend"><span><i class="sw free"></i>No React needed</span><span><i class="sw react"></i>Needs React</span><span><i class="sw proof"></i>Exists, not shipped</span></div>
+
+      <table class="code">
+        <thead><tr><th>Package</th><th>Holds</th><th>Needs React</th><th style="text-align:right">Lines of code</th></tr></thead>
+        <tbody>
+          <tr><td><code>table-core</code></td><td>Schema, state, row model, attribute contract, stylesheet</td><td>No</td><td class="n">1,625 + 1,036 CSS</td></tr>
+          <tr><td><code>table</code></td><td><code>useTable</code>, the <code>Table.*</code> parts, <code>DataTable</code></td><td>Yes</td><td class="n">931</td></tr>
+          <tr><td><code>table-cells</code></td><td>16 cells, formatters, cell styles</td><td>Yes</td><td class="n">519 + 347 CSS</td></tr>
+          <tr><td class="note">dev app</td><td class="note">Plain-DOM proof renderer</td><td class="note">No</td><td class="n note">370, not shipped</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="facts">
+      <h2>Key facts</h2>
+      <div class="fact"><dt>Making a change</dt><dd>Behaviour changes once, in the core. Markup and click wiring exist once per renderer: in the React parts, and again in any second renderer. A new cell is a React component only.</dd></div>
+      <div class="fact"><dt>Without React</dt><dd>The logic and the stylesheet work. There is no shipped renderer and no cells, the theme package imports React, and the styles need a bundler.</dd></div>
+      <div class="fact"><dt>Dependencies</dt><dd>React and ReactDOM for the renderer and cells. The core has none.</dd></div>
+      <div class="fact"><dt>Tests and evidence</dt><dd>140 unit tests (105 core, 26 React, 9 cells). Agreement between React and the proof was a button in the dev app comparing attributes, not a test in CI.</dd></div>
+      <div class="fact"><dt>Work remaining</dt><dd><b>For React projects: small</b> (one state fix, docs, Storybook). <b>For no-React projects: large</b>: a second renderer and 16 cells written and kept in step by hand.</dd></div>
+      <div class="fact"><dt>Main risks</dt><dd>The second renderer drifts from React or never ships, so "usable without React" stays a claim. A known defect: table parts that are memoised (as the React Compiler does) do not update when the table state changes.</dd></div>
+      <div class="fact choose"><dt>Choose this if</dt><dd>React projects come first and running without React is a "maybe later".</dd></div>
+    </dl>
+  </div>
+
+  <div class="glance">
+    <h2>The three options at a glance</h2>
+    <table>
+      <tr><th></th><th class="here">A · Framework-free logic, React draws</th><th>B · Framework-free source, thin renderers</th><th>C · React only</th></tr>
+      <tr><td>Runs without React</td><td class="here">Logic and styles only</td><td>Yes, the whole table (6 of 16 cell types today)</td><td>No</td></tr>
+      <tr><td>Markup and click wiring live in</td><td class="here">Each renderer, separately</td><td>The core, once</td><td>React, once</td></tr>
+      <tr><td>A new cell type is</td><td class="here">A React component (written again for no-React)</td><td>Written once, drawn by both renderers</td><td>A React component</td></tr>
+      <tr><td>Work to production</td><td class="here">Small for React, large for no-React</td><td>Medium to large: six phases left</td><td>Small</td></tr>
+      <tr><td>Main risk</td><td class="here">The second renderer drifts or never ships</td><td>We own a small rendering layer</td><td>A no-React project arrives later</td></tr>
+    </table>
+  </div>
+  <footer><span>docs/diagrams/table-architecture-options.pdf · page 1 of 3</span><span>All options keep: tables described by a JSON schema, CSS modules, no runtime dependencies beyond React, the same React API for screens. Figures measured from the repository.</span></footer>
+</section>
+
+<!-- ============================== OPTION B ============================== -->
+<section class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Table architecture · three options · 10 December 2026</div>
+      <h1><span class="letter">B</span>Framework-free source, thin renderers</h1>
+      <p class="sub">The current branch. The core describes every part as plain data (element, attributes, handlers). A generic React layer and a generic plain-DOM layer draw those descriptions, so markup and cells exist once.</p>
+    </div>
+    <div class="status progress"><b>Status: in progress</b>Branch <code>feature/table-framework-free-core</code>. Phases 0 to 2 done, 3 to 8 remaining.</div>
+  </header>
+  <hr class="top">
+
+  <div class="body">
+    <div>
+      <h2>How the pieces fit</h2>
+      <div class="diagram">
+        <div class="lane two">
+          <div class="box plain slim"><h3>A React screen</h3><p><code>&lt;DataTable schema={…} data={…} /&gt;</code>, unchanged</p></div>
+          <div class="box plain slim"><h3>A screen without React</h3><p><code>mountTable(element, { schema, data })</code></p></div>
+        </div>
+        <div class="arrow">schema and rows</div>
+        <div class="lane two">
+          <div class="box react"><h3>React renderer <span class="tag react">React</span></h3><p><code>packages/table</code>. A generic interpreter (122 lines) turns descriptions into React elements.</p></div>
+          <div class="box free"><h3>Plain-DOM renderer <span class="tag free">no React</span></h3><p><code>packages/table-dom</code>. A generic updater (231 lines) applies descriptions to the page in place.</p></div>
+        </div>
+        <div class="arrow">both draw the same descriptions</div>
+        <div class="box free slim">
+          <h3>Cells, written once <span class="tag free">no React</span> <code style="font-weight:400">packages/table-cells</code></h3>
+          <p>A cell is a function from a value to a description. 6 of 16 cell types so far; 10 are still React components.</p>
+        </div>
+        <div style="height:2mm"></div>
+        <div class="box free">
+          <h3>Table core <span class="tag free">no React</span> <code style="font-weight:400">packages/table-core</code></h3>
+          <div class="chips"><span class="chip">Schema and validation</span><span class="chip">State</span><span class="chip">Row model</span><span class="chip">Sorting, selection, pinning</span><span class="chip new">Descriptions of every part, with handlers</span><span class="chip">Stylesheet</span></div>
+        </div>
+      </div>
+      <div class="legend"><span><i class="sw free"></i>No React needed</span><span><i class="sw react"></i>Needs React</span><span>Private test kit: 13 scenarios with recorded output that both renderers must match.</span></div>
+
+      <table class="code">
+        <thead><tr><th>Package</th><th>Holds</th><th>Needs React</th><th style="text-align:right">Lines of code</th></tr></thead>
+        <tbody>
+          <tr><td><code>table-core</code></td><td>Option A's core, plus descriptions of every part</td><td>No</td><td class="n">2,523 + 1,321 CSS</td></tr>
+          <tr><td><code>table-cells</code></td><td>Cells as descriptions, formatters, cell styles</td><td>No, once all moved</td><td class="n">701 + 390 CSS</td></tr>
+          <tr><td><code>table-dom</code></td><td>Generic in-place updater, <code>mountTable</code></td><td>No</td><td class="n">364</td></tr>
+          <tr><td><code>table</code></td><td>Generic interpreter, <code>Table.*</code>, <code>DataTable</code></td><td>Yes</td><td class="n">929</td></tr>
+          <tr><td class="note"><code>table-testkit</code></td><td class="note">Shared scenarios and baselines, private</td><td class="note">Tests only</td><td class="n note">1,016</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="facts">
+      <h2>Key facts</h2>
+      <div class="fact"><dt>Making a change</dt><dd>Once, in the core's description or in the cell. Both renderers pick it up, and the recorded baselines show exactly what changed. Three fixes from review on 10 December each landed in one place.</dd></div>
+      <div class="fact"><dt>Without React</dt><dd><code>mountTable</code> draws the whole table with no framework and updates it in place. Today that covers all structure and 6 of 16 cell types.</dd></div>
+      <div class="fact"><dt>Dependencies</dt><dd>Without React: none. With React: React and ReactDOM.</dd></div>
+      <div class="fact"><dt>Tests and evidence</dt><dd>199 tests. Of 13 recorded scenarios, React matches 13 and plain DOM matches 12 (the last needs the remaining 10 cell types). In a real browser, both tables after the same clicks: 219 elements compared, 0 differences.</dd></div>
+      <div class="fact"><dt>Work remaining</dt><dd>Six phases: packaging without React (small to medium), core state and all parts (large), the other 10 cells (medium), hardening the DOM renderer (large), moving every React part onto descriptions (medium), docs (small).</dd></div>
+      <div class="fact"><dt>Main risks</dt><dd>We own a small rendering layer that must be right in every browser; it is checked in Chromium only. Markup is written as function calls, not JSX. It goes one step beyond Zag, TanStack and AG Grid, which share logic but write markup per framework. Custom children on <code>Table.Row</code> and <code>Table.Cell</code> are not yet proven on descriptions.</dd></div>
+      <div class="fact choose"><dt>Choose this if</dt><dd>Running without React is a real requirement and one source of truth matters more than idiomatic JSX.</dd></div>
+    </dl>
+  </div>
+
+  <div class="glance">
+    <h2>The three options at a glance</h2>
+    <table>
+      <tr><th></th><th>A · Framework-free logic, React draws</th><th class="here">B · Framework-free source, thin renderers</th><th>C · React only</th></tr>
+      <tr><td>Runs without React</td><td>Logic and styles only</td><td class="here">Yes, the whole table (6 of 16 cell types today)</td><td>No</td></tr>
+      <tr><td>Markup and click wiring live in</td><td>Each renderer, separately</td><td class="here">The core, once</td><td>React, once</td></tr>
+      <tr><td>A new cell type is</td><td>A React component (written again for no-React)</td><td class="here">Written once, drawn by both renderers</td><td>A React component</td></tr>
+      <tr><td>Work to production</td><td>Small for React, large for no-React</td><td class="here">Medium to large: six phases left</td><td>Small</td></tr>
+      <tr><td>Main risk</td><td>The second renderer drifts or never ships</td><td class="here">We own a small rendering layer</td><td>A no-React project arrives later</td></tr>
+    </table>
+  </div>
+  <footer><span>docs/diagrams/table-architecture-options.pdf · page 2 of 3</span><span>All options keep: tables described by a JSON schema, CSS modules, no runtime dependencies beyond React, the same React API for screens. Figures measured from the repository.</span></footer>
+</section>
+
+<!-- ============================== OPTION C ============================== -->
+<section class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Table architecture · three options · 10 December 2026</div>
+      <h1><span class="letter">C</span>React only</h1>
+      <p class="sub">A projection, not built. The kit's components are React components and nothing else. The logic stays plain TypeScript inside the package, but nothing is promised to work without React.</p>
+    </div>
+    <div class="status projection"><b>Status: not built</b>What it would look like, starting from the code of option A. Sizes are estimates.</div>
+  </header>
+  <hr class="top">
+
+  <div class="body">
+    <div>
+      <h2>How the pieces would fit</h2>
+      <div class="diagram">
+        <div class="lane wide-narrow">
+          <div class="box plain slim"><h3>A React screen</h3><p><code>&lt;DataTable schema={…} data={…} cells={…} /&gt;</code> (unchanged)</p></div>
+          <div class="box gap slim"><h3>A screen without React</h3><p>Not served.</p></div>
+        </div>
+        <div class="arrow">schema and rows</div>
+        <div class="lane wide-narrow">
+          <div class="box react">
+            <h3>The table <span class="tag react">React</span> <code style="font-weight:400">packages/table</code></h3>
+            <p>One package. Markup in JSX, state in React, cells as components, CSS modules beside them.</p>
+            <div class="chips"><span class="chip react"><code>DataTable</code> and <code>Table.*</code> parts</span><span class="chip react">State in React hooks</span><span class="chip react">16 cells as components</span><span class="chip react">Stylesheet</span></div>
+            <p style="margin-top:1.6mm"><b>Inside, as private modules:</b> schema and validation, row model, sorting, selection, formatters. Plain TypeScript, but not a public API and not kept free of React on purpose.</p>
+          </div>
+          <div class="box gap">
+            <h3>If a no-React project arrives</h3>
+            <p>A second kit written separately (Carbon and Fluent show the second one lags behind the first), or the stylesheet alone with hand-written HTML for simple components. Wrapping the React kit for such a project would still ship React.</p>
+          </div>
+        </div>
+        <div class="arrow">colour, font and motion tokens</div>
+        <div class="box plain slim"><h3>Theme</h3><p>Tokens as CSS, with the theme switch as a React hook. Nothing here would need to change.</p></div>
+      </div>
+      <div class="legend"><span><i class="sw react"></i>Needs React</span><span>No framework-free layer, no second renderer, no descriptions, no parity suite.</span></div>
+
+      <table class="code">
+        <thead><tr><th>Package</th><th>Holds</th><th>Needs React</th><th style="text-align:right">Lines of code</th></tr></thead>
+        <tbody>
+          <tr><td><code>table</code></td><td>Components, hooks, cells, styles, and the logic as private modules</td><td>Yes</td><td class="n">about 3,000 + 1,700 CSS (estimate)</td></tr>
+          <tr><td class="note">removed</td><td class="note"><code>table-core</code> as a public package, the attribute contract as a public API, the plain-DOM proof</td><td class="note"></td><td class="n note"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="facts">
+      <h2>Key facts</h2>
+      <div class="fact"><dt>Making a change</dt><dd>Once, in React. A new cell is one component. There is no second renderer to keep in step and no recorded baselines between renderers.</dd></div>
+      <div class="fact"><dt>Without React</dt><dd>Not supported. The stated driver, that some future projects must run without React, is not met by this option.</dd></div>
+      <div class="fact"><dt>Dependencies</dt><dd>React and ReactDOM, for everything.</dd></div>
+      <div class="fact"><dt>Tests and evidence</dt><dd>Not built, so no measurements. Standard React component tests. The 13 recorded scenarios could be kept as regression tests for the React output.</dd></div>
+      <div class="fact"><dt>Work remaining</dt><dd><b>Small.</b> Start from option A's code, remove the plain-DOM proof and the public contract, move state into React (which also removes the memoisation defect), finish docs and Storybook.</dd></div>
+      <div class="fact"><dt>Main risks</dt><dd>If a no-React project does arrive, the answer is a rewrite or a second kit. The descriptions, the DOM renderer and the parity suite from option B would be set aside. The schema, the cells' behaviour, the review fixes and the open and boxed styles carry over.</dd></div>
+      <div class="fact choose"><dt>Choose this if</dt><dd>The no-React requirement is unlikely, or can be met some other way.</dd></div>
+    </dl>
+  </div>
+
+  <div class="glance">
+    <h2>The three options at a glance</h2>
+    <table>
+      <tr><th></th><th>A · Framework-free logic, React draws</th><th>B · Framework-free source, thin renderers</th><th class="here">C · React only</th></tr>
+      <tr><td>Runs without React</td><td>Logic and styles only</td><td>Yes, the whole table (6 of 16 cell types today)</td><td class="here">No</td></tr>
+      <tr><td>Markup and click wiring live in</td><td>Each renderer, separately</td><td>The core, once</td><td class="here">React, once</td></tr>
+      <tr><td>A new cell type is</td><td>A React component (written again for no-React)</td><td>Written once, drawn by both renderers</td><td class="here">A React component</td></tr>
+      <tr><td>Work to production</td><td>Small for React, large for no-React</td><td>Medium to large: six phases left</td><td class="here">Small</td></tr>
+      <tr><td>Main risk</td><td>The second renderer drifts or never ships</td><td>We own a small rendering layer</td><td class="here">A no-React project arrives later</td></tr>
+    </table>
+  </div>
+  <footer><span>docs/diagrams/table-architecture-options.pdf · page 3 of 3</span><span>All options keep: tables described by a JSON schema, CSS modules, no runtime dependencies beyond React, the same React API for screens. This page is a projection.</span></footer>
+</section>
+
+</body>
+</html>

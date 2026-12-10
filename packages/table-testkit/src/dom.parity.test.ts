@@ -10,7 +10,7 @@ import { scenarios } from './scenarios';
  */
 const PENDING: Record<string, string> = {
   'cells-gallery':
-    'needs the 13 cell types that are still React components (Phase 5 moves them to descriptions)',
+    'needs the cell types that are still React components (Phase 5 moves them to descriptions)',
 };
 
 describe('plain-DOM renderer', () => {

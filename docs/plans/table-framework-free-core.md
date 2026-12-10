@@ -173,7 +173,8 @@ and one commit.
 
 - The plain-DOM renderer draws the whole table from `describeTable` and matches **11 of the 12
   baselines recorded from React**, markup and callbacks, before and after every scripted
-  interaction. The twelfth (`cells-gallery`) needs the 13 cells that are still React components.
+  interaction. The twelfth (`cells-gallery`) needs the cell types that are still React components
+  (10 of 16 as of 2026-12-10; `text` and `composite` were already in the core).
 - React still matches **12 of 12** with the header cell and three cells drawn from descriptions.
 - In a real browser, after identical sort, select and expand actions on both tables of
   `#/table-vanilla`: 219 elements compared, 0 differences. Focus stays on the sort button and row

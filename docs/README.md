@@ -18,6 +18,7 @@ source of truth; these pages explain it.
 | See the plan and the decisions behind it | [Table plan](./plans/table.md) |
 | See the plan for the framework-free rebuild (React and plain-DOM renderers over one core) | [Framework-free core plan](./plans/table-framework-free-core.md) |
 | See how the framework-free core and the React layers fit, and what is missing without React | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |
+| Compare the three architecture options for the table (before, framework-free, React only) | [Architecture options](./diagrams/table-architecture-options.pdf) (source: `.html` beside it) |
 | Add a package or meta-package | [Meta-package strategy](./META_PACKAGES.md) |
 
 ## Layout
