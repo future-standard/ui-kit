@@ -7,7 +7,8 @@ source of truth; these pages explain it.
 
 | I want to… | Read |
 |---|---|
-| Understand how this kit is built and why | [Building a Component playbook](./playbooks/building-a-component.md) |
+| Understand how this kit is built and why, on one page | [How this kit is built](./approach.md) |
+| Follow the process for building a component, with its lessons log | [Building a Component playbook](./playbooks/building-a-component.md) |
 | Use the table | [Table guide](./components/table/README.md) |
 | Generate a table schema fast (agents start here) | [Schema quickstart](./components/table/schema-quickstart.md) · [JSON Schema](../packages/table-core/schema/table.schema.json) |
 | Look up every schema property | [Schema reference](./components/table/schema.md) |
@@ -30,6 +31,7 @@ source of truth; these pages explain it.
 ```
 docs/
   README.md                  ← this index
+  approach.md                how the kit is built, on one page: start here
   storybook.md               how Storybook is put together: stories, docs pages, recorded output
   META_PACKAGES.md           package grouping rules
   playbooks/                 how we build (process, lessons)

@@ -14,6 +14,9 @@ un-hashed `data-ui="<part>"` attributes each component emits.
 
 ## Docs
 
+- [How this kit is built](docs/approach.md): one page. One source per component drawn by two
+  renderers, what a component consists of, how it is documented and tested, what is decided and
+  what is open. Start here.
 - [Documentation index](docs/README.md): where everything lives and the conventions.
 - [Building a Component playbook](docs/playbooks/building-a-component.md): the process every
   component follows, with a dated lessons log.
