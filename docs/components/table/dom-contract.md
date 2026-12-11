@@ -134,10 +134,12 @@ A renderer does not build the table. The core already describes every part as pl
 so a renderer for another framework only has to draw descriptions. The two that exist are the
 references, and both are generic (neither mentions tables):
 
-- React: `packages/table/src/renderView.tsx` (an interpreter from descriptions to React elements,
-  about 120 lines).
-- Plain DOM: `packages/table-dom/src/patch.ts` (a keyed updater that changes existing elements in
-  place, about 230 lines).
+- React: `packages/view/src/react.ts` (an interpreter from descriptions to React elements, about
+  120 lines).
+- Plain DOM: `packages/view/src/dom.ts` (a keyed updater that changes existing elements in place,
+  about 250 lines).
+
+Both live in `@future-standard-ui/view` and draw every kit component, not only the table.
 
 The recipe:
 

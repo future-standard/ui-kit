@@ -46,6 +46,21 @@ import { Button, LoadingButton, IconButton } from '@future-standard-ui/ui-kit';
 
 CSS is automatically injected when you import a component — no separate style import needed.
 
+### Without React
+
+Every component is also offered with no framework. It describes itself as plain data and the
+kit's plain-DOM renderer draws it:
+
+```ts
+import { describeButton } from '@future-standard-ui/button/core';
+import { createRoot } from '@future-standard-ui/view/dom';
+
+createRoot(document.querySelector('#save')).render(describeButton({ onClick: save }, 'Save'));
+```
+
+Load `@future-standard-ui/theme/styles.css` and each component's `styles.css`. `apps/plain` is a
+page built this way with no React and no build step (`pnpm build && pnpm plain`).
+
 Documentation lives in [`docs/`](./docs/README.md): component guides, schema references, the
 build playbook and plans.
 

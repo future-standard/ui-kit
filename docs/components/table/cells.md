@@ -105,8 +105,8 @@ React), write it as a description. The standard cells in `packages/table-cells/s
 written this way. It is JSX, but it is not React: it compiles to plain objects.
 
 ```tsx
-// tsconfig.json: "jsx": "react-jsx", "jsxImportSource": "@future-standard-ui/table-core"
-// (or, for one file, a first line of: /** @jsxImportSource @future-standard-ui/table-core */)
+// tsconfig.json: "jsx": "react-jsx", "jsxImportSource": "@future-standard-ui/view"
+// (or, for one file, a first line of: /** @jsxImportSource @future-standard-ui/view */)
 import type { ViewCell } from '@future-standard-ui/table-core';
 
 export const kilopostCell: ViewCell = ({ value, options, emit }) => (

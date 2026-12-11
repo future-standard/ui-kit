@@ -1,6 +1,6 @@
 # Table — Framework-Free Core Plan
 
-Status: **All phases complete (2026-12-10)** — awaiting the decision on direction ([comparison](../diagrams/table-architecture-options.pdf)) · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
+Status: **All phases complete (2026-12-10); buttons converted and the shared `view` package extracted (2026-12-11)** — awaiting the decision on direction ([comparison](../diagrams/table-architecture-options.pdf)) · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
 Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
@@ -305,11 +305,31 @@ re-recording. `h()` stays for code with no build step.
 - [x] Decision deck refreshed; `CLAUDE.md` and package lists.
 - Not done: changesets (nothing is being released from this branch yet).
 
+### The pattern is kit-wide: the buttons and `@future-standard-ui/view` ✅ 2026-12-11
+
+The kit offers every component with no framework and with React; the table was the first, not the
+only one. Leonard, 2026-12-11: "This UI Kit is meant to offer the framework free and React
+options."
+
+- [x] The generic code moved out of the table packages into `@future-standard-ui/view` (format and
+      helpers, `/jsx-runtime`, `/dom`, `/react`, `/testing`), as planned for when a second
+      component needed it. The table packages re-export what they exported before.
+- [x] `Button`, `IconButton` and `LoadingButton` converted. Each package's root is still the React
+      component; `<package>/core` is the framework-free component and `<package>/styles.css` its
+      stylesheet. React props, imports and output are unchanged.
+- [x] Recorded first, then converted: baselines taken from the old React buttons are reproduced
+      exactly by the new React components and by plain DOM. 16 new tests (234 in all).
+- [x] `apps/plain` uses the kit's buttons with no React and no build step.
+- [x] Lint: framework-free files cannot import React.
+- Cost, measured: the three buttons are 263 lines against 95 as plain React components. A
+  component with no logic roughly doubles; what it buys is the same button on a page with no
+  React, held to the same output by a test.
+- Convention set here, for the tech lead to confirm: an ordinary component is one package with two
+  entries (React at the root, framework-free at `/core`). The table stays split into packages.
+
 ### Still open after all phases
 - Browsers: checked in Chromium only. Safari, Firefox and iOS are unchecked (iOS may not honour
   the fixed-attachment background the open style's sticky surfaces use).
-- The generic description code (format, JSX runtime, both renderers) lives in the table packages.
-  It moves to its own package when a second component uses it.
 - The React Compiler itself is not in the test suite; the memoisation tests stand in for it.
 
 ---

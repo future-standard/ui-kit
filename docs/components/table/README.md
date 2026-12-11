@@ -8,6 +8,7 @@ Schema-driven, responsive data table. One implementation, drawn by two renderers
 | `@future-standard-ui/table-cells` | The 16 standard cells, written once as descriptions | No |
 | `@future-standard-ui/table-dom` | Plain-DOM renderer: `mountTable(element, options)` | No |
 | `@future-standard-ui/table` | React renderer: `DataTable`, composable `Table.*` parts, `useTable` | Yes |
+| `@future-standard-ui/view` | The kit-wide pieces every component shares: the description format, its JSX, and the generic React and plain-DOM renderers | Only its `/react` entry |
 
 Both renderers draw the same descriptions, and a shared test suite holds them to the same recorded
 output, so a change to a part or a cell is made once. Background and decisions:

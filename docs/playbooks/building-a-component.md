@@ -100,9 +100,21 @@ The new kit runs alongside the old one. Before naming anything:
 
 ## 6. Render (two thin renderers over one description)
 
-- **Renderers are generic and small.** The React renderer is an interpreter from descriptions to
-  React elements (`renderView`); the plain-DOM renderer is a keyed in-place updater
-  (`createRoot().render`). Neither knows anything about the component. Each React part is a few
+- **Start from the buttons.** `packages/button` is the smallest complete example: `describe.tsx`
+  (the component with no framework), `Button.tsx` (the React component, a few lines), a cases
+  file and a baseline both renderers must match. See `docs/components/button/README.md`.
+- **One package, two entries, for an ordinary component.** The package root is the React
+  component, so React imports stay as they are. `<package>/core` is the same component with no
+  framework, and `<package>/styles.css` its stylesheet. A large component may split into
+  packages instead, as the table does (`table-core`, `table-cells`, `table-dom`, `table`).
+- **Record before you convert.** When moving an existing React component onto a description,
+  first record what it draws for every case, commit that baseline, then convert. The conversion
+  is correct when React and plain DOM both reproduce the file without re-recording.
+
+- **Renderers are generic and small.** They live in `@future-standard-ui/view` and are shared by
+  every component: the React renderer is an interpreter from descriptions to React elements
+  (`renderView`, `view/react`); the plain-DOM renderer is a keyed in-place updater
+  (`createRoot().render`, `view/dom`). Neither knows anything about the component. Each React part is a few
   lines: ask the core for the part's description, draw it, layer the consumer's props and children
   on top.
 - **One suite holds both renderers to the same output.** Scenarios (schema, data, scripted
