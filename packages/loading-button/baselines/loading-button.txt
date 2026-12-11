@@ -1,0 +1,35 @@
+# idle
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Submit"
+
+# loading
+<button class="button loading" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="spinner">
+  "Submitting..."
+
+# disabled
+<button class="button" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
+  "Submit"
+
+# loading and disabled
+<button class="button loading" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="spinner">
+  "Submit"
+
+# loading with a design and a size
+<button class="button loading" data-design="danger" data-size="large" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="spinner">
+  "Deleting..."
+
+# extra class, idle
+<button class="button form-submit" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Submit"
+
+# extra class, loading
+<button class="button loading form-submit" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="spinner">
+  "Submit"
+
+# extra attributes
+<button class="button" data-design="primary" data-size="normal" data-ui="button" form="signup" id="submit" type="button">
+  "Submit"

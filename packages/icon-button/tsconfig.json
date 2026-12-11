@@ -4,5 +4,6 @@
     "rootDir": "src",
     "outDir": "dist"
   },
-  "include": ["src", "../build-config/css-modules.d.ts"]
+  "include": ["src", "../build-config/css-modules.d.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.cases.ts", "src/**/*.cases.tsx"]
 }

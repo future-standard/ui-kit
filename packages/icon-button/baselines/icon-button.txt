@@ -1,0 +1,34 @@
+# default
+<button aria-label="Favourite" class="button iconButton" data-design="primary" data-size="normal" data-ui="button" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# design secondary
+<button aria-label="Favourite" class="button iconButton" data-design="secondary" data-size="normal" data-ui="button" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# size small
+<button aria-label="Favourite" class="button iconButton" data-design="primary" data-size="small" data-ui="button" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# shadow
+<button aria-label="Favourite" class="button iconButton" data-design="primary" data-shadow="true" data-size="normal" data-ui="button" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# disabled
+<button aria-label="Favourite" class="button iconButton" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# extra class
+<button aria-label="Favourite" class="button iconButton toolbar-item" data-design="primary" data-size="normal" data-ui="button" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# extra attributes
+<button aria-label="Favourite" class="button iconButton" data-design="primary" data-size="normal" data-ui="button" id="favourite" title="Add to favourites" type="button">
+  <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+    <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">

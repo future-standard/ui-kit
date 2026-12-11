@@ -1,0 +1,82 @@
+# default
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Save"
+
+# design primary
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Primary"
+
+# design secondary
+<button class="button" data-design="secondary" data-size="normal" data-ui="button" type="button">
+  "Secondary"
+
+# design warning
+<button class="button" data-design="warning" data-size="normal" data-ui="button" type="button">
+  "Warning"
+
+# design danger
+<button class="button" data-design="danger" data-size="normal" data-ui="button" type="button">
+  "Danger"
+
+# design outline
+<button class="button" data-design="outline" data-size="normal" data-ui="button" type="button">
+  "Outline"
+
+# design text-only
+<button class="button" data-design="text-only" data-size="normal" data-ui="button" type="button">
+  "Text only"
+
+# size xsmall
+<button class="button" data-design="primary" data-size="xsmall" data-ui="button" type="button">
+  "XSmall"
+
+# size small
+<button class="button" data-design="primary" data-size="small" data-ui="button" type="button">
+  "Small"
+
+# size normal
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Normal"
+
+# size large
+<button class="button" data-design="primary" data-size="large" data-ui="button" type="button">
+  "Large"
+
+# shadow
+<button class="button" data-design="primary" data-shadow="true" data-size="normal" data-ui="button" type="button">
+  "Shadow"
+
+# no padding
+<button class="button" data-design="primary" data-no-padding="true" data-size="normal" data-ui="button" type="button">
+  "Tight"
+
+# loading
+<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  "Loading"
+
+# disabled
+<button class="button" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
+  "Disabled"
+
+# loading and disabled
+<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  "Busy"
+
+# submit
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="submit">
+  "Send"
+
+# composed
+<button class="button" data-design="secondary" data-shadow="true" data-size="large" data-ui="button" type="button">
+  "Composed"
+
+# extra class
+<button class="button demo-green-lg" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Overridden"
+
+# extra attributes
+<button aria-pressed="true" class="button" data-design="primary" data-size="normal" data-ui="button" id="save" name="intent" title="Save changes" type="button">
+  "Save"
+
+# no content
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">

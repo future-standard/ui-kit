@@ -25,7 +25,8 @@
   ],
   "scripts": {
     "build": "vite build",
-    "typecheck": "tsc --emitDeclarationOnly"
+    "typecheck": "tsc --emitDeclarationOnly",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -33,8 +34,17 @@
   },
   "devDependencies": {
     "@future-standard-ui/build-config": "workspace:*",
+    "@future-standard-ui/view": "workspace:*",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
     "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "jsdom": "30.0.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
     "typescript": "5.9.3",
-    "vite": "8.0.0"
+    "vite": "8.0.0",
+    "vitest": "4.1.11"
   }
 }

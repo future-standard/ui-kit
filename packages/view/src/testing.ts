@@ -3,13 +3,14 @@
  * be compared with a plain text diff.
  *
  * Normalised, because they differ between renderers without being a difference in output:
- *  - generated CSS-module class names (`_row_14cnb_197` → `row`)
+ *  - generated CSS-module class names (`_row_14cnb_197` from a build, `_row_ba1d36` under the
+ *    test runner → `row`)
  *  - attribute order and the order of inline style declarations
  *  - adjacent text nodes (React emits one per expression)
  *  - `checked` / `value` attributes: reported from the live property instead (`:checked`)
  */
 
-const GENERATED_CLASS = /^_([A-Za-z][A-Za-z0-9]*)_[\w-]{5}_\d+$/;
+const GENERATED_CLASS = /^_([A-Za-z][A-Za-z0-9]*)_(?:[\w-]{5}_\d+|[0-9a-f]{6})$/;
 
 const normaliseClass = (value: string): string =>
   value
