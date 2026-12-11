@@ -214,8 +214,7 @@ export const Sorting = meta.story({
 - Callbacks are the `fn()` values in the story's `args`.
 
 A hand-written `play` function works as in any Storybook. `canvas` holds both forms in a test
-run, so press every match (`canvas.getAllByRole('button')`), and use
-`updateStory(context.id, { … })` to push settings to both.
+run, so press every match (`canvas.getAllByRole('button')`).
 
 ## 6. What is tested where
 
@@ -272,7 +271,7 @@ order in `.storybook/main.ts`. A link to a document that has no page is shown as
 | `main.ts` | Where stories are found, source aliases for the kit's packages, the sidebar's order, the `test-only` tag, telemetry off |
 | `preview.tsx` | Applies the rest to every story: the docs page, the code, `drawForms`, `checkStory`; the React / No framework and theme toolbar |
 | `renderers.tsx` | `drawForms`: draws a story with React, with no framework, or both |
-| `recording.ts` | Records what a story drew, `steps`, `updateStory`, and `checkStory` |
+| `recording.ts` | Records what a story drew, `steps`, and `checkStory` |
 | `snippets.ts` | The code under each example |
 | `DocsPage.tsx` | The page every component gets |
 | `guides/` | Markdown documents shown as pages |

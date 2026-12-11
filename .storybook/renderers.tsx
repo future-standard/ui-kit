@@ -156,14 +156,14 @@ const Forms = ({
   const component = context.component as ComponentType<Args> | undefined;
   const show = (context.globals.renderer ?? 'react') as RendererChoice;
   const wrapper = useRef<HTMLDivElement>(null);
-  // Settings pushed in while the story runs (a scripted step, `updateStory`), kept per form.
+  // Settings pushed in while the story runs (an `update` step), kept per form.
   const [pushed, setPushed] = useState<Partial<Record<FormName, Args>>>({});
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a different form is a new recording.
   useLayoutEffect(() => {
     if (!wrapper.current) return;
     beginRecording(context.id, wrapper.current, (patch, form) =>
-      // Applied at once, so a `play` function can look at the result on its next line.
+      // Applied at once, so the step can be recorded as soon as it returns.
       flushSync(() =>
         setPushed((before) => {
           const after = { ...before };

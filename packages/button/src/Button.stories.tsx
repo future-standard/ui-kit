@@ -2,6 +2,7 @@ import { h } from '@future-standard-ui/view';
 import { renderView } from '@future-standard-ui/view/react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import { steps } from '../../../.storybook/recording';
 import type { Each, PlainSpec } from '../../../.storybook/renderers';
 import { Button, type ButtonProps } from './Button';
 import { describeButton, splitButtonOptions } from './describe';
@@ -184,6 +185,16 @@ export const Submit = meta.story({
 export const ExtraClass = meta.story({
   tags: ['test-only'],
   args: { className: 'my-own-class' },
+});
+
+/** Starting to load swaps the icon for the spinner, and finishing swaps it back. */
+export const StartsLoading = meta.story({
+  tags: ['test-only'],
+  args: { design: 'secondary', icon, children: 'Export' },
+  play: steps([
+    { label: 'starts loading', update: { loading: true } },
+    { label: 'finishes', update: { loading: false } },
+  ]),
 });
 
 /**

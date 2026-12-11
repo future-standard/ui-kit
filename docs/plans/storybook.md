@@ -88,7 +88,7 @@ three can drift from the component.
 | R2 | Met | The switch at the top of a page (and on the toolbar) changes imports, code and renderer together |
 | R3 | Met | Every story passes the automatic comparison. Checked by breaking it on purpose: one extra attribute in the React button failed every button story with a diff naming the line |
 | R4 | Met | Presses and clicks run in both forms: the button's `play` functions, and the table's scripted steps, which also record each callback fired |
-| R5 | Met locally; CI written | 35 stories run in Chromium in about 3 seconds with `pnpm test:stories`. A CI job for them is in `.github/workflows/ci.yml`; it has not run yet, because the branch has not been pushed |
+| R5 | Met locally; CI written | 36 stories run in Chromium in about 3 seconds with `pnpm test:stories`. A CI job for them is in `.github/workflows/ci.yml`; it has not run yet, because the branch has not been pushed |
 | R6 | Met | Each story's recording is compared with its file. Checked by changing one recorded line: that story failed. In CI a missing file fails too |
 | R7 | Met | Stories read the packages' source; editing a component updates the page with no build |
 | R8 | Met, with a correction | Storybook reports usage to its makers by default. It is switched off in `.storybook/main.ts`; one test run happened before that. Examples fetch nothing: pictures are inline |
@@ -144,7 +144,7 @@ purpose: its two pictures became inline so that no story fetches anything. Four 
 |---|---|
 | A component that keeps state has no description to hand over | `parameters.plain.mount`: it is mounted into an element and given new settings |
 | Scripted interactions, and the callbacks they fire | `play: steps([...])`: each step is run in each form and recorded |
-| New data or state arriving while a story runs | An `update` step, or `updateStory` |
+| New data or state arriving while a story runs | An `update` step |
 | Controls that are not props (a schema feature) | `parameters.toProps` |
 | A component that responds to its container's width | `parameters.widths` |
 | Code for objects and arrays, not only flat props | The snippet writer lays values out as the formatter would, and writes a long one once as a constant |

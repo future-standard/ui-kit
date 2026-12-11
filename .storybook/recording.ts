@@ -61,12 +61,6 @@ const story = (id: string): Running => {
   return found;
 };
 
-/**
- * New settings pushed into a story while it runs, as a screen would after a fetch or a state
- * change: `updateStory(context.id, { status: 'idle' })` in a `play` function. Both forms get them.
- */
-export const updateStory = (id: string, patch: Settings): void => story(id).update(patch);
-
 // ---- Steps --------------------------------------------------------------------------------------
 
 /** One scripted step. `label` heads its part of the recording. */
