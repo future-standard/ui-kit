@@ -15,7 +15,7 @@ Based on the scorer-ui-kit feature set we intend to cover:
 
 | Meta-package | Components (examples) | When to create |
 |---|---|---|
-| `@future-standard-ui/buttons` | button, icon-button, loading-button, split-button | 4+ button variants exist |
+| `@future-standard-ui/buttons` | button, split-button, toggle-button | 3+ button components exist (icon and loading are settings of `button`, not components) |
 | `@future-standard-ui/forms` | input, select, checkbox, radio, switch, textarea, slider, password-field | First form input lands |
 | `@future-standard-ui/layout` | sidebar, topbar, content, main-container, split-layout | First layout primitive lands |
 | `@future-standard-ui/tables` | table-core, table, table-cells | **Exists** (2026-09-03) |
@@ -40,8 +40,8 @@ A meta-package is a thin wrapper:
   "name": "@future-standard-ui/buttons",
   "dependencies": {
     "@future-standard-ui/button": "workspace:*",
-    "@future-standard-ui/icon-button": "workspace:*",
-    "@future-standard-ui/loading-button": "workspace:*"
+    "@future-standard-ui/split-button": "workspace:*",
+    "@future-standard-ui/toggle-button": "workspace:*"
   }
 }
 ```
@@ -49,15 +49,15 @@ A meta-package is a thin wrapper:
 ```ts
 // packages/buttons/src/index.ts
 export { Button, type ButtonProps } from "@future-standard-ui/button";
-export { IconButton, type IconButtonProps } from "@future-standard-ui/icon-button";
-export { LoadingButton, type LoadingButtonProps } from "@future-standard-ui/loading-button";
+export { SplitButton, type SplitButtonProps } from "@future-standard-ui/split-button";
+export { ToggleButton, type ToggleButtonProps } from "@future-standard-ui/toggle-button";
 ```
 
 ```css
 /* packages/buttons/src/styles.css */
 @import "@future-standard-ui/button/style.css";
-@import "@future-standard-ui/icon-button/style.css";
-@import "@future-standard-ui/loading-button/style.css";
+@import "@future-standard-ui/split-button/style.css";
+@import "@future-standard-ui/toggle-button/style.css";
 ```
 
 ## Versioning

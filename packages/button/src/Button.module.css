@@ -65,21 +65,10 @@
       --_font-size: 16px;
     }
 
-    /* Boolean presence attributes. Declared after size so they win on ties. */
-    &[data-no-padding] {
-      --_h-padding: 0px;
-    }
-
-    &[data-shadow] {
-      box-shadow:
-        0 2px 4px 2px var(--button-drop-shadow-color),
-        0 0 0 var(--button-inner-shadow-color) inset;
-
-      &:hover:not(:disabled) {
-        box-shadow:
-          0 4px 8px var(--button-hover-drop-shadow-color),
-          0 0 5px var(--button-hover-inner-shadow-color) inset;
-      }
+    /* Only an icon: as wide as it is tall. Declared after size so it wins on ties. */
+    &[data-icon-only] {
+      padding: 0;
+      aspect-ratio: 1;
     }
 
     &[data-loading] {
@@ -90,6 +79,39 @@
       &:disabled {
         opacity: 1;
       }
+    }
+  }
+
+  /* The icon, or the spinner that takes its place while loading. One box, so a button does not
+     change shape when it starts loading. */
+  .adornment {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    font-size: var(--button-icon-size);
+
+    & > svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .spinner {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: button-spin var(--speed-slow) linear infinite;
+  }
+
+  @keyframes button-spin {
+    to {
+      transform: rotate(360deg);
     }
   }
 }

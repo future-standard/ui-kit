@@ -1,4 +1,4 @@
-import { IconButton } from '@future-standard-ui/icon-button';
+import { Button } from '@future-standard-ui/button';
 import { useThemeToggle } from '@future-standard-ui/theme/react';
 import { useEffect, useState } from 'react';
 import { ButtonsExample } from './examples/ButtonsExample';
@@ -134,7 +134,7 @@ export const App = () => {
             </a>
           ))}
         </nav>
-        <IconButton
+        <Button
           icon={isDarkThemeEnabled ? <SunIcon /> : <MoonIcon />}
           aria-label={isDarkThemeEnabled ? 'Switch to light mode' : 'Switch to dark mode'}
           onClick={onThemeToggle}

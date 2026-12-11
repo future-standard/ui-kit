@@ -1,6 +1,4 @@
 import { Button } from '@future-standard-ui/button';
-import { IconButton } from '@future-standard-ui/icon-button';
-import { LoadingButton } from '@future-standard-ui/loading-button';
 import { useState } from 'react';
 
 const StarIcon = () => (
@@ -19,45 +17,56 @@ export const ButtonsExample = () => {
 
   return (
     <>
-      <Section title='Button — designs'>
+      <Section title='Designs'>
         <Button design='primary'>Primary</Button>
         <Button design='secondary'>Secondary</Button>
         <Button design='warning'>Warning</Button>
-        <Button design='danger'>Danger</Button>
         <Button design='outline'>Outline</Button>
         <Button design='text-only'>Text only</Button>
       </Section>
 
-      <Section title='Button — sizes'>
+      <Section title='Sizes'>
         <Button size='xsmall'>XSmall</Button>
         <Button size='small'>Small</Button>
         <Button size='normal'>Normal</Button>
         <Button size='large'>Large</Button>
       </Section>
 
-      <Section title='Button — flags'>
-        <Button shadow>Shadow</Button>
-        <Button loading>Loading</Button>
-        <Button disabled>Disabled</Button>
-        <Button design='secondary' shadow size='large'>
-          Composed
+      <Section title='With an icon'>
+        <Button design='secondary' icon={<StarIcon />}>
+          Favourite
         </Button>
+        <Button design='secondary' icon={<StarIcon />} iconPosition='end'>
+          Favourite
+        </Button>
+        <Button design='secondary' icon={<StarIcon />} aria-label='Favourite' />
       </Section>
 
-      <Section title='Button — layer override (green + custom --_height)'>
+      <Section title='Loading: the spinner takes the place of the icon'>
+        <Button loading={loading} onClick={handleLoadingClick}>
+          {loading ? 'Submitting…' : 'Submit'}
+        </Button>
+        <Button
+          design='secondary'
+          icon={<StarIcon />}
+          loading={loading}
+          onClick={handleLoadingClick}
+        >
+          Favourite
+        </Button>
+        <Button
+          design='secondary'
+          icon={<StarIcon />}
+          aria-label='Favourite'
+          loading={loading}
+          onClick={handleLoadingClick}
+        />
+        <Button disabled>Disabled</Button>
+      </Section>
+
+      <Section title='Layer override (green + custom --_height)'>
         <Button>Default</Button>
         <Button className='demo-green-lg'>Overridden</Button>
-      </Section>
-
-      <Section title='LoadingButton'>
-        <LoadingButton loading={loading} onClick={handleLoadingClick}>
-          {loading ? 'Submitting...' : 'Submit'}
-        </LoadingButton>
-      </Section>
-
-      <Section title='IconButton'>
-        <IconButton icon={<StarIcon />} aria-label='Favorite' />
-        <IconButton icon={<StarIcon />} aria-label='Favorite' design='secondary' />
       </Section>
     </>
   );

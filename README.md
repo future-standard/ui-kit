@@ -6,9 +6,7 @@ A React 19 component library built as independently versioned, individually inst
 
 | Package | Description |
 |---|---|
-| `@future-standard-ui/button` | Base button with `primary`/`secondary` variants |
-| `@future-standard-ui/loading-button` | Button with a loading spinner state |
-| `@future-standard-ui/icon-button` | Icon-only button (requires `aria-label`) |
+| `@future-standard-ui/button` | Button: a label, an icon or both, in any design and size, with a loading state |
 | `@future-standard-ui/table-core` | Framework-free table engine: schema, state, row model, DOM contract |
 | `@future-standard-ui/table` | React table: schema-driven `DataTable` and composable primitives |
 | `@future-standard-ui/table-cells` | Standard cell renderers configured from schema options |
@@ -41,7 +39,7 @@ const App = () => <Button variant='primary'>Click me</Button>;
 With the kitchen-sink package:
 
 ```tsx
-import { Button, LoadingButton, IconButton } from '@future-standard-ui/ui-kit';
+import { Button, DataTable } from '@future-standard-ui/ui-kit';
 ```
 
 CSS is automatically injected when you import a component — no separate style import needed.
@@ -123,8 +121,6 @@ pnpm changeset
 packages/
   build-config/     # Shared Vite 8 library config (internal, not published)
   button/           # @future-standard-ui/button
-  loading-button/   # @future-standard-ui/loading-button
-  icon-button/      # @future-standard-ui/icon-button
   theme/            # @future-standard-ui/theme
   table-core/       # @future-standard-ui/table-core (no React)
   table/            # @future-standard-ui/table (React)

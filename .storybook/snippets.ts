@@ -16,7 +16,7 @@ export type SnippetOverrides = {
   code?: { react: string; plain: string };
 };
 
-const WIDTH = 80;
+const WIDTH = 100;
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 
 /** A value as source text, or `undefined` when it has no useful written form (a function, an element). */
@@ -30,6 +30,8 @@ const literal = (value: unknown): string | undefined => {
 
 const object = (value: Record<string, unknown>, overrides: Record<string, string> = {}) => {
   const entries = Object.entries(value).flatMap(([key, member]) => {
+    // Not set, or a named thing (an icon) switched off.
+    if (member === undefined || (key in overrides && member === false)) return [];
     const text = key in overrides ? overrides[key] : literal(member);
     return text === undefined ? [] : [`${IDENTIFIER.test(key) ? key : `'${key}'`}: ${text}`];
   });
@@ -45,6 +47,8 @@ export const reactSnippet = (
   const props: string[] = [];
   let children: string | undefined;
   for (const [name, value] of Object.entries(args)) {
+    // Not set, or a named thing (an icon) switched off.
+    if (value === undefined || (name in overrides && value === false)) continue;
     if (name === 'children') {
       children = overrides.children ?? (typeof value === 'string' ? value : undefined);
     } else if (name in overrides) {

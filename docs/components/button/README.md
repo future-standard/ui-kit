@@ -1,7 +1,7 @@
-# Buttons
+# Button
 
-`Button`, `IconButton` and `LoadingButton`. Like every component in the kit, each is written once
-with no framework and offered two ways:
+One button: a label, an icon, or both, in any design and size, and any of those while loading.
+Like every component in the kit it is written once with no framework and offered two ways:
 
 | Entry | What it is | Needs React? |
 |---|---|---|
@@ -9,8 +9,8 @@ with no framework and offered two ways:
 | `@future-standard-ui/button/core` | The same button with no framework: `describeButton` | No |
 | `@future-standard-ui/button/styles.css` | The stylesheet | No |
 
-`icon-button` and `loading-button` have the same three entries. The buttons are the smallest
-worked example of how a kit component is built; read them before the table.
+The button is the smallest worked example of how a kit component is built; read it before the
+table. Its page in Storybook (`pnpm storybook`) shows every example with its code in either form.
 
 ---
 
@@ -18,12 +18,11 @@ worked example of how a kit component is built; read them before the table.
 
 ```tsx
 import { Button } from '@future-standard-ui/button';
-import { IconButton } from '@future-standard-ui/icon-button';
-import { LoadingButton } from '@future-standard-ui/loading-button';
 
-<Button design='danger' size='small' onClick={remove}>Delete</Button>
-<IconButton icon={<Star size={16} />} aria-label='Favourite' onClick={favourite} />
-<LoadingButton loading={saving} onClick={save}>{saving ? 'Saving…' : 'Save'}</LoadingButton>
+<Button design='warning' size='small' onClick={remove}>Delete</Button>
+<Button design='secondary' icon={<Download />}>Export</Button>
+<Button icon={<Star />} aria-label='Favourite' onClick={favourite} />
+<Button loading={saving} onClick={save}>{saving ? 'Saving…' : 'Save'}</Button>
 ```
 
 The stylesheet arrives with the component. Every native `<button>` prop passes through
@@ -31,14 +30,12 @@ The stylesheet arrives with the component. Every native `<button>` prop passes t
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `design` | `'primary' \| 'secondary' \| 'warning' \| 'danger' \| 'outline' \| 'text-only'` | `primary` | Colours come from the theme through `data-design`. |
+| `design` | `'primary' \| 'secondary' \| 'warning' \| 'outline' \| 'text-only'` | `primary` | Colours come from the theme through `data-design`. |
 | `size` | `'xsmall' \| 'small' \| 'normal' \| 'large'` | `normal` | |
-| `shadow` | `boolean` | `false` | The raised treatment. |
-| `noPadding` | `boolean` | `false` | No horizontal padding. |
-| `loading` | `boolean` | `false` | Busy: the button cannot be pressed. `LoadingButton` also shows a spinner. |
+| `icon` | a React node | | Shown beside the label, or on its own when there is no label. An icon-only button needs `aria-label`. |
+| `iconPosition` | `'start' \| 'end'` | `start` | Which side of the label the icon sits on. |
+| `loading` | `boolean` | `false` | Busy: a spinner takes the icon's place and the button cannot be pressed. |
 | `disabled`, `type` | as on `<button>` | `type='button'` | |
-
-`IconButton` takes `icon` (a React element) and requires `aria-label`, since it has no text.
 
 ## Without React
 
@@ -48,7 +45,6 @@ element is updated in place, so it keeps focus.
 
 ```ts
 import { describeButton } from '@future-standard-ui/button/core';
-import { describeLoadingButton } from '@future-standard-ui/loading-button/core';
 import { createRoot } from '@future-standard-ui/view/dom';
 
 const actions = createRoot(document.querySelector('#actions'));
@@ -57,38 +53,59 @@ let saving = false;
 const draw = () =>
   actions.render([
     describeButton({ design: 'outline', onClick: cancel }, 'Cancel'),
-    describeLoadingButton({ loading: saving, onClick: save }, saving ? 'Saving…' : 'Save'),
+    describeButton({ loading: saving, onClick: save }, saving ? 'Saving…' : 'Save'),
   ]);
 draw();
 ```
 
-The options are the same as the React props above. Three more stand in for what a React screen
-would pass as native props:
+The options are the same as the React props above. These stand in for what a React screen would
+pass as native props:
 
 | Option | |
 |---|---|
+| `icon` | A description, for example `h('svg', { attrs }, h('path', { attrs: { d } }))`. |
+| `label` | The accessible name, for a button that is only an icon. |
 | `onClick` | Called when the button is pressed. |
 | `class` | An extra class of your own. |
 | `attrs` | Any other attribute: `id`, `name`, `value`, `title`, `aria-*`, `data-*`. |
 
-`describeIconButton({ label, … }, icon)` requires `label` (the accessible name); `icon` is a
-description, for example `h('svg', { attrs }, h('path', { attrs: { d } }))`.
+Load `@future-standard-ui/theme/styles.css` and `@future-standard-ui/button/styles.css`. The built
+files are plain ES modules: `apps/plain/` uses the button on a page with no React and no build
+step (`pnpm build && pnpm plain`).
 
-Load `@future-standard-ui/theme/styles.css` and each component's `styles.css`. The built files are
-plain ES modules: `apps/plain/` uses the buttons on a page with no React and no build step
-(`pnpm build && pnpm plain`).
+## Why one button, not three
 
-## How a button is built
+The kit briefly had `Button`, `IconButton` and `LoadingButton`, following the old kit's `Button`,
+`ButtonWithIcon`, `ButtonWithLoading` and `IconButton`. They were merged (2026-12-11) on this
+evidence from the cameras product (`mlit-cctv/ui`):
+
+| Old component | Uses | What it adds to `Button` |
+|---|---|---|
+| `Button` | 61 | nothing |
+| `ButtonWithIcon` | 33 | an icon beside the label (before it in 31 of 33) |
+| `ButtonWithLoading` | 17 | a spinner while loading |
+| `IconButton` (icon only) | 0 | |
+
+The three in use are one button with two optional extras, and the old kit duplicated layout code
+across them. `shadow` (0 uses) and `noPadding` (1) were dropped, and `danger`, which the old kit
+already marks as replaced by `warning`.
+
+The rule for what becomes a setting and what becomes a component: **the same element with optional
+content is a setting; a different structure or behaviour is its own component.** A split button
+(a button with a menu), a toggle, a filter button and a chip are components, not button settings.
+
+## How the button is built
 
 ```
 packages/button/src/
-  describe.tsx        the button with no framework: options in, a description out
-  Button.module.css   its styles
-  Button.tsx          the React component: draws the description, adds your props
-  core.ts             the framework-free entry        (@future-standard-ui/button/core)
-  index.ts            the React entry                  (@future-standard-ui/button)
-  Button.cases.ts     every way the button is drawn, as data
-  Button.test.tsx     React and plain DOM must both match baselines/button.txt
+  describe.tsx          the button with no framework: options in, a description out
+  Button.module.css     its styles
+  Button.tsx            the React component: draws the description, adds your props
+  core.ts               the framework-free entry        (@future-standard-ui/button/core)
+  index.ts              the React entry                  (@future-standard-ui/button)
+  Button.stories.tsx    its examples and tested states, for Storybook
+  Button.cases.ts       every way the button is drawn, as data
+  Button.test.tsx       React and plain DOM must both match baselines/button.txt
 ```
 
 - **`describe.tsx` is the component.** Its JSX is not React: it compiles to a plain object saying
@@ -98,13 +115,11 @@ packages/button/src/
   asks `describeButton` for the description, and has the kit's React renderer draw it with the
   native props layered on top.
 - **The baseline is the contract between renderers.** `baselines/button.txt` records what is drawn
-  for every case. Both renderers are tested against the same file, so they cannot drift. It was
-  first recorded from the React component as it was before this structure, which is the proof the
-  conversion changed nothing for React screens. Re-record on purpose with
-  `pnpm --filter @future-standard-ui/button exec vitest run -u` and review the diff.
+  for every case. Both renderers are tested against the same file, so they cannot drift. Re-record
+  on purpose with `pnpm --filter @future-standard-ui/button exec vitest run -u` and review the
+  diff.
 
 ## Overriding styles
 
-Each button carries `data-ui="button"` and its state as `data-design`, `data-size`,
-`data-shadow`, `data-no-padding`, `data-loading`. Override in `@layer overrides`, as with every
-kit component.
+The button carries `data-ui="button"` and its state as `data-design`, `data-size`,
+`data-loading` and `data-icon-only`. Override in `@layer overrides`, as with every kit component.

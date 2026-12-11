@@ -14,10 +14,6 @@
 <button class="button" data-design="warning" data-size="normal" data-ui="button" type="button">
   "Warning"
 
-# design danger
-<button class="button" data-design="danger" data-size="normal" data-ui="button" type="button">
-  "Danger"
-
 # design outline
 <button class="button" data-design="outline" data-size="normal" data-ui="button" type="button">
   "Outline"
@@ -42,32 +38,16 @@
 <button class="button" data-design="primary" data-size="large" data-ui="button" type="button">
   "Large"
 
-# shadow
-<button class="button" data-design="primary" data-shadow="true" data-size="normal" data-ui="button" type="button">
-  "Shadow"
-
-# no padding
-<button class="button" data-design="primary" data-no-padding="true" data-size="normal" data-ui="button" type="button">
-  "Tight"
-
-# loading
-<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
-  "Loading"
-
 # disabled
 <button class="button" data-design="primary" data-size="normal" data-ui="button" disabled="" type="button">
   "Disabled"
-
-# loading and disabled
-<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
-  "Busy"
 
 # submit
 <button class="button" data-design="primary" data-size="normal" data-ui="button" type="submit">
   "Send"
 
 # composed
-<button class="button" data-design="secondary" data-shadow="true" data-size="large" data-ui="button" type="button">
+<button class="button" data-design="secondary" data-size="large" data-ui="button" type="button">
   "Composed"
 
 # extra class
@@ -80,3 +60,52 @@
 
 # no content
 <button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+
+# icon and label
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  <span aria-hidden="true" class="adornment">
+    <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+      <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+  "Favourite"
+
+# icon after the label
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Favourite"
+  <span aria-hidden="true" class="adornment">
+    <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+      <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# icon only
+<button aria-label="Favourite" class="button" data-design="primary" data-icon-only="true" data-size="normal" data-ui="button" type="button">
+  <span aria-hidden="true" class="adornment">
+    <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+      <path d="M8 1l2 5h5l-4 3 2 6-5-4-5 4 2-6-4-3h5z">
+
+# loading
+<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="adornment">
+    <span class="spinner">
+  "Saving"
+
+# loading, with an icon
+<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="adornment">
+    <span class="spinner">
+  "Favourite"
+
+# loading, icon after the label
+<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  "Favourite"
+  <span aria-hidden="true" class="adornment">
+    <span class="spinner">
+
+# loading, icon only
+<button aria-label="Favourite" class="button" data-design="primary" data-icon-only="true" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="adornment">
+    <span class="spinner">
+
+# loading and disabled
+<button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+  <span aria-hidden="true" class="adornment">
+    <span class="spinner">
+  "Busy"

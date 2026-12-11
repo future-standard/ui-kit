@@ -7,8 +7,6 @@
  * state. The schema is the same JSON a React screen would pass to `<DataTable>`.
  */
 import { describeButton } from '@future-standard-ui/button/core';
-import { describeIconButton } from '@future-standard-ui/icon-button/core';
-import { describeLoadingButton } from '@future-standard-ui/loading-button/core';
 import { createTableCells } from '@future-standard-ui/table-cells';
 import { mountTable } from '@future-standard-ui/table-dom';
 import { getThemeController } from '@future-standard-ui/theme';
@@ -212,30 +210,35 @@ const toggleEmpty = () => {
 
 const drawToolbar = () =>
   toolbar.render([
-    describeLoadingButton(
-      { design: 'secondary', size: 'small', loading, onClick: reload, attrs: { id: 'reload' } },
+    describeButton(
+      {
+        design: 'secondary',
+        size: 'small',
+        icon: icon('M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5'),
+        loading,
+        onClick: reload,
+        attrs: { id: 'reload' },
+      },
       loading ? 'Reloading…' : 'Reload'
     ),
     describeButton(
       { design: 'outline', size: 'small', onClick: toggleEmpty, attrs: { id: 'empty' } },
       empty ? 'Show cameras' : 'Show empty'
     ),
-    describeIconButton(
-      {
-        label: 'Switch between light and dark',
-        design: 'text-only',
-        size: 'small',
-        onClick: theme.toggle,
-        attrs: { id: 'theme' },
-      },
-      icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z')
-    ),
+    describeButton({
+      icon: icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'),
+      label: 'Switch between light and dark',
+      design: 'text-only',
+      size: 'small',
+      onClick: theme.toggle,
+      attrs: { id: 'theme' },
+    }),
   ]);
 drawToolbar();
 
 const pressed = (name) => () => say(`Pressed the ${name} button`);
 createRoot(document.querySelector('#designs')).render(
-  ['primary', 'secondary', 'warning', 'danger', 'outline', 'text-only'].map((design) =>
+  ['primary', 'secondary', 'warning', 'outline', 'text-only'].map((design) =>
     describeButton({ design, key: design, onClick: pressed(design) }, design)
   )
 );
@@ -243,7 +246,6 @@ createRoot(document.querySelector('#sizes')).render([
   ...['xsmall', 'small', 'normal', 'large'].map((size) =>
     describeButton({ size, key: size, onClick: pressed(size) }, size)
   ),
-  describeButton({ shadow: true, key: 'shadow', onClick: pressed('shadow') }, 'shadow'),
   describeButton({ disabled: true, key: 'disabled' }, 'disabled'),
-  describeLoadingButton({ loading: true, key: 'loading' }, 'loading'),
+  describeButton({ loading: true, key: 'loading' }, 'loading'),
 ]);

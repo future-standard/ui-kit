@@ -7,8 +7,7 @@ Storybook is the kit's documentation hub. That was set out in
 [AI Native UI Kit - Foundations](https://app.notion.com/p/325ab7b4368380788143e2161bc68c07)
 (Stage 2, "Documentation & Developer Workflow"), before the kit offered every component with no
 framework as well as with React. This document carries those requirements forward, adds what the
-two-forms decision asks of the documentation, and records what trying it on the three buttons
-found. Storybook was held back while the core decisions were open; it is the documentation phase
+two-forms decision asks of the documentation, and records what trying it on the button found. Storybook was held back while the core decisions were open; it is the documentation phase
 of that plan.
 
 The aim is **a consistent page per component that an engineer can copy from, less to learn, and
@@ -126,55 +125,60 @@ beside the stories.
 - Storybook runs on React. It shows that the framework-free component draws the same thing; it
   does not show a page with no React (R9).
 
-## 6. Findings from the buttons (2026-12-11)
+## 6. Findings from the button (2026-12-11)
 
-Storybook 11.0.4 with its docs, Vitest and accessibility addons, on the three buttons. Stories: 8
-for `Button` (five on its docs page), 2 for `IconButton`, 4 for `LoadingButton` (one a
-composition). The first attempt had one story per value, 16 for `Button`, and its docs page read
-as a wall of near-identical buttons; grouping by what varies fixed that without losing a test.
+Storybook 11.0.4 with its docs, Vitest and accessibility addons, on the button. The exploration
+began with three components (`Button`, `IconButton`, `LoadingButton`) and one story per value;
+both turned out to be the wrong grain, and each was corrected on the evidence:
+
+- **One story per value read as overload** (16 entries for `Button`, most differing only in
+  colour). Now an example shows every value of one thing that varies.
+- **Listing those examples in the sidebar repeated the Docs page.** Now the sidebar holds a
+  component's Docs page and its default story.
+- **Three button components were one button with two optional extras.** They were merged; the
+  evidence is in `docs/components/button/README.md`.
+
+`Button` now has 9 stories: its default, four examples on the Docs page (designs, sizes, with an
+icon, loading) and four behaviours kept for the tests.
 
 **Against the requirements**
 
 | # | Result | Evidence |
 |---|---|---|
-| F1 | Met for Components | The three buttons sit under Components. No Blocks exist yet |
-| F2 | Met | Each button's Docs page has installation, import, props, variants with code, and "Used together" where a composition story exists. The page is one shared template |
-| F3 | Met | The props table shows `design`, `size`, `shadow`, `noPadding`, `loading` with the comments from `ButtonOptions`; required props are marked on `IconButton` |
+| F1 | Met for Components | `Button` sits under Components. No Blocks exist yet |
+| F2 | Met | The Docs page has installation, import, props, examples with code, and "Used together" where a composition story exists. The page is one shared template |
+| F3 | Met | The props table shows `design`, `size`, `icon`, `iconPosition` and `loading` with the comments from the button's types |
 | F4 | Met | Every example has its code under it with a copy button |
 | F5 | Met, as proposed above | No page text, props table or snippet is hand-written. The one exception is the code for a composition story |
-| R1 | Met | One stories file per button; a story is only its settings. `Button`'s page shows a default and four examples: designs, sizes, states, options |
+| R1 | Met | One stories file; a story is only its settings. The page shows a default and four examples: designs, sizes, with an icon, loading |
 | R2 | Met | The switch at the top of a page (and on the toolbar) changes imports, code and renderer together; one component is shown |
 | R3 | Met | Every story passes the automatic comparison, and an example with several values compares all of them. Checked by breaking it on purpose: one extra attribute in the React button failed every `Button` story with a diff naming the line |
 | R4 | Met | `play` functions press both forms in tests: pressed, disabled and loading |
-| R5 | Partly | 14 story tests run in Chromium in about 2 seconds with `pnpm test:stories`. Not yet part of `pnpm test` or CI |
+| R5 | Partly | 9 story tests run in Chromium in about 2 seconds with `pnpm test:stories`. Not yet part of `pnpm test` or CI |
 | R6 | Open | Nothing here notices both forms changing together. The existing baselines still do, because the existing tests are untouched |
 | R7 | Met | Stories read the packages' source; editing `describe.tsx` updates the page with no build |
 | R8 | Met, with a correction | Storybook reports usage to its makers by default. It is now switched off in `.storybook/main.ts`; one test run happened before that. No other service is involved |
 | R9 | Unchanged | `apps/plain` is still the page with no React |
 
-**What a stories file costs, per component**
+**What a stories file costs**
 
-| | Today: cases + test + baseline | Stories file |
-|---|---|---|
-| `button` | 59 + 141 + 82 = 282 lines | 121 |
-| `icon-button` | 42 + 87 + 34 = 163 | 79 |
-| `loading-button` | 36 + 93 + 35 = 164 | 116 (about 45 of them the composition story) |
-
-The shared setup, written once for the kit, is about 620 lines (`.storybook/` and
+The button's stories file is 183 lines, against 390 for today's cases, test and baseline files
+together. The shared setup, written once for the kit, is about 620 lines (`.storybook/` and
 `vitest.config.ts`).
 
 **What it found that the existing tests could not**
 
 Accessibility checks ran in the browser and reported colour contrast below the 4.5 to 1 standard
-in the theme's button colours, in both forms alike:
+in the theme's button colours, in both forms alike (measured when the button still had a
+`danger` design, which shared `warning`'s colours and has since been dropped):
 
 | Design | Text on background | Contrast |
 |---|---|---|
 | Primary | `#ffffff` on `#80b5ff` | 2.1 |
-| Warning, Danger | `#ffffff` on `#d16565` | 3.64 |
+| Warning | `#ffffff` on `#d16565` | 3.64 |
 | Secondary | `#5a6671` on `#8b8d98` | 1.77 |
 
-Outline, text-only and the icon button pass. This is the design's colours, not the new code, so
+Outline and text-only pass. This is the design's colours, not the new code, so
 the check is set to report rather than fail (`a11y: { test: 'todo' }` in `.storybook/preview.tsx`)
 until the colours are decided.
 

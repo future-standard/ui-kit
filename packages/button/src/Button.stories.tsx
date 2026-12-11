@@ -1,3 +1,5 @@
+import { h } from '@future-standard-ui/view';
+import { renderView } from '@future-standard-ui/view/react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import type { Each, PlainSpec } from '../../../.storybook/renderers';
@@ -5,14 +7,38 @@ import { Button, type ButtonProps } from './Button';
 import { describeButton, splitButtonOptions } from './describe';
 
 /**
+ * The icon used in the examples, written once as a description. The framework-free examples use
+ * it as it is; the React examples are given the same icon as a React element.
+ */
+const download = h(
+  'svg',
+  {
+    attrs: {
+      width: '16',
+      height: '16',
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+    },
+  },
+  h('path', { attrs: { d: 'M12 3v12' } }),
+  h('path', { attrs: { d: 'M7 10l5 5 5-5' } }),
+  h('path', { attrs: { d: 'M5 21h14' } })
+);
+const icon = renderView(download);
+
+/**
  * The button's examples and its tested states. A story is only its settings: Storybook draws it
  * with React and with no framework, compares the two, and writes the code shown under it
  * (see `.storybook/`).
  *
  * In the sidebar the button is its Docs page and `Default`, where the controls change every
- * setting. The Docs page shows one example per thing that varies (designs, sizes, states,
- * options), each with every value side by side: those stories are tagged `!dev`, which keeps
- * them out of the sidebar. Stories also tagged `!autodocs` are behaviours kept for the tests.
+ * setting. The Docs page shows one example per thing that varies (designs, sizes, icon, loading),
+ * each with every value side by side: those stories are tagged `!dev`, which keeps them out of
+ * the sidebar. Stories also tagged `!autodocs` are behaviours kept for the tests.
  */
 const meta = preview.meta({
   title: 'Components/Button',
@@ -21,24 +47,31 @@ const meta = preview.meta({
   argTypes: {
     design: {
       control: 'select',
-      options: ['primary', 'secondary', 'warning', 'danger', 'outline', 'text-only'],
+      options: ['primary', 'secondary', 'warning', 'outline', 'text-only'],
     },
     size: { control: 'select', options: ['xsmall', 'small', 'normal', 'large'] },
+    iconPosition: { control: 'inline-radio', options: ['start', 'end'] },
+    // An icon is not something a text field can hold: the control switches the example icon on.
+    icon: { control: 'boolean', mapping: { true: icon, false: undefined } },
   },
   parameters: {
     // The same button with no framework, from the same settings.
     plain: {
       name: 'describeButton',
       describe: describeButton,
-      from: ({ children, className, onClick, ...props }) => [
+      from: ({ children, className, onClick, icon: shown, 'aria-label': label, ...props }) => [
         {
           ...splitButtonOptions(props).options,
+          icon: shown ? download : undefined,
+          label,
           class: className,
           onClick: onClick as (() => void) | undefined,
         },
         children,
       ],
     } satisfies PlainSpec<ButtonProps>,
+    // An icon has no useful written form, so the code names it.
+    snippet: { react: { icon: '<DownloadIcon />' }, plain: { icon: 'downloadIcon' } },
   },
 });
 
@@ -53,7 +86,6 @@ export const Designs = meta.story({
       { design: 'primary', children: 'Primary' },
       { design: 'secondary', children: 'Secondary' },
       { design: 'warning', children: 'Warning' },
-      { design: 'danger', children: 'Danger' },
       { design: 'outline', children: 'Outline' },
       { design: 'text-only', children: 'Text only' },
     ] satisfies Each<ButtonProps>,
@@ -73,13 +105,35 @@ export const Sizes = meta.story({
   },
 });
 
-/** A disabled button cannot be pressed. Neither can a loading one: it is busy. */
-export const States = meta.story({
+/**
+ * An icon sits before the label, or after it with `iconPosition='end'`. With no label the button
+ * is only the icon, and then it needs `aria-label`: there is no text to read out.
+ */
+export const WithIcon = meta.story({
+  name: 'With an icon',
   tags: ['!dev'],
+  args: { design: 'secondary' },
   parameters: {
     each: [
-      { disabled: true, children: 'Disabled' },
-      { loading: true, children: 'Loading' },
+      { icon, children: 'Export' },
+      { icon, iconPosition: 'end', children: 'Export' },
+      { icon, children: undefined, 'aria-label': 'Export' },
+    ] satisfies Each<ButtonProps>,
+  },
+});
+
+/**
+ * While loading, a spinner takes the icon's place and the button cannot be pressed. A button
+ * with no icon gains the spinner before its label.
+ */
+export const Loading = meta.story({
+  tags: ['!dev'],
+  args: { loading: true },
+  parameters: {
+    each: [
+      { children: 'Saving…' },
+      { design: 'secondary', icon, children: 'Exporting…' },
+      { design: 'secondary', icon, children: undefined, 'aria-label': 'Exporting' },
     ] satisfies Each<ButtonProps>,
   },
   play: async ({ canvas, userEvent, args }) => {
@@ -88,17 +142,6 @@ export const States = meta.story({
       await userEvent.click(button);
     }
     await expect(args.onClick).not.toHaveBeenCalled();
-  },
-});
-
-/** `shadow` raises the button. `noPadding` makes it only as wide as its content. */
-export const Options = meta.story({
-  tags: ['!dev'],
-  parameters: {
-    each: [
-      { shadow: true, children: 'Shadow' },
-      { noPadding: true, children: 'No padding' },
-    ] satisfies Each<ButtonProps>,
   },
 });
 
@@ -111,6 +154,19 @@ export const Pressed = meta.story({
     const buttons = canvas.getAllByRole('button', { name: 'Save' });
     for (const button of buttons) await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledTimes(buttons.length);
+  },
+});
+
+/** A disabled button cannot be pressed. */
+export const Disabled = meta.story({
+  tags: ['!dev', '!autodocs'],
+  args: { disabled: true },
+  play: async ({ canvas, userEvent, args }) => {
+    for (const button of canvas.getAllByRole('button')) {
+      await expect(button).toBeDisabled();
+      await userEvent.click(button);
+    }
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 });
 

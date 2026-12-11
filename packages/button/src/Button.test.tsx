@@ -1,16 +1,28 @@
-import type { ViewChild } from '@future-standard-ui/view';
+import { h, type ViewChild } from '@future-standard-ui/view';
 import { createRoot } from '@future-standard-ui/view/dom';
 import { serialize } from '@future-standard-ui/view/testing';
 import { fireEvent, render } from '@testing-library/react';
 import { createRef, type MouseEvent } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
-import { BUTTON_CASES, type ButtonCase } from './Button.cases';
+import { BUTTON_CASES, type ButtonCase, ICON } from './Button.cases';
 import { describeButton, splitButtonOptions } from './describe';
 
 /** Every case drawn by one renderer, as text: a heading per case, then its markup. */
 const record = (draw: (item: ButtonCase) => string[]) =>
   `${BUTTON_CASES.map((item) => [`# ${item.name}`, ...draw(item)].join('\n')).join('\n\n')}\n`;
+
+/** The test icon as a React element, and as a description for a page without React. */
+const reactIcon = (
+  <svg aria-hidden='true' {...ICON.svg}>
+    <path d={ICON.path} />
+  </svg>
+);
+const plainIcon: ViewChild = h(
+  'svg',
+  { attrs: { 'aria-hidden': 'true', ...ICON.svg } },
+  h('path', { attrs: { d: ICON.path } })
+);
 
 /** Draw a description on a plain page: no React anywhere in this path. */
 const drawPlain = (view: ViewChild) => {
@@ -24,11 +36,16 @@ const drawPlain = (view: ViewChild) => {
 afterEach(() => document.body.replaceChildren());
 
 describe('Button', () => {
-  // The baseline was recorded from the React component as it was before it drew a description.
   it('React draws every case as recorded', async () => {
     const output = record((item) => {
       const { container, unmount } = render(
-        <Button {...item.options} className={item.className} {...item.attrs}>
+        <Button
+          {...item.options}
+          icon={item.icon ? reactIcon : undefined}
+          aria-label={item.accessibleName}
+          className={item.className}
+          {...item.attrs}
+        >
           {item.label}
         </Button>
       );
@@ -42,7 +59,16 @@ describe('Button', () => {
   it('plain DOM draws every case exactly as React does', async () => {
     const output = record((item) => {
       const { container, root } = drawPlain(
-        describeButton({ ...item.options, class: item.className, attrs: item.attrs }, item.label)
+        describeButton(
+          {
+            ...item.options,
+            icon: item.icon ? plainIcon : undefined,
+            label: item.accessibleName,
+            class: item.className,
+            attrs: item.attrs,
+          },
+          item.label
+        )
       );
       const lines = serialize(container);
       root.destroy();
@@ -127,6 +153,36 @@ describe('Button', () => {
       expect(before.getAttribute('data-size')).toBe('large');
       expect(before.textContent).toBe('Delete');
     });
+  });
+
+  it('swaps the icon for a spinner in place when it starts loading, on a plain page', () => {
+    const { root, button } = drawPlain(describeButton({ icon: plainIcon }, 'Favourite'));
+    const before = button();
+    const slot = before.firstElementChild;
+    before.focus();
+    expect(slot?.querySelector('svg')).not.toBeNull();
+
+    root.render(describeButton({ icon: plainIcon, loading: true }, 'Favourite'));
+    expect(button()).toBe(before);
+    // The same slot now holds the spinner, so the button keeps its shape.
+    expect(before.firstElementChild).toBe(slot);
+    expect(slot?.querySelector('svg')).toBeNull();
+    expect(slot?.firstElementChild?.tagName).toBe('SPAN');
+    expect(before.disabled).toBe(true);
+    expect(before.textContent).toBe('Favourite');
+
+    root.render(describeButton({ icon: plainIcon }, 'Favourite'));
+    expect(before.firstElementChild).toBe(slot);
+    expect(slot?.querySelector('svg')).not.toBeNull();
+    expect(before.disabled).toBe(false);
+  });
+
+  it('names an icon-only button for assistive technology, in both forms', () => {
+    const { getByRole } = render(<Button icon={reactIcon} aria-label='Favourite' />);
+    expect(getByRole('button', { name: 'Favourite' })).toHaveAttribute('data-icon-only', 'true');
+    const { button } = drawPlain(describeButton({ icon: plainIcon, label: 'Favourite' }));
+    expect(button().getAttribute('aria-label')).toBe('Favourite');
+    expect(button().getAttribute('data-icon-only')).toBe('true');
   });
 
   it("separates the button's own options from the element's native props", () => {

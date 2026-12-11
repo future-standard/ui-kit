@@ -8,8 +8,6 @@
   },
   "dependencies": {
     "@future-standard-ui/button": "workspace:*",
-    "@future-standard-ui/icon-button": "workspace:*",
-    "@future-standard-ui/loading-button": "workspace:*",
     "@future-standard-ui/table": "workspace:*",
     "@future-standard-ui/table-cells": "workspace:*",
     "@future-standard-ui/table-core": "workspace:*",
