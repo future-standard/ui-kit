@@ -1,0 +1,5 @@
+# submit
+
+## initial
+<button class="button" data-design="primary" data-size="normal" data-ui="button" type="submit">
+  "Send"

@@ -49,3 +49,29 @@ jobs:
 
       - name: Test
         run: pnpm run test
+
+  stories:
+    name: Stories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck the stories
+        run: pnpm typecheck:stories
+
+      - name: Install the browser the stories run in
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Every story, drawn with React and with no framework, compared with each other and with
+      # its recorded output (packages/*/baselines). In CI a missing or different recording fails.
+      - name: Run every story as a test
+        run: pnpm test:stories

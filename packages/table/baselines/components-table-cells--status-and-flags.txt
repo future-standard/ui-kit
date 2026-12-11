@@ -1,0 +1,81 @@
+# status-and-flags
+
+## initial
+<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "status"
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "status, as a badge"
+          <th class="headerCell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "boolean"
+          <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "icon"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-label="status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="status" data-tone="success" data-ui="cell-status" data-variant="dot">
+                <span aria-hidden="true" class="statusDot">
+                <span class="statusLabel">
+                  "completed"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="status, as a badge" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="status" data-tone="success" data-ui="cell-status" data-variant="badge">
+                <span aria-hidden="true" class="statusDot">
+                <span class="statusLabel">
+                  "completed"
+          <td class="cell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-label="boolean" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Starred"
+          <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="icon" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="icon" data-icon="video" data-ui="cell-icon" title="Video">
+                <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M4 2.5v11l9-5.5z">
+        <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-label="status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="status" data-tone="danger" data-ui="cell-status" data-variant="dot">
+                <span aria-hidden="true" class="statusDot">
+                <span class="statusLabel">
+                  "failed"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="status, as a badge" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="status" data-tone="danger" data-ui="cell-status" data-variant="badge">
+                <span aria-hidden="true" class="statusDot">
+                <span class="statusLabel">
+                  "Failed to process"
+          <td class="cell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-label="boolean" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="icon" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="icon" data-icon="snapshot" data-ui="cell-icon" title="snapshot">
+                <svg aria-hidden="true" data-icon="camera" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M2 5h3l1.5-2h3L11 5h3v8H2z">
+        <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-label="status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="status, as a badge" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-label="boolean" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="icon" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"

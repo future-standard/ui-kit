@@ -1,3 +1,4 @@
+/** @jsxImportSource @future-standard-ui/view */
 import type { ViewCell } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 import { formatBytes, formatDuration, formatNumber } from '../format';

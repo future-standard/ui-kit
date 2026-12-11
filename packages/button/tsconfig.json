@@ -5,11 +5,5 @@
     "outDir": "dist"
   },
   "include": ["src", "../build-config/css-modules.d.ts"],
-  "exclude": [
-    "src/**/*.test.ts",
-    "src/**/*.test.tsx",
-    "src/**/*.cases.ts",
-    "src/**/*.cases.tsx",
-    "src/**/*.stories.tsx"
-  ]
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.stories.tsx"]
 }

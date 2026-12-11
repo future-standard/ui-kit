@@ -1,0 +1,5 @@
+# extra-class
+
+## initial
+<button class="button my-own-class" data-design="primary" data-size="normal" data-ui="button" type="button">
+  "Save"

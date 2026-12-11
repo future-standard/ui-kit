@@ -1,0 +1,14 @@
+# designs
+
+## initial
+<div class="kit-row">
+  <button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+    "Primary"
+  <button class="button" data-design="secondary" data-size="normal" data-ui="button" type="button">
+    "Secondary"
+  <button class="button" data-design="warning" data-size="normal" data-ui="button" type="button">
+    "Warning"
+  <button class="button" data-design="outline" data-size="normal" data-ui="button" type="button">
+    "Outline"
+  <button class="button" data-design="text-only" data-size="normal" data-ui="button" type="button">
+    "Text only"

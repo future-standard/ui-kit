@@ -16,8 +16,10 @@
   "include": [
     "./preview.tsx",
     "./renderers.tsx",
+    "./recording.ts",
     "./snippets.ts",
     "./DocsPage.tsx",
+    "./guides/RepoDoc.tsx",
     "../packages/*/src/**/*.stories.tsx",
     "../packages/build-config/css-modules.d.ts"
   ]

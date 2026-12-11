@@ -1,3 +1,4 @@
+/** @jsxImportSource @future-standard-ui/view */
 import { type Condition, evaluateCondition, type ViewCell } from '@future-standard-ui/table-core';
 import styles from '../Cells.module.css';
 import type { CellKit } from './shared';

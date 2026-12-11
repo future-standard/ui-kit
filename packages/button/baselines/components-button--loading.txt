@@ -1,0 +1,15 @@
+# loading
+
+## initial
+<div class="kit-row">
+  <button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+    <span aria-hidden="true" class="adornment">
+      <span class="spinner">
+    "Saving…"
+  <button class="button" data-design="secondary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+    <span aria-hidden="true" class="adornment">
+      <span class="spinner">
+    "Exporting…"
+  <button aria-label="Exporting" class="button" data-design="secondary" data-icon-only="true" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+    <span aria-hidden="true" class="adornment">
+      <span class="spinner">

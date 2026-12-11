@@ -1,0 +1,155 @@
+# default
+
+## initial
+<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Preview"
+          <th class="headerCell" data-align="start" data-cell-type="link" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Clip"
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="camera" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Camera"
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Status"
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Started"
+          <th class="headerCell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Length"
+          <th class="headerCell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Size"
+          <th class="headerCell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Actions"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_height: 36px; --_width: 64px" width="64">
+          <td class="cell" data-align="start" data-cell-type="link" data-column="name" data-emphasis="high" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <button class="link" data-ui="cell-link" type="button">
+                "Incident 1000"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="status" data-tone="success" data-ui="cell-status" data-variant="badge">
+                <span aria-hidden="true" class="statusDot">
+                <span class="statusLabel">
+                  "completed"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="Started" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-03T09:00:00.000Z">
+                  "09:00"
+                <span>
+                  "03/09/2026"
+          <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="Length" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "05:05"
+          <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="Size" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "61.8 MB"
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="play" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+                  "Play"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" title="Delete" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+        <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_height: 36px; --_width: 64px" width="64">
+          <td class="cell" data-align="start" data-cell-type="link" data-column="name" data-emphasis="high" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <button class="link" data-ui="cell-link" type="button">
+                "Incident 1001"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "South & east"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="status" data-tone="danger" data-ui="cell-status" data-variant="badge">
+                <span aria-hidden="true" class="statusDot">
+                <span class="statusLabel">
+                  "failed"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="Started" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-02T23:30:00.000Z">
+                  "23:30"
+                <span>
+                  "02/09/2026"
+          <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="Length" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1:02:05"
+          <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="Size" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1.5 GB"
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="play" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+                  "Play"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" title="Delete" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+        <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span aria-hidden="true" class="thumbnailPlaceholder" style="--_height: 36px; --_width: 64px">
+          <td class="cell" data-align="start" data-cell-type="link" data-column="name" data-emphasis="high" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="Started" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="Length" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="Size" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="play" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+                  "Play"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" title="Delete" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">

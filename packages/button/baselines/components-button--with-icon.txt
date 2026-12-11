@@ -1,0 +1,24 @@
+# with-icon
+
+## initial
+<div class="kit-row">
+  <button class="button" data-design="secondary" data-size="normal" data-ui="button" type="button">
+    <span aria-hidden="true" class="adornment">
+      <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
+        <path d="M12 3v12">
+        <path d="M7 10l5 5 5-5">
+        <path d="M5 21h14">
+    "Export"
+  <button class="button" data-design="secondary" data-size="normal" data-ui="button" type="button">
+    "Export"
+    <span aria-hidden="true" class="adornment">
+      <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
+        <path d="M12 3v12">
+        <path d="M7 10l5 5 5-5">
+        <path d="M5 21h14">
+  <button aria-label="Export" class="button" data-design="secondary" data-icon-only="true" data-size="normal" data-ui="button" type="button">
+    <span aria-hidden="true" class="adornment">
+      <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
+        <path d="M12 3v12">
+        <path d="M7 10l5 5 5-5">
+        <path d="M5 21h14">

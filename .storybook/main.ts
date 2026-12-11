@@ -12,7 +12,24 @@ const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   // Storybook reports usage to its makers unless told not to. Nothing leaves this machine.
   core: { disableTelemetry: true, enableCrashReports: false, disableWhatsNewNotifications: true },
-  stories: ['../packages/*/src/**/*.stories.@(ts|tsx)'],
+  // Each component's stories, then the repository's markdown documents shown as pages.
+  stories: ['../packages/*/src/**/*.stories.@(ts|tsx)', './guides/*.mdx'],
+  // The sidebar's order: the two kinds of component, then the longer documents.
+  storySorts: [
+    {
+      order: [
+        'Components',
+        'Blocks',
+        'Guides',
+        ['Table', 'Table schema', 'Table cells', 'Table DOM contract'],
+      ],
+    },
+  ],
+  tags: {
+    // A story kept only to be run as a test (a behaviour, a scripted scenario). It is left out of
+    // the sidebar and the docs page; the sidebar's filter shows these when you want to watch one.
+    'test-only': { defaultFilterSelection: 'exclude', hideFromAutodocs: true },
+  },
   addons: ['@storybook/addon-docs', '@storybook/addon-vitest', '@storybook/addon-a11y'],
   // The props table on each docs page is read from the component's TypeScript types and comments.
   typescript: { reactDocgen: 'react-docgen' },

@@ -7,7 +7,8 @@ import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
 import { KitDocsPage } from './DocsPage';
-import { checkRenderersMatch, drawWithBoth } from './renderers';
+import { checkStory } from './recording';
+import { drawForms } from './renderers';
 import { storySnippet } from './snippets';
 
 export default definePreview({
@@ -22,7 +23,6 @@ export default definePreview({
       // component being shown (React or no framework).
       source: { language: 'tsx', transform: (_code: string, context) => storySnippet(context) },
     },
-    options: { storySort: { order: ['Components', 'Blocks'] } },
     // Accessibility violations are reported in Storybook's panel but do not fail the test yet:
     // the theme's button colours fail the contrast check today (see docs/plans/storybook.md).
     // Change to 'error' once the existing components pass.
@@ -57,12 +57,12 @@ export default definePreview({
   },
   initialGlobals: { renderer: 'react', theme: 'light' },
   decorators: [
-    drawWithBoth,
+    drawForms,
     (Story, context) => {
       applyTheme(context.globals.theme === 'dark');
       return <Story />;
     },
   ],
-  // Every story, in every stories file: React and the framework-free renderer must match.
-  afterEach: checkRenderersMatch,
+  // Every story, in every stories file: both forms must match each other and the recorded output.
+  afterEach: checkStory,
 });

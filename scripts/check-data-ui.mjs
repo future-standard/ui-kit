@@ -34,7 +34,12 @@ const walk = (dir, visit) => {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) walk(path, visit);
-    else if (/\.(ts|tsx|js|jsx)$/.test(entry) && !/\.(test|fixtures)\./.test(entry)) visit(path);
+    // Tests and stories point at parts (in a selector, say); they do not declare them.
+    else if (
+      /\.(ts|tsx|js|jsx)$/.test(entry) &&
+      !/(\.(test|fixtures|stories)\.|^stories\.)/.test(entry)
+    )
+      visit(path);
   }
 };
 

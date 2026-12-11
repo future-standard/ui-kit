@@ -1,0 +1,17 @@
+# combinations
+
+## initial
+<div class="kit-row">
+  <button class="button" data-design="secondary" data-size="large" data-ui="button" type="button">
+    "Composed"
+  <button aria-pressed="true" class="button" data-design="primary" data-size="normal" data-ui="button" id="save" name="intent" title="Save changes" type="button">
+    "Save"
+  <button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+  <button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+    "Favourite"
+    <span aria-hidden="true" class="adornment">
+      <span class="spinner">
+  <button class="button" data-design="primary" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+    <span aria-hidden="true" class="adornment">
+      <span class="spinner">
+    "Busy"

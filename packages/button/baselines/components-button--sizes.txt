@@ -1,0 +1,12 @@
+# sizes
+
+## initial
+<div class="kit-row">
+  <button class="button" data-design="primary" data-size="xsmall" data-ui="button" type="button">
+    "XSmall"
+  <button class="button" data-design="primary" data-size="small" data-ui="button" type="button">
+    "Small"
+  <button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+    "Normal"
+  <button class="button" data-design="primary" data-size="large" data-ui="button" type="button">
+    "Large"

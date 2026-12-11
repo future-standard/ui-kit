@@ -38,7 +38,7 @@ const icon = renderView(download);
  * The sidebar lists the button's Docs page, `Default` (where the controls change every setting)
  * and one story per feature that changes what the button is made of: an icon, loading. Designs
  * and sizes are only values of a setting, so a control covers them; they are tagged `!dev`,
- * which keeps them on the Docs page and out of the sidebar. Stories also tagged `!autodocs` are
+ * which keeps them on the Docs page and out of the sidebar. Stories tagged `test-only` are
  * behaviours kept for the tests.
  */
 const meta = preview.meta({
@@ -60,16 +60,21 @@ const meta = preview.meta({
     plain: {
       name: 'describeButton',
       describe: describeButton,
-      from: ({ children, className, onClick, icon: shown, 'aria-label': label, ...props }) => [
-        {
-          ...splitButtonOptions(props).options,
-          icon: shown ? download : undefined,
-          label,
-          class: className,
-          onClick: onClick as (() => void) | undefined,
-        },
-        children,
-      ],
+      from: ({ children, className, onClick, icon: shown, 'aria-label': label, ...props }) => {
+        // What is left after the button's own options are a screen's native attributes.
+        const { options, rest } = splitButtonOptions(props);
+        return [
+          {
+            ...options,
+            icon: shown ? download : undefined,
+            label,
+            class: className,
+            onClick: onClick as (() => void) | undefined,
+            attrs: rest as Record<string, string>,
+          },
+          children,
+        ];
+      },
     } satisfies PlainSpec<ButtonProps>,
     // An icon has no useful written form, so the code names it.
     snippet: { react: { icon: '<DownloadIcon />' }, plain: { icon: 'downloadIcon' } },
@@ -148,7 +153,7 @@ export const Loading = meta.story({
 
 /** Pressing the button calls `onClick`. */
 export const Pressed = meta.story({
-  tags: ['!dev', '!autodocs'],
+  tags: ['test-only'],
   play: async ({ canvas, userEvent, args }) => {
     const buttons = canvas.getAllByRole('button', { name: 'Save' });
     for (const button of buttons) await userEvent.click(button);
@@ -158,7 +163,7 @@ export const Pressed = meta.story({
 
 /** A disabled button cannot be pressed. */
 export const Disabled = meta.story({
-  tags: ['!dev', '!autodocs'],
+  tags: ['test-only'],
   args: { disabled: true },
   play: async ({ canvas, userEvent, args }) => {
     for (const button of canvas.getAllByRole('button')) {
@@ -171,12 +176,29 @@ export const Disabled = meta.story({
 
 /** Submits the form it is in. A button is `type='button'` unless told otherwise. */
 export const Submit = meta.story({
-  tags: ['!dev', '!autodocs'],
+  tags: ['test-only'],
   args: { type: 'submit', children: 'Send' },
 });
 
 /** Your own class is added beside the button's. */
 export const ExtraClass = meta.story({
-  tags: ['!dev', '!autodocs'],
+  tags: ['test-only'],
   args: { className: 'my-own-class' },
+});
+
+/**
+ * What the examples above do not show: two settings together, a screen's own attributes, a
+ * button with nothing in it, and loading combined with an icon after the label and with disabled.
+ */
+export const Combinations = meta.story({
+  tags: ['test-only'],
+  parameters: {
+    each: [
+      { design: 'secondary', size: 'large', children: 'Composed' },
+      { id: 'save', name: 'intent', value: 'save', title: 'Save changes', 'aria-pressed': 'true' },
+      { children: undefined },
+      { loading: true, icon, iconPosition: 'end', children: 'Favourite' },
+      { loading: true, disabled: true, children: 'Busy' },
+    ] satisfies Each<ButtonProps>,
+  },
 });

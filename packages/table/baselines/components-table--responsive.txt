@@ -1,0 +1,373 @@
+# responsive
+
+## initial
+<div class="kit-stack">
+  <div class="kit-item" data-width="360px" style="width: 360px">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-stacked-below="sm" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-ui="table-header-cell" data-visible-until="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Traffic"
+              <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "In"
+              <th class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Out"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "1280"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "1175"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1280"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1175"
+            <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "310"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "—"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "310"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+            <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "—"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "—"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+            <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "2045"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "1990"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "2045"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1990"
+  <div class="kit-item" data-width="600px" style="width: 600px">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-stacked-below="sm" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-ui="table-header-cell" data-visible-until="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Traffic"
+              <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "In"
+              <th class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Out"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "1280"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "1175"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1280"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1175"
+            <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "310"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "—"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "310"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+            <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "—"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "—"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+            <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "2045"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "1990"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "2045"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1990"
+  <div class="kit-item" data-width="840px" style="width: 840px">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-stacked-below="sm" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-ui="table-header-cell" data-visible-until="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Traffic"
+              <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "In"
+              <th class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" data-visible-from="md" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Out"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "1280"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "1175"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1280"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1175"
+            <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "310"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "—"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "310"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+            <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "—"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "—"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+            <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="composite" data-column="traffic" data-emphasis="normal" data-label="Traffic" data-ui="table-cell" data-visible-until="md" role="cell">
+                <span class="cellContent">
+                  <span class="composite">
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "In"
+                      "2045"
+                    <span aria-hidden="true" class="compositeSeparator">
+                      "/"
+                    <span class="compositePart">
+                      <span class="compositeLabel">
+                        "Out"
+                      "1990"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "2045"
+              <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="md" role="cell">
+                <span class="cellContent">
+                  "1990"

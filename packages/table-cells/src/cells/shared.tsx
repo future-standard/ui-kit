@@ -1,3 +1,4 @@
+/** @jsxImportSource @future-standard-ui/view */
 /**
  * What every standard cell shares: the configuration a screen passes once, small option readers,
  * and the tones cells colour themselves with.

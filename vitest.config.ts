@@ -23,8 +23,15 @@ export default defineConfig({
         ],
         test: {
           name: 'storybook',
+          setupFiles: [resolve(import.meta.dirname, '.storybook/baselines.vitest.ts')],
           browser: {
             enabled: true,
+            // Each story's recorded output is a file beside its package
+            // (`packages/<name>/baselines/`), written from the browser the story runs in.
+            // Storybook's test plugin turns file writing off unless it is asked for here. It is
+            // on for a run on your own machine and off in CI, where a recording that is missing
+            // or different fails the story. Running commands from the browser stays off.
+            api: { allowWrite: !process.env.CI },
             provider: playwright({}),
             headless: true,
             instances: [{ browser: 'chromium' }],
