@@ -9,8 +9,10 @@ import { describeButton, splitButtonOptions } from './describe';
  * with React and with no framework, compares the two, and writes the code shown under it
  * (see `.storybook/`).
  *
- * The docs page shows one example per thing that varies (designs, sizes, states, options), each
- * with every value side by side. Stories tagged `!autodocs` are behaviours kept for the tests.
+ * In the sidebar the button is its Docs page and `Default`, where the controls change every
+ * setting. The Docs page shows one example per thing that varies (designs, sizes, states,
+ * options), each with every value side by side: those stories are tagged `!dev`, which keeps
+ * them out of the sidebar. Stories also tagged `!autodocs` are behaviours kept for the tests.
  */
 const meta = preview.meta({
   title: 'Components/Button',
@@ -45,6 +47,7 @@ export const Default = meta.story({});
 
 /** The design sets the button's colours, which come from the theme. */
 export const Designs = meta.story({
+  tags: ['!dev'],
   parameters: {
     each: [
       { design: 'primary', children: 'Primary' },
@@ -59,6 +62,7 @@ export const Designs = meta.story({
 
 /** Four sizes. `normal` is the default. */
 export const Sizes = meta.story({
+  tags: ['!dev'],
   parameters: {
     each: [
       { size: 'xsmall', children: 'XSmall' },
@@ -71,6 +75,7 @@ export const Sizes = meta.story({
 
 /** A disabled button cannot be pressed. Neither can a loading one: it is busy. */
 export const States = meta.story({
+  tags: ['!dev'],
   parameters: {
     each: [
       { disabled: true, children: 'Disabled' },
@@ -88,6 +93,7 @@ export const States = meta.story({
 
 /** `shadow` raises the button. `noPadding` makes it only as wide as its content. */
 export const Options = meta.story({
+  tags: ['!dev'],
   parameters: {
     each: [
       { shadow: true, children: 'Shadow' },
@@ -100,7 +106,7 @@ export const Options = meta.story({
 
 /** Pressing the button calls `onClick`. */
 export const Pressed = meta.story({
-  tags: ['!autodocs'],
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvas, userEvent, args }) => {
     const buttons = canvas.getAllByRole('button', { name: 'Save' });
     for (const button of buttons) await userEvent.click(button);
@@ -110,12 +116,12 @@ export const Pressed = meta.story({
 
 /** Submits the form it is in. A button is `type='button'` unless told otherwise. */
 export const Submit = meta.story({
-  tags: ['!autodocs'],
+  tags: ['!dev', '!autodocs'],
   args: { type: 'submit', children: 'Send' },
 });
 
 /** Your own class is added beside the button's. */
 export const ExtraClass = meta.story({
-  tags: ['!autodocs'],
+  tags: ['!dev', '!autodocs'],
   args: { className: 'my-own-class' },
 });

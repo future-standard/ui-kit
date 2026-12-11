@@ -67,6 +67,7 @@ export const Default = meta.story({
 
 /** It takes the button's designs, sizes and options. */
 export const Variations = meta.story({
+  tags: ['!dev'],
   parameters: {
     each: [
       { design: 'secondary' },

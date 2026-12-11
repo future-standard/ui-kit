@@ -47,6 +47,7 @@ export const Default = meta.story({
  * button.
  */
 export const Loading = meta.story({
+  tags: ['!dev'],
   parameters: {
     each: [
       { loading: true, children: 'Submitting…' },
@@ -65,7 +66,7 @@ export const Loading = meta.story({
 
 /** The usual pair at the foot of a form: a way out, and the action that takes a moment. */
 export const WithCancel = meta.story({
-  tags: ['composition'],
+  tags: ['composition', '!dev'],
   args: { loading: true, children: 'Saving…' },
   render: (args) => (
     <div style={{ display: 'flex', gap: 8 }}>
@@ -113,4 +114,4 @@ export const WithCancel = meta.story({
 // ---- Behaviours: tested in both forms, not shown on the docs page -------------------------------
 
 /** A disabled loading button is disabled whether or not it is loading. */
-export const Disabled = meta.story({ tags: ['!autodocs'], args: { disabled: true } });
+export const Disabled = meta.story({ tags: ['!dev', '!autodocs'], args: { disabled: true } });
