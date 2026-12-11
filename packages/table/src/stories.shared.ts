@@ -127,6 +127,15 @@ export type Clip = {
   note: string | null;
 };
 
+/**
+ * A picture that needs no network: a flat colour with the clip's id on it. Nothing a story shows
+ * is fetched from anywhere.
+ */
+const picture = (label: string, colour: string) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 36"><rect width="64" height="36" fill="${colour}"/><text x="32" y="23" font-family="sans-serif" font-size="12" fill="#fff" text-anchor="middle">${label}</text></svg>`
+  )}`;
+
 export const clips: Clip[] = [
   {
     id: 'c1',
@@ -137,7 +146,7 @@ export const clips: Clip[] = [
     frames: 9150,
     sizeBytes: 61_800_000,
     durationSec: 305,
-    thumb: 'https://example.test/c1.jpg',
+    thumb: picture('c1', '#3d6fb4'),
     starred: true,
     enabled: true,
     storage: { used: 42, total: 100 },
@@ -153,7 +162,7 @@ export const clips: Clip[] = [
     frames: 12,
     sizeBytes: 1_530_000_000,
     durationSec: 3725,
-    thumb: 'https://example.test/c2.jpg',
+    thumb: picture('c2', '#b4563d'),
     starred: false,
     enabled: false,
     storage: { used: 96, total: 100 },
@@ -177,18 +186,6 @@ export const clips: Clip[] = [
     note: null,
   },
 ];
-
-/** A picture that needs no network: a flat colour with the clip's number on it. */
-const picture = (label: string, colour: string) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 36"><rect width="64" height="36" fill="${colour}"/><text x="32" y="23" font-family="sans-serif" font-size="12" fill="#fff" text-anchor="middle">${label}</text></svg>`
-  )}`;
-
-/** The same clips with pictures that load, for the examples a reader looks at. */
-export const picturedClips: Clip[] = clips.map((clip, index) => ({
-  ...clip,
-  thumb: clip.thumb && picture(clip.id, ['#3d6fb4', '#b4563d'][index] ?? '#666'),
-}));
 
 /** The time the examples are "now", so "3 hours ago" reads the same on every run. */
 export const NOW = Date.parse('2026-09-03T12:00:00Z');

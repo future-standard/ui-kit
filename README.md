@@ -85,7 +85,19 @@ pnpm check:fix    # Auto-fix all Biome issues
 pnpm lint         # Lint only
 pnpm lint:fix     # Lint and auto-fix
 pnpm format       # Format all files
+pnpm test         # Each package's own tests
+pnpm storybook    # Storybook on :6006: every component's page, for React or no framework
+pnpm test:stories # Every story as a test, in Chromium
 ```
+
+### Storybook
+
+A component's stories are its examples, its documentation page and the tests of what it draws.
+Each story is drawn with React and with no framework, the two are compared, and the result is
+compared with a recorded file in `packages/<name>/baselines/`. See
+[`docs/storybook.md`](./docs/storybook.md).
+
+The stories run in Chromium. Install it once with `pnpm exec playwright install chromium`.
 
 ### Linting & Formatting
 

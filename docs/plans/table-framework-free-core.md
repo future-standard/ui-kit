@@ -84,6 +84,7 @@ packages/
   table-dom/     plain-DOM renderer: mountTable(container, options), in-place updates
   table/         React renderer: DataTable, Table.*, useTable (public API unchanged)
   table-testkit/ private: shared scenarios, DOM serialiser, baselines
+                 (removed 2026-12-11: its scenarios are stories now, see the note below)
   theme/         tokens as pure CSS plus a plain theme-switch function
 ```
 
@@ -143,6 +144,13 @@ and one commit.
 - [x] This plan committed first.
 
 ### Phase 1 — Safety net ✅ 2026-12-09
+
+> **Since moved (2026-12-11).** On the Storybook branch the test kit was replaced by stories:
+> the 13 scenarios are in `packages/table/src/Table.stories.tsx` and `TableCells.stories.tsx`,
+> and their recorded files moved, unchanged, to `packages/table/baselines/`. Record again with
+> `pnpm test:stories -u`. See [`docs/storybook.md`](../storybook.md). The phases below describe
+> the work as it was done.
+
 - [x] `table-testkit` (private): 12 renderer-neutral scenarios (schema, data, options, scripted
       interactions) covering sorting, selection, expansion, grouping, pins, layouts, status,
       stacked, row hints, labels, custom cells and every standard cell type.

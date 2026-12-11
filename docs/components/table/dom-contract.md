@@ -156,9 +156,11 @@ The recipe:
      cell, slot or drawer): place it untouched.
 3. Load the stylesheets (`@future-standard-ui/table-core/styles.css`, and the cells' one). The
    class names are already in the descriptions.
-4. Add your renderer to the parity suite (`packages/table-testkit`): write a `mount` function and
-   run the scenarios against the recorded baselines. Passing means it draws the same markup and
-   reports the same callbacks as the others, before and after every scripted interaction.
+4. Hold it to the recorded output. The table's scenarios are stories
+   (`packages/table/src/Table.stories.tsx`), each with what it draws, and what every scripted
+   step changes and reports, recorded in `packages/table/baselines/`. The React and plain-DOM
+   renderers must both reproduce every file; a third renderer is right when it does too
+   (`docs/storybook.md`).
 
 Everything in the tables above (parts, state attributes, custom properties) is produced by the
 core's descriptions; a renderer never writes them by hand.

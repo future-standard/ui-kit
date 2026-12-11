@@ -4,16 +4,7 @@ import type { ComponentType } from 'react';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
 import { DataTable, type DataTableProps } from './DataTable';
-import {
-  type Clip,
-  callbacks,
-  clips,
-  icons,
-  NOW,
-  picturedClips,
-  plainTable,
-  reports,
-} from './stories.shared';
+import { type Clip, callbacks, clips, icons, NOW, plainTable, reports } from './stories.shared';
 
 type Props = DataTableProps<Clip>;
 
@@ -70,7 +61,7 @@ const meta = preview.meta({
   component: DataTable as ComponentType<Props & CellSettings>,
   args: {
     ...callbacks(),
-    data: picturedClips,
+    data: clips,
     locale: 'en-GB',
     timeZone: 'UTC',
     placeholder: '—',
@@ -141,7 +132,7 @@ const meta = preview.meta({
     },
     // The rows have a name in the reader's code, and so does the set of cells.
     snippet: {
-      named: { clips: picturedClips },
+      named: { clips },
       react: { cells: 'cells' },
       plain: { cells: 'cells' },
     },
@@ -623,7 +614,6 @@ export const CellsGallery = meta.story({
         },
       ],
     },
-    data: clips,
   },
   parameters: {
     covers:

@@ -10,8 +10,10 @@ Schema-driven, responsive data table. One implementation, drawn by two renderers
 | `@future-standard-ui/table` | React renderer: `DataTable`, composable `Table.*` parts, `useTable` | Yes |
 | `@future-standard-ui/view` | The kit-wide pieces every component shares: the description format, its JSX, and the generic React and plain-DOM renderers | Only its `/react` entry |
 
-Both renderers draw the same descriptions, and a shared test suite holds them to the same recorded
-output, so a change to a part or a cell is made once. Background and decisions:
+Both renderers draw the same descriptions, and the table's stories hold them to the same recorded
+output, so a change to a part or a cell is made once. Examples of every feature, with their code
+for React or for no framework, are in Storybook (`pnpm storybook`, under Components → Table and
+Table cells). Background and decisions:
 [framework-free core plan](../../plans/table-framework-free-core.md). This page follows the format
 every component page will use.
 
@@ -325,9 +327,10 @@ no build step.
 **Theme.** `getThemeController()` from `@future-standard-ui/theme` switches light and dark with no
 framework (`toggle`, `setDark`, `isDark`, `subscribe`).
 
-**Keeping the two renderers the same.** `packages/table-testkit` holds 13 scenarios and the output
-recorded for each. Both renderers must reproduce every one, before and after each scripted
-interaction. The `#/table-vanilla` example page draws both side by side.
+**Keeping the two renderers the same.** Every story of the table is drawn by both, and the two
+are compared. Thirteen of them are scripted scenarios with the output recorded for each
+(`packages/table/baselines/`): both renderers must reproduce every one, before and after each
+step. See `docs/storybook.md`. The `#/table-vanilla` example page draws both side by side.
 
 ## Accessibility
 

@@ -100,16 +100,18 @@ The new kit runs alongside the old one. Before naming anything:
 
 ## 6. Render (two thin renderers over one description)
 
-- **Start from the buttons.** `packages/button` is the smallest complete example: `describe.tsx`
-  (the component with no framework), `Button.tsx` (the React component, a few lines), a cases
-  file and a baseline both renderers must match. See `docs/components/button/README.md`.
+- **Start from the button.** `packages/button` is the smallest complete example: `describe.tsx`
+  (the component with no framework), `Button.tsx` (the React component, a few lines), and
+  `Button.stories.tsx`, whose stories both forms are drawn from and checked against. See
+  `docs/components/button/README.md`.
 - **One package, two entries, for an ordinary component.** The package root is the React
   component, so React imports stay as they are. `<package>/core` is the same component with no
   framework, and `<package>/styles.css` its stylesheet. A large component may split into
   packages instead, as the table does (`table-core`, `table-cells`, `table-dom`, `table`).
 - **Record before you convert.** When moving an existing React component onto a description,
-  first record what it draws for every case, commit that baseline, then convert. The conversion
-  is correct when React and plain DOM both reproduce the file without re-recording.
+  first write its stories, run them so that what it draws is recorded, and commit the recorded
+  files. Then convert. The conversion is correct when React and plain DOM both reproduce the
+  files without re-recording (`docs/storybook.md`, section 7).
 
 - **Renderers are generic and small.** They live in `@future-standard-ui/view` and are shared by
   every component: the React renderer is an interpreter from descriptions to React elements
@@ -117,10 +119,10 @@ The new kit runs alongside the old one. Before naming anything:
   (`createRoot().render`, `view/dom`). Neither knows anything about the component. Each React part is a few
   lines: ask the core for the part's description, draw it, layer the consumer's props and children
   on top.
-- **One suite holds both renderers to the same output.** Scenarios (schema, data, scripted
-  interactions) live in a private test kit with the output recorded for each. Every renderer must
-  reproduce every recording. Add a scenario when you add a feature; re-record deliberately
-  (`vitest run -u`) and review the diff like code.
+- **The stories hold both renderers to the same output.** Every story is drawn by both and the
+  two are compared; what was drawn is recorded and compared with the recorded file. Add a story
+  when you add a feature (a scripted one, `play: steps([...])`, when it is a sequence of clicks);
+  re-record deliberately (`pnpm test:stories -u`) and review the diff like code.
 - **Bind, don't wrap.** `useTable` creates the core instance once, syncs props into it silently
   during render, and subscribes with `useSyncExternalStore` on the core's version. It returns a
   handle whose identity follows that version, so the table behaves like any React value under
@@ -142,8 +144,10 @@ The new kit runs alongside the old one. Before naming anything:
   defaults exist only for `aria-label`s that are never displayed.
 - **Registries for the escape hatch.** Cell renderers are looked up by the schema's type name;
   unknown types degrade to text rather than crash.
-- **Test with Testing Library in jsdom**: roles, labels and `data-*` attributes, not class names.
-  Call `cleanup` in `afterEach` explicitly — Vitest globals are off.
+- **Test what is drawn with stories; test the rest in the package.** A package's own tests are
+  for one form's own API (React's `ref`, hooks, React nodes as content; a plain page's `update`
+  and `destroy`) and for logic. There, use Testing Library in jsdom: roles, labels and `data-*`
+  attributes, not class names. Call `cleanup` in `afterEach` explicitly — Vitest globals are off.
 - **The CSS module lives with the core, not the React package.** Every renderer must get the same
   hashed class names and the same stylesheet from a framework-free import.
 
@@ -163,8 +167,12 @@ The new kit runs alongside the old one. Before naming anything:
 
 ## 8. Examples
 
-- One example per API tier and per real consumer pattern: schema-driven with controls that edit the
-  schema; controlled + server-sorted (the list-screen pattern); hand-composed primitives.
+- **Stories first** (`docs/storybook.md`). A component's stories are its examples, its docs page
+  and the tests of what it draws. Write `Default`, then one example per thing that varies, then
+  one story per feature that changes what the component is made of. A large component is grouped
+  by area (the table: columns, rows, states, responsive), not one story per feature.
+- In `apps/dev`, one example per real consumer pattern that needs a whole screen: controlled +
+  server-sorted (the list-screen pattern); hand-composed primitives.
 - Mock data shaped like the real consumer's rows, including nulls and nested objects.
 - Hash-routed pages in `apps/dev` so each example has a linkable URL for screenshots and reviews.
 - Build packages first; the dev app resolves workspace packages from `dist`. Rebuilding while the
@@ -185,8 +193,12 @@ Write docs *as you build*, not after. Each component owns `docs/components/<name
 - Update `docs/README.md` (the index) and `CLAUDE.md`/`README.md` package lists.
 
 Rules of thumb: one sentence beats a paragraph; a table beats a list of sentences; every code
-sample must be something the examples actually run. Storybook pages will be generated from these
-docs later, so keep headings stable.
+sample must be something the examples actually run.
+
+The component's page in Storybook is generated: installation, import, props (from the types and
+their comments, so write those well) and the examples with their code. These markdown documents
+are for what does not fit that page, and are shown in Storybook under Guides by adding a few
+lines to `.storybook/guides/` (`docs/storybook.md`, section 8).
 
 ## 10. Figma and Code Connect
 
@@ -207,7 +219,8 @@ Direction is code → Figma; Code Connect is the link back.
 - Meta-packages appear when three individual packages share a category (`tables` did).
 - Add exports to the `ui-kit` kitchen sink.
 - README package table, `CLAUDE.md` structure line, `docs/README.md` index.
-- CI is the gate: `pnpm check` (Biome + `data-ui` uniqueness), `typecheck`, `test`, `build`.
+- CI is the gate: `pnpm check` (Biome + `data-ui` uniqueness), `typecheck`, `test`, `build`, and
+  the stories (`pnpm typecheck:stories`, `pnpm test:stories`).
 - Run the dev app and look at every example page in both themes before opening the PR.
 
 ---
@@ -267,3 +280,14 @@ Short, dated notes on what we learned the hard way, to feed back into the steps 
   spread the paint and set opacity after binding.
 - **2026-09-03 (Figma)** — Screenshot every component set at ≥2× before moving on; three of the
   fixes above were only visible in pixels.
+- **2026-12-11 (Storybook)** — A framework-free file must say on its own first line that its JSX
+  is the kit's (`/** @jsxImportSource @future-standard-ui/view */`). The cells relied on a
+  package-wide setting instead; read from source by another tool (Storybook), their JSX would
+  have been read as React. A setting that lives outside the file does not travel with it.
+- **2026-12-11 (Storybook)** — Moving tests is safe when the recordings move with them. The
+  table's 13 scenarios were ported from a test kit to stories with their recorded files
+  untouched: the port was right when every file was reproduced without re-recording. Change the
+  harness and the expectations in separate steps, never together.
+- **2026-12-11 (Storybook)** — Storybook's test plugin turns off writing files from the browser,
+  and a blocked write is only a log line: the run reported "9 written" and wrote nothing. Check
+  that a recorded file exists on disk after the first run of a new story.

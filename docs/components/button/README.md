@@ -103,9 +103,10 @@ packages/button/src/
   Button.tsx            the React component: draws the description, adds your props
   core.ts               the framework-free entry        (@future-standard-ui/button/core)
   index.ts              the React entry                  (@future-standard-ui/button)
-  Button.stories.tsx    its examples and tested states, for Storybook
-  Button.cases.ts       every way the button is drawn, as data
-  Button.test.tsx       React and plain DOM must both match baselines/button.txt
+  Button.stories.tsx    its examples and tested states: the docs page, and the tests of what it draws
+  Button.test.tsx       what a story cannot check: React's ref and event, updating in place
+packages/button/baselines/
+  components-button--<story>.txt   what each story draws, recorded
 ```
 
 - **`describe.tsx` is the component.** Its JSX is not React: it compiles to a plain object saying
@@ -114,10 +115,10 @@ packages/button/src/
 - **`Button.tsx` holds no markup.** It separates the button's own options from native props,
   asks `describeButton` for the description, and has the kit's React renderer draw it with the
   native props layered on top.
-- **The baseline is the contract between renderers.** `baselines/button.txt` records what is drawn
-  for every case. Both renderers are tested against the same file, so they cannot drift. Re-record
-  on purpose with `pnpm --filter @future-standard-ui/button exec vitest run -u` and review the
-  diff.
+- **The stories are the contract between renderers.** Each story is drawn with React and with no
+  framework, the two are compared, and what was drawn is compared with its recorded file in
+  `baselines/`. So the two forms cannot drift apart, and neither can change unnoticed. Record
+  again on purpose with `pnpm test:stories -u` and review the diff (`docs/storybook.md`).
 
 ## Overriding styles
 

@@ -17,11 +17,12 @@ source of truth; these pages explain it.
 | Reconcile design and code values | [Consolidation log](./plans/design-code-consolidation.md) |
 | See the plan and the decisions behind it | [Table plan](./plans/table.md) |
 | See the plan for the framework-free rebuild (React and plain-DOM renderers over one core) | [Framework-free core plan](./plans/table-framework-free-core.md) |
-| See what Storybook has to do for the kit, the pattern for a stories file, and what trying it on the buttons found | [Storybook pattern and requirements](./plans/storybook.md) |
+| Write stories for a component, or understand how the docs pages and the tests of what a component draws are produced | [Storybook: how it is put together](./storybook.md) |
+| See what Storybook has to do for the kit, the decisions made and what building it for the button and the table found | [Storybook requirements, decisions and findings](./plans/storybook.md) |
 | See the starting point before the framework-free rebuild: what was missing without React (historical) | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |
 | Decide the kit's architecture: framework-free source with two renderers, or React only (overview and real code for each) | [Architecture options](./diagrams/table-architecture-options.pdf) (source: `.html` beside it) |
-| Read the same decision on the smallest example, the three buttons | [Architecture options, the buttons](./diagrams/button-architecture-options.pdf) (source: `.html` beside it) |
-| Use the buttons with or without React, and see the smallest example of how a component is built | [Buttons](./components/button/README.md) |
+| Read the same decision on the smallest example, the buttons (written when there were three button components; they are one `Button` now) | [Architecture options, the buttons](./diagrams/button-architecture-options.pdf) (source: `.html` beside it) |
+| Use the button with or without React, and see the smallest example of how a component is built | [Button](./components/button/README.md) |
 | Add a package or meta-package | [Meta-package strategy](./META_PACKAGES.md) |
 
 ## Layout
@@ -29,6 +30,7 @@ source of truth; these pages explain it.
 ```
 docs/
   README.md                  ← this index
+  storybook.md               how Storybook is put together: stories, docs pages, recorded output
   META_PACKAGES.md           package grouping rules
   playbooks/                 how we build (process, lessons)
   plans/                     one plan per initiative, with decisions and phases
@@ -45,10 +47,12 @@ docs/
 - **Lessons live in the playbook** with a date. If something bit us, it is written down.
 - **Schemas are JSON**. Anything documented under "runtime options" is code; everything else
   should round-trip through `JSON.stringify`.
-- **Examples live in `apps/dev`**, one hash route per example (`pnpm build && pnpm dev`).
+- **Examples live in Storybook** (`pnpm storybook`): a component's stories are its examples, its
+  docs page and the tests of what it draws. Whole-screen examples live in `apps/dev`, one hash
+  route each (`pnpm build && pnpm dev`).
+- **Longer documents stay markdown here** and are shown in Storybook under Guides.
 
 ## Coming next
 
-Storybook (light setup, pages generated from these docs), Figma library + Code Connect per
-component, Filters and Pagination against the list-view state contract in the table plan.
-`llms.txt` at the repo root points agents here.
+Figma library + Code Connect per component, Filters and Pagination against the list-view state
+contract in the table plan, Blocks in Storybook. `llms.txt` at the repo root points agents here.
