@@ -1,0 +1,22 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "emitDeclarationOnly": false,
+    "declaration": false,
+    "declarationMap": false,
+    "paths": {
+      "@future-standard-ui/view": ["../packages/view/src/index.ts"],
+      "@future-standard-ui/view/*": ["../packages/view/src/*.ts"],
+      "@future-standard-ui/theme": ["../packages/theme/src/index.ts"],
+      "@future-standard-ui/*/core": ["../packages/*/src/core.ts"],
+      "@future-standard-ui/*": ["../packages/*/src/index.ts"]
+    }
+  },
+  "include": [
+    "./preview.tsx",
+    "./both-renderers.tsx",
+    "../packages/*/src/**/*.stories.tsx",
+    "../packages/build-config/css-modules.d.ts"
+  ]
+}

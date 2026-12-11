@@ -11,6 +11,8 @@ pnpm install          # Install deps
 pnpm run build        # Build all packages
 pnpm run typecheck    # Type-check all packages
 pnpm run test         # Vitest across packages (Turbo)
+pnpm storybook        # Storybook on :6006 (every story drawn by React and with no framework)
+pnpm test:stories     # Every story as a test, in Chromium
 pnpm run check        # Biome: lint + format + import sorting
 pnpm run check:fix    # Biome: auto-fix all
 pnpm run lint         # Lint only
@@ -32,6 +34,7 @@ Always use `pnpm` — never `npx`.
 
 - `packages/` — published packages (`view`, `button`, `icon-button`, `loading-button`, `theme`, `table-core`, `table`, `table-cells`, `table-dom`, `tables`, `ui-kit`, `build-config`) plus the private `table-testkit` (shared scenarios and the baselines every table renderer must match)
 - `apps/dev/` — dev app for testing components
+- `.storybook/` — exploration (see `docs/plans/storybook.md`): one Storybook for the kit; `both-renderers.tsx` draws every story with React and with no framework and fails the story if they differ. A stories file supplies `parameters.describe` and one story per state
 - `apps/plain/` — the table with no React and no build step (`pnpm build && pnpm plain`); keep it working, it is the proof the framework-free packages load on their own
 - Scope: `@future-standard-ui`
 - Shared Vite build config in `packages/build-config`

@@ -1,0 +1,21 @@
+/* How a story's two drawings are laid out. Nothing here styles a component. */
+.renderers {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.renderers figure {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.renderers figcaption {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--grey-10);
+}

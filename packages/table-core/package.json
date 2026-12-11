@@ -38,7 +38,7 @@
   "devDependencies": {
     "@future-standard-ui/build-config": "workspace:*",
     "typescript": "5.9.3",
-    "vite": "8.0.0",
+    "vite": "8.4.2",
     "vitest": "4.1.11"
   }
 }

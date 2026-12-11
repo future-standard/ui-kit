@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!**/node_modules", "!**/.turbo"]
+    "includes": ["**", "!**/dist", "!**/node_modules", "!**/.turbo", "!**/storybook-static"]
   },
   "plugins": ["./biome-plugins/arrow-functions.grit"],
   "formatter": {

@@ -17,6 +17,7 @@ source of truth; these pages explain it.
 | Reconcile design and code values | [Consolidation log](./plans/design-code-consolidation.md) |
 | See the plan and the decisions behind it | [Table plan](./plans/table.md) |
 | See the plan for the framework-free rebuild (React and plain-DOM renderers over one core) | [Framework-free core plan](./plans/table-framework-free-core.md) |
+| See what Storybook has to do for the kit, the pattern for a stories file, and what trying it on the buttons found | [Storybook pattern and requirements](./plans/storybook.md) |
 | See the starting point before the framework-free rebuild: what was missing without React (historical) | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |
 | Decide the kit's architecture: framework-free source with two renderers, or React only (overview and real code for each) | [Architecture options](./diagrams/table-architecture-options.pdf) (source: `.html` beside it) |
 | Read the same decision on the smallest example, the three buttons | [Architecture options, the buttons](./diagrams/button-architecture-options.pdf) (source: `.html` beside it) |
