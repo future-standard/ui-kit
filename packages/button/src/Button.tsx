@@ -12,6 +12,10 @@ import { type ButtonOptions, describeButton, splitButtonOptions } from './descri
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & ButtonOptions;
 
+/**
+ * A button. Its colours come from the theme by `design` and its dimensions by `size`; every
+ * native button prop (`onClick`, `className`, `ref`, `aria-*`) passes through to the element.
+ */
 export const Button = ({ children, ...props }: ButtonProps) => {
   const { options, rest } = splitButtonOptions(props);
   return renderView(describeButton(options, foreign(children)), rest);

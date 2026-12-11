@@ -13,7 +13,9 @@ const config: StorybookConfig = {
   // Storybook reports usage to its makers unless told not to. Nothing leaves this machine.
   core: { disableTelemetry: true, enableCrashReports: false, disableWhatsNewNotifications: true },
   stories: ['../packages/*/src/**/*.stories.@(ts|tsx)'],
-  addons: ['@storybook/addon-vitest', '@storybook/addon-a11y'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-vitest', '@storybook/addon-a11y'],
+  // The props table on each docs page is read from the component's TypeScript types and comments.
+  typescript: { reactDocgen: 'react-docgen' },
   viteFinal: (config) => {
     config.css = { ...config.css, modules: { localsConvention: 'camelCaseOnly' } };
     config.resolve ??= {};

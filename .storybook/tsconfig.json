@@ -15,7 +15,9 @@
   },
   "include": [
     "./preview.tsx",
-    "./both-renderers.tsx",
+    "./renderers.tsx",
+    "./snippets.ts",
+    "./DocsPage.tsx",
     "../packages/*/src/**/*.stories.tsx",
     "../packages/build-config/css-modules.d.ts"
   ]

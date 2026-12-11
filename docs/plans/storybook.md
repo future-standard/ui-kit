@@ -3,66 +3,82 @@
 Status: **Exploration (2026-12-11)** · Branch: `feature/table-framework-free-core-with-storybook`
 (off `feature/table-framework-free-core`) · Not merged, nothing removed yet
 
-The kit offers every component with no framework and with React. Today each component proves that
-with files of our own invention: a cases file, a test file and a recorded baseline, plus an example
-page in the dev app. This document sets out what Storybook has to do for us before we set it up
-properly, and the pattern a component's stories follow. The branch tries the pattern on the three
-buttons so the decision is made on working code.
+Storybook is the kit's documentation hub. That was set out in
+[AI Native UI Kit - Foundations](https://app.notion.com/p/325ab7b4368380788143e2161bc68c07)
+(Stage 2, "Documentation & Developer Workflow"), before the kit offered every component with no
+framework as well as with React. This document carries those requirements forward, adds what the
+two-forms decision asks of the documentation, and records what trying it on the three buttons
+found. Storybook was held back while the core decisions were open; it is the documentation phase
+of that plan.
 
-The aim is **less to learn and fewer files per component**, in a workflow that agents will usually
-drive but that an engineer can do by hand.
+The aim is **a consistent page per component that an engineer can copy from, less to learn, and
+fewer files per component**, in a workflow agents will usually drive but an engineer can do by
+hand.
 
 ---
 
 ## 1. Requirements
 
-A component's stories have to cover all of these. If Storybook cannot, the part it cannot do stays
-as it is today.
+**From Foundations (Stage 2)**
+
+| # | Requirement |
+|---|---|
+| F1 | **Two top-level categories: Components and Blocks.** No atoms, molecules or organisms. Storybook is the consumption interface, not the architecture diagram |
+| F2 | **Every component page has the same six parts, in order:** installation command, import example, props table, variants, code snippets, composition examples |
+| F3 | **Props table from the TypeScript types**, so the work goes into the types and their comments |
+| F4 | **Copyable code for each example, shown with the rendered output** |
+| F5 | **Stories stay in step with the source** (Foundations open question 5, "story generation approach") |
+
+**Added by offering every component with React and with no framework**
 
 | # | Requirement | Why |
 |---|---|---|
 | R1 | **One stories file per component lists every state**, and is the only place states are listed | Today states live in three places: the cases file, the dev app page and the test |
-| R2 | **Each story shows the React component and the framework-free component**, from the same settings | Both are the product. An engineer changing `describe.tsx` must see both change |
-| R3 | **Each story checks automatically that the two draw the same thing**, with no test code in the story | This is the kit's central promise; it must not depend on someone remembering to write a test |
+| R2 | **The page speaks either form.** The reader chooses React or no framework; the imports, the code for each example and the renderer that draws the examples all follow. One component is shown, not two | Both forms are the product. Seeing two identical buttons helps nobody; the code is what differs |
+| R3 | **Each story checks automatically that the two forms draw the same thing**, with no test code in the story | The kit's central promise must not depend on someone remembering to write a test |
 | R4 | **Interactions are tested in both** (press, disabled, loading) | A renderer can draw the right markup and still wire a handler wrongly |
 | R5 | **Tests run in a real browser, from the command line and in CI**, with `pnpm` | Today they run in a simulated browser |
-| R6 | **A change to what a component draws is noticed**, even when both renderers change together | R3 alone would miss it. Today the recorded baseline catches it |
-| R7 | **Works from source**: edit a file, see the story update, no build step in between | The manual workflow |
+| R6 | **A change to what a component draws is noticed**, even when both forms change together | R3 alone would miss it. Today the recorded baseline catches it |
+| R7 | **Works from source**: edit a file, see the page update, no build step in between | The manual workflow |
 | R8 | **Nothing from Storybook ships to products**, and nothing is sent to an outside service | Development tooling only; some products must limit dependencies |
 | R9 | **A page with no React at all still exists** | Storybook itself runs on React, so it cannot prove this. `apps/plain` stays |
-
-Wanted, not required at first: accessibility checks per story, and Storybook as the place people
-read how to use a component.
 
 ## 2. The pattern
 
 One Storybook for the kit, on React and Vite, at the repository root. Stories sit beside the
-component.
+component, under **Components** (or **Blocks** for composed patterns).
 
 ```
 packages/button/src/
   describe.tsx          the button with no framework
   Button.tsx            the React component
-  Button.stories.tsx    every state; both renderers; interactions
+  Button.stories.tsx    every state, one story each
 ```
 
-**A stories file says three things:**
+**A stories file says three things, and nothing else:**
 
 1. The React component, as in any Storybook.
-2. How to describe the same component with no framework from the same settings
-   (`parameters.describe`, a few lines, written once per component).
-3. One story per state. A story is only its settings; it carries no rendering code.
+2. How to build the same component with no framework from a story's settings
+   (`parameters.plain`: the `describe…` function and how the settings map to its arguments).
+   Written once per component, about ten lines.
+3. One story per state. A story is only its settings. One that needs an interaction adds a short
+   `play` function; one that shows components together is tagged `composition`.
 
-**The kit's Storybook setup does the rest, once, for every component:**
+**The kit's Storybook setup does the rest, once, for every component** (`.storybook/`):
 
-- A *decorator* draws each story twice: the React component, and beside it the framework-free
-  description drawn by `@future-standard-ui/view/dom`. A toolbar switch shows one or both.
-- An *after-each check* compares what the two drew, using the same comparison the tests use today
-  (`@future-standard-ui/view/testing`). Every story is therefore a React-versus-plain test (R3).
-- A story that needs an interaction adds a short `play` function. It acts on both drawings (R4).
+| File | Does |
+|---|---|
+| `DocsPage.tsx` | The page every component gets, in the six parts of F2, with a **React / No framework** switch. Nothing on it is written per component: it comes from the types and comments, the stories, and the package conventions (`packages/button` installs as `@future-standard-ui/button`; its framework-free form is `…/button/core`) |
+| `snippets.ts` | The code under each example, written from the story's own settings in whichever form is being shown. `<Button design='danger'>Delete</Button>` or `createRoot(element).render(describeButton({ design: 'danger' }, 'Delete'));`. Changing a control changes the code |
+| `renderers.tsx` | Draws every story with React and with the plain-DOM renderer. Only the chosen one is shown. After every story it compares what the two drew and fails the story if they differ (R3) |
 
-**Running:** `pnpm storybook` to look, `pnpm test:stories` to run every story as a test in
-Chromium (R5).
+**Running:** `pnpm storybook` to read and try, `pnpm test:stories` to run every story as a test in
+Chromium (R5). In tests both forms are shown, so a `play` function presses both (R4).
+
+**Foundations open question 5 (how stories stay in step with the source), proposed answer:**
+hand-write only the stories' settings; generate everything else. The props table is read from the
+types, the page from one template, and the code from the settings the example is drawn from, so
+none of the three can drift from the component.
 
 ## 3. What it would replace, and what stays
 
@@ -102,21 +118,25 @@ beside the stories.
 
 ## 6. Findings from the buttons (2026-12-11)
 
-Storybook 11.0.4 with its Vitest addon, on the three buttons. Stories: 16 for `Button`, 6 for
-`IconButton`, 5 for `LoadingButton`. Open it with `pnpm storybook`; run the tests with
-`pnpm test:stories`.
+Storybook 11.0.4 with its docs, Vitest and accessibility addons, on the three buttons. Stories: 16
+for `Button`, 5 for `IconButton`, 5 for `LoadingButton` (one of them a composition).
 
 **Against the requirements**
 
 | # | Result | Evidence |
 |---|---|---|
-| R1 | Met | One stories file per button lists every state; a story is only its settings |
-| R2 | Met | Each story shows "React" and "No framework" side by side; a toolbar switch shows one or both |
-| R3 | Met | 27 stories pass the automatic comparison. Checked by breaking it on purpose: adding one attribute in the React button failed all 16 `Button` stories with a diff naming the line |
-| R4 | Met | `play` functions press both drawings: pressed, disabled and loading are tested in each renderer |
-| R5 | Partly | 27 story tests run in Chromium in under 2 seconds with `pnpm test:stories`. Not yet part of `pnpm test` or CI |
-| R6 | Open | Nothing here notices both renderers changing together. The existing baselines still do, because the existing tests are untouched |
-| R7 | Met | Stories read the packages' source; editing `describe.tsx` updates both drawings with no build |
+| F1 | Met for Components | The three buttons sit under Components. No Blocks exist yet |
+| F2 | Met | Each button's Docs page has installation, import, props, variants with code, and "Used together" where a composition story exists. The page is one shared template |
+| F3 | Met | The props table shows `design`, `size`, `shadow`, `noPadding`, `loading` with the comments from `ButtonOptions`; required props are marked on `IconButton` |
+| F4 | Met | Every example has its code under it with a copy button |
+| F5 | Met, as proposed above | No page text, props table or snippet is hand-written. The one exception is the code for a composition story |
+| R1 | Met | One stories file per button; a story is only its settings |
+| R2 | Met | The switch at the top of a page (and on the toolbar) changes imports, code and renderer together; one component is shown |
+| R3 | Met | 26 stories pass the automatic comparison. Checked by breaking it on purpose: one extra attribute in the React button failed all 16 `Button` stories with a diff naming the line |
+| R4 | Met | `play` functions press both forms in tests: pressed, disabled and loading |
+| R5 | Partly | 26 story tests run in Chromium in about 2 seconds with `pnpm test:stories`. Not yet part of `pnpm test` or CI |
+| R6 | Open | Nothing here notices both forms changing together. The existing baselines still do, because the existing tests are untouched |
+| R7 | Met | Stories read the packages' source; editing `describe.tsx` updates the page with no build |
 | R8 | Met, with a correction | Storybook reports usage to its makers by default. It is now switched off in `.storybook/main.ts`; one test run happened before that. No other service is involved |
 | R9 | Unchanged | `apps/plain` is still the page with no React |
 
@@ -124,19 +144,17 @@ Storybook 11.0.4 with its Vitest addon, on the three buttons. Stories: 16 for `B
 
 | | Today: cases + test + baseline | Stories file |
 |---|---|---|
-| `button` | 59 + 141 + 82 = 282 lines | 84 |
-| `icon-button` | 42 + 87 + 34 = 163 | 70 |
-| `loading-button` | 36 + 93 + 35 = 164 | 57 |
+| `button` | 59 + 141 + 82 = 282 lines | 93 |
+| `icon-button` | 42 + 87 + 34 = 163 | 71 |
+| `loading-button` | 36 + 93 + 35 = 164 | 109 (about 45 of them the composition story) |
 
-The shared setup, written once for the kit, is 240 lines (`.storybook/` and `vitest.config.ts`).
-Of each stories file, about ten lines are the `describe` setting that says how to build the
-framework-free version from a story's settings; that is the only part an engineer would not
-already know from Storybook.
+The shared setup, written once for the kit, is about 550 lines (`.storybook/` and
+`vitest.config.ts`).
 
 **What it found that the existing tests could not**
 
 Accessibility checks ran in the browser and reported colour contrast below the 4.5 to 1 standard
-in the theme's button colours, in both renderers alike:
+in the theme's button colours, in both forms alike:
 
 | Design | Text on background | Contrast |
 |---|---|---|
@@ -153,9 +171,9 @@ until the colours are decided.
 - Vite had to move from 8.0.0 to 8.4.2 across the repository: 8.0.0's dependency step crashes
   under Storybook. Everything else passes unchanged on 8.4.2 (234 existing tests).
 - Development dependencies added at the root: `storybook`, `@storybook/react-vite`,
-  `@storybook/addon-vitest`, `@storybook/addon-a11y`, `@vitest/browser`,
-  `@vitest/browser-playwright`, `playwright`, and React for Storybook itself. Plus a 103 MB
-  Chromium download per machine.
+  `@storybook/addon-docs`, `@storybook/addon-vitest`, `@storybook/addon-a11y`, `react-docgen`,
+  `@vitest/browser`, `@vitest/browser-playwright`, `playwright`, and React for Storybook itself.
+  Plus a 103 MB Chromium download per machine.
 - Story files are type-checked separately (`pnpm typecheck:stories`), because they import the
   shared setup from outside their package.
 
@@ -163,6 +181,9 @@ until the colours are decided.
 
 - R6: decide how a change over time is noticed, then the cases, tests and baselines can go.
 - Add the story tests to `pnpm test` and CI.
+- Blocks (F1): none exist. The first candidate is the table with its filters.
 - The table. Its scenarios are the larger saving (a 900-line test kit) and the harder case:
   scripted interactions, and content supplied by the screen.
-- Docs in Storybook; hiding Storybook's own "Get started" panel.
+- The rest of Foundations Stage 2: `llms.txt`, per-component agent files, a registry, MCP.
+  Storybook has agent-facing features of its own that should be looked at before building these.
+- Hiding Storybook's own "Get started" panel; a published, static copy of the Storybook.

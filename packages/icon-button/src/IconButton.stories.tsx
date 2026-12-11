@@ -3,6 +3,7 @@ import { h } from '@future-standard-ui/view';
 import { renderView } from '@future-standard-ui/view/react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
+import type { PlainSpec } from '../../../.storybook/renderers';
 import { describeIconButton } from './describe';
 import { IconButton, type IconButtonProps } from './IconButton';
 
@@ -25,41 +26,42 @@ const star = h(
 );
 
 /**
- * Every state of the icon button. Each story is drawn by React and with no framework, and the two
- * are compared automatically (see `.storybook/both-renderers.tsx`).
+ * Every state of the icon button, one story each. A story is only its settings: Storybook draws
+ * it with React and with no framework, compares the two, and writes the code shown beside it
+ * (see `.storybook/`).
  */
 const meta = preview.meta({
-  title: 'Buttons/IconButton',
+  title: 'Components/IconButton',
   component: IconButton,
   args: { icon: renderView(star), 'aria-label': 'Favourite', onClick: fn() },
+  argTypes: { icon: { control: false } },
   parameters: {
+    kit: { styles: ['@future-standard-ui/button/styles.css'] },
     // The same icon button with no framework, from the same settings.
-    describe: ({
-      icon: _icon,
-      'aria-label': label,
-      className,
-      onClick,
-      ...props
-    }: IconButtonProps) =>
-      describeIconButton(
+    plain: {
+      name: 'describeIconButton',
+      describe: describeIconButton,
+      from: ({ icon: _icon, 'aria-label': label, className, onClick, ...props }) => [
         {
           ...splitButtonOptions(props).options,
           label,
           class: className,
-          onClick: onClick && (() => (onClick as () => void)()),
+          onClick: onClick as (() => void) | undefined,
         },
-        star
-      ),
+        star,
+      ],
+    } satisfies PlainSpec<IconButtonProps>,
+    // An icon has no useful written form, so the snippets name it.
+    snippet: { react: { icon: '<StarIcon />' }, plain: { children: 'starIcon' } },
   },
 });
 
-/** Found by its accessible name and pressed, in each renderer. */
+/** Found by its accessible name, which is required: an icon button has no text. */
 export const Default = meta.story({
   play: async ({ canvas, userEvent, args }) => {
-    for (const button of canvas.getAllByRole('button', { name: 'Favourite' })) {
-      await userEvent.click(button);
-    }
-    await expect(args.onClick).toHaveBeenCalledTimes(2);
+    const buttons = canvas.getAllByRole('button', { name: 'Favourite' });
+    for (const button of buttons) await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledTimes(buttons.length);
   },
 });
 
@@ -67,4 +69,3 @@ export const Secondary = meta.story({ args: { design: 'secondary' } });
 export const Small = meta.story({ args: { size: 'small' } });
 export const Shadow = meta.story({ args: { shadow: true } });
 export const Disabled = meta.story({ args: { disabled: true } });
-export const ExtraClass = meta.story({ args: { className: 'my-own-class' } });

@@ -13,7 +13,14 @@ export default defineConfig({
   test: {
     projects: [
       {
-        plugins: [storybookTest({ configDir: resolve(import.meta.dirname, '.storybook') })],
+        plugins: [
+          storybookTest({
+            configDir: resolve(import.meta.dirname, '.storybook'),
+            // Storybook shows one renderer at a time; the tests look at both, so `play`
+            // functions press the React component and the framework-free one.
+            initialGlobals: { renderer: 'both' },
+          }),
+        ],
         test: {
           name: 'storybook',
           browser: {

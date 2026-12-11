@@ -11,6 +11,10 @@ import { describeLoadingButton } from './describe';
 /** A button's props. `loading` shows the spinner and stops the button being pressed. */
 export type LoadingButtonProps = ButtonProps;
 
+/**
+ * A button for an action that takes a moment. While `loading` it shows a spinner and cannot be
+ * pressed; otherwise it is an ordinary button.
+ */
 export const LoadingButton = ({ children, ...props }: LoadingButtonProps) => {
   const { options, rest } = splitButtonOptions(props);
   return renderView(describeLoadingButton(options, foreign(children)), rest);

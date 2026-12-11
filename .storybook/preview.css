@@ -1,4 +1,6 @@
-/* How a story's two drawings are laid out. Nothing here styles a component. */
+/* Layout for Storybook itself. Nothing here styles a component. */
+
+/* A story is drawn by both renderers; only the chosen one is shown, unless both are asked for. */
 .renderers {
   display: flex;
   align-items: flex-start;
@@ -12,10 +14,49 @@
   justify-items: start;
 }
 
+.renderers figure[hidden] {
+  display: none;
+}
+
 .renderers figcaption {
+  display: none;
   font-family: var(--font-ui);
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--grey-10);
+}
+
+.renderers[data-show="both"] figcaption {
+  display: block;
+}
+
+/* The React / No framework switch at the top of a docs page. */
+.kit-flavour {
+  display: inline-flex;
+  margin: 8px 0 20px;
+  padding: 0;
+  min-width: 0;
+  border: 1px solid #c9ced6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.kit-flavour button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.kit-flavour button[aria-pressed="true"] {
+  background: #1b2230;
+  color: #fff;
+}
+
+.kit-example {
+  margin-bottom: 28px;
 }
