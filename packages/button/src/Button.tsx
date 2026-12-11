@@ -1,50 +1,18 @@
+/**
+ * The button as a React component.
+ *
+ * It holds no markup of its own. It draws the framework-free description in `describe.tsx` and
+ * layers your props on the element (`className`, `onClick`, `ref`, `aria-*`, …), so the React
+ * button and the plain-DOM button cannot differ.
+ */
+import { foreign } from '@future-standard-ui/view';
+import { renderView } from '@future-standard-ui/view/react';
 import type { ComponentPropsWithRef } from 'react';
-import styles from './Button.module.css';
+import { type ButtonOptions, describeButton, splitButtonOptions } from './describe';
 
-export type ButtonDesign = 'primary' | 'secondary' | 'warning' | 'danger' | 'text-only' | 'outline';
+export type ButtonProps = ComponentPropsWithRef<'button'> & ButtonOptions;
 
-export type ButtonSize = 'xsmall' | 'small' | 'normal' | 'large';
-
-export type ButtonProps = ComponentPropsWithRef<'button'> & {
-  /** Theme design driven by the central theme via `data-design`. */
-  design?: ButtonDesign;
-  /** Size scale owned by the component via `data-size`. */
-  size?: ButtonSize;
-  /** Adds the elevated drop/inner shadow treatment. */
-  shadow?: boolean;
-  /** Removes horizontal padding (e.g. icon-only). */
-  noPadding?: boolean;
-  /** Marks the button busy; also disables it. */
-  loading?: boolean;
+export const Button = ({ children, ...props }: ButtonProps) => {
+  const { options, rest } = splitButtonOptions(props);
+  return renderView(describeButton(options, foreign(children)), rest);
 };
-
-export const Button = ({
-  design = 'primary',
-  size = 'normal',
-  shadow = false,
-  noPadding = false,
-  loading = false,
-  disabled,
-  type = 'button',
-  className,
-  ref,
-  ...props
-}: ButtonProps) => (
-  <button
-    ref={ref}
-    type={type}
-    // Stable, un-hashed hook for targeted consumer overrides.
-    data-ui='button'
-    // Theme-driven design — selected in the theme package via [data-design].
-    data-design={design}
-    // Component-owned size scale.
-    data-size={size}
-    // Booleans as presence attributes (omitted when false).
-    data-shadow={shadow || undefined}
-    data-no-padding={noPadding || undefined}
-    data-loading={loading || undefined}
-    disabled={disabled || loading}
-    className={[styles.button, className].filter(Boolean).join(' ')}
-    {...props}
-  />
-);

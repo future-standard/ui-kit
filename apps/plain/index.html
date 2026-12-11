@@ -3,24 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Table without React</title>
+    <title>The kit without React</title>
 
-    <!-- The design tokens, the table's styles and the standard cells' styles: three files. -->
+    <!-- Styles: the design tokens, then one stylesheet per component used. -->
     <link rel="stylesheet" href="/packages/theme/dist/index.css" />
+    <link rel="stylesheet" href="/packages/button/dist/index.css" />
+    <link rel="stylesheet" href="/packages/icon-button/dist/index.css" />
+    <link rel="stylesheet" href="/packages/loading-button/dist/index.css" />
     <link rel="stylesheet" href="/packages/table-core/dist/index.css" />
     <link rel="stylesheet" href="/packages/table-cells/dist/index.css" />
     <link rel="stylesheet" href="./page.css" />
 
     <!--
       No bundler: the browser loads the built packages as they are. The import map only says
-      where each package's file is.
+      where each package's file is. Every entry here is framework-free.
     -->
     <script type="importmap">
       {
         "imports": {
           "@future-standard-ui/theme": "/packages/theme/dist/index.js",
+          "@future-standard-ui/view": "/packages/view/dist/index.js",
+          "@future-standard-ui/view/jsx-runtime": "/packages/view/dist/jsx-runtime.js",
+          "@future-standard-ui/view/dom": "/packages/view/dist/dom.js",
+          "@future-standard-ui/button/core": "/packages/button/dist/core.js",
+          "@future-standard-ui/icon-button/core": "/packages/icon-button/dist/core.js",
+          "@future-standard-ui/loading-button/core": "/packages/loading-button/dist/core.js",
           "@future-standard-ui/table-core": "/packages/table-core/dist/index.js",
-          "@future-standard-ui/table-core/jsx-runtime": "/packages/table-core/dist/jsx-runtime.js",
           "@future-standard-ui/table-cells": "/packages/table-cells/dist/index.js",
           "@future-standard-ui/table-dom": "/packages/table-dom/dist/index.js"
         }
@@ -35,17 +43,19 @@
           <h1>Cameras</h1>
           <p>
             This page has no React and no build step. The browser loads the kit's built files
-            directly.
+            directly: the buttons and the table are the same components a React screen uses.
           </p>
         </div>
-        <div class="toolbar">
-          <button type="button" id="status">Show loading</button>
-          <button type="button" id="empty">Show empty</button>
-          <button type="button" id="theme">Switch theme</button>
-        </div>
+        <div class="toolbar" id="toolbar"></div>
       </header>
       <div id="cameras"></div>
-      <output id="log" aria-live="polite">Interact with the table; what it reports appears here.</output>
+      <output id="log" aria-live="polite">Interact with the page; what it reports appears here.</output>
+
+      <section class="gallery">
+        <h2>Buttons</h2>
+        <div class="gallery-row" id="designs"></div>
+        <div class="gallery-row" id="sizes"></div>
+      </section>
     </main>
   </body>
 </html>

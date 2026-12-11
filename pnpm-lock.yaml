@@ -93,13 +93,14 @@ importers:
         version: 2.2.2(vite@8.0.0)
 
   packages/button:
+    dependencies:
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
         version: link:../build-config
-      '@future-standard-ui/view':
-        specifier: workspace:*
-        version: link:../view
       '@testing-library/dom':
         specifier: 10.4.1
         version: 10.4.1
@@ -139,13 +140,13 @@ importers:
       '@future-standard-ui/button':
         specifier: workspace:*
         version: link:../button
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
         version: link:../build-config
-      '@future-standard-ui/view':
-        specifier: workspace:*
-        version: link:../view
       '@testing-library/dom':
         specifier: 10.4.1
         version: 10.4.1
@@ -185,13 +186,13 @@ importers:
       '@future-standard-ui/button':
         specifier: workspace:*
         version: link:../button
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
         version: link:../build-config
-      '@future-standard-ui/view':
-        specifier: workspace:*
-        version: link:../view
       '@testing-library/dom':
         specifier: 10.4.1
         version: 10.4.1

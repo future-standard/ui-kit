@@ -1,25 +1,17 @@
-import { Button } from '@future-standard-ui/button';
-import type { ComponentPropsWithRef } from 'react';
-import styles from './LoadingButton.module.css';
+/**
+ * The loading button as a React component: the framework-free description in `describe.tsx`,
+ * drawn by React, with your props layered on the element.
+ */
+import type { ButtonProps } from '@future-standard-ui/button';
+import { splitButtonOptions } from '@future-standard-ui/button/core';
+import { foreign } from '@future-standard-ui/view';
+import { renderView } from '@future-standard-ui/view/react';
+import { describeLoadingButton } from './describe';
 
-export type LoadingButtonProps = ComponentPropsWithRef<typeof Button> & {
-  loading?: boolean;
-};
+/** A button's props. `loading` shows the spinner and stops the button being pressed. */
+export type LoadingButtonProps = ButtonProps;
 
-export const LoadingButton = ({
-  loading = false,
-  disabled,
-  children,
-  className,
-  ref,
-  ...props
-}: LoadingButtonProps) => {
-  const classes = [loading ? styles.loading : '', className].filter(Boolean).join(' ');
-
-  return (
-    <Button ref={ref} className={classes} disabled={disabled || loading} {...props}>
-      {loading && <span className={styles.spinner} aria-hidden='true' />}
-      {children}
-    </Button>
-  );
+export const LoadingButton = ({ children, ...props }: LoadingButtonProps) => {
+  const { options, rest } = splitButtonOptions(props);
+  return renderView(describeLoadingButton(options, foreign(children)), rest);
 };

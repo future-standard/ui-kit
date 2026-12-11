@@ -1,14 +1,19 @@
 /**
- * A table with no React and no build step.
+ * A page with no React and no build step.
  *
  * Everything imported here is a built file from this repository, loaded by the browser as it is
- * (see the import map in index.html). The schema is the same JSON a React screen would pass to
- * `<DataTable>`; `mountTable` draws it and keeps it up to date.
+ * (see the import map in index.html). A component describes itself as plain data and
+ * `createRoot(...).render(...)` draws it; the table adds `mountTable`, which also keeps its own
+ * state. The schema is the same JSON a React screen would pass to `<DataTable>`.
  */
+import { describeButton } from '@future-standard-ui/button/core';
+import { describeIconButton } from '@future-standard-ui/icon-button/core';
+import { describeLoadingButton } from '@future-standard-ui/loading-button/core';
 import { createTableCells } from '@future-standard-ui/table-cells';
-import { h } from '@future-standard-ui/table-core';
 import { mountTable } from '@future-standard-ui/table-dom';
 import { getThemeController } from '@future-standard-ui/theme';
+import { h } from '@future-standard-ui/view';
+import { createRoot } from '@future-standard-ui/view/dom';
 
 const schema = {
   id: 'cameras-plain',
@@ -179,19 +184,66 @@ const mounted = mountTable(document.querySelector('#cameras'), {
   },
 });
 
-let loading = false;
-document.querySelector('#status').addEventListener('click', (event) => {
-  loading = !loading;
-  mounted.update({ status: loading ? 'loading' : 'idle' });
-  event.currentTarget.textContent = loading ? 'Finish loading' : 'Show loading';
-});
+// ---- Buttons ------------------------------------------------------------------------------------
+// A button has no state of its own. The page keeps the state and draws the buttons again when it
+// changes; the renderer updates the existing elements in place, so focus is not lost.
 
+const theme = getThemeController();
+const toolbar = createRoot(document.querySelector('#toolbar'));
+let loading = false;
 let empty = false;
-document.querySelector('#empty').addEventListener('click', (event) => {
+
+const reload = () => {
+  loading = true;
+  mounted.update({ status: 'loading' });
+  drawToolbar();
+  setTimeout(() => {
+    loading = false;
+    mounted.update({ status: empty ? 'empty' : 'idle' });
+    drawToolbar();
+  }, 1500);
+};
+
+const toggleEmpty = () => {
   empty = !empty;
   mounted.update({ data: empty ? [] : cameras, status: empty ? 'empty' : 'idle' });
-  event.currentTarget.textContent = empty ? 'Show cameras' : 'Show empty';
-});
+  drawToolbar();
+};
 
-document.querySelector('#theme').addEventListener('click', getThemeController().toggle);
-getThemeController();
+const drawToolbar = () =>
+  toolbar.render([
+    describeLoadingButton(
+      { design: 'secondary', size: 'small', loading, onClick: reload, attrs: { id: 'reload' } },
+      loading ? 'Reloading…' : 'Reload'
+    ),
+    describeButton(
+      { design: 'outline', size: 'small', onClick: toggleEmpty, attrs: { id: 'empty' } },
+      empty ? 'Show cameras' : 'Show empty'
+    ),
+    describeIconButton(
+      {
+        label: 'Switch between light and dark',
+        design: 'text-only',
+        size: 'small',
+        onClick: theme.toggle,
+        attrs: { id: 'theme' },
+      },
+      icon('M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z')
+    ),
+  ]);
+drawToolbar();
+
+const pressed = (name) => () => say(`Pressed the ${name} button`);
+createRoot(document.querySelector('#designs')).render(
+  ['primary', 'secondary', 'warning', 'danger', 'outline', 'text-only'].map((design) =>
+    describeButton({ design, key: design, onClick: pressed(design) }, design)
+  )
+);
+createRoot(document.querySelector('#sizes')).render([
+  ...['xsmall', 'small', 'normal', 'large'].map((size) =>
+    describeButton({ size, key: size, onClick: pressed(size) }, size)
+  ),
+  describeButton({ shadow: true, key: 'shadow', onClick: pressed('shadow') }, 'shadow'),
+  describeButton({ disabled: true, key: 'disabled' }, 'disabled'),
+  describeLoadingButton({ loading: true, key: 'loading' }, 'loading'),
+]);

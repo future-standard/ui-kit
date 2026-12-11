@@ -72,6 +72,39 @@
           }
         }
       }
+    },
+    {
+      "includes": [
+        "packages/view/src/**",
+        "packages/table-core/src/**",
+        "packages/table-cells/src/**",
+        "packages/table-dom/src/**",
+        "packages/theme/src/index.ts",
+        "packages/theme/src/theme.ts",
+        "packages/*/src/core.ts",
+        "packages/*/src/describe.ts",
+        "packages/*/src/describe.tsx",
+        "apps/plain/**",
+        "!packages/view/src/react.ts",
+        "!**/*.test.ts",
+        "!**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "react": "This file is framework-free: it has to run on a page with no React. Put React code in the package's React entry instead.",
+                  "react-dom": "This file is framework-free: it has to run on a page with no React. Put React code in the package's React entry instead.",
+                  "react/jsx-runtime": "This file is framework-free: it has to run on a page with no React. Put React code in the package's React entry instead."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }
