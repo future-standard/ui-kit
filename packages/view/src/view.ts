@@ -1,10 +1,10 @@
 /**
  * Descriptions — plain data saying which elements to draw.
  *
- * The core never touches the page and never imports a framework. It returns descriptions; a
- * renderer (plain DOM, React, anything else) turns them into real elements. That keeps one
- * implementation of every part and every cell, and makes "two renderers draw the same thing" a
- * property of the design instead of something each renderer has to get right by hand.
+ * A kit component never touches the page and never imports a framework. It returns a description;
+ * a renderer (plain DOM, React, anything else) turns it into real elements. That keeps one
+ * implementation of every component, and makes "two renderers draw the same thing" a property of
+ * the design instead of something each renderer has to get right by hand.
  *
  * Rules:
  *  - `attrs` use real HTML / SVG attribute names (`class`, `colspan`, `datetime`, `stroke-width`).
@@ -13,8 +13,6 @@
  *  - `props` are the things that are element state rather than attributes.
  *  - Handlers are told what happened in neutral terms (`ViewEvent`), never given a framework event.
  *  - `undefined` attributes and styles are dropped by the renderer.
- *
- * This module is generic. It lives in `table-core` until a second component needs it.
  */
 
 /** What a handler is told about the interaction. Filled in by the renderer from its own event. */
@@ -141,3 +139,7 @@ export const flattenChildren = (children: readonly ViewChild[] | undefined): Fla
   for (const child of children ?? []) visit(child);
   return out;
 };
+
+/** Join class names, leaving out anything empty: `classNames(styles.button, extra, on && styles.on)`. */
+export const classNames = (...names: unknown[]): string =>
+  names.filter((name) => typeof name === 'string' && name !== '').join(' ');

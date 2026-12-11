@@ -30,7 +30,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@future-standard-ui/table-core": "workspace:*"
+    "@future-standard-ui/table-core": "workspace:*",
+    "@future-standard-ui/view": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",

@@ -1,10 +1,11 @@
 /**
  * JSX for descriptions.
  *
- * A file that starts with `/** @jsxImportSource @future-standard-ui/table-core *\/` (or `.` inside
- * this package) can write descriptions as JSX. **It is not React.** The JSX compiles to calls to
- * `jsx` below, which return the same plain `ViewElement` objects `h()` builds: no components with
- * state, no hooks, no rendering. A renderer (React or plain DOM) draws the result later.
+ * A file that starts with `/** @jsxImportSource @future-standard-ui/view *\/` can write
+ * descriptions as JSX (a package can also set `jsxImportSource` once in its `tsconfig.json`).
+ * **It is not React.** The JSX compiles to calls to `jsx` below, which return the same plain
+ * `ViewElement` objects `h()` builds: no components with state, no hooks, no rendering. A renderer
+ * (React or plain DOM) draws the result later.
  *
  * What differs from React's JSX, on purpose:
  *  - attributes use their HTML names: `class`, `colspan`, `datetime`, `stroke-width`;

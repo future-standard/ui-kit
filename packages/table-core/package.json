@@ -17,26 +17,6 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./jsx-runtime": {
-      "import": {
-        "types": "./dist/jsx-runtime.d.ts",
-        "default": "./dist/jsx-runtime.js"
-      },
-      "require": {
-        "types": "./dist/jsx-runtime.d.ts",
-        "default": "./dist/jsx-runtime.cjs"
-      }
-    },
-    "./jsx-dev-runtime": {
-      "import": {
-        "types": "./dist/jsx-dev-runtime.d.ts",
-        "default": "./dist/jsx-dev-runtime.js"
-      },
-      "require": {
-        "types": "./dist/jsx-dev-runtime.d.ts",
-        "default": "./dist/jsx-dev-runtime.cjs"
-      }
-    },
     "./schema.json": "./schema/table.schema.json",
     "./styles.css": "./dist/index.css"
   },
@@ -51,6 +31,9 @@
     "build": "vite build",
     "typecheck": "tsc --emitDeclarationOnly",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "@future-standard-ui/view": "workspace:*"
   },
   "devDependencies": {
     "@future-standard-ui/build-config": "workspace:*",

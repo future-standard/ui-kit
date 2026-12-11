@@ -1,5 +1,26 @@
 // Schema
 
+// Descriptions: the kit's generic format, re-exported so a table needs one import.
+export type {
+  FlatChild,
+  ViewAttributes,
+  ViewChild,
+  ViewElement,
+  ViewEvent,
+  ViewForeign,
+  ViewHandler,
+  ViewHandlers,
+  ViewProps,
+  ViewStyle,
+} from '@future-standard-ui/view';
+export {
+  flattenChildren,
+  foreign,
+  h,
+  isViewElement,
+  isViewForeign,
+  toViewChild,
+} from '@future-standard-ui/view';
 export type { Accessor } from './accessor';
 // Accessors
 export { createAccessor, getRowKey, resolvePath } from './accessor';
@@ -139,30 +160,8 @@ export { createStore, resolveUpdater } from './store';
 // Styles
 export { tableClasses } from './styles';
 export type { TableInstance, TableOptions } from './table';
-
 // Table instance
 export { createTable } from './table';
 export type { SchemaIssue } from './validate';
 // Validation
 export { assertSchema, SchemaError, validateSchema } from './validate';
-export type {
-  FlatChild,
-  ViewAttributes,
-  ViewChild,
-  ViewElement,
-  ViewEvent,
-  ViewForeign,
-  ViewHandler,
-  ViewHandlers,
-  ViewProps,
-  ViewStyle,
-} from './view';
-// Descriptions: the generic format
-export {
-  flattenChildren,
-  foreign,
-  h,
-  isViewElement,
-  isViewForeign,
-  toViewChild,
-} from './view';

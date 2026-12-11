@@ -28,6 +28,7 @@ import {
   toViewChild,
   type ViewChild,
 } from '@future-standard-ui/table-core';
+import { renderView } from '@future-standard-ui/view/react';
 import { type ComponentPropsWithRef, type ReactNode, useMemo } from 'react';
 import { defaultCellRenderers } from './cells';
 import {
@@ -41,7 +42,6 @@ import {
   type TableSlots,
   useTableContext,
 } from './context';
-import { renderView } from './renderView';
 
 /** A part's own content, when the consumer passed any; otherwise the part draws its usual content. */
 const own = (children: ReactNode): ViewChild | undefined =>

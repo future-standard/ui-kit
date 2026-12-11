@@ -1,18 +1,20 @@
 /**
  * Draw descriptions with React.
  *
- * The core describes what to show as plain data (`ViewElement`); this turns a description into
- * React elements. It is the whole of the React-specific rendering logic: everything about *what*
- * a table part or a cell contains lives in the framework-free packages.
+ * A kit component describes what to show as plain data (`ViewElement`); this turns a description
+ * into React elements. It is the whole of the React-specific rendering logic: everything about
+ * *what* a component contains lives in the framework-free code.
  *
- * This is generic: it knows nothing about tables. It lives here until a second component needs it.
+ * This is generic: it knows nothing about any component. Every React component in the kit is its
+ * description drawn by this, with the consumer's own props layered on top:
+ *
+ * ```tsx
+ * export const Button = ({ children, ...props }: ButtonProps) => {
+ *   const { options, rest } = splitButtonOptions(props);
+ *   return renderView(describeButton(options, foreign(children)), rest);
+ * };
+ * ```
  */
-import {
-  isViewElement,
-  isViewForeign,
-  type ViewChild,
-  type ViewElement,
-} from '@future-standard-ui/table-core';
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -21,6 +23,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
+import { classNames, isViewElement, isViewForeign, type ViewChild, type ViewElement } from './view';
 
 /** HTML / SVG attribute names React spells differently. Everything else passes through. */
 const REACT_NAMES: Record<string, string> = {
@@ -39,8 +42,6 @@ const REACT_NAMES: Record<string, string> = {
 
 const camelCase = (name: string) =>
   name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-
-const cx = (...classes: unknown[]) => classes.filter(Boolean).join(' ');
 
 const toProps = (view: ViewElement): Record<string, unknown> => {
   const props: Record<string, unknown> = {};
@@ -103,7 +104,7 @@ export type ViewOverrides = {
 export const renderView = (view: ViewElement, overrides: ViewOverrides = {}): ReactElement => {
   const { className, style, ...rest } = overrides;
   const props = toProps(view);
-  if (className) props.className = cx(props.className, className);
+  if (className) props.className = classNames(props.className, className);
   if (style) props.style = { ...(props.style as CSSProperties | undefined), ...style };
   Object.assign(props, rest);
   return createElement(view.tag, props, ...collect(view.children));

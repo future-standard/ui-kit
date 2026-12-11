@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": "src",
     "outDir": "dist",
-    "jsxImportSource": "@future-standard-ui/table-core"
+    "jsxImportSource": "@future-standard-ui/view"
   },
   "include": ["src", "../build-config/css-modules.d.ts"],
   "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.fixtures.ts"]

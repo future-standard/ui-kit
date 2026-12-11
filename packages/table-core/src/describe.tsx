@@ -1,8 +1,8 @@
-/** @jsxImportSource . */
+/** @jsxImportSource @future-standard-ui/view */
 /**
  * The table as a description: every part, with its attributes, state and handlers, as plain data.
  *
- * The JSX in this file is not React. It compiles to plain objects (see `jsx-runtime.ts`); a
+ * The JSX in this file is not React. It compiles to plain objects (`@future-standard-ui/view`); a
  * renderer draws them later and adds nothing of its own. All structure, all wiring (which click
  * does what) and all derived layout (pin offsets, column spans, which group header may hide) live
  * here, once.
@@ -12,6 +12,7 @@
  * descriptions. A part function that takes `children` draws its usual content when none is given.
  */
 
+import type { ViewAttributes, ViewChild, ViewElement } from '@future-standard-ui/view';
 import { resolvePath } from './accessor';
 import {
   getPinStyle,
@@ -33,7 +34,6 @@ import { type ColumnSchema, resolveFeatures } from './schema';
 import { getEffectiveStatus } from './status';
 import { tableClasses as c } from './styles';
 import type { TableInstance } from './table';
-import type { ViewAttributes, ViewChild, ViewElement } from './view';
 
 // ---------------------------------------------------------------------------
 // Cells

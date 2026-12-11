@@ -6,17 +6,31 @@
  * elements keep their identity: keyboard focus, scroll position and text selection survive an
  * update, and a row that moves is moved rather than rebuilt.
  *
- * This is generic: it knows nothing about tables. It lives here until a second component needs it.
+ * This is generic: it knows nothing about any component. Every kit component's plain-DOM form is
+ * its description drawn by this.
+ *
+ * ```ts
+ * const root = createRoot(document.querySelector('#save'));
+ * root.render(describeButton({ onClick: save }, 'Save'));
+ * ```
  */
 import {
-  compactAttributes,
   type FlatChild,
   flattenChildren,
   isViewForeign,
   type ViewChild,
   type ViewElement,
   type ViewProps,
-} from '@future-standard-ui/table-core';
+} from './view';
+
+/** A record without its `undefined` entries: an attribute or style that is absent is not drawn. */
+const defined = (record: Record<string, string | undefined>): Record<string, string> => {
+  const out: Record<string, string> = {};
+  for (const [name, value] of Object.entries(record)) {
+    if (value !== undefined) out[name] = value;
+  }
+  return out;
+};
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const EVENT_TYPES = ['click', 'change'] as const;
@@ -64,14 +78,14 @@ const dispatch = (event: Event): void => {
     });
   }
   // Inputs are controlled: show what the latest description says, not what the browser toggled.
-  // If the handler changed state, the table has already been redrawn and this is a no-op.
+  // If the handler changed state, the component has already been redrawn and this is a no-op.
   const latest = drawnFrom.get(element);
   if (latest?.props) applyProps(element, latest.props);
 };
 
 const applyElement = (element: Element, previous: ViewElement | undefined, next: ViewElement) => {
-  const before = compactAttributes(previous?.attrs ?? {});
-  const after = compactAttributes(next.attrs ?? {});
+  const before = defined(previous?.attrs ?? {});
+  const after = defined(next.attrs ?? {});
   for (const name of Object.keys(before)) {
     if (!(name in after)) element.removeAttribute(name);
   }
@@ -79,8 +93,8 @@ const applyElement = (element: Element, previous: ViewElement | undefined, next:
     if (before[name] !== value) element.setAttribute(name, value);
   }
 
-  const styleBefore = compactAttributes(previous?.style ?? {});
-  const styleAfter = compactAttributes(next.style ?? {});
+  const styleBefore = defined(previous?.style ?? {});
+  const styleAfter = defined(next.style ?? {});
   const style = (element as HTMLElement).style;
   for (const name of Object.keys(styleBefore)) {
     if (!(name in styleAfter)) style.removeProperty(name);

@@ -8,7 +8,7 @@ import {
   type ViewCells,
   type ViewChild,
 } from '@future-standard-ui/table-core';
-import { createRoot } from './patch';
+import { createRoot } from '@future-standard-ui/view/dom';
 
 /** Content a plain-DOM screen can supply: a description, text, or an element it built itself. */
 export type DomContent = ViewChild | Node;

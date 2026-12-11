@@ -34,6 +34,8 @@ export {
   tableClasses,
   validateSchema,
 } from '@future-standard-ui/table-core';
+// The generic React renderer, re-exported for screens that draw descriptions themselves.
+export { renderView, toReactNode, type ViewOverrides } from '@future-standard-ui/view/react';
 export { compositeCell, defaultCellRenderers, resolveCellRenderer, textCell } from './cells';
 export {
   type CellActionEvent,
@@ -49,7 +51,6 @@ export {
   useTableContext,
 } from './context';
 export { DataTable, type DataTableProps } from './DataTable';
-export { renderView, toReactNode, type ViewOverrides } from './renderView';
 // Primitives are exposed through the `Table` namespace (`Table.Root`, `Table.Row`, …) so their
 // names never collide with the core's row-model types when both packages are re-exported together.
 export {

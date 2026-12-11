@@ -1,5 +1,5 @@
+import { diffLines, serialize } from '@future-standard-ui/view/testing';
 import type { Mount, Scenario } from './scenario';
-import { diffLines, serialize } from './serialize';
 
 /**
  * Mount a scenario, perform its steps, and return the transcript: the full markup once, then for

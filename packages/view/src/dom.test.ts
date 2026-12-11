@@ -1,6 +1,6 @@
-import { foreign, h, type ViewChild } from '@future-standard-ui/table-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createRoot } from './patch';
+import { createRoot } from './dom';
+import { foreign, h, type ViewChild } from './view';
 
 const setup = () => {
   const container = document.createElement('div');

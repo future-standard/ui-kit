@@ -1,7 +1,7 @@
-import { foreign, h } from '@future-standard-ui/table-core';
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { renderView, toReactNode } from './renderView';
+import { renderView, toReactNode } from './react';
+import { foreign, h } from './view';
 
 describe('renderView', () => {
   it('translates attribute and style names React spells differently', () => {

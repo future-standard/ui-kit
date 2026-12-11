@@ -169,6 +169,9 @@ importers:
       '@future-standard-ui/table-core':
         specifier: workspace:*
         version: link:../table-core
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
@@ -212,6 +215,9 @@ importers:
       '@future-standard-ui/table-core':
         specifier: workspace:*
         version: link:../table-core
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
@@ -254,6 +260,10 @@ importers:
         version: 4.1.11(jsdom@30.0.1)(vite@8.0.0)
 
   packages/table-core:
+    dependencies:
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
@@ -273,6 +283,9 @@ importers:
       '@future-standard-ui/table-core':
         specifier: workspace:*
         version: link:../table-core
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*
@@ -307,6 +320,9 @@ importers:
       '@future-standard-ui/table-dom':
         specifier: workspace:*
         version: link:../table-dom
+      '@future-standard-ui/view':
+        specifier: workspace:*
+        version: link:../view
       '@testing-library/dom':
         specifier: 10.4.1
         version: 10.4.1
@@ -433,6 +449,45 @@ importers:
       vite:
         specifier: 8.0.0
         version: 8.0.0
+
+  packages/view:
+    devDependencies:
+      '@future-standard-ui/build-config':
+        specifier: workspace:*
+        version: link:../build-config
+      '@testing-library/dom':
+        specifier: 10.4.1
+        version: 10.4.1
+      '@testing-library/jest-dom':
+        specifier: 7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.1)(vitest@4.1.11(jsdom@30.0.1)(vite@8.0.0))
+      '@testing-library/react':
+        specifier: 16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@types/react':
+        specifier: 19.2.14
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.14)
+      jsdom:
+        specifier: 30.0.1
+        version: 30.0.1
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.0.0
+        version: 8.0.0
+      vitest:
+        specifier: 4.1.11
+        version: 4.1.11(jsdom@30.0.1)(vite@8.0.0)
 
 packages:
 
