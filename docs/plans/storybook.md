@@ -133,8 +133,10 @@ both turned out to be the wrong grain, and each was corrected on the evidence:
 
 - **One story per value read as overload** (16 entries for `Button`, most differing only in
   colour). Now an example shows every value of one thing that varies.
-- **Listing those examples in the sidebar repeated the Docs page.** Now the sidebar holds a
-  component's Docs page and its default story.
+- **Listing every example in the sidebar repeated the Docs page.** Now the sidebar holds a
+  component's Docs page, its default story, and one story per feature that changes what the
+  component is made of (for the button: with an icon, loading). Values of a setting, such as
+  designs and sizes, are covered by a control and stay on the Docs page only.
 - **Three button components were one button with two optional extras.** They were merged; the
   evidence is in `docs/components/button/README.md`.
 

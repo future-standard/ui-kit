@@ -35,10 +35,11 @@ const icon = renderView(download);
  * with React and with no framework, compares the two, and writes the code shown under it
  * (see `.storybook/`).
  *
- * In the sidebar the button is its Docs page and `Default`, where the controls change every
- * setting. The Docs page shows one example per thing that varies (designs, sizes, icon, loading),
- * each with every value side by side: those stories are tagged `!dev`, which keeps them out of
- * the sidebar. Stories also tagged `!autodocs` are behaviours kept for the tests.
+ * The sidebar lists the button's Docs page, `Default` (where the controls change every setting)
+ * and one story per feature that changes what the button is made of: an icon, loading. Designs
+ * and sizes are only values of a setting, so a control covers them; they are tagged `!dev`,
+ * which keeps them on the Docs page and out of the sidebar. Stories also tagged `!autodocs` are
+ * behaviours kept for the tests.
  */
 const meta = preview.meta({
   title: 'Components/Button',
@@ -111,7 +112,6 @@ export const Sizes = meta.story({
  */
 export const WithIcon = meta.story({
   name: 'With an icon',
-  tags: ['!dev'],
   args: { design: 'secondary' },
   parameters: {
     each: [
@@ -127,7 +127,6 @@ export const WithIcon = meta.story({
  * with no icon gains the spinner before its label.
  */
 export const Loading = meta.story({
-  tags: ['!dev'],
   args: { loading: true },
   parameters: {
     each: [
