@@ -1,13 +1,16 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import type { PlainSpec } from '../../../.storybook/renderers';
+import type { Each, PlainSpec } from '../../../.storybook/renderers';
 import { Button, type ButtonProps } from './Button';
 import { describeButton, splitButtonOptions } from './describe';
 
 /**
- * Every state of the button, one story each. A story is only its settings: Storybook draws it
- * with React and with no framework, compares the two, and writes the code shown beside it
+ * The button's examples and its tested states. A story is only its settings: Storybook draws it
+ * with React and with no framework, compares the two, and writes the code shown under it
  * (see `.storybook/`).
+ *
+ * The docs page shows one example per thing that varies (designs, sizes, states, options), each
+ * with every value side by side. Stories tagged `!autodocs` are behaviours kept for the tests.
  */
 const meta = preview.meta({
   title: 'Components/Button',
@@ -37,27 +40,67 @@ const meta = preview.meta({
   },
 });
 
-export const Primary = meta.story({ args: { design: 'primary' } });
-export const Secondary = meta.story({ args: { design: 'secondary' } });
-export const Warning = meta.story({ args: { design: 'warning', children: 'Archive' } });
-export const Danger = meta.story({ args: { design: 'danger', children: 'Delete' } });
-export const Outline = meta.story({ args: { design: 'outline', children: 'Cancel' } });
-export const TextOnly = meta.story({ args: { design: 'text-only', children: 'Skip' } });
+/** The button as it comes: the primary design at the normal size. */
+export const Default = meta.story({});
 
-export const XSmall = meta.story({ args: { size: 'xsmall' } });
-export const Small = meta.story({ args: { size: 'small' } });
-export const Large = meta.story({ args: { size: 'large' } });
+/** The design sets the button's colours, which come from the theme. */
+export const Designs = meta.story({
+  parameters: {
+    each: [
+      { design: 'primary', children: 'Primary' },
+      { design: 'secondary', children: 'Secondary' },
+      { design: 'warning', children: 'Warning' },
+      { design: 'danger', children: 'Danger' },
+      { design: 'outline', children: 'Outline' },
+      { design: 'text-only', children: 'Text only' },
+    ] satisfies Each<ButtonProps>,
+  },
+});
 
-/** The raised treatment. */
-export const Shadow = meta.story({ args: { shadow: true } });
-/** No horizontal padding, for a button that is only as wide as its content. */
-export const NoPadding = meta.story({ args: { noPadding: true } });
-/** Submits the form it is in. A button is `type='button'` unless told otherwise. */
-export const Submit = meta.story({ args: { type: 'submit', children: 'Send' } });
+/** Four sizes. `normal` is the default. */
+export const Sizes = meta.story({
+  parameters: {
+    each: [
+      { size: 'xsmall', children: 'XSmall' },
+      { size: 'small', children: 'Small' },
+      { size: 'normal', children: 'Normal' },
+      { size: 'large', children: 'Large' },
+    ] satisfies Each<ButtonProps>,
+  },
+});
+
+/** A disabled button cannot be pressed. Neither can a loading one: it is busy. */
+export const States = meta.story({
+  parameters: {
+    each: [
+      { disabled: true, children: 'Disabled' },
+      { loading: true, children: 'Loading' },
+    ] satisfies Each<ButtonProps>,
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    for (const button of canvas.getAllByRole('button')) {
+      await expect(button).toBeDisabled();
+      await userEvent.click(button);
+    }
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+});
+
+/** `shadow` raises the button. `noPadding` makes it only as wide as its content. */
+export const Options = meta.story({
+  parameters: {
+    each: [
+      { shadow: true, children: 'Shadow' },
+      { noPadding: true, children: 'No padding' },
+    ] satisfies Each<ButtonProps>,
+  },
+});
+
+// ---- Behaviours: tested in both forms, not shown on the docs page -------------------------------
 
 /** Pressing the button calls `onClick`. */
 export const Pressed = meta.story({
-  parameters: { snippet: { react: { onClick: 'save' }, plain: { onClick: 'save' } } },
+  tags: ['!autodocs'],
   play: async ({ canvas, userEvent, args }) => {
     const buttons = canvas.getAllByRole('button', { name: 'Save' });
     for (const button of buttons) await userEvent.click(button);
@@ -65,29 +108,14 @@ export const Pressed = meta.story({
   },
 });
 
-/** A disabled button cannot be pressed. */
-export const Disabled = meta.story({
-  args: { disabled: true },
-  play: async ({ canvas, userEvent, args }) => {
-    for (const button of canvas.getAllByRole('button', { name: 'Save' })) {
-      await expect(button).toBeDisabled();
-      await userEvent.click(button);
-    }
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
-});
-
-/** A loading button is busy, so it cannot be pressed either. */
-export const Loading = meta.story({
-  args: { loading: true },
-  play: async ({ canvas, userEvent, args }) => {
-    for (const button of canvas.getAllByRole('button', { name: 'Save' })) {
-      await expect(button).toBeDisabled();
-      await userEvent.click(button);
-    }
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
+/** Submits the form it is in. A button is `type='button'` unless told otherwise. */
+export const Submit = meta.story({
+  tags: ['!autodocs'],
+  args: { type: 'submit', children: 'Send' },
 });
 
 /** Your own class is added beside the button's. */
-export const ExtraClass = meta.story({ args: { className: 'my-own-class' } });
+export const ExtraClass = meta.story({
+  tags: ['!autodocs'],
+  args: { className: 'my-own-class' },
+});

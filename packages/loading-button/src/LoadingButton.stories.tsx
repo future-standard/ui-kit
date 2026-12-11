@@ -2,13 +2,13 @@ import { Button, type ButtonProps } from '@future-standard-ui/button';
 import { describeButton, splitButtonOptions } from '@future-standard-ui/button/core';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import type { PlainSpec } from '../../../.storybook/renderers';
+import type { Each, PlainSpec } from '../../../.storybook/renderers';
 import { describeLoadingButton } from './describe';
 import { LoadingButton } from './LoadingButton';
 
 /**
- * Every state of the loading button, one story each. A story is only its settings: Storybook
- * draws it with React and with no framework, compares the two, and writes the code shown beside
+ * The loading button's examples and its tested states. A story is only its settings: Storybook
+ * draws it with React and with no framework, compares the two, and writes the code shown under
  * it (see `.storybook/`).
  */
 const meta = preview.meta({
@@ -33,8 +33,8 @@ const meta = preview.meta({
   },
 });
 
-/** Not loading: an ordinary button that can be pressed. */
-export const Idle = meta.story({
+/** Not loading, it is an ordinary button and can be pressed. */
+export const Default = meta.story({
   play: async ({ canvas, userEvent, args }) => {
     const buttons = canvas.getAllByRole('button', { name: 'Submit' });
     for (const button of buttons) await userEvent.click(button);
@@ -42,23 +42,25 @@ export const Idle = meta.story({
   },
 });
 
-/** Loading: a spinner appears and the button cannot be pressed. */
+/**
+ * While loading it shows a spinner and cannot be pressed. It takes every design and size of the
+ * button.
+ */
 export const Loading = meta.story({
-  args: { loading: true, children: 'Submitting…' },
+  parameters: {
+    each: [
+      { loading: true, children: 'Submitting…' },
+      { loading: true, design: 'danger', children: 'Deleting…' },
+      { loading: true, design: 'outline', size: 'small', children: 'Saving…' },
+    ] satisfies Each<ButtonProps>,
+  },
   play: async ({ canvas, userEvent, args }) => {
-    for (const button of canvas.getAllByRole('button', { name: 'Submitting…' })) {
+    for (const button of canvas.getAllByRole('button')) {
       await expect(button).toBeDisabled();
       await userEvent.click(button);
     }
     await expect(args.onClick).not.toHaveBeenCalled();
   },
-});
-
-export const Disabled = meta.story({ args: { disabled: true } });
-
-/** Any design and size of the button can be loading. */
-export const LoadingDanger = meta.story({
-  args: { loading: true, design: 'danger', size: 'large', children: 'Deleting…' },
 });
 
 /** The usual pair at the foot of a form: a way out, and the action that takes a moment. */
@@ -107,3 +109,8 @@ export const WithCancel = meta.story({
     },
   },
 });
+
+// ---- Behaviours: tested in both forms, not shown on the docs page -------------------------------
+
+/** A disabled loading button is disabled whether or not it is loading. */
+export const Disabled = meta.story({ tags: ['!autodocs'], args: { disabled: true } });

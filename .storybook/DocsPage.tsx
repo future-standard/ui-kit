@@ -1,6 +1,6 @@
 /**
  * The page every component gets, in one fixed order: what it is, how to install it, how to import
- * it, its props, every variant with its code, and how it is used with other components.
+ * it, its props, a few examples with their code, and how it is used with other components.
  *
  * Nothing on the page is written per component. It is built from the component's types and
  * comments, the stories, and the kit's conventions (a component in `packages/button` is installed
@@ -68,8 +68,11 @@ export const KitDocsPage = () => {
     ].join('\n'),
   };
 
-  const variants = stories.filter((story) => !story.tags.includes('composition'));
-  const compositions = stories.filter((story) => story.tags.includes('composition'));
+  // The page shows the examples a reader needs. A story tagged `!autodocs` is a state kept for
+  // the tests (a behaviour, an edge case): it runs and is compared like any other, off the page.
+  const shown = stories.filter((story) => story.tags.includes('autodocs'));
+  const examples = shown.filter((story) => !story.tags.includes('composition')).slice(1);
+  const compositions = shown.filter((story) => story.tags.includes('composition'));
   const section = (story: (typeof stories)[number]) => (
     <section key={story.id} className='kit-example'>
       <h3 id={story.id}>{story.name}</h3>
@@ -119,8 +122,8 @@ export const KitDocsPage = () => {
       )}
       <Controls />
 
-      <h2 id='variants'>Variants</h2>
-      {variants.map(section)}
+      {examples.length > 0 && <h2 id='examples'>Examples</h2>}
+      {examples.map(section)}
 
       {compositions.length > 0 && (
         <>

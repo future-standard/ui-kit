@@ -12,11 +12,11 @@
  * So a story needs no rendering code and no test code to be a React-versus-plain test, and a
  * reader of the docs sees one component, not two.
  */
-import { toViewChild, type ViewChild } from '@future-standard-ui/view';
+import { h, toViewChild, type ViewChild } from '@future-standard-ui/view';
 import { createRoot, type ViewRoot } from '@future-standard-ui/view/dom';
 import { diffLines, serialize } from '@future-standard-ui/view/testing';
 import type { Decorator } from '@storybook/react-vite';
-import { useLayoutEffect, useRef } from 'react';
+import { type ComponentType, createElement, useLayoutEffect, useRef } from 'react';
 import { expect } from 'storybook/test';
 
 /** How a stories file says what its component is with no framework. */
@@ -30,6 +30,23 @@ export type PlainSpec<TArgs> = {
   /** For a story that is more than one component: the whole description, in place of the above. */
   view?: (args: TArgs) => ViewChild;
 };
+
+/**
+ * Several settings shown together in one example (`parameters.each`): every design in a row, every
+ * size in a row. Each entry is laid over the story's own settings, drawn in both forms and compared
+ * like any other story, so one example documents and tests a whole axis of the component.
+ */
+export type Each<TArgs> = ReadonlyArray<Partial<TArgs>>;
+
+/** The settings a story draws: its own, or one set per entry of `parameters.each`. */
+export const settingsOf = (
+  args: Record<string, unknown>,
+  parameters: Record<string, unknown>
+): Record<string, unknown>[] | undefined =>
+  (parameters.each as Each<Record<string, unknown>> | undefined)?.map((entry) => ({
+    ...args,
+    ...entry,
+  }));
 
 /** Which renderer the toolbar asks to see. Tests ask for both. */
 export type RendererChoice = 'react' | 'plain' | 'both';
@@ -69,17 +86,38 @@ export const drawWithBoth: Decorator = (Story, context) => {
   if (!spec) return <Story />;
 
   const show = (context.globals.renderer ?? 'react') as RendererChoice;
+  const each = settingsOf(context.args, context.parameters);
+  const component = context.component as ComponentType<Record<string, unknown>> | undefined;
+
+  // One component, or one per entry of `parameters.each` in a row. Both forms get the same row.
+  const react =
+    each && component ? (
+      createElement(
+        'div',
+        { className: 'kit-row' },
+        ...each.map((settings) => createElement(component, settings))
+      )
+    ) : (
+      <Story />
+    );
+  const plain =
+    each && component
+      ? h(
+          'div',
+          { attrs: { class: 'kit-row' } },
+          each.map((settings) => describeStory(spec, settings))
+        )
+      : describeStory(spec, context.args);
+
   return (
     <div className='renderers' data-show={show}>
       <figure hidden={show === 'plain'}>
         <figcaption>React</figcaption>
-        <div data-renderer='react'>
-          <Story />
-        </div>
+        <div data-renderer='react'>{react}</div>
       </figure>
       <figure hidden={show === 'react'}>
         <figcaption>No framework</figcaption>
-        <Plain view={describeStory(spec, context.args)} />
+        <Plain view={plain} />
       </figure>
     </div>
   );

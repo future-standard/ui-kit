@@ -31,6 +31,14 @@
   display: block;
 }
 
+/* Several settings of one component shown together in one example. */
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 /* The React / No framework switch at the top of a docs page. */
 .kit-flavour {
   display: inline-flex;

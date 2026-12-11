@@ -3,7 +3,7 @@ import { h } from '@future-standard-ui/view';
 import { renderView } from '@future-standard-ui/view/react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import type { PlainSpec } from '../../../.storybook/renderers';
+import type { Each, PlainSpec } from '../../../.storybook/renderers';
 import { describeIconButton } from './describe';
 import { IconButton, type IconButtonProps } from './IconButton';
 
@@ -26,8 +26,8 @@ const star = h(
 );
 
 /**
- * Every state of the icon button, one story each. A story is only its settings: Storybook draws
- * it with React and with no framework, compares the two, and writes the code shown beside it
+ * The icon button's examples and its tested states. A story is only its settings: Storybook draws
+ * it with React and with no framework, compares the two, and writes the code shown under it
  * (see `.storybook/`).
  */
 const meta = preview.meta({
@@ -65,7 +65,15 @@ export const Default = meta.story({
   },
 });
 
-export const Secondary = meta.story({ args: { design: 'secondary' } });
-export const Small = meta.story({ args: { size: 'small' } });
-export const Shadow = meta.story({ args: { shadow: true } });
-export const Disabled = meta.story({ args: { disabled: true } });
+/** It takes the button's designs, sizes and options. */
+export const Variations = meta.story({
+  parameters: {
+    each: [
+      { design: 'secondary' },
+      { design: 'outline' },
+      { size: 'small' },
+      { shadow: true },
+      { disabled: true },
+    ] satisfies Each<IconButtonProps>,
+  },
+});

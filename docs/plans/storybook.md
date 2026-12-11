@@ -61,8 +61,18 @@ packages/button/src/
 2. How to build the same component with no framework from a story's settings
    (`parameters.plain`: the `describe…` function and how the settings map to its arguments).
    Written once per component, about ten lines.
-3. One story per state. A story is only its settings. One that needs an interaction adds a short
-   `play` function; one that shows components together is tagged `composition`.
+3. Its stories. A story is only its settings, and there are three kinds:
+   - **An example per thing that varies**, not per value: one "Designs" example showing every
+     design side by side, one "Sizes", one "States" (`parameters.each`, a list of settings laid
+     over the story's own). These are what the docs page shows. Every value in the list is still
+     drawn in both forms and compared, so one example documents and tests a whole axis.
+   - **Behaviours**, tagged `!autodocs`: states that matter to the tests but not to a reader
+     (pressing calls `onClick`, an extra class is kept). They run and are compared, off the page.
+   - **Compositions**, tagged `composition`: the component used with others. Shown under
+     "Used together".
+
+   The rule for the page: a reader should see each thing that varies once. A page listing one
+   entry per value reads as overload, and most of those entries differ only in colour.
 
 **The kit's Storybook setup does the rest, once, for every component** (`.storybook/`):
 
@@ -118,8 +128,10 @@ beside the stories.
 
 ## 6. Findings from the buttons (2026-12-11)
 
-Storybook 11.0.4 with its docs, Vitest and accessibility addons, on the three buttons. Stories: 16
-for `Button`, 5 for `IconButton`, 5 for `LoadingButton` (one of them a composition).
+Storybook 11.0.4 with its docs, Vitest and accessibility addons, on the three buttons. Stories: 8
+for `Button` (five on its docs page), 2 for `IconButton`, 4 for `LoadingButton` (one a
+composition). The first attempt had one story per value, 16 for `Button`, and its docs page read
+as a wall of near-identical buttons; grouping by what varies fixed that without losing a test.
 
 **Against the requirements**
 
@@ -130,11 +142,11 @@ for `Button`, 5 for `IconButton`, 5 for `LoadingButton` (one of them a compositi
 | F3 | Met | The props table shows `design`, `size`, `shadow`, `noPadding`, `loading` with the comments from `ButtonOptions`; required props are marked on `IconButton` |
 | F4 | Met | Every example has its code under it with a copy button |
 | F5 | Met, as proposed above | No page text, props table or snippet is hand-written. The one exception is the code for a composition story |
-| R1 | Met | One stories file per button; a story is only its settings |
+| R1 | Met | One stories file per button; a story is only its settings. `Button`'s page shows a default and four examples: designs, sizes, states, options |
 | R2 | Met | The switch at the top of a page (and on the toolbar) changes imports, code and renderer together; one component is shown |
-| R3 | Met | 26 stories pass the automatic comparison. Checked by breaking it on purpose: one extra attribute in the React button failed all 16 `Button` stories with a diff naming the line |
+| R3 | Met | Every story passes the automatic comparison, and an example with several values compares all of them. Checked by breaking it on purpose: one extra attribute in the React button failed every `Button` story with a diff naming the line |
 | R4 | Met | `play` functions press both forms in tests: pressed, disabled and loading |
-| R5 | Partly | 26 story tests run in Chromium in about 2 seconds with `pnpm test:stories`. Not yet part of `pnpm test` or CI |
+| R5 | Partly | 14 story tests run in Chromium in about 2 seconds with `pnpm test:stories`. Not yet part of `pnpm test` or CI |
 | R6 | Open | Nothing here notices both forms changing together. The existing baselines still do, because the existing tests are untouched |
 | R7 | Met | Stories read the packages' source; editing `describe.tsx` updates the page with no build |
 | R8 | Met, with a correction | Storybook reports usage to its makers by default. It is now switched off in `.storybook/main.ts`; one test run happened before that. No other service is involved |
@@ -144,11 +156,11 @@ for `Button`, 5 for `IconButton`, 5 for `LoadingButton` (one of them a compositi
 
 | | Today: cases + test + baseline | Stories file |
 |---|---|---|
-| `button` | 59 + 141 + 82 = 282 lines | 93 |
-| `icon-button` | 42 + 87 + 34 = 163 | 71 |
-| `loading-button` | 36 + 93 + 35 = 164 | 109 (about 45 of them the composition story) |
+| `button` | 59 + 141 + 82 = 282 lines | 121 |
+| `icon-button` | 42 + 87 + 34 = 163 | 79 |
+| `loading-button` | 36 + 93 + 35 = 164 | 116 (about 45 of them the composition story) |
 
-The shared setup, written once for the kit, is about 550 lines (`.storybook/` and
+The shared setup, written once for the kit, is about 620 lines (`.storybook/` and
 `vitest.config.ts`).
 
 **What it found that the existing tests could not**

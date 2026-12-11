@@ -4,7 +4,7 @@
  * settings the story is drawn from, a snippet cannot drift from what is shown.
  */
 import { isViewElement, isViewForeign } from '@future-standard-ui/view';
-import type { PlainSpec } from './renderers';
+import { type PlainSpec, settingsOf } from './renderers';
 
 /** Source text to use in place of a value that cannot be printed (an icon, a handler). */
 export type SnippetOverrides = {
@@ -65,24 +65,34 @@ export const reactSnippet = (
   return `<${component}\n${props.map((prop) => `  ${prop}`).join('\n')}\n${end}`;
 };
 
-/** `createRoot(element).render(describeButton({ design: 'danger' }, 'Delete'));` */
-export const plainSnippet = (
+/** `describeButton({ design: 'danger' }, 'Delete')` */
+const plainCall = (
   spec: PlainSpec<unknown>,
   args: unknown,
   overrides: Record<string, string> = {}
 ): string => {
   const [options, children] = spec.from(args);
   const content = overrides.children ?? literal(children);
-  const call = `${spec.name}(${object(options as Record<string, unknown>, overrides)}${
+  return `${spec.name}(${object(options as Record<string, unknown>, overrides)}${
     content === undefined ? '' : `, ${content}`
   })`;
+};
+
+/** `createRoot(element).render(describeButton({ design: 'danger' }, 'Delete'));` */
+export const plainSnippet = (
+  spec: PlainSpec<unknown>,
+  args: unknown,
+  overrides: Record<string, string> = {}
+): string => {
+  const call = plainCall(spec, args, overrides);
   const line = `createRoot(element).render(${call});`;
   return line.length <= WIDTH ? line : `createRoot(element).render(\n  ${call}\n);`;
 };
 
 /**
  * The snippet for a story as it stands now: its current settings (so changing a control changes
- * the code), written for whichever form of the component is being shown.
+ * the code), written for whichever form of the component is being shown. A story that shows
+ * several settings together gets one line of code for each.
  */
 export const storySnippet = (context: {
   title: string;
@@ -95,7 +105,16 @@ export const storySnippet = (context: {
   const overrides = (context.parameters.snippet ?? {}) as SnippetOverrides;
   const plain = spec !== undefined && context.globals.renderer === 'plain';
   if (overrides.code) return overrides.code[plain ? 'plain' : 'react'];
-  return plain
-    ? plainSnippet(spec, context.args, overrides.plain)
-    : reactSnippet(component, context.args, overrides.react);
+
+  const each = settingsOf(context.args, context.parameters);
+  if (!each) {
+    return plain
+      ? plainSnippet(spec, context.args, overrides.plain)
+      : reactSnippet(component, context.args, overrides.react);
+  }
+  if (!plain) {
+    return each.map((settings) => reactSnippet(component, settings, overrides.react)).join('\n');
+  }
+  const calls = each.map((settings) => `  ${plainCall(spec, settings, overrides.plain)},`);
+  return `createRoot(element).render([\n${calls.join('\n')}\n]);`;
 };
