@@ -129,10 +129,6 @@ importers:
         version: 2.2.2(vite@8.4.2(esbuild@0.28.2))
 
   packages/button:
-    dependencies:
-      '@future-standard-ui/view':
-        specifier: workspace:*
-        version: link:../view
     devDependencies:
       '@future-standard-ui/build-config':
         specifier: workspace:*

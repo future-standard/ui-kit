@@ -1,7 +1,7 @@
 {
   "name": "@future-standard-ui/button",
   "version": "0.0.0",
-  "description": "Button. Framework-free at @future-standard-ui/button/core (a description any renderer draws); the React component is the package root.",
+  "description": "Button: a label, an icon or both, in any design and size, with a loading state.",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -16,18 +16,7 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.cjs"
       }
-    },
-    "./core": {
-      "import": {
-        "types": "./dist/core.d.ts",
-        "default": "./dist/core.js"
-      },
-      "require": {
-        "types": "./dist/core.d.ts",
-        "default": "./dist/core.cjs"
-      }
-    },
-    "./styles.css": "./dist/index.css"
+    }
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -39,9 +28,6 @@
     "build": "vite build",
     "typecheck": "tsc --emitDeclarationOnly",
     "test": "vitest run"
-  },
-  "dependencies": {
-    "@future-standard-ui/view": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",

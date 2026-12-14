@@ -1,40 +1,31 @@
-import { h } from '@future-standard-ui/view';
-import { renderView } from '@future-standard-ui/view/react';
 import { expect, fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
-import type { Each, PlainSpec } from '../../../.storybook/renderers';
+import type { Each } from '../../../.storybook/renderers';
 import { Button, type ButtonProps } from './Button';
-import { describeButton, splitButtonOptions } from './describe';
 
-/**
- * The icon used in the examples, written once as a description. The framework-free examples use
- * it as it is; the React examples are given the same icon as a React element.
- */
-const download = h(
-  'svg',
-  {
-    attrs: {
-      width: '16',
-      height: '16',
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': '2',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    },
-  },
-  h('path', { attrs: { d: 'M12 3v12' } }),
-  h('path', { attrs: { d: 'M7 10l5 5 5-5' } }),
-  h('path', { attrs: { d: 'M5 21h14' } })
+/** The icon used in the examples. */
+const DownloadIcon = () => (
+  <svg
+    width='16'
+    height='16'
+    viewBox='0 0 24 24'
+    fill='none'
+    stroke='currentColor'
+    strokeWidth='2'
+    strokeLinecap='round'
+    strokeLinejoin='round'
+  >
+    <path d='M12 3v12' />
+    <path d='M7 10l5 5 5-5' />
+    <path d='M5 21h14' />
+  </svg>
 );
-const icon = renderView(download);
+const icon = <DownloadIcon />;
 
 /**
- * The button's examples and its tested states. A story is only its settings: Storybook draws it
- * with React and with no framework, compares the two, and writes the code shown under it
- * (see `.storybook/`).
+ * The button's examples and its tested states. A story is only its settings: Storybook draws it,
+ * records what it drew, and writes the code shown under it (see `.storybook/`).
  *
  * The sidebar lists the button's Docs page, `Default` (where the controls change every setting)
  * and one story per feature that changes what the button is made of: an icon, loading. Designs
@@ -57,28 +48,8 @@ const meta = preview.meta({
     icon: { control: 'boolean', mapping: { true: icon, false: undefined } },
   },
   parameters: {
-    // The same button with no framework, from the same settings.
-    plain: {
-      name: 'describeButton',
-      describe: describeButton,
-      from: ({ children, className, onClick, icon: shown, 'aria-label': label, ...props }) => {
-        // What is left after the button's own options are a screen's native attributes.
-        const { options, rest } = splitButtonOptions(props);
-        return [
-          {
-            ...options,
-            icon: shown ? download : undefined,
-            label,
-            class: className,
-            onClick: onClick as (() => void) | undefined,
-            attrs: rest as Record<string, string>,
-          },
-          children,
-        ];
-      },
-    } satisfies PlainSpec<ButtonProps>,
     // An icon has no useful written form, so the code names it.
-    snippet: { react: { icon: '<DownloadIcon />' }, plain: { icon: 'downloadIcon' } },
+    snippet: { react: { icon: '<DownloadIcon />' } },
   },
 });
 
