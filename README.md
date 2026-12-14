@@ -7,12 +7,9 @@ A React 19 component library built as independently versioned, individually inst
 | Package | Description |
 |---|---|
 | `@future-standard-ui/button` | Button: a label, an icon or both, in any design and size, with a loading state |
-| `@future-standard-ui/table-core` | Framework-free table engine: schema, state, row model, DOM contract |
-| `@future-standard-ui/table` | React table: schema-driven `DataTable` and composable primitives |
-| `@future-standard-ui/table-cells` | Standard cell renderers configured from schema options |
-| `@future-standard-ui/tables` | Meta-package: `table` + `table-cells` + `table-core` |
-| `@future-standard-ui/theme` | Design tokens, fonts, colors, and dark mode support |
-| `@future-standard-ui/ui-kit` | Kitchen-sink re-export of all components |
+| `@future-standard-ui/table` | Schema-driven data table: `DataTable`, composable parts, `useTable`, the standard cells. Its logic is plain TypeScript, also importable as `@future-standard-ui/table/core` |
+| `@future-standard-ui/theme` | Design tokens as CSS custom properties, light and dark, and `useThemeToggle` |
+| `@future-standard-ui/ui-kit` | Everything above in one install |
 
 ## Installation
 
@@ -33,7 +30,7 @@ npm install @future-standard-ui/ui-kit
 ```tsx
 import { Button } from '@future-standard-ui/button';
 
-const App = () => <Button variant='primary'>Click me</Button>;
+const App = () => <Button design='primary'>Click me</Button>;
 ```
 
 With the kitchen-sink package:
@@ -46,18 +43,9 @@ CSS is automatically injected when you import a component — no separate style 
 
 ### Without React
 
-Every component is also offered with no framework. It describes itself as plain data and the
-kit's plain-DOM renderer draws it:
-
-```ts
-import { describeButton } from '@future-standard-ui/button/core';
-import { createRoot } from '@future-standard-ui/view/dom';
-
-createRoot(document.querySelector('#save')).render(describeButton({ onClick: save }, 'Save'));
-```
-
-Load `@future-standard-ui/theme/styles.css` and each component's `styles.css`. `apps/plain` is a
-page built this way with no React and no build step (`pnpm build && pnpm plain`).
+A vanilla TypeScript version of the kit is planned as a separate repository, ported from this
+one and sharing its styles, logic and tests. See
+[`docs/plans/react-first-with-ported-vanilla.md`](./docs/plans/react-first-with-ported-vanilla.md).
 
 Documentation lives in [`docs/`](./docs/README.md): component guides, schema references, the
 build playbook and plans.
@@ -134,10 +122,7 @@ packages/
   build-config/     # Shared Vite 8 library config (internal, not published)
   button/           # @future-standard-ui/button
   theme/            # @future-standard-ui/theme
-  table-core/       # @future-standard-ui/table-core (no React)
-  table/            # @future-standard-ui/table (React)
-  table-cells/      # @future-standard-ui/table-cells (React)
-  tables/           # @future-standard-ui/tables (meta-package)
+  table/            # @future-standard-ui/table (logic in src/core/, also @future-standard-ui/table/core)
   ui-kit/           # @future-standard-ui/ui-kit
 ```
 

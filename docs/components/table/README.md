@@ -1,50 +1,43 @@
 # Table
 
-Schema-driven, responsive data table. One implementation, drawn by two renderers:
+Schema-driven, responsive data table, in one package: `@future-standard-ui/table`.
 
-| Package | What it is | Needs React? |
-|---|---|---|
-| `@future-standard-ui/table-core` | Schema, state, row model, DOM contract, the stylesheet, and a **description of every part** (which elements, attributes and handlers) as plain data | No |
-| `@future-standard-ui/table-cells` | The 16 standard cells, written once as descriptions | No |
-| `@future-standard-ui/table-dom` | Plain-DOM renderer: `mountTable(element, options)` | No |
-| `@future-standard-ui/table` | React renderer: `DataTable`, composable `Table.*` parts, `useTable` | Yes |
-| `@future-standard-ui/view` | The kit-wide pieces every component shares: the description format, its JSX, and the generic React and plain-DOM renderers | Only its `/react` entry |
+| Export | What it is |
+|---|---|
+| `DataTable` | The table for the common case: a schema, the rows, and the state you want to control |
+| `Table.*` | The parts (`Table.Root`, `Table.Head`, `Table.Row`, …), for a structure of your own |
+| `useTable` | The hook that binds React to the table's logic |
+| `createTableCells` | The 16 standard cells, configured once |
+| Schema types, `validateSchema`, formatters | The table's logic, in plain TypeScript. Also on its own, with no React and no stylesheet, as `@future-standard-ui/table/core` |
 
-Both renderers draw the same descriptions, and the table's stories hold them to the same recorded
-output, so a change to a part or a cell is made once. Examples of every feature, with their code
-for React or for no framework, are in Storybook (`pnpm storybook`, under Components → Table and
-Table cells). Background and decisions:
-[framework-free core plan](../../plans/table-framework-free-core.md). This page follows the format
-every component page will use.
+Examples of every feature, with their code, are in Storybook (`pnpm storybook`, under
+Components → Table and Table cells). Background: [the table plan](../../plans/table.md).
+
+> **A table with no framework** is not part of this repository on the branch
+> `feature/react-first`: a vanilla kit is to be ported from this one into its own repository
+> ([plan](../../plans/react-first-with-ported-vanilla.md)). The "Without React" section below,
+> and parts of the [DOM contract](./dom-contract.md), describe the earlier framework-free
+> packages, which remain on `feature/table-framework-free-core-with-storybook`.
 
 ---
 
 ## Installation
 
 ```bash
-pnpm add @future-standard-ui/table @future-standard-ui/table-cells @future-standard-ui/theme
+pnpm add @future-standard-ui/table @future-standard-ui/theme
 ```
 
-`@future-standard-ui/table-core` is installed as a dependency. `@future-standard-ui/tables` is the
-same three table packages in one install. The theme package provides the
-`--table-*` colour aliases; without it the table renders unstyled colours.
+The theme package provides the `--table-*` colour aliases; without it the table renders unstyled
+colours.
 
 ## Import
 
 ```tsx
-import { DataTable, type TableSchema } from '@future-standard-ui/table';
+import { createTableCells, DataTable, type TableSchema } from '@future-standard-ui/table';
 ```
 
-The table's stylesheet arrives with the React package: no separate import. The standard cells are
-framework-free and do not load their own, so add one line once (the `tables` and `ui-kit`
-meta-packages do it for you):
-
-```ts
-import '@future-standard-ui/table-cells/styles.css';
-```
-
-The theme tokens come with `@future-standard-ui/theme/react` (where `useThemeToggle` lives), or
-import `@future-standard-ui/theme/styles.css` directly.
+The stylesheets arrive with the package: no separate import. The theme tokens come with
+`@future-standard-ui/theme` (where `useThemeToggle` lives).
 
 ## Usage
 
@@ -327,10 +320,10 @@ no build step.
 **Theme.** `getThemeController()` from `@future-standard-ui/theme` switches light and dark with no
 framework (`toggle`, `setDark`, `isDark`, `subscribe`).
 
-**Keeping the two renderers the same.** Every story of the table is drawn by both, and the two
-are compared. Thirteen of them are scripted scenarios with the output recorded for each
-(`packages/table/baselines/`): both renderers must reproduce every one, before and after each
-step. See `docs/storybook.md`. The `#/table-vanilla` example page draws both side by side.
+**Keeping two kits the same.** Every story of the table is recorded
+(`packages/table/baselines/`); thirteen are scripted scenarios, with what each step changes and
+reports. A table drawn another way is right when it reproduces every file. See
+`docs/storybook.md`.
 
 ## Accessibility
 

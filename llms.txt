@@ -1,10 +1,11 @@
 # @future-standard-ui
 
-> Component library from Future Standard, published as individually installable packages under
-> the `@future-standard-ui` scope. Every component is offered with React 19 and with no
-> framework: it is written once as a description (plain data) and drawn by a React renderer or a
-> plain-DOM renderer. CSS modules with a data-attribute contract; design tokens as CSS custom
-> properties from `@future-standard-ui/theme`.
+> React 19 component library from Future Standard, published as individually installable
+> packages under the `@future-standard-ui` scope. Components are ordinary React; their state and
+> logic are plain TypeScript in a `core/` folder. A vanilla TypeScript kit, in its own
+> repository, is ported from this one and shares its CSS modules, logic and tests. CSS modules
+> with a data-attribute contract; design tokens as CSS custom properties from
+> `@future-standard-ui/theme`.
 
 Conventions: pnpm monorepo (Turborepo), Biome for lint/format, Vitest for tests, Storybook for
 documentation and for testing what components draw. Never `npx`. Rules for working in the
@@ -14,16 +15,17 @@ un-hashed `data-ui="<part>"` attributes each component emits.
 
 ## Docs
 
-- [How this kit is built](docs/approach.md): one page. One source per component drawn by two
-  renderers, what a component consists of, how it is documented and tested, what is decided and
-  what is open. Start here.
+- [How this kit is built](docs/approach.md): one page. React first with a ported vanilla kit,
+  what a component consists of, how it is documented and tested, what is decided and what is
+  open. Start here.
+- [React first, with a ported vanilla kit](docs/plans/react-first-with-ported-vanilla.md): the
+  plan, the decisions and the phases.
 - [Documentation index](docs/README.md): where everything lives and the conventions.
 - [Building a Component playbook](docs/playbooks/building-a-component.md): the process every
   component follows, with a dated lessons log.
 - [Storybook: how it is put together](docs/storybook.md): how to write a stories file, what the
-  shared setup generates (docs page, code for React and for no framework), how every story is
-  recorded and checked in both forms, and what is tested where. Read before adding or changing
-  stories.
+  shared setup generates (docs page, code under each example), how every story is recorded and
+  checked, and what is tested where. Read before adding or changing stories.
 - [Storybook requirements, decisions and findings](docs/plans/storybook.md): why it is this way.
 - [Button](docs/components/button/README.md): the smallest complete example of a component.
 - [Meta-package strategy](docs/META_PACKAGES.md): how packages group.
@@ -33,8 +35,8 @@ un-hashed `data-ui="<part>"` attributes each component emits.
 - [Schema quickstart for agents](docs/components/table/schema-quickstart.md): produce a valid
   table schema quickly — rules, template, recipes, checklist.
 - [Schema reference](docs/components/table/schema.md): every property, default and runtime option.
-- [JSON Schema](packages/table-core/schema/table.schema.json): machine-readable definition
-  (`@future-standard-ui/table-core/schema.json`).
+- [JSON Schema](packages/table/schema/table.schema.json): machine-readable definition
+  (`@future-standard-ui/table/schema.json`).
 - [Standard cells](docs/components/table/cells.md): cell types and their JSON options; the
   `onCellAction` channel.
 - [Table guide](docs/components/table/README.md): install, usage, props, primitives, overrides,
@@ -50,19 +52,15 @@ un-hashed `data-ui="<part>"` attributes each component emits.
 ## Packages
 
 - `@future-standard-ui/theme`: tokens (colours, fonts, spacing) as CSS custom properties, light/dark.
-- `@future-standard-ui/view`: the description format, its JSX, and the two generic renderers
-  (`view/react`, `view/dom`).
-- `@future-standard-ui/button`: React at the root, no framework at `button/core`.
-- `@future-standard-ui/table-core`, `table-cells`, `table-dom` (no framework), `table` (React),
-  `tables` (meta).
+- `@future-standard-ui/button`.
+- `@future-standard-ui/table`: `DataTable`, `Table.*` parts, `useTable`, `createTableCells`; its
+  logic alone as `@future-standard-ui/table/core`.
 - `@future-standard-ui/ui-kit`: kitchen-sink re-export of everything.
 
 ## Examples
 
-`pnpm storybook` serves every component's page and examples, with the code for React or for no
-framework. A component's stories are in `packages/<name>/src/*.stories.tsx`, and what each one
+`pnpm storybook` serves every component's page and examples, with their code. A component's stories are in `packages/<name>/src/*.stories.tsx`, and what each one
 draws is recorded in `packages/<name>/baselines/`.
 
 `pnpm build && pnpm dev` serves `apps/dev`, whole-screen examples as hash routes
-(`#/table-cameras`, `#/table-clips`, `#/table-responsive`, `#/table-cells`, `#/table-vanilla`,
-`#/table-primitives`). `pnpm build && pnpm plain` serves a page with no React and no build step.
+(`#/table-cameras`, `#/table-clips`, `#/table-responsive`, `#/table-cells`, `#/table-primitives`).

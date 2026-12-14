@@ -1,6 +1,7 @@
 # React First, with a Ported Vanilla Kit — Plan
 
-Status: **Agreed as an experiment (2026-12-14). Phase 1, the React version, in progress.** ·
+Status: **Agreed as an experiment (2026-12-14). Phase 1, the React version, built and awaiting
+review. Phases 2 and 3 not started.** ·
 Branch: `feature/react-first` (off `feature/table-framework-free-core-with-storybook`) · Vanilla
 kit: a separate repository, to begin as a local one beside this one
 
@@ -247,7 +248,7 @@ back then means not moving `main` forward, and nothing has to be re-merged.
 
 Three phases, in the order agreed. Each ends with a check that can be read off.
 
-**Phase 1 — The React version** (`feature/react-first`). *In progress.*
+**Phase 1 — The React version** (`feature/react-first`). *Built 2026-12-14; see section 7.*
 - `Button`, the table's parts and its cells become plain React components with their own markup.
 - The table becomes one package: `@future-standard-ui/table`, with its logic in plain TypeScript
   under `src/core/` (also importable on its own as `@future-standard-ui/table/core`).
@@ -280,3 +281,65 @@ show it can work.
 - A written design for the automated version (where it runs, what starts it, the branch that
   ports land on), from what the trial showed.
 - **Done when:** there is enough evidence to say whether to build the pipeline.
+
+## 7. Phase 1, as built (2026-12-14)
+
+**The check passed.** With the button, the table's parts and the 16 cells rewritten as plain
+React, all 36 recorded stories are reproduced and no recorded file changed. 141 package tests,
+lint, type-check and build pass.
+
+| | Before (pinned branch) | After |
+|---|---|---|
+| Packages | `view`, `button`, `table-core`, `table-cells`, `table-dom`, `table`, `tables`, `theme`, `ui-kit` | `button`, `table`, `theme`, `ui-kit` |
+| A component's markup | A description, drawn by a React renderer and a plain-DOM renderer | In its own `.tsx` file |
+| The table's logic | The `table-core` package | `packages/table/src/core/`, also `@future-standard-ui/table/core` |
+| Storybook's shared setup | Draws and compares two forms; a React / No framework switch. 1,078 lines | Draws one form. 842 lines, of which 118 are the markup serialiser that moved in from `view` |
+| Table pages in Storybook | State their own install and import lines | Follow the convention every component uses |
+| Lines changed | | 1,115 added, 4,447 removed |
+
+**What carried over unchanged:** the CSS modules, the logic and its 115 tests, the stories, the
+recorded files, the generated docs page, the sidebar rules, the guides.
+
+**Where the React came from.** The table's parts were the plain-React file on `feature/table`,
+brought up to today's markup (the expand toggle that is disabled on rows that cannot expand, the
+wrappers inside the drawer and status rows). The cells were rewritten from the descriptions,
+which were already JSX: the changes were `class` to `className`, a handler taking React's event
+in place of `{ checked, value }`, and React nodes in place of descriptions for icons and
+placeholders. Nearly line for line, which is evidence for how the port will go in the other
+direction.
+
+**Noticed on the way**
+
+- The logic entry is worth having on its own. The Figma generator, a Node script, loads
+  `@future-standard-ui/table/core` directly, because that entry has no React and no stylesheet
+  in it. A server validating a schema could do the same.
+- One logic test read a file from disk and had relied on running outside a browser-like test
+  environment. It now says so. Tests in `core/` should not assume a DOM.
+- A lint rule cannot see `aria-hidden` when it arrives through a spread, so decorative icons
+  state it on the element.
+
+**Documents on `feature/react-first` that describe this direction:** `CLAUDE.md`,
+`docs/approach.md`, `docs/storybook.md`, this plan, the button page, the top of the table guide,
+`README.md`, `llms.txt`.
+
+**Documents that still describe the pinned direction, left as they are for now:** the playbook's
+section 6 ("two thin renderers over one description"), the table's DOM contract where it
+explains writing a renderer, the table guide's "Without React" section,
+`docs/plans/storybook.md` and `docs/plans/table-framework-free-core.md` (both are records of
+that work), `docs/META_PACKAGES.md`, and the two PDF reports. If this direction is adopted they
+are rewritten in Phase 3's documentation step; if not, nothing has been lost.
+
+**For Phase 2, things this phase settled**
+
+- The vanilla kit's package and import shape mirrors this one: `…/button`, `…/table`,
+  `…/table/core`, `…/theme`.
+- What is copied: `packages/*/src/core/`, the `*.module.css` files, the theme's CSS,
+  `*.stories.tsx` with `stories.shared.tsx`, `packages/*/baselines/`, and from `.storybook/`
+  the recording and serialising code.
+- What is ported: `Button.tsx`, `Table.tsx`, `DataTable.tsx`, `cells/*.tsx`. `useTable.ts` and
+  `useThemeToggle` are React conveniences with no vanilla counterpart; the vanilla table needs
+  its own small way to mount and update.
+- The engine and the earlier vanilla components on the pinned branch are the starting point and
+  the reference answer.
+- To verify first: that Storybook's no-framework flavour accepts these stories files as they
+  are, and that a story's JSX (`icon: <DownloadIcon />`) compiles there with the kit's own JSX.
