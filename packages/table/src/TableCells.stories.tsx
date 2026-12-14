@@ -83,7 +83,7 @@ const meta = preview.meta({
     },
   },
   parameters: {
-    layout: 'padded',
+    layout: 'fullscreen',
     toProps,
     report: reports,
     controls: { include: ['locale', 'timeZone', 'placeholder'] },

@@ -14,7 +14,15 @@ import {
   type TableSchema,
 } from './core';
 import { DataTable, type DataTableProps } from './DataTable';
-import { callbacks, type Device, devices, part, reports, twoDevices } from './stories.shared';
+import {
+  callbacks,
+  type Device,
+  devices,
+  manyDevices,
+  part,
+  reports,
+  twoDevices,
+} from './stories.shared';
 
 type Props = DataTableProps<Device>;
 
@@ -78,8 +86,8 @@ const rowHints = (row: Row<Device>) =>
  * it, records what it drew, and writes the code shown under it (see `.storybook/`).
  *
  * The sidebar lists the Docs page, `Default` (where a control switches each feature on) and one
- * story for each thing a switch cannot show: pinned columns, rows that open, the loading, empty
- * and error states, what changes with width, and sorting by a server. The stories tagged
+ * story for each thing a switch cannot show: pinned columns, rows that open, headers that stick,
+ * the loading, empty and error states, what changes with width, and sorting by a server. The stories tagged
  * `test-only` are scripted scenarios kept for the tests; the sidebar's filter shows them.
  */
 const meta = preview.meta({
@@ -107,8 +115,8 @@ const meta = preview.meta({
     },
     selection: {
       control: 'inline-radio',
-      options: ['none', 'single', 'multiple'],
-      description: '`schema.features.selection`: rows can be selected, one or many.',
+      options: ['none', 'multiple'],
+      description: '`schema.features.selection`: rows can be selected, with a checkbox on each.',
       table: { category: 'schema.features' },
     },
     expandable: {
@@ -125,7 +133,8 @@ const meta = preview.meta({
     layout: { control: 'inline-radio', options: ['contained', 'page'] },
   },
   parameters: {
-    layout: 'padded',
+    // An open table is drawn on the page itself, so its examples reach the edges of the story.
+    layout: 'fullscreen',
     toProps,
     // How the table's callbacks are written in a recording.
     report: reports,
@@ -141,7 +150,7 @@ const meta = preview.meta({
       },
     },
     // What has a name in the reader's code is written by that name.
-    snippet: { named: { devices, deviceDetails, rowHints } },
+    snippet: { named: { devices, manyDevices, deviceDetails, rowHints } },
   },
 });
 
@@ -262,26 +271,60 @@ export const ExpandableRows = meta.story({
   },
 });
 
+const stickyColumns: TableSchema['columns'] = [
+  { id: 'name', header: 'Device', emphasis: 'high' },
+  { id: 'site', header: 'Site' },
+  { id: 'status', header: 'Status' },
+  { id: 'ingress', header: 'In', align: 'end' },
+  { id: 'egress', header: 'Out', align: 'end' },
+];
+
 /**
- * With `stickyHeader` the header stays in view while the rows scroll under it. The table needs
- * a height to scroll in (`maxHeight`). In the `page` layout the page scrolls instead, and the
- * header rests `stickyTop` from its top, under a fixed bar for example.
+ * With `stickyHeader`, the header stays at the top of the screen once the page has scrolled the
+ * table that far, and leaves with the table's last row.
+ *
+ * - `stickyOffset` is how far below the top it rests: the height of a bar fixed across the top
+ *   of the product, 48px here. For every table in a product, set the theme's
+ *   `--table-sticky-offset` once instead.
+ * - `grouping.stickyGroupHeader` makes each group's header stay too. It rests under the column
+ *   header when that is sticky, and at the offset when it is not.
+ *
+ * Scroll the example. A table that sticks to the page has no scroll area of its own, so it
+ * does not scroll sideways by itself and pinned columns do not apply: see the next example for
+ * a table that needs both.
  */
 export const StickyHeader = meta.story({
   name: 'Sticky header',
-  tags: ['!dev'],
   args: {
     schema: {
       rowKey: 'id',
-      features: { stickyHeader: true },
-      columns: [
-        { id: 'name', header: 'Device', emphasis: 'high' },
-        { id: 'site', header: 'Site' },
-        { id: 'status', header: 'Status' },
-        { id: 'ingress', header: 'In', align: 'end' },
-        { id: 'egress', header: 'Out', align: 'end' },
-      ],
+      features: {
+        stickyHeader: true,
+        grouping: { by: 'site', stickyGroupHeader: true },
+      },
+      columns: stickyColumns,
     },
+    data: manyDevices,
+    stickyOffset: '48px',
+  },
+  parameters: {
+    // The story's page has a bar fixed across its top, for the header to stick under.
+    page: { topBar: '48px' },
+    // On the Docs page the example gets a window of its own to scroll in.
+    docs: { story: { inline: false, height: '420px' } },
+  },
+});
+
+/**
+ * Give the table a height (`maxHeight`) and it scrolls inside itself: the header sticks to the
+ * top of the table, not of the page. The table keeps its own scroll area, so it can still
+ * scroll sideways and pin columns.
+ */
+export const StickyHeaderInside = meta.story({
+  name: 'Sticky header, in a table with a height',
+  tags: ['!dev'],
+  args: {
+    schema: { rowKey: 'id', features: { stickyHeader: true }, columns: stickyColumns },
     data: devices,
     maxHeight: '180px',
   },
@@ -515,25 +558,6 @@ export const SelectionExpansion = meta.story({
   ]),
 });
 
-export const SelectionSingle = meta.story({
-  tags: ['test-only'],
-  args: {
-    schema: {
-      rowKey: 'id',
-      features: { selection: 'single' },
-      columns: deviceColumns.slice(0, 2),
-    },
-    data: devices,
-  },
-  parameters: {
-    covers: 'Single selection: radios, no select-all, selecting another row replaces the first',
-  },
-  play: steps([
-    { click: part(PARTS.selectRow), nth: 0, label: 'select the first row' },
-    { click: part(PARTS.selectRow), nth: 2, label: 'select the third row' },
-  ]),
-});
-
 export const Grouping = meta.story({
   tags: ['test-only'],
   args: {
@@ -548,6 +572,8 @@ export const Grouping = meta.story({
     },
     data: devices,
     renderGroupHeader: (group: RowGroup<Device>) => `Site: ${String(group.value)}`,
+    // A height of its own, so the sticky header and group headers stick inside the table.
+    maxHeight: '320px',
   },
   parameters: {
     covers:
@@ -616,7 +642,7 @@ export const LayoutPage = meta.story({
     },
     data: twoDevices,
     layout: 'page',
-    stickyTop: '56px',
+    stickyOffset: '56px',
   },
   parameters: {
     covers: 'The page layout: no scroll wrapper, pins ignored, sticky offset on the root',

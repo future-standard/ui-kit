@@ -547,8 +547,8 @@ Now four short rules, one per breakpoint, only mark the table element
 
 | | |
 |---|---|
-| Recorded stories | 41 (was 36): six new, one removed (`Rows`, replaced by `Expandable rows`), one renamed. One existing file changed, by two lines, on purpose |
-| Package tests | 129: 3 for the button, 126 for the table |
+| Recorded stories | 41 (was 36) |
+| Package tests | 131: 3 for the button, 128 for the table |
 | Table stylesheet | 972 lines (was 1,331) |
 | Example code outside Storybook | None |
 
@@ -582,4 +582,89 @@ components and extra behaviour that could not easily be made in Storybook. On
 `feature/react-first` the example app is gone, so the two
 publishing workflows were pointed at Storybook (10.2) to keep them working. They run only for a
 pull request or a merge to `main`, and neither has happened. Nothing else was set up.
+
+## 11. Table feedback before the vanilla kit (2026-12-14)
+
+Leonard's feedback on the tables, and what was done for each.
+
+| | Asked | Leonard's words |
+|---|---|---|
+| 1 | Single selection is removed | "it's nothing we've ever used nor expect to use, so let's simplify" |
+| 2 | An open table sits flush with its story | "can we remove the padding so it sits flush to the story window" |
+| 3 | Sticky headers, with an offset, and sticky group headers | "an option to make table headers sticky so as they reach the top of the screen, they stick... sometimes we have a top bar so it would need to stick under that... a second boolean for group header stickiness... If the headers are sticky, it should stick under it" |
+| 4 | Docs pages follow the light and dark switch | "otherwise they look broken, and are otherwise bright after you've been looking at a lot of dark" |
+| 5 | No line under the last row before a group header | "the last row before a group header, remove the bottom border" |
+
+### 11.1 Selection
+
+`features.selection` is `'none'` or `'multiple'`. `'single'` is gone, with its radio buttons,
+its rule, its styles and its story. The value stays a word, not on/off, so the schemas already
+written (the Figma examples among them) are unchanged.
+
+### 11.2 Sticky headers
+
+Most of this was already in the table: `features.stickyHeader`,
+`features.grouping.stickyGroupHeader`, and an offset. What was missing is that it did not work
+as one option. A header only stuck to the page in the `page` layout, which had to be asked for
+separately; with the default layout, switching `stickyHeader` on did nothing unless the table
+also had a height.
+
+What changed:
+
+- **`stickyHeader: true` now sticks to the screen by itself.** A table with a sticky header (or
+  sticky group headers) and no height of its own takes the `page` layout without being told.
+  The rule is `resolveLayout` in `core/`, with its test; `DataTable` applies it. `layout` can
+  still be given, and then it is used as given.
+- **The offset is `stickyOffset`** (was `stickyTop`), and it is also a theme token,
+  `--table-sticky-offset`, so a product with a bar across its top sets it once for every table.
+  It applies only where the header sticks to the page.
+- **Group headers** rest under the column header when both are sticky, offset included. That
+  was already so; it is now shown and recorded.
+
+**The limit that remains.** A header cannot both stick to the page and sit inside a box that
+scrolls sideways: that is how sticky positioning works in CSS. So there are two cases, and the
+table picks by whether it has a height:
+
+| | Sticks to | The table |
+|---|---|---|
+| No `maxHeight` | The page, below the offset | Has no scroll area of its own: it does not scroll sideways by itself, and pinned columns are ignored |
+| With `maxHeight` | The top of the table | Scrolls inside itself. Pinned columns work. The offset does not apply |
+
+Having both at once (stick to the page, and scroll sideways with pinned columns) would need a
+script that moves the header as the page scrolls, or the newer scroll-driven animations in CSS.
+Neither was built.
+
+One more thing a reader will see: while one sticky group header gives way to the next, the two
+overlap for a moment, the next sliding over the last. Headers inside one table cannot push each
+other out.
+
+**In Storybook.** `Sticky header` is a story of its own: 24 rows in four groups, under a bar
+48px high. Checked in the browser: the header rests at 48px and each group header at 96px
+while the page scrolls. On the Docs page that example has a window of its own to scroll in.
+The earlier example, a sticky header in a table with a height, stays on the Docs page.
+
+### 11.3 Storybook
+
+- **Flush.** The table's stories use Storybook's `fullscreen` layout, so an open table reaches
+  the edges of its story, as it does on a page. A boxed table still gets a 16px margin,
+  including when `Default` is switched to boxed.
+- **A bar across the top of a story's page** (`parameters.page.topBar`), for a component that
+  has to stick under one. It is Storybook's own and is not recorded.
+- **Docs pages follow the theme switch.** A docs page is not a story, so it was never told the
+  toolbar's choice; it now listens for it (`DocsContainer.tsx`). An example in a window of its
+  own on a docs page is a second Storybook that the toolbar does not reach, and it announces
+  its own theme to the page around it; it now starts with that page's theme and follows it
+  (`theme.ts`). Checked in the browser in both directions.
+
+### 11.4 The line above a group header
+
+The last row before a group's header draws no line under it, in the table and in the stacked
+card layout. When that last row is open, its drawer draws none.
+
+### 11.5 Recorded files
+
+41 stories, as before: `SelectionSingle` is removed and `Sticky header` (on the page) is new.
+Three existing files changed on purpose: `sticky-header` was renamed `sticky-header-inside`
+with the same content; `layout-page` has the offset's new name; `grouping` gained a height, so
+that it still records sticky headers inside a table.
 

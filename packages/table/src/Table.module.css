@@ -39,6 +39,7 @@
 
     /* This table's own values: set from its props, or worked out from the ones above. */
     --table-max-height: none;
+    /* Where what is sticky rests. In a table that scrolls inside itself: its own top edge. */
     --table-sticky-top: 0px;
     --table-header-height: var(--table-row-height);
     /* The outer frame. Open tables have none; the 1px stays, transparent, so switching
@@ -224,8 +225,13 @@
     color: var(--table-sort-active-color);
   }
 
-  /* Sticky header — sticks to the scroll container (`contained` layout with `maxHeight`) or to
-     the nearest scrolling ancestor (`page` layout), resting `--table-sticky-top` below its edge. */
+  /* Sticky header. In a table with a height of its own (`contained` layout with `maxHeight`) it
+     sticks to the top of the table. In the `page` layout it sticks to the page, or the nearest
+     scrolling ancestor, the theme's `--table-sticky-offset` below its top: under a fixed bar. */
+  .root[data-layout="page"] {
+    --table-sticky-top: var(--table-sticky-offset);
+  }
+
   .root:has(.groupHeaderRow) {
     --table-header-height: calc(var(--table-row-height) * 1.75);
   }
@@ -318,8 +324,11 @@
     vertical-align: middle;
   }
 
+  /* No line under the last row of the table, nor under the last row before a group's header:
+     the header's own band follows. (An open row's drawer does the same, further down.) */
   .row:last-child .cell,
-  .row:last-child .utilityCell {
+  .row:last-child .utilityCell,
+  .row:has(+ .groupRow) :is(.cell, .utilityCell) {
     border-bottom-color: transparent;
   }
 
@@ -417,10 +426,6 @@
     vertical-align: middle;
     cursor: pointer;
 
-    &[type="radio"] {
-      border-radius: 999px;
-    }
-
     &:checked,
     &:indeterminate {
       border-color: var(--table-accent-color);
@@ -434,15 +439,6 @@
       border: solid var(--table-accent-contrast-color);
       border-width: 0 0 2px 2px;
       transform: translateY(-1px) rotate(-45deg);
-    }
-
-    &[type="radio"]:checked::after {
-      width: 8px;
-      height: 8px;
-      border: none;
-      border-radius: 999px;
-      background: var(--table-accent-contrast-color);
-      transform: none;
     }
 
     &:indeterminate::after {
@@ -602,6 +598,11 @@
     padding: 0;
     border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
     color: var(--table-text-color);
+  }
+
+  /* A drawer that is the last thing before a group's header draws no line under it either. */
+  .drawer:has(+ .groupRow) .drawerCell {
+    border-bottom-color: transparent;
   }
 
   /* A drawer spans the whole table, which may be wider than what is visible. Its content is as
@@ -853,6 +854,11 @@
         gap: 6px var(--table-cell-padding-x);
         padding: var(--table-cell-padding-x);
         border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
+      }
+
+      /* As in the table: no line under the last card before a group's header. */
+      .row:has(+ .groupRow) {
+        border-bottom-color: transparent;
       }
 
       .utilityCell {

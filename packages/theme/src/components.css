@@ -74,6 +74,9 @@
   /* Tables: the same at every density and appearance. */
   --table-utility-width: 40px;
   --table-border-width: 1px;
+  /* How far below the top of the page a table's sticky header rests: the height of a bar fixed
+     across the top of the product, if it has one. */
+  --table-sticky-offset: 0px;
 
   /* Switches */
   --switch-height: 24px;

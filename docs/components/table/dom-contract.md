@@ -40,7 +40,7 @@ never write them by hand.
 | `table-group-row` | `tr` | Section header when grouping is on. |
 | `table-row` | `tr` | A data row. |
 | `table-cell` | `td` | A data cell. |
-| `table-select-row` | `input[type=checkbox|radio]` | Per-row selection control. |
+| `table-select-row` | `input[type=checkbox]` | Per-row selection control. |
 | `table-expand-toggle` | `button` | Opens/closes the row's drawer. Present on every row of an expandable table; `disabled` on rows that cannot expand, and on every row when the table has no drawer content. |
 | `table-drawer` | `tr > td[colspan]` | Expanded content beneath a row. |
 | `table-status` | `tr > td[colspan]` or `div` | Loading / empty / error slot. |
@@ -53,11 +53,11 @@ ungrouped columns.
 
 | Attribute | Values | From |
 |---|---|---|
-| `data-layout` | `contained` `page` | `TableOptions.layout` (default `contained`) |
+| `data-layout` | `contained` `page` | `layout`. Left out, `DataTable` works it out: `page` for a table with a sticky header and no `maxHeight`, otherwise `contained` |
 | `data-table-id` | schema `id` | `schema.id` |
 | `data-density` | `compact` `normal` `comfortable` | `features.density` (default `normal`) |
 | `data-appearance` | `open` `boxed` | `features.appearance` (default `open`); always present |
-| `data-selection` | `single` `multiple` (omitted for `none`) | `features.selection` |
+| `data-selection` | `multiple` (omitted for `none`) | `features.selection` |
 | `data-zebra` | presence | `features.zebra` |
 | `data-sticky-header` | presence | `features.stickyHeader` |
 | `data-expandable` | presence | `features.expandable` |
@@ -116,7 +116,7 @@ Body cells add:
 |---|---|---|---|
 | `--table-pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.pinLayout.get(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
 | `--table-max-height` | root | CSS length | `maxHeight` prop |
-| `--table-sticky-top` | root | CSS length | `stickyTop` prop (page layout) |
+| `--table-sticky-offset` | root | CSS length | `stickyOffset` prop. Also a theme token, for every table at once. Used in the `page` layout |
 | `--table-cell-thumbnail-width`, `--table-cell-thumbnail-height` | a thumbnail cell's image or placeholder | CSS length | the column's `width`, `height` and `aspectRatio` options |
 | `--table-cell-truncate-max-width` | a truncate cell | CSS length | the column's `maxWidth` option |
 

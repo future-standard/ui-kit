@@ -4,14 +4,15 @@ import './preview.css';
 // A stand-in for a product's stylesheet, for the one example that shows a product's override.
 import './product.css';
 
-import { applyTheme } from '@future-standard-ui/theme';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
+import { KitDocsContainer } from './DocsContainer';
 import { KitDocsPage } from './DocsPage';
 import { drawStory } from './drawStory';
 import { checkStory } from './recording';
 import { storySnippet } from './snippets';
+import { applyStoryTheme, startingTheme } from './theme';
 
 export default definePreview({
   addons: [addonDocs(), addonA11y()],
@@ -20,6 +21,8 @@ export default definePreview({
   parameters: {
     layout: 'centered',
     docs: {
+      // Light or dark with the toolbar's theme, like the stories.
+      container: KitDocsContainer,
       page: KitDocsPage,
       // The code beside every example is written from the story's settings.
       source: { language: 'tsx', transform: (_code: string, context) => storySnippet(context) },
@@ -43,11 +46,11 @@ export default definePreview({
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: startingTheme() },
   decorators: [
     drawStory,
     (Story, context) => {
-      applyTheme(context.globals.theme === 'dark');
+      applyStoryTheme(context.globals);
       return <Story />;
     },
   ],

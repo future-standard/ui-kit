@@ -6,7 +6,8 @@
  * `parameters.widths`. What was drawn is then recorded and checked by `recording.ts`.
  *
  * It also plays the screen around the component when a story asks (`parameters.respond`): what
- * happens when the component reports something, such as a server sending back sorted rows.
+ * happens when the component reports something, such as a server sending back sorted rows. And
+ * it can put a fixed bar across the top of the story's page (`parameters.page.topBar`).
  */
 import type { Decorator } from '@storybook/react-vite';
 import {
@@ -184,11 +185,22 @@ const Drawn = ({
     return createElement('div', { className: fill ? 'kit-stack' : 'kit-row' }, ...drawn);
   };
 
-  // What is inside this element is what gets recorded.
+  // `parameters.page.topBar`: a bar of that height fixed across the top of the story's page, for
+  // a component that has to stick under one. It is Storybook's, and is not recorded.
+  const topBar = (context.parameters.page as { topBar?: string } | undefined)?.topBar;
+
+  // What is inside `kit-story` is what gets recorded.
   return (
-    <div ref={root} className='kit-story' data-fill={fill || undefined}>
-      {draw()}
-    </div>
+    <>
+      {topBar && (
+        <div className='kit-top-bar' style={{ height: topBar }}>
+          A bar fixed across the top of the page, {topBar} high
+        </div>
+      )}
+      <div ref={root} className='kit-story' data-fill={fill || undefined}>
+        {draw()}
+      </div>
+    </>
   );
 };
 

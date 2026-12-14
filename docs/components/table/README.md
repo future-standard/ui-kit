@@ -139,6 +139,40 @@ Pinning is meaningless in a stack and is switched off while stacked.
   rows sharing a value. Pass data sorted by that column.
 - `group: 'Location'` on adjacent columns merges their headers under one title.
 
+### Sticky headers
+
+```tsx
+const schema = {
+  features: {
+    stickyHeader: true,
+    grouping: { by: 'site', stickyGroupHeader: true },
+  },
+  …
+};
+
+<DataTable schema={schema} data={devices} stickyOffset='56px' />
+```
+
+- `features.stickyHeader` keeps the column header at the top of the screen once the page has
+  scrolled the table that far. It leaves with the table's last row.
+- `stickyOffset` is how far below the top it rests: the height of a bar fixed across the top of
+  the product. To set it once for every table, set the theme's `--table-sticky-offset`
+  (`:root { --table-sticky-offset: 56px; }`).
+- `features.grouping.stickyGroupHeader` keeps each group's header in view as well. It rests under
+  the column header when that is sticky, and at the offset when it is not.
+
+There are two ways a header can stick, and the table picks by whether it has a height:
+
+| | Sticks to | The table |
+|---|---|---|
+| No `maxHeight` | The page (or the nearest ancestor that scrolls), below the offset | Has no scroll area of its own: it does not scroll sideways by itself, and pinned columns are ignored |
+| `maxHeight='420px'` | The top of the table | Scrolls inside itself, up and down and sideways. Pinned columns work. The offset does not apply |
+
+A header cannot both stick to the page and sit in a box that scrolls sideways. That is a limit
+of CSS, not a choice. A table that needs a sticky header and pinned columns gets a height.
+`layout` (`'page'` or `'contained'`) says which of the two to use when it should not be worked
+out; `DataTable` only works it out when a header is sticky.
+
 ## `DataTable` props
 
 All [`TableOptions`](./schema.md#runtime-options-that-are-not-schema) plus:
@@ -151,9 +185,9 @@ All [`TableOptions`](./schema.md#runtime-options-that-are-not-schema) plus:
 | `getRowHints` | `(row) => { tone?, state? }` | Row-level presentation hints. |
 | `renderDrawer` | `(row) => ReactNode` | Content for an open row's drawer. Without it an expandable table's toggles are disabled. |
 | `renderGroupHeader` | `(group) => ReactNode` | Custom group section label. |
-| `maxHeight` | `string` | Caps height; the table scrolls internally and a sticky header sticks to it (`contained` layout). |
-| `layout` | `'contained' \| 'page'` | `contained` (default) wraps the table in its own horizontal scroll container so pinned columns work. `page` renders no wrapper: the header sticks to the page or nearest scrolling ancestor and pins are ignored. |
-| `stickyTop` | `string` | Offset below the scrolling ancestor's edge where a sticky header rests, e.g. the app bar height. `page` layout. |
+| `maxHeight` | `string` | A height for the table to scroll in. A sticky header then sticks to the top of the table, not of the page. |
+| `layout` | `'contained' \| 'page'` | Whether the table has a scroll area of its own (`contained`) or takes part in the page's scroll (`page`). Left out, it is `contained`, except for a table with a sticky header and no `maxHeight`, which is `page` ([sticky headers](#sticky-headers)). |
+| `stickyOffset` | `string` | How far below the top of the page a sticky header rests, e.g. the height of a bar fixed across the top. For every table at once, set the theme's `--table-sticky-offset`. No effect in a table with `maxHeight`. |
 | `className`, `style`, `id`, … | `div` props | Forwarded to the root. |
 
 ### Cell renderer signature
@@ -328,6 +362,7 @@ can change them for every table at once:
 | `--table-cell-font-weight` | `--table-open-cell-font-weight` 400 · `--table-boxed-cell-font-weight` 500 |
 | `--table-radius` | `--table-open-radius` 0px · `--table-boxed-radius` 4px |
 | `--table-border-width`, `--table-utility-width` | used as they are: 1px, 40px |
+| `--table-sticky-offset` | used as it is: 0px. How far below the top of the page a sticky header rests |
 
 Change a theme token to change every table of that density or appearance. Set the left-hand
 name on one table (as in the block above) to change only that table.
@@ -350,8 +385,11 @@ controls, `:focus-visible` rings on every interactive part.
 
 ## Known limits
 
-- A table cannot both scroll horizontally *and* stick its header to the page: pick `contained`
-  (pins, own scroll area, sticky header via `maxHeight`) or `page` (sticky to the page, no pins).
+- A table cannot both scroll sideways by itself *and* stick its header to the page. With a
+  sticky header and no `maxHeight` it sticks to the page and pinned columns are ignored; give it
+  a `maxHeight` and it scrolls inside itself, with pins ([sticky headers](#sticky-headers)).
+- While one sticky group header gives way to the next, the two overlap for a moment: the next
+  slides over the last. Headers in one table cannot push each other out.
 - Columns sharing a header group must share `visibleFrom` / `visibleUntil`; pinned columns have
   neither, and inner pinned columns need `width`. The validator enforces all three.
 - Widths are CSS lengths (`px`, `%`, `rem`); there is no `fr`.

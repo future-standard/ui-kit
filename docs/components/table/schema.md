@@ -54,7 +54,7 @@ in sync with the TypeScript by a test. Agents should start from the
 
 | Property | Type | Default |
 |---|---|---|
-| `selection` | `'none' \| 'single' \| 'multiple'` | `'none'` |
+| `selection` | `'none' \| 'multiple'` | `'none'` |
 | `expandable` | `boolean \| { when?: Condition }` | `false` |
 | `stickyHeader` | `boolean` | `false` |
 | `zebra` | `boolean` | `false` |
@@ -62,6 +62,11 @@ in sync with the TypeScript by a test. Agents should start from the
 | `appearance` | `'open' \| 'boxed'` | `'open'` |
 | `grouping` | `{ by: columnId, collapsible?, stickyGroupHeader? }` | — |
 | `stacked` | `{ below: 'sm' \| 'md' \| 'lg' \| 'xl' }` | — |
+
+`stickyHeader: true` keeps the column header in view while the rows scroll, and
+`grouping.stickyGroupHeader: true` each group's header, under it. Where they stick depends on
+whether the table has a height of its own: see
+[sticky headers](./README.md#sticky-headers).
 
 `expandable: true` lets every row open a drawer. `expandable: { when: condition }` lets only the
 rows that pass: `{ "when": { "accessor": "status", "not": "offline" } }`. Every row still shows the
@@ -118,7 +123,8 @@ Supplied to `DataTable` or `useTable`, never serialised:
 | `state` / `on<Slice>Change` | Controlled state slices (`sorting`, `rowSelection`, `expanded`, `columnVisibility`, `columnPinning`, `collapsedGroups`). |
 | `initialState` | Seeds for uncontrolled slices. |
 | `status` | `'idle' \| 'loading' \| 'empty' \| 'error'`. |
-| `layout` | `'contained'` (default: own horizontal scroll container, pins work, sticky header needs `maxHeight`) or `'page'` (no wrapper, header sticks to the page / nearest scrolling ancestor, pins ignored). |
+| `layout` | `'contained'` (own scroll area: scrolls sideways, pins work, a sticky header sticks inside it and needs `maxHeight`) or `'page'` (no scroll area of its own: the header sticks to the page, pins ignored). Left out, `DataTable` uses `contained`, except for a table with a sticky header and no `maxHeight`. |
+| `maxHeight`, `stickyOffset` (on `DataTable` and `Table.Root`) | A height for the table to scroll in; how far below the top of the page a sticky header rests. |
 | `clientSorting`, `comparators`, `accessors` | Data processing. |
 | `multiSort`, `allowSortClear` | Header click behaviour. Defaults: single column, asc → desc → asc. |
 | `cells` (on `DataTable` and `Table.Root`) | Cell type name → renderer ([cells](./cells.md)). |

@@ -16,6 +16,8 @@
     "./serialize.ts",
     "./snippets.ts",
     "./DocsPage.tsx",
+    "./DocsContainer.tsx",
+    "./theme.ts",
     "./guides/RepoDoc.tsx",
     "./raw.d.ts",
     "../packages/*/src/**/*.stories.tsx",

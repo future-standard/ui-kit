@@ -47,6 +47,7 @@ export {
   getRootAttributes,
   getRowAttributes,
   PARTS,
+  resolveLayout,
 } from './domContract';
 export type { NumberFormatOptions, TimestampFormatOptions } from './format';
 // Formatting and parsing the cells share

@@ -30,7 +30,11 @@ export type TableOptions<TRow = unknown> = SliceChangeHandlers & {
   onStateChange?: (state: TableState) => void;
   /** Async status of `data`, surfaced as `data-status` on the root. */
   status?: TableStatus;
-  /** Scroll relationship, surfaced as `data-layout` on the root. Default `contained`. */
+  /**
+   * Whether the table has a scroll container of its own (`contained`, the default) or takes
+   * part in the page's scroll (`page`). `DataTable` works it out when it is not given
+   * (`resolveLayout`); with the parts, say which structure you built.
+   */
   layout?: TableLayout;
   /** Sort `data` in the table from `state.sorting`. Default `false` (the screen sorts). */
   clientSorting?: boolean;

@@ -35,8 +35,8 @@ The stories run in Chromium; install it once with `pnpm exec playwright install 
 ```
 Components
   Button         Docs · Default · With an icon · Loading
-  Table          Docs · Default · Pinned columns · Expandable rows · States · Responsive ·
-                 Sorted by a server
+  Table          Docs · Default · Pinned columns · Expandable rows · Sticky header · States ·
+                 Responsive · Sorted by a server
   Table cells    Docs · Default
   Table parts    Docs · Default
 Blocks           (composed patterns; none yet)
@@ -49,7 +49,7 @@ Under a component:
 |---|---|
 | **Docs** | The generated page (section 4) |
 | **Default** | The component as it comes, with a control for every setting |
-| **One story per feature** | Only for something that changes what the component is made of, and named for it: an icon or loading on the button; pinned columns, expandable rows, states, responsive, sorting by a server on the table. Not named for an area of the component ("Columns", "Rows") |
+| **One story per feature** | Only for something that changes what the component is made of, and named for it: an icon or loading on the button; pinned columns, expandable rows, a sticky header, states, responsive, sorting by a server on the table. Not named for an area of the component ("Columns", "Rows") |
 
 What is **not** listed: a story that only shows the values of one setting (every design, every
 size), or a feature that a switch on `Default` already shows (the table's selection and
@@ -105,7 +105,9 @@ reads as overload, and most of the entries differ only in colour.
 | `kit` | the component | What the docs page cannot work out: `imports` when they are more than the component from its package; `switches` (controls that are not props); `guides` (links to longer documents); `example` for a page about an example and not one component (the table's parts): its code is shown under it and there is no Props section |
 | `covers` | a story | One line saying what the story pins down. It heads the recorded file |
 | `report` | the component | How each callback is written in a recording, by prop name |
-| `layout` | the component | `centered` by default; `padded` for a component that fills the width |
+| `layout` | the component | `centered` by default. `fullscreen` for a component drawn on the page itself, which reaches the edges of its story (an open table); one with a box of its own (a boxed table) still gets a margin. `padded` for a component that fills the width with a margin |
+| `page` | a story | `{ topBar: '48px' }` puts a bar of that height across the top of the story's page, for a component that has to stick under one. The bar is Storybook's and is not recorded |
+| `docs.story` | a story | Storybook's own: `{ inline: false, height: '420px' }` gives an example a window of its own on the Docs page, for one that has to scroll the page (a sticky header) |
 
 ## 3. What a story may contain
 
@@ -141,6 +143,10 @@ is still only settings, and the code shown under it is that file (`snippet.code`
 
 Nothing on it is written per component. A component in `packages/button` is installed and
 imported as `@future-standard-ui/button`.
+
+**Light and dark.** A docs page follows the theme chosen in the toolbar, like a story
+(`DocsContainer.tsx`). An example in a window of its own on the page takes the page's theme
+(`theme.ts`).
 
 **The code under an example** (`snippets.ts`) is written from the story's settings, so it cannot
 drift from what is drawn. Changing a control changes the code. A long value, such as a table's
@@ -294,6 +300,7 @@ order in `.storybook/main.ts`. A link to a document that has no page is shown as
 | `serialize.ts` | Turns markup into the stable text the recorded files are made of |
 | `snippets.ts` | The code under each example |
 | `DocsPage.tsx` | The page every component gets |
+| `DocsContainer.tsx`, `theme.ts` | Docs pages follow the toolbar's light or dark theme, and so does an example in a window of its own |
 | `guides/` | Markdown documents shown as pages |
 | `baselines.vitest.ts` | Lets a test run read and write the recorded files |
 | `product.css` | A stand-in for a product's stylesheet, for the Button page's example of a product's override |

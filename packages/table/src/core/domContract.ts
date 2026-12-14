@@ -52,13 +52,31 @@ export type Attributes = Record<string, string | undefined>;
 const flag = (on: boolean | undefined): 'true' | undefined => (on ? 'true' : undefined);
 
 /**
- * How the table relates to scrolling. `contained` (default) wraps the table in its own
- * horizontal scroll container, which enables pinned columns but means a sticky header can only
- * stick to that container (give it a max height). `page` renders no wrapper: the table takes part
- * in the page's scroll, the header sticks to the nearest scrolling ancestor (offset by
- * `--table-sticky-top`), and pinned columns are ignored.
+ * How the table relates to scrolling. `contained` wraps the table in a scroll container of its
+ * own, which lets it scroll sideways and pin columns, but means a sticky header can only stick
+ * to that container (give it a height with `maxHeight`). `page` has no wrapper: the table takes
+ * part in the page's scroll, the header sticks to the page (or the nearest scrolling ancestor),
+ * `--table-sticky-offset` below its top, and pinned columns are ignored.
  */
 export type TableLayout = 'contained' | 'page';
+
+/**
+ * The layout a table takes when it is not told one. A table with a sticky header, or sticky
+ * group headers, and no height of its own to scroll in takes `page`: sticking to the page is
+ * the only way they can stick. Every other table takes `contained`.
+ *
+ * A header cannot both stick to the page and sit inside a box that scrolls sideways; that is a
+ * limit of CSS, and it is why the two layouts exist.
+ */
+export const resolveLayout = (
+  schema: TableSchema,
+  { layout, maxHeight }: { layout?: TableLayout; maxHeight?: string } = {}
+): TableLayout => {
+  if (layout) return layout;
+  const features = resolveFeatures(schema);
+  const sticky = features.stickyHeader || features.grouping?.stickyGroupHeader === true;
+  return sticky && maxHeight === undefined ? 'page' : 'contained';
+};
 
 export type RootAttributeOptions = {
   status?: TableStatus;

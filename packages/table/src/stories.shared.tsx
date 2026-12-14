@@ -86,6 +86,25 @@ export const devices: Device[] = [
 /** The first two devices, for the examples that need few rows. */
 export const twoDevices = devices.slice(0, 2);
 
+const SITES = ['Shibuya', 'Shinjuku', 'Ueno', 'Ikebukuro'];
+const PLACES = ['North gate', 'South gate', 'Concourse', 'Platform', 'Car park', 'Loading dock'];
+
+/** Enough devices to scroll a page: six at each of four sites, site by site. */
+export const manyDevices: Device[] = SITES.flatMap((site, s) =>
+  PLACES.map((name, p): Device => {
+    const n = s * PLACES.length + p;
+    return {
+      id: `m${n + 1}`,
+      name,
+      site,
+      status: n % 7 === 3 ? 'offline' : n % 5 === 2 ? 'degraded' : 'online',
+      ingress: 200 + n * 85,
+      egress: 180 + n * 79,
+      meta: { firmware: n % 3 === 0 ? '4.2.1' : '4.1.0', seen: null },
+    };
+  })
+);
+
 // ---- Clips: one field per standard cell type; a typical row, one that trips the thresholds, ----
 // ---- and one with nothing set -------------------------------------------------------------------
 

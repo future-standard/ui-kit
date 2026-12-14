@@ -20,10 +20,6 @@ describe('toggleRowSelection', () => {
     expect(toggleRowSelection({}, 'a', false)).toEqual({});
   });
 
-  it('replaces the selection in single mode', () => {
-    expect(toggleRowSelection({ a: true }, 'b', true, 'single')).toEqual({ b: true });
-  });
-
   it('is a no-op in none mode', () => {
     const selection = {};
     expect(toggleRowSelection(selection, 'a', true, 'none')).toBe(selection);

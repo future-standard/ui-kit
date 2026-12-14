@@ -5,8 +5,8 @@ import type { RowSelectionState } from './state';
 export type SelectionSummary = 'none' | 'some' | 'all';
 
 /**
- * Toggle (or set) one row. In `single` mode the new selection replaces any other. Unselected
- * keys are removed rather than stored as `false`, so the record stays a clean list of selected keys.
+ * Toggle (or set) one row. Unselected keys are removed rather than stored as `false`, so the
+ * record stays a clean list of selected keys.
  */
 export const toggleRowSelection = (
   selection: RowSelectionState,
@@ -20,7 +20,6 @@ export const toggleRowSelection = (
     const { [key]: _removed, ...rest } = selection;
     return rest;
   }
-  if (mode === 'single') return { [key]: true };
   if (selection[key]) return selection;
   return { ...selection, [key]: true };
 };

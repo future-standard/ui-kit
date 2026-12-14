@@ -126,7 +126,7 @@
       "properties": {
         "selection": {
           "type": "string",
-          "enum": ["none", "single", "multiple"],
+          "enum": ["none", "multiple"],
           "default": "none"
         },
         "expandable": {
@@ -141,7 +141,11 @@
             }
           ]
         },
-        "stickyHeader": { "type": "boolean", "default": false },
+        "stickyHeader": {
+          "type": "boolean",
+          "default": false,
+          "description": "The column header stays in view while the rows scroll: at the top of the screen, or at the top of the table when the table is given a height (maxHeight, at runtime). How far below the top of the screen it rests is set at runtime (stickyOffset) or in the theme (--table-sticky-offset)."
+        },
         "zebra": { "type": "boolean", "default": false },
         "density": {
           "type": "string",
@@ -162,7 +166,11 @@
           "properties": {
             "by": { "type": "string", "description": "A column id." },
             "collapsible": { "type": "boolean", "default": false },
-            "stickyGroupHeader": { "type": "boolean", "default": false }
+            "stickyGroupHeader": {
+              "type": "boolean",
+              "default": false,
+              "description": "Each group's header stays in view while its rows scroll. It rests under the column header when stickyHeader is on, and at the top otherwise."
+            }
           }
         },
         "stacked": {

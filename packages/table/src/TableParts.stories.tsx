@@ -21,7 +21,7 @@ const meta = preview.meta({
   component: SiteSections as ComponentType<TableOptions<Device>>,
   args: { onSortingChange: fn() },
   parameters: {
-    layout: 'padded',
+    layout: 'fullscreen',
     report: reports,
     kit: {
       imports: "import { Table, useTable } from '@future-standard-ui/table';",

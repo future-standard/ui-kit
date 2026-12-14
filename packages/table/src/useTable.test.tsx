@@ -87,13 +87,11 @@ describe('useTable', () => {
       expect(Object.keys(result.current.state.rowSelection)).toEqual(['1', '2']);
     });
 
-    it('ignores select-all when selection is not multiple', () => {
-      const { result } = make({ schema: { ...cameraSchema, features: { selection: 'single' } } });
+    it('selects nothing when selection is off', () => {
+      const { result } = make({ schema: { ...cameraSchema, features: { selection: 'none' } } });
       act(() => result.current.toggleAllRowsSelected(true));
-      expect(Object.keys(result.current.state.rowSelection)).toEqual([]);
       act(() => result.current.toggleRowSelected('1'));
-      act(() => result.current.toggleRowSelected('2'));
-      expect(Object.keys(result.current.state.rowSelection)).toEqual(['2']);
+      expect(Object.keys(result.current.state.rowSelection)).toEqual([]);
     });
 
     it('opens rows only when the feature is on', () => {

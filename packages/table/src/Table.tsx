@@ -128,15 +128,16 @@ export type RootProps<TRow> = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   /** Receives actions emitted by cells (action buttons, switches, links without a URL). */
   onCellAction?: (event: CellActionEvent<TRow>) => void;
   /**
-   * Cap the table's height; the scroll container then scrolls vertically and a sticky header
-   * sticks to it. Without a cap the page scrolls and the header cannot stick.
+   * A height for the table to scroll in. A sticky header then sticks to the top of the table.
+   * Without it the page scrolls, and a sticky header sticks to the page.
    */
   maxHeight?: string;
   /**
-   * Distance from the top of the scrolling ancestor at which a sticky header rests — the height
-   * of a fixed app bar, for example. Only meaningful with `layout: 'page'`.
+   * How far below the top of the page a sticky header rests: the height of a bar fixed across
+   * the top, for example. For every table in a product, set the theme's `--table-sticky-offset`
+   * instead. It has no effect in a table with `maxHeight`, whose header sticks inside it.
    */
-  stickyTop?: string;
+  stickyOffset?: string;
 };
 
 /** The root: the table's attributes and sizing, its content, and the loading overlay. */
@@ -150,7 +151,7 @@ export const Root = <TRow,>({
   renderGroupHeader,
   onCellAction,
   maxHeight,
-  stickyTop,
+  stickyOffset,
   className,
   style,
   children,
@@ -181,7 +182,7 @@ export const Root = <TRow,>({
         style={
           {
             '--table-max-height': maxHeight,
-            '--table-sticky-top': stickyTop,
+            '--table-sticky-offset': stickyOffset,
             ...style,
           } as CSSProperties
         }
@@ -285,7 +286,7 @@ export const Head = ({ children, className, ...props }: ComponentPropsWithRef<'t
           <tr data-ui={PARTS.headerRow} className={styles.headerRow}>
             {selectable && (
               <th scope='col' className={styles.utilityHeader} {...utility('select', 0)}>
-                {features.selection === 'multiple' && <SelectAll />}
+                <SelectAll />
               </th>
             )}
             {features.expandable && (
@@ -444,7 +445,7 @@ export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow
           {selectable && (
             <td className={styles.utilityCell} {...utility('select', 0)}>
               <input
-                type={features.selection === 'single' ? 'radio' : 'checkbox'}
+                type='checkbox'
                 data-ui={PARTS.selectRow}
                 className={styles.checkbox}
                 aria-label={labels.selectRow(row as RowModelRow<never>)}

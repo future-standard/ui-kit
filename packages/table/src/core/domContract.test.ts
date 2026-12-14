@@ -6,6 +6,7 @@ import {
   getRootAttributes,
   getRowAttributes,
   PARTS,
+  resolveLayout,
 } from './domContract';
 import { buildRowModel } from './rowModel';
 import { createInitialState } from './state';
@@ -103,6 +104,30 @@ describe('getCellAttributes', () => {
       'data-label': 'KM Post',
     });
     expect(getCellAttributes(cameraSchema.columns[1], state)['data-cell-type']).toBe('text');
+  });
+});
+
+describe('resolveLayout', () => {
+  const plain = { rowKey: 'id', columns: [{ id: 'name', header: 'Name' }] };
+  const sticky = { ...plain, features: { stickyHeader: true } };
+  const stickyGroups = {
+    ...plain,
+    features: { grouping: { by: 'name', stickyGroupHeader: true } },
+  };
+
+  it('is contained unless something has to stick to the page', () => {
+    expect(resolveLayout(plain)).toBe('contained');
+    expect(resolveLayout(sticky)).toBe('page');
+    expect(resolveLayout(stickyGroups)).toBe('page');
+  });
+
+  it('keeps a table with a height of its own contained: its header sticks inside it', () => {
+    expect(resolveLayout(sticky, { maxHeight: '320px' })).toBe('contained');
+  });
+
+  it('takes the layout it is told', () => {
+    expect(resolveLayout(sticky, { layout: 'contained' })).toBe('contained');
+    expect(resolveLayout(plain, { layout: 'page' })).toBe('page');
   });
 });
 

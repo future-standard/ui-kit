@@ -2,7 +2,7 @@
 # Rows grouped by a column, collapsible groups, a custom group header, selection inside groups
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-grouped="true" data-layout="contained" data-selection="multiple" data-status="idle" data-sticky-group-header="true" data-sticky-header="true" data-ui="table">
+<div class="root" data-appearance="open" data-density="normal" data-grouped="true" data-layout="contained" data-selection="multiple" data-status="idle" data-sticky-group-header="true" data-sticky-header="true" data-ui="table" style="--table-max-height: 320px">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">

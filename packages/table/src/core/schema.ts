@@ -33,8 +33,11 @@ export type Density = (typeof DENSITIES)[number];
 export const APPEARANCES = ['open', 'boxed'] as const;
 export type Appearance = (typeof APPEARANCES)[number];
 
-/** Row selection behaviour. `none` renders no selection column. */
-export const SELECTION_MODES = ['none', 'single', 'multiple'] as const;
+/**
+ * Row selection. `multiple`: a checkbox on every row and one in the header for all of them.
+ * `none` (default): no selection column.
+ */
+export const SELECTION_MODES = ['none', 'multiple'] as const;
 export type SelectionMode = (typeof SELECTION_MODES)[number];
 
 /** Side a column is locked to while the rest scroll horizontally. */
@@ -86,7 +89,10 @@ export type GroupingSchema = {
   by: string;
   /** Sections can be folded. */
   collapsible?: boolean;
-  /** Section headers stick beneath the main header while scrolling. */
+  /**
+   * Each group's header stays in view while its rows scroll. It rests under the column header
+   * when that is sticky too (`stickyHeader`), and at the top otherwise.
+   */
   stickyGroupHeader?: boolean;
 };
 
@@ -110,6 +116,10 @@ export type TableFeatures = {
   stacked?: StackedSchema;
   /** Rows can open a drawer beneath them: `true` for every row, or `{ when }` for some. */
   expandable?: boolean | ExpandableSchema;
+  /**
+   * The column header stays in view while the rows scroll: at the top of the screen, or at the
+   * top of the table when the table has a height of its own (`maxHeight`).
+   */
   stickyHeader?: boolean;
   zebra?: boolean;
   density?: Density;

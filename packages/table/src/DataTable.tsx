@@ -1,4 +1,4 @@
-import type { TableOptions } from './core';
+import { resolveLayout, type TableOptions } from './core';
 import { type RootProps, Table } from './Table';
 import { useTable } from './useTable';
 
@@ -42,15 +42,18 @@ const splitProps = <TRow,>(props: DataTableProps<TRow>) => {
 
 /**
  * The schema-driven table for the common case: pass a schema and data, wire up the state you
- * want to control, and get a full table. Compose the primitives directly when you need a
- * different structure.
+ * want to control, and get a full table. Compose the parts (`Table.Root` and the rest) yourself
+ * when you need a different structure.
  *
- * `layout: 'page'` drops the horizontal scroll wrapper so a sticky header can stick to the page
- * (or any scrolling ancestor); pinned columns are ignored in that mode.
+ * A table with a sticky header (`features.stickyHeader`) and no height of its own (`maxHeight`)
+ * sticks to the page: it is drawn with no scroll wrapper of its own, so it does not scroll
+ * sideways by itself and pinned columns are ignored. Give it `maxHeight` and the header sticks
+ * inside the table instead. `layout` says which, when the choice should not be worked out.
  */
 export const DataTable = <TRow,>(props: DataTableProps<TRow>) => {
   const { core, root } = splitProps(props);
-  const table = useTable<TRow>(core);
+  const layout = resolveLayout(core.schema, { layout: core.layout, maxHeight: root.maxHeight });
+  const table = useTable<TRow>({ ...core, layout });
 
   const element = (
     <Table.Element>
@@ -61,7 +64,7 @@ export const DataTable = <TRow,>(props: DataTableProps<TRow>) => {
 
   return (
     <Table.Root table={table} {...root}>
-      {core.layout === 'page' ? element : <Table.Scroll>{element}</Table.Scroll>}
+      {layout === 'page' ? element : <Table.Scroll>{element}</Table.Scroll>}
     </Table.Root>
   );
 };

@@ -40,11 +40,37 @@
   margin-bottom: 28px;
 }
 
+/* A component with `layout: 'fullscreen'` reaches the edges of its story: a table drawn on the
+   page itself. One that has a box of its own keeps a margin from them. */
+.kit-story:has([data-appearance="boxed"]) {
+  padding: 16px;
+}
+
+/* The label of a box of a given width is not pushed against the edge. */
+.kit-story:not(:has([data-appearance="boxed"])) .kit-item[data-width]::before {
+  padding-inline: 12px;
+}
+
+/* A bar fixed across the top of a story's page (`parameters.page.topBar`). */
+.kit-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 16px;
+  background: var(--grey-12);
+  color: var(--grey-1);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
 /* Under a page that is a markdown file from the repository: where to edit it. */
 .kit-source {
   margin-top: 48px;
   padding-top: 12px;
-  border-top: 1px solid #e3e6ea;
+  border-top: 1px solid var(--grey-6);
   font-size: 13px;
-  color: #6b7480;
+  color: var(--grey-11);
 }
