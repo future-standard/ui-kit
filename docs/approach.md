@@ -3,6 +3,10 @@
 The one-page version: what the kit is, how a component is put together, how it is documented and
 tested, and what is still to be decided. Each section points to the document that has the detail.
 
+> **2026-12-14.** A second direction is being planned: React first, with a vanilla kit ported
+> from it in its own repository. This page describes the direction pinned before that. See
+> [the plan](./plans/react-first-with-ported-vanilla.md).
+
 Status, 2026-12-11: this describes the branch
 `feature/table-framework-free-core-with-storybook`. The framework-free approach itself is
 **proposed, not yet adopted**: the choice between it and a React-only kit is with the tech lead

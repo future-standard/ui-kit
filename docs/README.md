@@ -18,6 +18,7 @@ source of truth; these pages explain it.
 | Reconcile design and code values | [Consolidation log](./plans/design-code-consolidation.md) |
 | See the plan and the decisions behind it | [Table plan](./plans/table.md) |
 | See the plan for the framework-free rebuild (React and plain-DOM renderers over one core) | [Framework-free core plan](./plans/table-framework-free-core.md) |
+| See the second direction being planned: components built in React first, and ported by Claude to a vanilla TypeScript kit in its own repository | [React first, with a ported vanilla kit](./plans/react-first-with-ported-vanilla.md) |
 | Write stories for a component, or understand how the docs pages and the tests of what a component draws are produced | [Storybook: how it is put together](./storybook.md) |
 | See what Storybook has to do for the kit, the decisions made and what building it for the button and the table found | [Storybook requirements, decisions and findings](./plans/storybook.md) |
 | See the starting point before the framework-free rebuild: what was missing without React (historical) | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |
