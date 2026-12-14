@@ -1,5 +1,5 @@
 # pinned-contained
-# Pinned start and end columns with schema-derived offsets behind two utility columns, a column hidden through state, in the contained layout
+# Pinned start and end columns with schema-derived offsets behind two utility columns, a column hidden through state, in the contained layout. Expandable with no drawer content given: every toggle is disabled and no row is announced as expandable
 
 ## initial
 <div class="root" data-appearance="open" data-density="normal" data-expandable="true" data-layout="contained" data-selection="multiple" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-max-height: 240px">
@@ -32,11 +32,11 @@
             <span class="headerText">
               "Status"
       <tbody class="body" data-ui="table-body" role="rowgroup">
-        <tr aria-expanded="false" aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+        <tr aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
           <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
             <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
           <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
-            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
+            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" disabled="" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="id" data-emphasis="normal" data-label="ID" data-pin="start" data-ui="table-cell" role="cell" style="--table-pin-offset: calc(var(--table-utility-width) * 2)">
@@ -54,11 +54,11 @@
           <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "online"
-        <tr aria-expanded="false" aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+        <tr aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
           <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
             <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
           <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
-            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
+            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" disabled="" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="id" data-emphasis="normal" data-label="ID" data-pin="start" data-ui="table-cell" role="cell" style="--table-pin-offset: calc(var(--table-utility-width) * 2)">

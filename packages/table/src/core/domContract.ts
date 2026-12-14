@@ -161,26 +161,34 @@ export type RowAttributeOptions = {
   tone?: string;
   /** Consumer-supplied lifecycle hint, e.g. `'pending'`, `'disabled'`. Replaces per-cell dimming hacks. */
   state?: string;
+  /**
+   * Whether the table has content to show in a row's drawer. `false` for an expandable table
+   * that is given none: then no row can open, and none is announced as expandable. Default
+   * `true`.
+   */
+  hasDrawer?: boolean;
 };
 
 export const getRowAttributes = <TRow>(
   row: Row<TRow>,
   schema: TableSchema,
-  { tone, state }: RowAttributeOptions = {}
+  { tone, state, hasDrawer = true }: RowAttributeOptions = {}
 ): Attributes => {
   const selectable = resolveFeatures(schema).selection !== 'none';
+  // A row opens only when its own rule allows it and there is something to show.
+  const canOpen = row.canExpand && hasDrawer;
   return {
     'data-ui': PARTS.row,
     role: 'row',
     'data-key': row.key,
     'data-index': String(row.index),
     'data-selected': flag(row.isSelected),
-    'data-expanded': flag(row.isExpanded),
+    'data-expanded': flag(canOpen && row.isExpanded),
     'data-tone': tone,
     'data-state': state,
     'aria-selected': selectable ? String(row.isSelected) : undefined,
     // Only rows that can open a drawer are announced as expandable.
-    'aria-expanded': row.canExpand ? String(row.isExpanded) : undefined,
+    'aria-expanded': canOpen ? String(row.isExpanded) : undefined,
   };
 };
 

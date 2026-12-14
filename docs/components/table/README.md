@@ -131,8 +131,10 @@ Pinning is meaningless in a stack and is switched off while stacked.
 ### Drawers, grouping, header groups
 
 - `features.expandable: true` + `renderDrawer={(row) => …}` gives each row a toggle and a drawer.
+  What the drawer shows is yours: text, or any content. There are no ready-made drawer layouts.
   `expandable: { when: { accessor: 'hasDetails' } }` limits it to some rows: the others keep a
   disabled, ghosted toggle so the column stays aligned and it is obvious there is nothing to open.
+  A table given no `renderDrawer` has nothing to open at all, so every toggle is disabled.
 - `features.grouping: { by: 'status', collapsible: true }` renders section rows between adjacent
   rows sharing a value. Pass data sorted by that column.
 - `group: 'Location'` on adjacent columns merges their headers under one title.
@@ -147,7 +149,7 @@ All [`TableOptions`](./schema.md#runtime-options-that-are-not-schema) plus:
 | `slots` | `{ loading?, empty?, error? }` | Content for non-idle states. |
 | `labels` | `Partial<TableLabels>` | Accessible names for controls with no visible text (English defaults). |
 | `getRowHints` | `(row) => { tone?, state? }` | Row-level presentation hints. |
-| `renderDrawer` | `(row) => ReactNode` | Drawer content for expanded rows. |
+| `renderDrawer` | `(row) => ReactNode` | Content for an open row's drawer. Without it an expandable table's toggles are disabled. |
 | `renderGroupHeader` | `(group) => ReactNode` | Custom group section label. |
 | `maxHeight` | `string` | Caps height; the table scrolls internally and a sticky header sticks to it (`contained` layout). |
 | `layout` | `'contained' \| 'page'` | `contained` (default) wraps the table in its own horizontal scroll container so pinned columns work. `page` renders no wrapper: the header sticks to the page or nearest scrolling ancestor and pins are ignored. |
@@ -209,6 +211,9 @@ types. `DataTable` is these same parts in the standard arrangement.
 
 The schema still says what the columns and cells are. What you write yourself is the
 arrangement.
+
+The expand toggles are enabled by `renderDrawer` on `Table.Root`. Give it there even when you
+place `Table.Drawer` yourself.
 
 ### What `useTable` returns
 

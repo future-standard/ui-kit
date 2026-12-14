@@ -66,7 +66,9 @@ in sync with the TypeScript by a test. Agents should start from the
 `expandable: true` lets every row open a drawer. `expandable: { when: condition }` lets only the
 rows that pass: `{ "when": { "accessor": "status", "not": "offline" } }`. Every row still shows the
 toggle, so the column stays aligned; on rows that fail it is disabled and drawn ghosted, the row
-is not announced as expandable, and a request to open it is ignored. A **condition** is a JSON
+is not announced as expandable, and a request to open it is ignored. The same holds for every
+row when the table is given no drawer content (`renderDrawer`, a runtime option): there is
+nothing to open. A **condition** is a JSON
 test against the row: `{ accessor, equals }`, `{ accessor, not }`, `{ accessor, in: [] }`,
 `{ accessor, truthy }`, or just `{ accessor }` for "is truthy". The same conditions drive
 `enabledWhen` / `visibleWhen` in the standard cells.

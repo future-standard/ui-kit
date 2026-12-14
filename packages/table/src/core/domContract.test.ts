@@ -127,6 +127,20 @@ describe('getRowAttributes', () => {
     });
   });
 
+  it('announces no row as expandable when the table has no drawer content', () => {
+    const state = createInitialState(cameraSchema, { expanded: { '3': true } });
+    const [row] = buildRowModel(cameras, cameraSchema, state).rows;
+    expect(row.canExpand).toBe(true);
+
+    const withContent = compactAttributes(getRowAttributes(row, cameraSchema));
+    expect(withContent['aria-expanded']).toBe('true');
+    expect(withContent['data-expanded']).toBe('true');
+
+    const without = compactAttributes(getRowAttributes(row, cameraSchema, { hasDrawer: false }));
+    expect(without['aria-expanded']).toBeUndefined();
+    expect(without['data-expanded']).toBeUndefined();
+  });
+
   it('omits aria-selected / aria-expanded when the features are off', () => {
     const plain = { rowKey: 'id', columns: [{ id: 'name', header: 'Name' }] };
     const model = buildRowModel(cameras, plain, createInitialState(plain));

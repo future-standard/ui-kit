@@ -548,17 +548,38 @@ Now four short rules, one per breakpoint, only mark the table element
 | | |
 |---|---|
 | Recorded stories | 41 (was 36): six new, one removed (`Rows`, replaced by `Expandable rows`), one renamed. One existing file changed, by two lines, on purpose |
-| Package tests | 128: 3 for the button, 125 for the table |
+| Package tests | 129: 3 for the button, 126 for the table |
 | Table stylesheet | 972 lines (was 1,331) |
 | Example code outside Storybook | None |
 
 **Still open**
 
-- When a row opens and the screen gives no content for the drawer, the table shows nothing.
-  Whether it should show something by default (a plain list of fields, say) is not decided.
 - The button's sizes are still written in its stylesheet. Moving them to theme tokens, as the
   table's densities were, has not been asked for.
 - The theme keeps a small store of its own, which `useThemeToggle` reads. Unlike the table's it
   is shared by the whole page and follows the system setting, so it was left.
-- Whether a "table in a screen, with a toolbar" example is wanted as the first `Blocks/` page.
+
+### 10.8 Leonard's answers after the review (2026-12-14)
+
+| | Decision | Leonard's words |
+|---|---|---|
+| A drawer with no content | An expandable table that is given no drawer content has its toggles disabled. There is no default content and no empty drawer | "If the table has those drawers enabled and the user hasn't passed content, we should have the draw toggle in the disabled state, so there isn't really an empty state we can use there" |
+| Ready-made drawer layouts | Not now. Possibly later. The plain-text drawer in the examples stays as the basic example | "We want to potentially add different preset drawer layouts in the future but for now we just have the plain text like we have in the example as its own basic example we can use if we want" |
+| The stand-in product screen and the selection toolbar | Not needed. They were for seeing the table in context while designing in code, and can be made again if a scenario calls for it | "We don't need that... that is mostly just for seeing how things looked in context as we were designing in code" |
+| The published page | The aim is that Storybook is the page, with everything in it. Nothing is to be done about publishing for now | "Ideally moving forward we just have everything in storybook so that becomes the page" |
+| The vanilla repository | Not started. Leonard reviews the React version once more first | "Let me take one last pass and review things there" |
+| Pushing | Both branches are pushed to GitHub | "Yes please" |
+
+**The drawer rule, as built.** A row opens only when its own rule allows it (`expandable.when`)
+and the table has something to show (`renderDrawer`). Without content every toggle is
+disabled, and no row carries `aria-expanded`. The rule is in `core/` (`getRowAttributes`, with
+its test) and is pinned by the story `PinnedContained`, whose recorded file changed on purpose:
+the two rows lost `aria-expanded` and their toggles gained `disabled`.
+
+**The published page, as it stands.** Today's arrangement, as Leonard describes it: the UI kit
+has an examples page that links to the Storybook, and the example pages held mixes of
+components and extra behaviour that could not easily be made in Storybook. On
+`feature/react-first` the example app is gone, so the two
+publishing workflows were pointed at Storybook (10.2) to keep them working. They run only for a
+pull request or a merge to `main`, and neither has happened. Nothing else was set up.
 

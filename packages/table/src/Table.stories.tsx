@@ -233,7 +233,8 @@ export const PinnedColumns = meta.story({
 
 /**
  * With `expandable` on, each row has a toggle that opens a drawer under it. What the drawer
- * shows is yours (`renderDrawer`): text here, any content in a screen.
+ * shows is yours (`renderDrawer`): text here, any content in a screen. A table given no
+ * `renderDrawer` has nothing to open, so its toggles are disabled.
  *
  * `expandable.when` says which rows can open. The offline device cannot: it keeps its toggle, so
  * the column stays aligned, but the toggle is disabled. That row also carries a hint
@@ -585,7 +586,7 @@ export const PinnedContained = meta.story({
   },
   parameters: {
     covers:
-      'Pinned start and end columns with schema-derived offsets behind two utility columns, a column hidden through state, in the contained layout',
+      'Pinned start and end columns with schema-derived offsets behind two utility columns, a column hidden through state, in the contained layout. Expandable with no drawer content given: every toggle is disabled and no row is announced as expandable',
   },
 });
 

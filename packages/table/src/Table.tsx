@@ -118,7 +118,10 @@ export type RootProps<TRow> = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   labels?: Partial<TableLabels>;
   /** Per-row `tone` / `state` hints, e.g. dim a pending row. */
   getRowHints?: (row: RowModelRow<TRow>) => RowHints | undefined;
-  /** Content for an expanded row's drawer. Required for `features.expandable` to show anything. */
+  /**
+   * Content for an open row's drawer. Without it there is nothing to open, so an expandable
+   * table's toggles are disabled.
+   */
   renderDrawer?: (row: RowModelRow<TRow>) => ReactNode;
   /** Custom group header content. Defaults to the group value as text. */
   renderGroupHeader?: (group: RowGroup<TRow>) => ReactNode;
@@ -396,19 +399,22 @@ export const Body = <TRow,>({ children, className, ...props }: ComponentPropsWit
 
 /**
  * The button that opens and closes a row's drawer. Every row gets one when the table is
- * expandable, so the column stays aligned; on a row that cannot expand it is disabled, which the
- * stylesheet draws ghosted.
+ * expandable, so the column stays aligned. It is disabled, which the stylesheet draws ghosted,
+ * on a row that cannot expand, and on every row when the table is given nothing to show in a
+ * drawer (`renderDrawer`).
  */
 const ExpandToggle = <TRow,>({ row }: { row: RowModelRow<TRow> }) => {
-  const { table, labels } = useTableContext<TRow>();
+  const { table, labels, renderDrawer } = useTableContext<TRow>();
+  const canOpen = row.canExpand && Boolean(renderDrawer);
+  const open = canOpen && row.isExpanded;
   return (
     <button
       type='button'
       data-ui={PARTS.expandToggle}
       className={styles.expandToggle}
-      aria-expanded={row.isExpanded}
-      aria-label={row.isExpanded ? labels.collapseRow : labels.expandRow}
-      disabled={!row.canExpand}
+      aria-expanded={open}
+      aria-label={open ? labels.collapseRow : labels.expandRow}
+      disabled={!canOpen}
       onClick={() => table.toggleExpanded(row.key)}
     >
       <Chevron />
@@ -422,13 +428,14 @@ export type RowProps<TRow> = ComponentPropsWithRef<'tr'> & {
 
 /** A data row. Without children: the select and expand cells, then one cell per column. */
 export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow>) => {
-  const { table, labels, getRowHints } = useTableContext<TRow>();
+  const { table, labels, getRowHints, renderDrawer } = useTableContext<TRow>();
   const features = resolveFeatures(table.schema);
   const selectable = features.selection !== 'none';
+  const hints = { ...getRowHints?.(row), hasDrawer: Boolean(renderDrawer) };
 
   return (
     <tr
-      {...compactAttributes(table.getRowAttributes(row, getRowHints?.(row)))}
+      {...compactAttributes(table.getRowAttributes(row, hints))}
       className={cx(styles.row, className)}
       {...props}
     >
