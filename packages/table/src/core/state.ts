@@ -36,15 +36,6 @@ export type TableState = {
 
 export type TableStateKey = keyof TableState;
 
-export const TABLE_STATE_KEYS: readonly TableStateKey[] = [
-  'sorting',
-  'rowSelection',
-  'expanded',
-  'columnVisibility',
-  'columnPinning',
-  'collapsedGroups',
-];
-
 /**
  * Initial state for a schema. Pinning is seeded from the columns' `pin` declarations so the
  * schema is the default and runtime state can move columns later.
@@ -86,29 +77,4 @@ export const setFlag = (
   if (on) return { ...flags, [key]: true };
   const { [key]: _removed, ...rest } = flags;
   return rest;
-};
-
-/** Column visibility records only the hidden columns. Returns the same record when nothing changes. */
-export const setColumnVisible = (
-  visibility: ColumnVisibilityState,
-  columnId: string,
-  visible: boolean
-): ColumnVisibilityState => {
-  if ((visibility[columnId] !== false) === visible) return visibility;
-  if (!visible) return { ...visibility, [columnId]: false };
-  const { [columnId]: _removed, ...rest } = visibility;
-  return rest;
-};
-
-/** Move a column to the start or the end pins, or unpin it with `undefined`. */
-export const pinColumnTo = (
-  pinning: ColumnPinningState,
-  columnId: string,
-  side: 'start' | 'end' | undefined
-): ColumnPinningState => {
-  const start = pinning.start.filter((id) => id !== columnId);
-  const end = pinning.end.filter((id) => id !== columnId);
-  if (side === 'start') start.push(columnId);
-  if (side === 'end') end.push(columnId);
-  return { start, end };
 };

@@ -41,7 +41,7 @@ import {
   type RowHints,
   type Row as RowModelRow,
   resolveFeatures,
-  type TableInstance,
+  type TableHandle,
   type TableLabels,
   type TableStatus,
   UTILITY_WIDTH_VAR,
@@ -74,8 +74,8 @@ const utility = (kind: 'select' | 'expand' | 'group', index: number) => ({
 });
 
 /** Columns plus the leading utility columns: what a full-width cell has to span. */
-const fullSpan = <TRow,>(table: TableInstance<TRow>): number =>
-  table.getVisibleColumns().length + getUtilityColumnCount(table.getSchema());
+const fullSpan = <TRow,>(table: TableHandle<TRow>): number =>
+  table.columns.length + getUtilityColumnCount(table.schema);
 
 const STROKE = {
   width: 12,
@@ -108,7 +108,7 @@ const SortIcon = () => (
 // ---------------------------------------------------------------------------
 
 export type RootProps<TRow> = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
-  table: TableInstance<TRow>;
+  table: TableHandle<TRow>;
   children?: ReactNode;
   /** Cell type name → renderer. Merged over the built-in `text` and `composite`. */
   cells?: CellRenderers<TRow>;
@@ -167,13 +167,13 @@ export const Root = <TRow,>({
     [table, cells, slots, labels, getRowHints, renderDrawer, renderGroupHeader, onCellAction]
   );
 
-  const status = table.getStatus();
-  const showOverlay = status === 'loading' && table.getRowModel().rows.length > 0;
+  const { status } = table;
+  const showOverlay = status === 'loading' && table.rows.length > 0;
 
   return (
     <TableContext value={value}>
       <div
-        {...compactAttributes({ ...table.getRootAttributes(), 'data-status': status })}
+        {...compactAttributes({ ...table.rootAttributes, 'data-status': status })}
         className={cx(styles.root, className)}
         style={
           {
@@ -215,7 +215,7 @@ export const Element = ({ className, ...props }: ComponentPropsWithRef<'table'>)
 
 const SelectAll = () => {
   const { table, labels } = useTableContext();
-  const summary = table.getSelectionSummary();
+  const summary = table.selection;
   const ref = useRef<HTMLInputElement>(null);
 
   // `indeterminate` is a property of the element, not an attribute React can set.
@@ -231,7 +231,7 @@ const SelectAll = () => {
       className={styles.checkbox}
       aria-label={labels.selectAll}
       checked={summary === 'all'}
-      disabled={table.getRowModel().rows.length === 0}
+      disabled={table.rows.length === 0}
       onChange={(event) => table.toggleAllRowsSelected(event.currentTarget.checked)}
     />
   );
@@ -240,9 +240,9 @@ const SelectAll = () => {
 /** The header. Without children: the group row (when columns declare groups) and the column headers. */
 export const Head = ({ children, className, ...props }: ComponentPropsWithRef<'thead'>) => {
   const { table, labels } = useTableContext();
-  const columns = table.getVisibleColumns();
-  const features = resolveFeatures(table.getSchema());
-  const utilityCount = getUtilityColumnCount(table.getSchema());
+  const { columns } = table;
+  const features = resolveFeatures(table.schema);
+  const utilityCount = getUtilityColumnCount(table.schema);
   const selectable = features.selection !== 'none';
 
   return (
@@ -258,7 +258,7 @@ export const Head = ({ children, className, ...props }: ComponentPropsWithRef<'t
                   {...utility('group', 0)}
                 />
               )}
-              {table.getHeaderGroups().map((group) => {
+              {table.headerGroups.map((group) => {
                 const visibility = sharedVisibility(
                   group.columnIds.map((id) => columns.find((column) => column.id === id))
                 );
@@ -311,7 +311,7 @@ export type HeaderCellProps = ComponentPropsWithRef<'th'> & {
 /** A column's header cell, with its sort button when the column sorts. Children replace the header text. */
 export const HeaderCell = ({ column, children, className, style, ...props }: HeaderCellProps) => {
   const { table } = useTableContext();
-  const pin = table.getColumnPinLayout(column.id);
+  const pin = table.pinLayout.get(column.id);
   const label = <span className={styles.headerText}>{children ?? column.header}</span>;
 
   return (
@@ -355,8 +355,7 @@ export const HeaderCell = ({ column, children, className, style, ...props }: Hea
 /** The body. Without children: the rows (under their group rows when grouped), drawers and status. */
 export const Body = <TRow,>({ children, className, ...props }: ComponentPropsWithRef<'tbody'>) => {
   const { table, slots, renderDrawer } = useTableContext<TRow>();
-  const model = table.getRowModel();
-  const status = table.getStatus();
+  const { groups, status } = table;
 
   const withDrawer = (row: RowModelRow<TRow>) => [
     <Row key={`row:${row.key}`} row={row} />,
@@ -368,16 +367,16 @@ export const Body = <TRow,>({ children, className, ...props }: ComponentPropsWit
   ];
 
   const rows = (): ReactNode => {
-    if (status === 'error' || (status !== 'idle' && model.rows.length === 0)) {
+    if (status === 'error' || (status !== 'idle' && table.rows.length === 0)) {
       return <Status status={status}>{slots[status as keyof TableSlots]}</Status>;
     }
-    if (model.groups) {
-      return model.groups.map((group) => [
+    if (groups) {
+      return groups.map((group) => [
         <GroupRow key={`group:${group.key}`} group={group} />,
         !group.isCollapsed && group.rows.map(withDrawer),
       ]);
     }
-    return model.rows.map(withDrawer);
+    return table.rows.map(withDrawer);
   };
 
   return (
@@ -424,7 +423,7 @@ export type RowProps<TRow> = ComponentPropsWithRef<'tr'> & {
 /** A data row. Without children: the select and expand cells, then one cell per column. */
 export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow>) => {
   const { table, labels, getRowHints } = useTableContext<TRow>();
-  const features = resolveFeatures(table.getSchema());
+  const features = resolveFeatures(table.schema);
   const selectable = features.selection !== 'none';
 
   return (
@@ -452,7 +451,7 @@ export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow
               <ExpandToggle row={row} />
             </td>
           )}
-          {table.getVisibleColumns().map((column) => (
+          {table.columns.map((column) => (
             <Cell key={column.id} row={row} column={column} />
           ))}
         </>
@@ -477,7 +476,7 @@ export const Cell = <TRow,>({
 }: CellProps<TRow>) => {
   const { table, cells, onCellAction } = useTableContext<TRow>();
   const draw = resolveCellRenderer(cells, column.cell?.type ?? 'text');
-  const pinStyle = getPinStyle(table.getColumnPinLayout(column.id));
+  const pinStyle = getPinStyle(table.pinLayout.get(column.id));
 
   return (
     <td
@@ -512,7 +511,7 @@ export type GroupRowProps<TRow> = ComponentPropsWithRef<'tr'> & {
 /** The row that heads a group. Children replace the group's label. */
 export const GroupRow = <TRow,>({ group, children, className, ...props }: GroupRowProps<TRow>) => {
   const { table, renderGroupHeader } = useTableContext<TRow>();
-  const collapsible = table.getSchema().features?.grouping?.collapsible ?? false;
+  const collapsible = table.schema.features?.grouping?.collapsible ?? false;
   const label = <span>{children ?? renderGroupHeader?.(group) ?? String(group.value)}</span>;
   const count = <span className={styles.groupCount}>{group.rows.length}</span>;
 

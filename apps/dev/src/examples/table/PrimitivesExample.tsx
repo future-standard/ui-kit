@@ -27,7 +27,6 @@ const cells = createTableCells<Camera>();
 
 export const PrimitivesExample = () => {
   const table = useTable<Camera>({ schema, data: cameras.slice(0, 12) });
-  const model = table.getRowModel();
   const offices = [...new Set(model.rows.map((r) => r.original.location.office))];
 
   return (
@@ -36,7 +35,7 @@ export const PrimitivesExample = () => {
         <Table.Element>
           <Table.Head />
           {offices.map((office) => {
-            const rows = model.rows.filter((r) => r.original.location.office === office);
+            const rows = table.rows.filter((r) => r.original.location.office === office);
             // A synthetic RowGroup drives Table.GroupRow — the same part the grouping feature uses.
             const group = { key: office, value: office, rows, isCollapsed: false };
             return (

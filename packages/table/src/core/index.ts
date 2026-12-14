@@ -129,16 +129,13 @@ export type {
 // State: its shape, and the small rules for how it changes
 export {
   createInitialState,
-  pinColumnTo,
   resolveUpdater,
-  setColumnVisible,
   setFlag,
-  TABLE_STATE_KEYS,
 } from './state';
 // Status
 export { getEffectiveStatus } from './status';
 // What a table is given, and what its handle offers
-export type { TableInstance, TableOptions } from './table';
+export type { TableHandle, TableOptions } from './table';
 export type { SchemaIssue } from './validate';
 // Validation
 export { assertSchema, SchemaError, validateSchema } from './validate';

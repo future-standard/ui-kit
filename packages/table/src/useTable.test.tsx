@@ -1,6 +1,6 @@
 /**
  * The table's state, as `useTable` holds it: what the table keeps for itself, what the screen
- * controls, what is reported, and when the handle changes.
+ * controls, what is reported, and when what it returns changes.
  *
  * The rules the hook calls (the next sort after a click, what "select all" means) are tested
  * without React, beside them in `core/`.
@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   SchemaError,
   type SortingState,
-  type TableInstance,
+  type TableHandle,
   type TableOptions,
   type TableSchema,
 } from './core';
@@ -41,8 +41,8 @@ describe('useTable', () => {
 
   it('starts from the schema and initialState', () => {
     const { result } = make({ initialState: { sorting: [{ id: 'name', desc: false }] } });
-    expect(result.current.getState().columnPinning).toEqual({ start: ['name'], end: [] });
-    expect(result.current.getState().sorting).toEqual([{ id: 'name', desc: false }]);
+    expect(result.current.state.columnPinning).toEqual({ start: ['name'], end: [] });
+    expect(result.current.state.sorting).toEqual([{ id: 'name', desc: false }]);
   });
 
   describe('state the table keeps for itself', () => {
@@ -51,13 +51,13 @@ describe('useTable', () => {
       const before = result.current;
 
       act(() => result.current.toggleSort('route')); // not sortable
-      expect(result.current.getState().sorting).toEqual([]);
+      expect(result.current.state.sorting).toEqual([]);
       expect(result.current).toBe(before);
 
       act(() => result.current.toggleSort('name'));
-      expect(result.current.getColumnSort('name')).toEqual({ id: 'name', desc: false });
+      expect(result.current.state.sorting).toEqual([{ id: 'name', desc: false }]);
       act(() => result.current.toggleSort('name'));
-      expect(result.current.getColumnSort('name')).toEqual({ id: 'name', desc: true });
+      expect(result.current.state.sorting).toEqual([{ id: 'name', desc: true }]);
     });
 
     it('throws for unknown columns', () => {
@@ -67,15 +67,15 @@ describe('useTable', () => {
 
     it('selects rows, and all rows, with a summary', () => {
       const { result } = make();
-      expect(result.current.getSelectionSummary()).toBe('none');
+      expect(result.current.selection).toBe('none');
       act(() => result.current.toggleRowSelected('1'));
-      expect(result.current.getSelectedKeys()).toEqual(['1']);
-      expect(result.current.getSelectionSummary()).toBe('some');
+      expect(Object.keys(result.current.state.rowSelection)).toEqual(['1']);
+      expect(result.current.selection).toBe('some');
       act(() => result.current.toggleAllRowsSelected());
-      expect(result.current.getSelectionSummary()).toBe('all');
-      expect(result.current.getRowModel().rows.every((row) => row.isSelected)).toBe(true);
+      expect(result.current.selection).toBe('all');
+      expect(result.current.rows.every((row) => row.isSelected)).toBe(true);
       act(() => result.current.toggleAllRowsSelected());
-      expect(result.current.getSelectionSummary()).toBe('none');
+      expect(result.current.selection).toBe('none');
     });
 
     it('builds a second change in the same event on the first', () => {
@@ -84,28 +84,28 @@ describe('useTable', () => {
         result.current.toggleRowSelected('1');
         result.current.toggleRowSelected('2');
       });
-      expect(result.current.getSelectedKeys()).toEqual(['1', '2']);
+      expect(Object.keys(result.current.state.rowSelection)).toEqual(['1', '2']);
     });
 
     it('ignores select-all when selection is not multiple', () => {
       const { result } = make({ schema: { ...cameraSchema, features: { selection: 'single' } } });
       act(() => result.current.toggleAllRowsSelected(true));
-      expect(result.current.getSelectedKeys()).toEqual([]);
+      expect(Object.keys(result.current.state.rowSelection)).toEqual([]);
       act(() => result.current.toggleRowSelected('1'));
       act(() => result.current.toggleRowSelected('2'));
-      expect(result.current.getSelectedKeys()).toEqual(['2']);
+      expect(Object.keys(result.current.state.rowSelection)).toEqual(['2']);
     });
 
     it('opens rows only when the feature is on', () => {
       const { result } = make();
       act(() => result.current.toggleExpanded('1'));
-      expect(result.current.getRowModel().rowsByKey.get('1')?.isExpanded).toBe(true);
+      expect(result.current.rows.find((row) => row.key === '1')?.isExpanded).toBe(true);
       act(() => result.current.toggleExpanded('1'));
-      expect(result.current.getState().expanded).toEqual({});
+      expect(result.current.state.expanded).toEqual({});
 
       const off = make({ schema: { ...cameraSchema, features: {} } });
       act(() => off.result.current.toggleExpanded('1'));
-      expect(off.result.current.getState().expanded).toEqual({});
+      expect(off.result.current.state.expanded).toEqual({});
     });
 
     it('will not open a row that cannot expand, and still lets it be closed', () => {
@@ -144,19 +144,6 @@ describe('useTable', () => {
       expect(onExpandedChange).toHaveBeenLastCalledWith({});
     });
 
-    it('hides, shows and pins columns', () => {
-      const { result } = make();
-      act(() => result.current.setColumnVisibility('status', false));
-      expect(result.current.getVisibleColumns().map((column) => column.id)).not.toContain('status');
-      act(() => result.current.setColumnVisibility('status', true));
-      expect(result.current.getState().columnVisibility).toEqual({});
-
-      act(() => result.current.pinColumn('lastSeen', 'end'));
-      expect(result.current.getVisibleColumns().at(-1)?.id).toBe('lastSeen');
-      act(() => result.current.pinColumn('name', undefined));
-      expect(result.current.getState().columnPinning).toEqual({ start: [], end: ['lastSeen'] });
-    });
-
     it('collapses groups only when grouping is configured', () => {
       const grouped = make({
         schema: {
@@ -165,27 +152,18 @@ describe('useTable', () => {
         },
       });
       act(() => grouped.result.current.toggleGroupCollapsed('R1'));
-      expect(
-        grouped.result.current.getRowModel().groups?.find((group) => group.key === 'R1')
-          ?.isCollapsed
-      ).toBe(true);
+      expect(grouped.result.current.groups?.find((group) => group.key === 'R1')?.isCollapsed).toBe(
+        true
+      );
 
       const plain = make();
       act(() => plain.result.current.toggleGroupCollapsed('R1'));
-      expect(plain.result.current.getState().collapsedGroups).toEqual({});
-    });
-
-    it('gives the header groups of the visible columns', () => {
-      const { result } = make();
-      expect(result.current.getHeaderGroups().find((g) => g.title === 'Location')?.span).toBe(2);
-      act(() => result.current.setColumnVisibility('route', false));
-      expect(result.current.getHeaderGroups().find((g) => g.title === 'Location')?.span).toBe(1);
+      expect(plain.result.current.state.collapsedGroups).toEqual({});
     });
 
     it('sorts the rows itself when asked', () => {
       const { result } = make({ clientSorting: true });
-      const counts = () =>
-        result.current.getRowModel().rows.map((row) => row.getValue('clipCount'));
+      const counts = () => result.current.rows.map((row) => row.getValue('clipCount'));
       act(() => result.current.toggleSort('clipCount'));
       expect(counts()).toEqual([0, 4, 12]);
       act(() => result.current.toggleSort('clipCount'));
@@ -209,61 +187,75 @@ describe('useTable', () => {
         expect.objectContaining({ sorting: [{ id: 'name', desc: false }] })
       );
       // Still [] until the screen passes the new value back.
-      expect(result.current.getState().sorting).toEqual([]);
+      expect(result.current.state.sorting).toEqual([]);
 
       rerender({ ...props, state: { sorting: [{ id: 'name', desc: false }] } });
-      expect(result.current.getState().sorting).toEqual([{ id: 'name', desc: false }]);
+      expect(result.current.state.sorting).toEqual([{ id: 'name', desc: false }]);
     });
 
     it('mixes slices the screen controls with slices the table keeps', () => {
       const onRowSelectionChange = vi.fn();
       const { result } = make({ state: { rowSelection: { '1': true } }, onRowSelectionChange });
       act(() => result.current.toggleSort('name'));
-      expect(result.current.getState().sorting).toEqual([{ id: 'name', desc: false }]);
+      expect(result.current.state.sorting).toEqual([{ id: 'name', desc: false }]);
       act(() => result.current.toggleRowSelected('2'));
       expect(onRowSelectionChange).toHaveBeenCalledWith({ '1': true, '2': true });
-      expect(result.current.getState().rowSelection).toEqual({ '1': true });
+      expect(result.current.state.rowSelection).toEqual({ '1': true });
     });
 
-    it('reports each slice that setState changes', () => {
-      const onExpandedChange = vi.fn();
-      const { result } = make({ onExpandedChange });
-      act(() => result.current.setState((state) => ({ ...state, expanded: { '3': true } })));
-      expect(onExpandedChange).toHaveBeenCalledWith({ '3': true });
-      expect(result.current.getState().expanded).toEqual({ '3': true });
+    it('follows the hidden and pinned columns the screen passes', () => {
+      const { result, rerender } = make();
+      const ids = () => result.current.columns.map((column) => column.id);
+      expect(ids()).toContain('status');
+      expect(result.current.headerGroups.find((g) => g.title === 'Location')?.span).toBe(2);
+
+      rerender({
+        schema: cameraSchema,
+        data: cameras,
+        state: { columnVisibility: { status: false, route: false } },
+      });
+      expect(ids()).not.toContain('status');
+      expect(result.current.headerGroups.find((g) => g.title === 'Location')?.span).toBe(1);
+
+      rerender({
+        schema: cameraSchema,
+        data: cameras,
+        state: { columnPinning: { start: [], end: ['lastSeen'] } },
+      });
+      expect(ids().at(-1)).toBe('lastSeen');
     });
   });
 
   describe('what is worked out from the state', () => {
     it('follows new data and a new status', () => {
       const { result, rerender } = make({ status: 'loading' });
-      expect(result.current.getRootAttributes()['data-status']).toBe('loading');
-      expect(result.current.getStatus()).toBe('loading');
+      expect(result.current.rootAttributes['data-status']).toBe('loading');
+      expect(result.current.status).toBe('loading');
 
       rerender({ schema: cameraSchema, data: cameras.slice(0, 1), status: 'idle' });
-      expect(result.current.getRowModel().rows).toHaveLength(1);
-      expect(result.current.getRootAttributes()['data-status']).toBe('idle');
+      expect(result.current.rows).toHaveLength(1);
+      expect(result.current.rootAttributes['data-status']).toBe('idle');
 
       // No status given and no rows: the table shows itself as empty.
       rerender({ schema: cameraSchema, data: [] });
-      expect(result.current.getStatus()).toBe('empty');
+      expect(result.current.status).toBe('empty');
     });
 
-    it('keeps the same state, row model and columns while their inputs are unchanged', () => {
+    it('keeps the same state, rows and columns while their inputs are unchanged', () => {
       const { result, rerender } = make({ state: { sorting: [] } });
-      const state = result.current.getState();
-      const rows = result.current.getRowModel();
-      const columns = result.current.getVisibleColumns();
+      const state = result.current.state;
+      const rows = result.current.rows;
+      const columns = result.current.columns;
 
       rerender({ schema: cameraSchema, data: cameras, state: { sorting: state.sorting } });
-      expect(result.current.getState()).toBe(state);
-      expect(result.current.getRowModel()).toBe(rows);
+      expect(result.current.state).toBe(state);
+      expect(result.current.rows).toBe(rows);
 
       // Selecting a row changes the rows, and leaves the columns alone.
       act(() => result.current.toggleRowSelected('1'));
-      expect(result.current.getState()).not.toBe(state);
-      expect(result.current.getRowModel()).not.toBe(rows);
-      expect(result.current.getVisibleColumns()).toBe(columns);
+      expect(result.current.state).not.toBe(state);
+      expect(result.current.rows).not.toBe(rows);
+      expect(result.current.columns).toBe(columns);
     });
 
     it('keeps the pin layout, and ignores pins in the page layout', () => {
@@ -279,17 +271,17 @@ describe('useTable', () => {
       const { result, rerender } = renderHook((props: TableOptions<unknown>) => useTable(props), {
         initialProps: { schema, data: [] } as TableOptions<unknown>,
       });
-      const layout = result.current.getPinLayout();
+      const layout = result.current.pinLayout;
       rerender({ schema, data: [] });
-      expect(result.current.getPinLayout()).toBe(layout);
-      expect(result.current.getColumnPinLayout('name')?.edge).toBe(true);
+      expect(result.current.pinLayout).toBe(layout);
+      expect(result.current.pinLayout.get('name')?.edge).toBe(true);
       expect(result.current.getHeaderCellAttributes('name')['data-pin-edge']).toBe('true');
 
       rerender({ schema, data: [], layout: 'page' });
-      expect(result.current.getPinLayout().size).toBe(0);
+      expect(result.current.pinLayout.size).toBe(0);
       expect(result.current.getCellAttributes('name')['data-pin']).toBe('start');
       expect(result.current.getCellAttributes('name')['data-pin-edge']).toBeUndefined();
-      expect(result.current.getRootAttributes()['data-layout']).toBe('page');
+      expect(result.current.rootAttributes['data-layout']).toBe('page');
     });
 
     it('gives each part its attributes from the state as it stands', () => {
@@ -297,18 +289,18 @@ describe('useTable', () => {
       act(() => result.current.toggleSort('name'));
       expect(result.current.getHeaderCellAttributes('name')['aria-sort']).toBe('ascending');
       expect(result.current.getCellAttributes('kmPost')['data-align']).toBe('end');
-      const row = result.current.getRowModel().rows[0];
+      const row = result.current.rows[0];
       expect(result.current.getRowAttributes(row, { tone: 'muted' })['data-tone']).toBe('muted');
     });
   });
 
-  describe('the handle', () => {
+  describe('what it returns', () => {
     it('keeps its state across renders', () => {
-      const handles: TableInstance<User>[] = [];
+      const handles: TableHandle<User>[] = [];
       const Probe = ({ data }: { data: User[] }) => {
         const table = useTable<User>({ schema: userSchema, data });
         handles.push(table);
-        return <span>{table.getRowModel().rows.length}</span>;
+        return <span>{table.rows.length}</span>;
       };
 
       const { rerender, container } = render(<Probe data={users} />);
@@ -318,11 +310,11 @@ describe('useTable', () => {
       // New data: the sort set above is still there.
       rerender(<Probe data={users.slice(0, 2)} />);
       expect(container.textContent).toBe('2');
-      expect(handles[handles.length - 1].getState().sorting).toEqual([{ id: 'name', desc: false }]);
+      expect(handles[handles.length - 1].state.sorting).toEqual([{ id: 'name', desc: false }]);
     });
 
     it('is the same until the table would draw differently', () => {
-      const handles: TableInstance<User>[] = [];
+      const handles: TableHandle<User>[] = [];
       const Probe = ({ data, label }: { data: User[]; label: string }) => {
         const [sorting, setSorting] = useState<SortingState>([]);
         // A fresh `state` object and a fresh handler on every render, as screens usually write them.
@@ -344,7 +336,7 @@ describe('useTable', () => {
       act(() => handles[0].toggleSort('name'));
       const sorted = handles[handles.length - 1];
       expect(sorted).not.toBe(handles[0]);
-      expect(sorted.getState().sorting).toEqual([{ id: 'name', desc: false }]);
+      expect(sorted.state.sorting).toEqual([{ id: 'name', desc: false }]);
 
       // Data changed.
       rerender(<Probe data={users.slice(0, 1)} label='c' />);
@@ -352,9 +344,9 @@ describe('useTable', () => {
     });
 
     it('updates a memoised component that takes the table as a prop', () => {
-      let instance: TableInstance<User> | undefined;
-      const Count = memo(({ table }: { table: TableInstance<User> }) => (
-        <output>{table.getState().sorting.length}</output>
+      let instance: TableHandle<User> | undefined;
+      const Count = memo(({ table }: { table: TableHandle<User> }) => (
+        <output>{table.state.sorting.length}</output>
       ));
       const Screen = () => {
         const table = useTable<User>({ schema: userSchema, data: users });
@@ -370,7 +362,7 @@ describe('useTable', () => {
 
     // The React Compiler memoises like this automatically.
     it('keeps memoised table parts in step with the table', () => {
-      let instance: TableInstance<User> | undefined;
+      let instance: TableHandle<User> | undefined;
       const Screen = () => {
         const table = useTable<User>({ schema: userSchema, data: users, clientSorting: true });
         instance = table;
@@ -395,7 +387,7 @@ describe('useTable', () => {
 
       act(() => instance?.toggleSort('name'));
       act(() => instance?.toggleSort('name'));
-      expect(instance?.getState().sorting).toEqual([{ id: 'name', desc: true }]);
+      expect(instance?.state.sorting).toEqual([{ id: 'name', desc: true }]);
       expect(names()).toEqual(['Linus', 'Grace', 'Ada']);
     });
   });

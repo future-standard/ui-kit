@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pinColumnTo, resolveUpdater, setColumnVisible, setFlag } from './state';
+import { resolveUpdater, setFlag } from './state';
 
 describe('how state changes', () => {
   it('takes a new value or a function of the previous one', () => {
@@ -15,21 +15,5 @@ describe('how state changes', () => {
     // Nothing to change: the same record comes back, so nothing is told it changed.
     expect(setFlag(open, 'a', true)).toBe(open);
     expect(setFlag(none, 'a', false)).toBe(none);
-  });
-
-  it('records only the hidden columns', () => {
-    const all = {};
-    const hidden = setColumnVisible(all, 'status', false);
-    expect(hidden).toEqual({ status: false });
-    expect(setColumnVisible(hidden, 'status', true)).toEqual({});
-    expect(setColumnVisible(all, 'status', true)).toBe(all);
-    expect(setColumnVisible(hidden, 'status', false)).toBe(hidden);
-  });
-
-  it('moves a column between the start pins, the end pins and neither', () => {
-    const pinning = { start: ['name'], end: [] };
-    expect(pinColumnTo(pinning, 'seen', 'end')).toEqual({ start: ['name'], end: ['seen'] });
-    expect(pinColumnTo(pinning, 'name', 'end')).toEqual({ start: [], end: ['name'] });
-    expect(pinColumnTo(pinning, 'name', undefined)).toEqual({ start: [], end: [] });
   });
 });

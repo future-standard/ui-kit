@@ -1,15 +1,15 @@
 /**
- * What a table is given (`TableOptions`) and what it offers back (`TableInstance`). Types only:
+ * What a table is given (`TableOptions`) and what it offers back (`TableHandle`). Types only:
  * the state itself is held by whatever draws the table. In React that is `useTable`.
  */
 import type { Accessor } from './accessor';
 import type { HeaderGroup, PinLayout } from './columns';
 import type { Attributes, RowAttributeOptions, TableLayout, TableStatus } from './domContract';
-import type { Row, RowModel } from './rowModel';
-import type { ColumnSchema, PinSide, TableSchema } from './schema';
+import type { Row, RowGroup } from './rowModel';
+import type { ColumnSchema, TableSchema } from './schema';
 import type { SelectionSummary } from './selection';
 import type { Comparator } from './sorting';
-import type { ColumnSort, TableState, Updater } from './state';
+import type { TableState } from './state';
 
 type SliceChangeHandlers = {
   [K in keyof TableState as `on${Capitalize<K>}Change`]?: (value: TableState[K]) => void;
@@ -45,52 +45,41 @@ export type TableOptions<TRow = unknown> = SliceChangeHandlers & {
 };
 
 /**
- * What a table offers to the parts that draw it and to the screen that owns it: its state, what
- * is worked out from it, and the actions that change it. `useTable` returns one.
+ * What `useTable` returns: the table's state, what is worked out from it, and the actions that
+ * change it. The parts read from it, and a screen can too.
  */
-export type TableInstance<TRow = unknown> = {
-  getSchema: () => TableSchema;
+export type TableHandle<TRow = unknown> = {
+  schema: TableSchema;
+  /** The state as it stands: the parts the screen controls, and the rest, which the table keeps. */
+  state: TableState;
+  /** The status to show: the one given, or `empty` when none is given and there are no rows. */
+  status: TableStatus;
 
-  /** The state as it stands: slices the screen controls, and the rest, which the table keeps. */
-  getState: () => TableState;
-  /** Change several slices at once. Each changed slice is reported like any other change. */
-  setState: (updater: Updater<TableState>) => void;
-  /** The status to show: the one given, or `empty` when there is none and there are no rows. */
-  getStatus: () => TableStatus;
+  /** The rows to draw, in order, each with its values and whether it is selected or open. */
+  rows: Row<TRow>[];
+  /** The same rows in their groups, when the schema groups them. */
+  groups: RowGroup<TRow>[] | undefined;
+  /** The columns to draw, in order: hidden ones left out, pinned ones at their edge. */
+  columns: ColumnSchema[];
+  /** The titles above the column headers, when columns declare groups. */
+  headerGroups: HeaderGroup[];
+  /** Where each pinned column sticks, by column id. Empty in the `page` layout. */
+  pinLayout: Map<string, PinLayout>;
+  /** Whether none, some or all of the rows are selected. */
+  selection: SelectionSummary;
 
-  getRowModel: () => RowModel<TRow>;
-  getVisibleColumns: () => ColumnSchema[];
-  getHeaderGroups: () => HeaderGroup[];
-  getColumn: (columnId: string) => ColumnSchema | undefined;
-  /** Sticky offsets for pinned columns (empty in `page` layout, where pinning is ignored). */
-  getPinLayout: () => Map<string, PinLayout>;
-  getColumnPinLayout: (columnId: string) => PinLayout | undefined;
-
-  // Sorting
-  getColumnSort: (columnId: string) => ColumnSort | undefined;
+  /** Sort by a column, or turn its sort round, as a click on its header does. */
   toggleSort: (columnId: string) => void;
-  setSorting: (updater: Updater<TableState['sorting']>) => void;
-
-  // Selection
   toggleRowSelected: (key: string, value?: boolean) => void;
-  /** Select/deselect every row in the current row model. Omit `value` to flip based on the summary. */
+  /** Select or deselect every row. Omit `value` to do whichever the header checkbox would. */
   toggleAllRowsSelected: (value?: boolean) => void;
-  getSelectionSummary: () => SelectionSummary;
-  getSelectedKeys: () => string[];
-
-  // Expansion
+  /** Open or close a row's drawer. A row that cannot expand stays closed. */
   toggleExpanded: (key: string, value?: boolean) => void;
-
-  // Columns
-  setColumnVisibility: (columnId: string, visible: boolean) => void;
-  pinColumn: (columnId: string, side: PinSide | undefined) => void;
-
-  // Grouping
   toggleGroupCollapsed: (groupKey: string, value?: boolean) => void;
 
-  // DOM contract
-  getRootAttributes: () => Attributes;
+  /** The attributes each part carries: the table's DOM contract. */
+  rootAttributes: Attributes;
   getHeaderCellAttributes: (columnId: string) => Attributes;
   getCellAttributes: (columnId: string) => Attributes;
-  getRowAttributes: (row: Row<TRow>, options?: RowAttributeOptions) => Attributes;
+  getRowAttributes: (row: Row<TRow>, hints?: RowAttributeOptions) => Attributes;
 };

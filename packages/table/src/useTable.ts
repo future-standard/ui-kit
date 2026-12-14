@@ -4,25 +4,20 @@ import {
   buildRowModel,
   createInitialState,
   getCellAttributes,
-  getColumnSort,
   getEffectiveStatus,
   getHeaderCellAttributes,
   getHeaderGroups,
   getPinLayout,
   getRootAttributes,
   getRowAttributes,
-  getSelectedKeys,
   getSelectionSummary,
   getVisibleColumns,
   type PinLayout,
-  pinColumnTo,
   resolveFeatures,
   resolveUpdater,
-  setColumnVisible,
   setFlag,
   setSelectionForKeys,
-  TABLE_STATE_KEYS,
-  type TableInstance,
+  type TableHandle,
   type TableOptions,
   type TableState,
   type TableStateKey,
@@ -50,11 +45,15 @@ const handlerName = <K extends TableStateKey>(key: K) =>
  * **Rules.** What the next sort is after a click, what "select all" means, which rows can open:
  * these are plain functions in `./core`. This hook holds the state and calls them.
  *
- * **The handle.** What comes back changes identity whenever the table would draw differently
- * (new state, new data, a changed option), and only then. So it behaves like any other React
- * value: pass it to a memoised component, or list it in a dependency array.
+ * **What comes back** is the state, what is worked out from it (`rows`, `columns`, …) and the
+ * actions (`toggleSort`, …). It is a new object whenever the table would draw differently (new
+ * state, new data, a changed option), and only then. So it behaves like any other React value:
+ * pass it to a memoised component, or list it in a dependency array.
+ *
+ * **Hidden and pinned columns** start from the schema. To change them while the table is shown,
+ * hold that part of the state yourself and pass it in `state`.
  */
-export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow> => {
+export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> => {
   const { schema, data, status, layout, clientSorting, comparators, accessors, skipValidation } =
     options;
 
@@ -104,11 +103,11 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow>
       accessors,
     ]
   );
-  const visibleColumns = useMemo(
+  const columns = useMemo(
     () => getVisibleColumns(schema, { columnVisibility, columnPinning }),
     [schema, columnVisibility, columnPinning]
   );
-  const headerGroups = useMemo(() => getHeaderGroups(visibleColumns), [visibleColumns]);
+  const headerGroups = useMemo(() => getHeaderGroups(columns), [columns]);
   // Pins are ignored in the `page` layout, where the table does not scroll sideways itself.
   const pinLayout = useMemo(
     () =>
@@ -121,7 +120,7 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow>
   // ---- Changing the state ---------------------------------------------------------------------
 
   // What an action reads when it runs: the newest options and state, whichever render the
-  // handle it was called on came from.
+  // function was handed out in.
   const latest = useRef({ options, state, rowModel });
   useLayoutEffect(() => {
     latest.current = { options, state, rowModel };
@@ -147,44 +146,34 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow>
     }
   }, []);
 
-  // ---- The handle -----------------------------------------------------------------------------
+  // ---- What comes back ------------------------------------------------------------------------
 
-  return useMemo<TableInstance<TRow>>(() => {
-    const requireColumn = (columnId: string) => {
+  return useMemo<TableHandle<TRow>>(() => {
+    const columnOf = (columnId: string) => {
       const column = schema.columns.find((c) => c.id === columnId);
       if (!column) throw new Error(`Unknown column "${columnId}"`);
       return column;
     };
 
     return {
-      getSchema: () => schema,
-      getState: () => state,
-      setState: (updater) => {
-        const current = latest.current.state;
-        const next = resolveUpdater(updater, current);
-        for (const key of TABLE_STATE_KEYS) {
-          if (!Object.is(next[key], current[key])) update(key, next[key] as never);
-        }
-      },
-      getStatus: () => getEffectiveStatus(status, rowModel.rows.length),
+      schema,
+      state,
+      status: getEffectiveStatus(status, rowModel.rows.length),
 
-      getRowModel: () => rowModel,
-      getVisibleColumns: () => visibleColumns,
-      getHeaderGroups: () => headerGroups,
-      getColumn: (columnId) => schema.columns.find((c) => c.id === columnId),
-      getPinLayout: () => pinLayout,
-      getColumnPinLayout: (columnId) => pinLayout.get(columnId),
+      rows: rowModel.rows,
+      groups: rowModel.groups,
+      columns,
+      headerGroups,
+      pinLayout,
+      selection: getSelectionSummary(rowModel.keys, rowSelection),
 
-      getColumnSort: (columnId) => getColumnSort(sorting, columnId),
       toggleSort: (columnId) => {
-        if (!requireColumn(columnId).sortable) return;
+        if (!columnOf(columnId).sortable) return;
         const { multiSort, allowSortClear } = latest.current.options;
         update('sorting', (current) =>
           toggleColumnSort(current, columnId, { multi: multiSort, allowClear: allowSortClear })
         );
       },
-      setSorting: (updater) => update('sorting', updater),
-
       toggleRowSelected: (key, value) => {
         const mode = resolveFeatures(latest.current.options.schema).selection;
         update('rowSelection', (current) => toggleRowSelection(current, key, value, mode));
@@ -196,9 +185,6 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow>
           setSelectionForKeys(current, keys, value ?? getSelectionSummary(keys, current) !== 'all')
         );
       },
-      getSelectionSummary: () => getSelectionSummary(rowModel.keys, rowSelection),
-      getSelectedKeys: () => getSelectedKeys(rowSelection),
-
       toggleExpanded: (key, value) => {
         if (!latest.current.options.schema.features?.expandable) return;
         // A row that cannot expand can still be closed (its state may predate the rule), never opened.
@@ -207,16 +193,6 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow>
           setFlag(current, key, canExpand ? (value ?? !current[key]) : false)
         );
       },
-
-      setColumnVisibility: (columnId, visible) => {
-        requireColumn(columnId);
-        update('columnVisibility', (current) => setColumnVisible(current, columnId, visible));
-      },
-      pinColumn: (columnId, side) => {
-        requireColumn(columnId);
-        update('columnPinning', (current) => pinColumnTo(current, columnId, side));
-      },
-
       toggleGroupCollapsed: (groupKey, value) => {
         if (!latest.current.options.schema.features?.grouping) return;
         update('collapsedGroups', (current) =>
@@ -224,22 +200,21 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableInstance<TRow>
         );
       },
 
-      getRootAttributes: () => getRootAttributes(schema, { status, layout }),
+      rootAttributes: getRootAttributes(schema, { status, layout }),
       getHeaderCellAttributes: (columnId) =>
-        getHeaderCellAttributes(requireColumn(columnId), state, pinLayout.get(columnId)),
+        getHeaderCellAttributes(columnOf(columnId), state, pinLayout.get(columnId)),
       getCellAttributes: (columnId) =>
-        getCellAttributes(requireColumn(columnId), state, pinLayout.get(columnId)),
-      getRowAttributes: (row, rowOptions) => getRowAttributes(row, schema, rowOptions),
+        getCellAttributes(columnOf(columnId), state, pinLayout.get(columnId)),
+      getRowAttributes: (row, hints) => getRowAttributes(row, schema, hints),
     };
   }, [
     schema,
     status,
     layout,
     state,
-    sorting,
     rowSelection,
     rowModel,
-    visibleColumns,
+    columns,
     headerGroups,
     pinLayout,
     update,

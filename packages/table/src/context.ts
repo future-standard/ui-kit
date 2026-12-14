@@ -5,7 +5,7 @@ import type {
   Row,
   RowGroup,
   RowHints,
-  TableInstance,
+  TableHandle,
   TableLabels,
 } from './core';
 
@@ -23,7 +23,7 @@ export type TableSlots = {
 };
 
 export type TableContextValue<TRow = unknown> = {
-  table: TableInstance<TRow>;
+  table: TableHandle<TRow>;
   cells: CellRenderers<TRow>;
   slots: TableSlots;
   labels: TableLabels;

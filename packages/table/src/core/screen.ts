@@ -5,7 +5,7 @@
 import type { RowAttributeOptions } from './domContract';
 import type { Row } from './rowModel';
 import type { ColumnSchema } from './schema';
-import type { TableInstance } from './table';
+import type { TableHandle } from './table';
 
 /** Something a cell wants the screen to do: an action button, a switch flip, a link without a URL. */
 export type CellActionEvent<TRow = unknown> = {
@@ -22,7 +22,7 @@ export type CellContext<TRow = unknown> = {
   value: unknown;
   row: Row<TRow>;
   column: ColumnSchema;
-  table: TableInstance<TRow>;
+  table: TableHandle<TRow>;
   /** `column.cell.options` from the schema, or `{}`. */
   options: Record<string, unknown>;
   /** Report an action to the screen's `onCellAction`. No-op when none is registered. */
