@@ -28,6 +28,11 @@ import { componentName } from './snippets';
 
 /** What the page needs to know about the component that the conventions do not already say. */
 type KitParameters = {
+  /**
+   * The npm scope the kit's packages are published under. Set once for a whole Storybook; the
+   * vanilla kit's is its own.
+   */
+  scope?: string;
   /** The import lines, when they are more than the component from its package. */
   imports?: string;
   /**
@@ -56,8 +61,8 @@ export const KitDocsPage = () => {
   if (!first) return null;
 
   const folder = /packages\/([^/]+)\//.exec(String(first.parameters.fileName))?.[1] ?? '';
-  const packageName = `${SCOPE}/${folder}`;
   const kit = (first.parameters.kit ?? {}) as KitParameters;
+  const packageName = `${kit.scope ?? SCOPE}/${folder}`;
   const imports = kit.imports ?? `import { ${componentName(first)} } from '${packageName}';`;
 
   // A page under another component in the sidebar (`Components/Table/Cells`) is headed with
