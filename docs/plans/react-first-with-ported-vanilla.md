@@ -834,3 +834,69 @@ things could be done, and neither has been:
 - Arrow-key movement between cells and rows (the "grid" pattern). That is a feature, and a
   sizeable one.
 
+## 14. Phase 2, started (2026-12-14)
+
+Leonard: "If we can address those, let's get started with phase 2."
+
+The vanilla kit is a repository of its own beside this one, `../ui-kit-vanilla` (local, one
+commit, no remote yet). It has the button so far, and with it everything a port needs: the
+tooling, the sync of shared files, the kit's JSX, the example renderer and a Storybook with no
+framework.
+
+### 14.1 What was built
+
+| | |
+|---|---|
+| Layout and tooling | The same as here: pnpm, Turborepo, Biome with the same rules, Vite library builds, Vitest, Storybook 11. Packages `@future-standard-ui-vanilla/view`, `…/theme`, `…/button` |
+| `pnpm sync` | Copies the shared files from a commit of this repository (not its working folder) and records the commit in `SYNC.json`. 49 files so far |
+| `pnpm run check` | Fails if a shared file differs from the copy, or if React is imported anywhere in `packages/` (source or build) |
+| The kit's JSX | React's prop names (`className`, `onClick`, `strokeWidth`, `style={{ minWidth }}`), written as the HTML and SVG names. Returns plain descriptions. A handler gets the browser's own event |
+| The example renderer | `render(description, element)`: draws, then updates in place, keeping elements, focus and keyed order. 9 tests. No component depends on it |
+| The button | Ported from `Button.tsx`. **The port changed one line**: the import of React's types |
+| Storybook | The core `definePreview` with the no-framework renderer's annotations, and a `meta()` typed by the component's props as React's is. Its own `drawStory` and `settle`; everything else shared |
+
+### 14.2 The check
+
+The 12 button stories, unchanged, pass against this repository's recorded files, with nothing
+re-recorded. The vanilla story runner cannot write recorded files at all. To be sure the
+comparison is real, the button was broken on purpose (one attribute): every story failed.
+
+The docs page is this kit's, shared. The code under each example is the same JSX, which is
+what was asked of the vanilla kit at the start ("a JSX code snippet, not just the function").
+
+### 14.3 Changes made here so the files could be shared
+
+- `.storybook/settle.ts`: waiting for React after a step moved out of `recording.ts`, so the
+  recording code has no React in it.
+- `DocsPage.tsx` and `DocsContainer.tsx` say on their first line that their JSX is React's.
+  Storybook's docs pages are React in any Storybook.
+- The docs page takes the npm scope as a setting (`parameters.kit.scope`).
+
+No recorded file changed.
+
+### 14.4 Found on the way
+
+- **Storybook reads the preview file without running it** to find its tags. Naming the preview
+  object again after it is defined, even in a type, stops that reading, and every docs page
+  disappears with no error.
+- **The no-framework Storybook does not read TypeScript**, so a docs page's props table has the
+  props' names but not their types or descriptions.
+- The porting guide is `docs/porting.md` in the vanilla repository, written from what the button
+  needed.
+
+### 14.5 Next: the table
+
+The table is where the vanilla kit meets state. Its stories expect a table that sorts, selects
+and opens rows when clicked, and a component here holds no state. The proposal, following
+section 5 (decision 2) and section 9: the table's parts and cells are ported as components that
+are given their state; a small state holder (`createTable`, from the rules in `core/`, which are
+shared) is the example of holding it, and draws with the example renderer; Storybook's
+`drawStory` uses it for a story with state, and plays the screen (`respond`) as here. The
+earlier `createTable` on the pinned branch is the reference.
+
+### 14.6 Open
+
+- **The npm scope**: `@future-standard-ui-vanilla` is a placeholder. The two kits cannot share
+  package names on npm, so the vanilla one needs a scope or names of its own.
+- **Where the vanilla repository lives**: local only for now.
+

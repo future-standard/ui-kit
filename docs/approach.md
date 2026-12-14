@@ -133,7 +133,7 @@ pnpm test:stories       # every story, against the recorded files
 |---|---|---|
 | Build in React first; port to a vanilla kit in its own repository | **Being tried.** Phase 1 built | [The plan](./plans/react-first-with-ported-vanilla.md) |
 | One framework-free source drawn by two renderers | Pinned on `feature/table-framework-free-core-with-storybook`, the strongest version of that idea | [Architecture options](./diagrams/table-architecture-options.pdf) |
-| The vanilla kit: components, React's prop names, a basic renderer as an example | Decided, 2026-12-14. Not built | The plan, section 5 |
+| The vanilla kit: components, React's prop names, a basic renderer as an example | Decided, 2026-12-14. **Started**: the button, in `../ui-kit-vanilla` | The plan, sections 5 and 14 |
 | Rules and calculations in plain TypeScript, copied and not ported; state held by React hooks | Decided, 2026-12-14. Done for the table | The plan, sections 5 and 9 |
 | The table as one package | Decided, 2026-12-14. Done | |
 | One `Button` with optional icon and loading | Decided, 2026-12-11 | [Button](./components/button/README.md) |
