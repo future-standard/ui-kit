@@ -19,7 +19,7 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css';
  *     loads the CSS with the component. Set to `false` for framework-free packages, whose
  *     JavaScript must be importable with no bundler; their stylesheet is a file of its own.
  *   - `react` (default `true`): include the React plugin and externalise React. Set to
- *     `false` for framework-free packages such as `table-core`.
+ *     `false` for a package with no React in it.
  *   - `test`: extra Vitest options merged over the defaults (e.g. `setupFiles`).
  */
 export const createLibraryConfig = ({

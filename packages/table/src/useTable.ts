@@ -2,7 +2,7 @@ import { useMemo, useState, useSyncExternalStore } from 'react';
 import { createTable, type TableInstance, type TableOptions } from './core';
 
 /**
- * Bind a `table-core` instance to React. The instance is created once; every render syncs the
+ * Bind the table's logic (`./core`) to React. The instance is created once; every render syncs the
  * latest options into it silently (React is already rendering, so no notification is needed),
  * and internal state changes re-render through `useSyncExternalStore`.
  *

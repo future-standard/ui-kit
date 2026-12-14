@@ -1,7 +1,7 @@
 {
   "name": "@future-standard-ui/theme",
   "version": "0.0.0",
-  "description": "Design tokens as CSS and a framework-free light/dark theme switch. The React hook is in @future-standard-ui/theme/react.",
+  "description": "Design tokens as CSS custom properties, light and dark, with the useThemeToggle hook and the plain functions it is built on.",
   "type": "module",
   "sideEffects": [
     "**/*.css"

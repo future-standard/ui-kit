@@ -98,7 +98,7 @@
         "type": {
           "type": "string",
           "minLength": 1,
-          "description": "Renderer name. Built in: text, composite. Standard set (@future-standard-ui/table-cells): number, bytes, duration, boolean, timestamp, multiline, status, thumbnail, link, actions, switch, progress, truncate, icon. Projects may register more. Unknown types fall back to text."
+          "description": "Renderer name. Built in: text, composite. Standard set (createTableCells): number, bytes, duration, boolean, timestamp, multiline, status, thumbnail, link, actions, switch, progress, truncate, icon. Projects may register more. Unknown types fall back to text."
         },
         "options": {
           "type": "object",
