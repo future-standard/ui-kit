@@ -325,12 +325,10 @@ direction.
 `docs/approach.md`, `docs/storybook.md`, this plan, the button page, the top of the table guide,
 `README.md`, `llms.txt`.
 
-**Documents that still describe the pinned direction, left as they are for now:** the playbook's
-section 6 ("two thin renderers over one description"), the table's DOM contract where it
-explains writing a renderer, the table guide's "Without React" section,
-`docs/plans/storybook.md` and `docs/plans/table-framework-free-core.md` (both are records of
-that work), `docs/META_PACKAGES.md`, and the two PDF reports. If this direction is adopted they
-are rewritten in Phase 3's documentation step; if not, nothing has been lost.
+**Documents that still describe the pinned direction:** `docs/plans/storybook.md` and
+`docs/plans/table-framework-free-core.md` (both are records of that work) and the two PDF
+reports. The playbook, the table's guides and the DOM contract were brought in line with this
+direction on 2026-12-14 (section 10).
 
 **For Phase 2, things this phase settled**
 
@@ -339,7 +337,8 @@ are rewritten in Phase 3's documentation step; if not, nothing has been lost.
 - What is copied: `packages/*/src/core/`, the `*.module.css` files, the theme's CSS,
   `*.stories.tsx` with `stories.shared.tsx`, `packages/*/baselines/`, and from `.storybook/`
   the recording and serialising code.
-- What is ported: `Button.tsx`, `Table.tsx`, `DataTable.tsx`, `cells/*.tsx`. `useTable.ts` and
+- What is ported: `Button.tsx`, `Table.tsx`, `DataTable.tsx`, `cells/*.tsx`, and the examples in
+  `src/examples/`. `useTable.ts` and
   `useThemeToggle` are React conveniences with no vanilla counterpart; the vanilla table needs
   its own small way to mount and update.
 - The engine and the earlier vanilla components on the pinned branch are the starting point and
@@ -420,3 +419,146 @@ table keeps, what the screen controls, what is reported, and when the handle cha
 holder from here: a vanilla table is given its state and reports what the user did, and the kit
 shows one small example of holding that state, which a project replaces with its own. The
 earlier `createTable` on the pinned branch is a ready reference for that example.
+
+## 10. Clearing up before the vanilla kit (2026-12-14)
+
+Leonard reviewed the React version and asked whether it was as lean as the direction needs.
+What follows was decided and done in that review. The rule behind all of it, in his words:
+"focus on clearing things up here to reduce noise that doesn't have clear benefit for our
+approach."
+
+| | Decision | Leonard's words |
+|---|---|---|
+| 1 | What `useTable` returns is plain values and actions. The names left from the object it used to wrap are removed | "Some of that seems obsolete, looking at the names if we assume this repo will be React only. So I would say make a note of how to find this old stuff if it's useful for the vanilla version" |
+| 2 | The example app is removed. Storybook is the only place examples live | "The example app doesn't need to stay but we do need everything represented in storybook... if everything is there, then we can get rid of it" |
+| 3 | A table sorted by a back end has to be shown in Storybook with no back end running | "is this something we can emulate within storybook effectively? As we won't have that stack running all the time" |
+| 4 | Stories are named for the feature they show, not for an area of the component | "a variation story called Rows and one called Columns... this is confusing" |
+| 5 | The stacked card layout is written once | "having it four times seems insane" |
+
+### 10.1 What `useTable` returns
+
+| Before | After |
+|---|---|
+| 25 members, most of them functions around values the hook already held: `table.getRowModel().rows`, `table.getVisibleColumns()`, `table.getState()` | Values: `schema`, `state`, `status`, `rows`, `groups`, `columns`, `headerGroups`, `pinLayout`, `selection`, `rootAttributes`. Actions: `toggleSort`, `toggleRowSelected`, `toggleAllRowsSelected`, `toggleExpanded`, `toggleGroupCollapsed`. The three attribute functions for a header cell, a cell and a row |
+| Type `TableInstance` | Type `TableHandle` |
+
+Removed, because nothing outside the hook and its tests called them: `getState`, `setState`,
+`getColumn`, `getColumnSort`, `setSorting`, `getSelectedKeys`, `setColumnVisibility`,
+`pinColumn`, and the rules `setColumnVisible` and `pinColumnTo` that only the last two used.
+Hidden and pinned columns start from the schema; a screen that changes them holds that part of
+the state and passes it in `state`, as it does for sorting.
+
+**Where the earlier code is, should the vanilla kit want it**
+
+| What | Where |
+|---|---|
+| The object that held a table's state outside React, with every getter and setter (`createTable`), and its store | Branch `feature/table-framework-free-core-with-storybook`: `packages/table-core/src/table.ts`, `packages/table-core/src/store.ts`. In this branch's layout: `git show 360b600:packages/table/src/core/table.ts` and `…/core/store.ts` |
+| A table with no framework, mounted into an element and updated in place (`mountTable`) | Same branch: `packages/table-dom/src/mountTable.ts` |
+| The generic updater that changes existing elements in place, and the kit's own JSX | Same branch: `packages/view/src/dom.ts`, `packages/view/src/view.ts` |
+| A page with no framework and no build step | Same branch: `apps/plain/` |
+| The rules for hiding and pinning one column | `git show 0be5f4a:packages/table/src/core/state.ts` |
+
+### 10.2 The example app is removed
+
+`apps/dev` is gone, with its `pnpm dev` script. What each of its pages showed, and where that
+is now:
+
+| Page of the app | In Storybook |
+|---|---|
+| Buttons | Components → Button. The product's override (a taller, green button through the theme's values) is the new example `Customised by a product` |
+| Table, schema-driven | Components → Table → `Default`, with a switch for each feature |
+| Table, controlled and sorted by a server | Components → Table → `Sorted by a server` (new), and the scripted `ServerSortingSteps` |
+| Table, cell gallery | Components → Table cells |
+| Table, responsive: pinned columns, columns that change with width, a header that sticks | Components → Table → `Pinned columns`, `Responsive`, and the new example `Sticky header` |
+| Table, hand-composed from the parts | Components → Table parts (new) |
+| Table in a stand-in for a product screen, in both appearances | **Not carried over.** The two appearances are a switch on `Default`. The stand-in screen around the table was scaffolding for the Figma work, about 500 lines that are not the kit's |
+
+Also not carried over: the toolbar that the controlled page swapped for an actions bar while
+rows were selected. It was the screen's own code around the table. If a "table with a toolbar"
+example is wanted it is a `Blocks/` page, which the kit does not have yet.
+
+Both remain in the repository's history: `git show 2e2d574:apps/dev/src/examples/table-context/Screen.tsx`,
+`…/table/ClipsExample.tsx`.
+
+**The published page.** The two workflows that published the example app (`deploy.yml` on a
+merge to `main`, `pr-deploy.yml` for a pull request's preview) now build Storybook
+(`pnpm build-storybook`) and publish that. The build was run locally; the workflows themselves
+have not run.
+
+### 10.3 A back end in Storybook, with none running
+
+A component in this kit never talks to a server: the table reports "sort by this column" and
+draws the rows it is given. So Storybook only has to play the screen. A story says what the
+screen does when the table reports something, as plain functions by callback name
+(`parameters.respond`); the shared setup calls them, and a scripted `wait: 'response'` step
+records the result without sitting through the wait. `docs/storybook.md`, section 5, has the
+detail.
+
+- It keeps the rule that a story holds no hooks, so the stories file can still be shared.
+- It matters more for the vanilla kit than for this one. A vanilla table is given its state and
+  reports what the user did, so **every** interactive story there needs something to play the
+  screen. This is that mechanism.
+- Recorded: `components-table--server-sorting-steps.txt` shows a click reported, the header and
+  the loading overlay changing at once, and the rows changing only when the answer arrives.
+
+### 10.4 Story names
+
+| Was | Is | Why |
+|---|---|---|
+| `Columns` | `Pinned columns` | Same settings and same recorded file. The name says what a reader comes for; the description lists what else the schema shows (header groups, alignment, emphasis, widths) |
+| `Rows` | `Expandable rows` | It had held selection, the drawer, grouping and row hints together. Selection and grouping are switches on `Default` already, so the story is now the drawer: what it shows, which rows can open, and a row hint |
+| | `Sorted by a server` | New (10.3) |
+| | `Sticky header` (Docs page only) | New: it was only in the example app |
+| | Page `Table parts` | New: the parts had no example. The example is a component in `packages/table/src/examples/`, because a story holds only settings |
+
+This replaces the earlier choice of grouping the table's stories by area.
+
+### 10.5 The stacked card layout, written once
+
+"Stacked" is the layout a narrow table changes to, where each row becomes a card with a label
+beside each value. It is not the drawer that opens under a row.
+
+A schema chooses the width below which a table stacks (`stacked: { below: 'sm' | 'md' | 'lg' | 'xl' }`),
+and a container query cannot read its width from a variable. So the layout had been written
+four times, once per breakpoint: 131 lines each.
+
+Now four short rules, one per breakpoint, only mark the table element
+(`--table-stacked: true`), and the layout is written once under a style query for the mark.
+
+- The stylesheet went from 1,331 lines to 972; the built file from 35.8 kB to 26.3 kB.
+- A schema can still choose any of the four breakpoints.
+- Every table sets the mark for itself, so a table inside a stacked one is not stacked by it.
+- Style queries are in Chrome 111, Safari 18 and Firefox 151 (May 2026). In an older Firefox a
+  table that asks to stack does not become cards. Not tested in one.
+- Checked: computed styles and positions of 12,620 elements, in every table story at four widths
+  and with each breakpoint, are the same as before.
+
+### 10.6 Smaller things
+
+- **The cell tests.** `cells.test.tsx` drew the cells and checked their markup, which the
+  cells' recorded stories do. It is removed. What it alone held moved to where the rules put it:
+  a thumbnail's size from its options is now a function in `core/` with its test, and the
+  default name of a link's action is pinned by the cell gallery's recording.
+- **Build config.** The options `react` and `injectCss`, for packages with no React, are gone.
+- **Documents.** The playbook's sections on building, the table's five guides and the DOM
+  contract now describe this direction.
+
+### 10.7 Where this leaves the React version
+
+| | |
+|---|---|
+| Recorded stories | 41 (was 36): six new, one removed (`Rows`, replaced by `Expandable rows`), one renamed. One existing file changed, by two lines, on purpose |
+| Package tests | 128: 3 for the button, 125 for the table |
+| Table stylesheet | 972 lines (was 1,331) |
+| Example code outside Storybook | None |
+
+**Still open**
+
+- When a row opens and the screen gives no content for the drawer, the table shows nothing.
+  Whether it should show something by default (a plain list of fields, say) is not decided.
+- The button's sizes are still written in its stylesheet. Moving them to theme tokens, as the
+  table's densities were, has not been asked for.
+- The theme keeps a small store of its own, which `useThemeToggle` reads. Unlike the table's it
+  is shared by the whole page and follows the system setting, so it was left.
+- Whether a "table in a screen, with a toolbar" example is wanted as the first `Blocks/` page.
+

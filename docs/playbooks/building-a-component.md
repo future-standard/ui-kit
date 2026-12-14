@@ -4,8 +4,8 @@ Status: **v1 — formed while building the table** ([plan](../plans/table.md)). 
 process every component follows, for humans and agents alike. It will keep changing; when it does,
 change it here and date the lesson that caused it.
 
-The goal is one loop: **research → decide → design the API → build the core → render → style →
-exemplify → test → document → connect to Figma → release.** A component is done when every step
+The goal is one loop: **research → decide → design the API → write the rules → build the React
+component → style → exemplify → test → document → connect to Figma → release.** A component is done when every step
 has an artefact.
 
 ---
@@ -63,93 +63,60 @@ The new kit runs alongside the old one. Before naming anything:
 - **Key by id, never by index.** Every column has an `id`; every row resolves a `rowKey`. Positional
   coupling was the single largest source of bugs in the old kit.
 - **Controlled-first.** Every state slice can be owned by the consumer (`state.x` + `onXChange`) or
-  left to the instance. Never copy props into state at mount and forget them.
+  left to the component. Never copy props into state at mount and forget them.
 - **Model state as small, replaceable slices** (`sorting`, `rowSelection`, `expanded`, …), each a
   plain JSON value, so they can be persisted and shared with sibling components later.
 - **Write the schema reference (`docs/components/<name>/schema.md`) as you design**, with defaults
   and the runtime-only options listed separately. Validate the schema at runtime with issues that
   name the exact path.
 
-## 5. Build the headless core
+## 5. Write the rules as plain functions (`src/core/`)
 
-- **No framework imports.** Build with `createLibraryConfig({ react: false })`; the package has no
-  peer dependencies.
-- **One write path.** All state changes go through a single `updateSlice` that reports to the
-  consumer and updates internal state only for uncontrolled slices. This is where controlled /
-  uncontrolled semantics live, once.
-- **Pure derivations, memoised on input identity.** `buildRowModel` and `getVisibleColumns` are
-  pure functions; the instance caches them on the identity of their inputs. New data or new state
-  invalidates; repeated reads are free.
+What a component decides and works out is written as plain functions, in the package's
+`src/core/` folder: what the next sort is after a click, what "select all" means, building the
+rows, formatting a value, validating a schema. `packages/table/src/core/` is the example.
+
+- **No React and no CSS imports there.** `pnpm run check` fails on one. This folder is copied,
+  unchanged, to the vanilla kit, so a rule written here is written once for both kits.
+- **No state there either.** A function takes what it needs and returns the answer. The React
+  hook holds the state (section 6).
+- **The test: could it be checked by calling a function and looking at what comes back?** Then it
+  belongs here, even when it starts life inside a component (a thumbnail's size from its options
+  did, and moved).
 - **Never mutate consumer data.** Sorting returns copies. Test it with a JSON snapshot.
-- **The DOM contract is part of the core.** Attribute helpers live next to the state so every
-  renderer emits identical `data-ui` / `data-*` / `aria-*` attributes. Document it in
-  `docs/components/<name>/dom-contract.md`.
-- **The core describes every part.** Beyond state and attributes, the core returns each part as
-  plain data: which element, its attributes, its state, its handlers, its children
-  (`describeRow`, `describeHeaderCell`, …, written as JSX through the core's own JSX runtime, with
-  no framework involved). Markup, click wiring and derived layout then exist once. A renderer
-  draws descriptions and adds nothing of its own.
-- **A version for bindings.** The instance exposes `getVersion()`, which goes up whenever the
-  component would draw differently (state, or an option that affects output; handlers do not
-  count). Bindings use it to know when their view is out of date.
-- **Tests are the spec.** One test file per module plus one for the instance covering
-  uncontrolled, controlled, mixed, and memoisation. Use fixtures shaped like real consumer data
-  (`*.fixtures.ts`, excluded from declaration emit).
+- **The DOM contract lives here.** The functions that give each part its `data-ui`, `data-*` and
+  `aria-*` attributes sit beside the rules, so the markup a product may rely on is defined in one
+  place. Document it in `docs/components/<name>/dom-contract.md`.
+- **Tests are the spec.** One test file per module, with fixtures shaped like real consumer data
+  (`*.fixtures.ts`, excluded from declaration emit). They need no browser and are copied to the
+  vanilla kit with the functions.
 - **Exit criteria:** `pnpm check`, `typecheck`, `test`, `build` green; schema and DOM contract
   docs written; changeset added.
 
-## 6. Render (two thin renderers over one description)
+## 6. Build the React component
 
-- **Start from the button.** `packages/button` is the smallest complete example: `describe.tsx`
-  (the component with no framework), `Button.tsx` (the React component, a few lines), and
-  `Button.stories.tsx`, whose stories both forms are drawn from and checked against. See
+- **Start from the button.** `packages/button` is the smallest complete example: `Button.tsx`
+  with its own markup, `Button.module.css` beside it, and `Button.stories.tsx`. See
   `docs/components/button/README.md`.
-- **One package, two entries, for an ordinary component.** The package root is the React
-  component, so React imports stay as they are. `<package>/core` is the same component with no
-  framework, and `<package>/styles.css` its stylesheet. A large component may split into
-  packages instead, as the table does (`table-core`, `table-cells`, `table-dom`, `table`).
-- **Record before you convert.** When moving an existing React component onto a description,
-  first write its stories, run them so that what it draws is recorded, and commit the recorded
-  files. Then convert. The conversion is correct when React and plain DOM both reproduce the
-  files without re-recording (`docs/storybook.md`, section 7).
-
-- **Renderers are generic and small.** They live in `@future-standard-ui/view` and are shared by
-  every component: the React renderer is an interpreter from descriptions to React elements
-  (`renderView`, `view/react`); the plain-DOM renderer is a keyed in-place updater
-  (`createRoot().render`, `view/dom`). Neither knows anything about the component. Each React part is a few
-  lines: ask the core for the part's description, draw it, layer the consumer's props and children
-  on top.
-- **The stories hold both renderers to the same output.** Every story is drawn by both and the
-  two are compared; what was drawn is recorded and compared with the recorded file. Add a story
-  when you add a feature (a scripted one, `play: steps([...])`, when it is a sequence of clicks);
-  re-record deliberately (`pnpm test:stories -u`) and review the diff like code.
-- **Bind, don't wrap.** `useTable` creates the core instance once, syncs props into it silently
-  during render, and subscribes with `useSyncExternalStore` on the core's version. It returns a
-  handle whose identity follows that version, so the table behaves like any React value under
-  `memo`, dependency arrays and the React Compiler. Never hand React one long-lived object whose
-  contents change.
-- **Framework content passes through.** Whatever a screen returns from a cell, slot or drawer that
-  is not a description (a React node, a DOM node) is marked with `toViewChild` and placed by the
-  renderer untouched. That is what keeps React composition working on a framework-free core.
-- **Framework-free packages never import CSS from JavaScript.** They export their stylesheet as
-  `<package>/styles.css`; the React package imports it so React users still get styles with the
-  component. Prove the claim with a page that has no framework and no build step (`apps/plain`).
-- **Two API tiers.** A schema-driven component for the common case (`DataTable`) built entirely
-  from composable primitives (`Table.Root` … `Table.Cell`) that consumers can rearrange. Every
-  primitive renders sensible default children when given none, and accepts its native element's
-  props.
-- **Attributes come from the core.** Call the DOM-contract helpers; never hand-write `data-*`.
-  Spread contract attributes before consumer props so consumers can override.
-- **Slots over strings.** Loading / empty / error content and accessible labels are props. English
-  defaults exist only for `aria-label`s that are never displayed.
-- **Registries for the escape hatch.** Cell renderers are looked up by the schema's type name;
-  unknown types degrade to text rather than crash.
-- **Test what is drawn with stories; test the rest in the package.** A package's own tests are
-  for one form's own API (React's `ref`, hooks, React nodes as content; a plain page's `update`
-  and `destroy`) and for logic. There, use Testing Library in jsdom: roles, labels and `data-*`
-  attributes, not class names. Call `cleanup` in `afterEach` explicitly — Vitest globals are off.
-- **The CSS module lives with the core, not the React package.** Every renderer must get the same
-  hashed class names and the same stylesheet from a framework-free import.
+- **Ordinary React.** A component is a `.tsx` file with its own markup and its native element's
+  props passed through (`className`, `ref`, `aria-*`, handlers).
+- **State is held by React, in a hook.** `useTable` keeps each part of the table's state with
+  `useState`, lets the screen control any part by passing it in `state`, works out the rows and
+  columns with `useMemo`, and returns plain values and actions (`table.rows`, `table.toggleSort`).
+  The rules it applies are the functions in `core/`. No store of our own, no object that outlives
+  a render.
+- **One write path.** Every state change goes through one function in the hook, which reports
+  the change to the screen and keeps it only when the screen does not control that part. That is
+  where controlled and uncontrolled behaviour live, once.
+- **What the hook returns behaves like any React value.** It is a new object when the component
+  would draw differently, and only then, so it works under `memo`, dependency arrays and the
+  React Compiler.
+- **Two tiers for a large component.** A ready-made component for the common case (`DataTable`)
+  built entirely from parts a screen can rearrange (`Table.Root` … `Table.Cell`). Every part
+  draws its usual content when given no children, and accepts its native element's props.
+- **Record before you rewrite.** Before changing how an existing component is built, make sure
+  its stories cover it and commit their recorded files. The rewrite is right when every file is
+  reproduced without re-recording (`docs/storybook.md`, section 7).
 
 ## 7. Style on the CSS-modules pattern
 
@@ -170,26 +137,31 @@ The new kit runs alongside the old one. Before naming anything:
     offset) is a property set on that element, named the same way.
 - **Container queries for responsiveness**, named breakpoints fixed in the module (they cannot read
   custom properties). Emit the breakpoint on the element (`data-visible-from`) and hide in CSS, so
-  the DOM is identical at every width and non-React renderers get it for free.
+  the DOM is identical at every width and no script runs on resize. Where a whole layout depends
+  on a breakpoint a schema chooses (the table's stacked cards), write one short rule per
+  breakpoint that only sets a mark (`--table-stacked: true`) and write the layout once, under a
+  style query for the mark. Do not copy the layout per breakpoint.
 - Set every property your own anchors / buttons / inputs rely on; unlayered old-kit CSS beats
   this layer.
 - Use `:nth-child(even of .row)` style selectors so interleaved rows (drawers, group rows) don't
   break rhythm.
-- **Look at it.** Run the dev app and screenshot with the browser tools at two widths and both
-  themes before calling a phase done. Two of the three real bugs in Phase 2 were only visible.
+- **Look at it.** Open the story in Storybook and screenshot with the browser tools at two widths
+  and both themes before calling a phase done. Two of the three real bugs in Phase 2 were only visible.
 
 ## 8. Examples
 
 - **Stories first** (`docs/storybook.md`). A component's stories are its examples, its docs page
   and the tests of what it draws. Write `Default`, then one example per thing that varies, then
-  one story per feature that changes what the component is made of. A large component is grouped
-  by area (the table: columns, rows, states, responsive), not one story per feature.
-- In `apps/dev`, one example per real consumer pattern that needs a whole screen: controlled +
-  server-sorted (the list-screen pattern); hand-composed primitives.
+  one story per feature that changes what the component is made of. Name the story for the
+  feature it shows (`Pinned columns`, `Expandable rows`), not for an area of the component
+  (`Columns`, `Rows`).
+- **Storybook is the only place examples live.** There is no separate example app. Every story
+  has an address of its own for screenshots and reviews.
+- What the screen around the component does (a server that sorts the rows) is played by
+  Storybook, with `parameters.respond`: no back end has to run (`docs/storybook.md`, section 5).
+- An example that needs code of its own (the table's parts composed by hand) is a small
+  component in the package's `src/examples/` folder; its story is still only settings.
 - Mock data shaped like the real consumer's rows, including nulls and nested objects.
-- Hash-routed pages in `apps/dev` so each example has a linkable URL for screenshots and reviews.
-- Build packages first; the dev app resolves workspace packages from `dist`. Rebuilding while the
-  dev server is open produces transient 404s — reload, don't debug.
 
 ## 9. Document
 
@@ -229,12 +201,13 @@ Direction is code → Figma; Code Connect is the link back.
 ## 11. Release
 
 - One changeset per package touched, written for a reader who did not see the PR.
-- Meta-packages appear when three individual packages share a category (`tables` did).
+- One package per component. The table is one package: `DataTable`, the parts, `useTable`, the
+  cells and the rules.
 - Add exports to the `ui-kit` kitchen sink.
 - README package table, `CLAUDE.md` structure line, `docs/README.md` index.
 - CI is the gate: `pnpm check` (Biome + `data-ui` uniqueness), `typecheck`, `test`, `build`, and
   the stories (`pnpm typecheck:stories`, `pnpm test:stories`).
-- Run the dev app and look at every example page in both themes before opening the PR.
+- Open Storybook and look at every story of the component in both themes before opening the PR.
 
 ---
 
@@ -304,3 +277,18 @@ Short, dated notes on what we learned the hard way, to feed back into the steps 
 - **2026-12-11 (Storybook)** — Storybook's test plugin turns off writing files from the browser,
   and a blocked write is only a log line: the run reported "9 written" and wrote nothing. Check
   that a recorded file exists on disk after the first run of a new story.
+- **2026-12-14 (React first)** — A hook that wraps an object built for another purpose keeps that
+  object's shape. `useTable` returned 25 getter functions (`table.getRowModel().rows`) long after
+  the store behind them had gone. When what is underneath changes, look again at what is handed
+  out: a hook returns values and actions.
+- **2026-12-14 (Storybook)** — Stories named for an area of the component (`Columns`, `Rows`)
+  read as confusing: each held four or five unrelated features. Name a story for the feature it
+  shows, and leave to `Default`'s switches what a switch already shows.
+- **2026-12-14 (CSS)** — A layout that depends on a breakpoint chosen in a schema was copied once
+  per breakpoint (the stacked table: 131 lines, four times), because a container query cannot
+  read a variable. Write one short rule per breakpoint that only sets a mark, and the layout
+  once, under a style query for the mark.
+- **2026-12-14 (CSS)** — Checking a stylesheet change by measuring computed styles: Chrome lists
+  an element's custom properties among them, so a new custom property shows as a difference on
+  every element that inherits it. Leave names that start with `--` out of the comparison.
+

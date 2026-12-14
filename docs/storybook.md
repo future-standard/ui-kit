@@ -35,8 +35,10 @@ The stories run in Chromium; install it once with `pnpm exec playwright install 
 ```
 Components
   Button         Docs · Default · With an icon · Loading
-  Table          Docs · Default · Columns · Rows · States · Responsive
+  Table          Docs · Default · Pinned columns · Expandable rows · States · Responsive ·
+                 Sorted by a server
   Table cells    Docs · Default
+  Table parts    Docs · Default
 Blocks           (composed patterns; none yet)
 Guides           Table · Table schema · Table cells · Table DOM contract
 ```
@@ -47,10 +49,11 @@ Under a component:
 |---|---|
 | **Docs** | The generated page (section 4) |
 | **Default** | The component as it comes, with a control for every setting |
-| **One story per feature** | Only for something that changes what the component is made of: an icon or loading on the button; columns, rows, states, responsive on the table |
+| **One story per feature** | Only for something that changes what the component is made of, and named for it: an icon or loading on the button; pinned columns, expandable rows, states, responsive, sorting by a server on the table. Not named for an area of the component ("Columns", "Rows") |
 
 What is **not** listed: a story that only shows the values of one setting (every design, every
-size). A control on `Default` already covers it, and the Docs page shows it. Stories kept for the
+size), or a feature that a switch on `Default` already shows (the table's selection and
+grouping). A control on `Default` covers it, and the Docs page shows it. Stories kept for the
 tests are hidden too; the sidebar's filter (the funnel icon, `test-only`) shows them when you
 want to watch one run.
 
@@ -94,11 +97,12 @@ reads as overload, and most of the entries differ only in colour.
 
 | Parameter | Set on | What it does |
 |---|---|---|
+| `respond` | a story | What the screen around the component does when the component reports something: plain functions by callback name. Storybook plays the screen, so no back end has to run (section 5) |
 | `each` | a story | A list of settings, each laid over the story's own: the story draws one component per entry. Centred components sit in a row; full-width ones one under the other |
 | `widths` | a story | The same story in a box of each width, for a component that responds to the width of what it is in (the table uses container queries) |
 | `toProps` | the component | For controls that are not props. The table's feature switches are entries of its schema; `toProps` turns a story's settings into props. What is drawn and the code are both made from the result |
 | `snippet` | either | How to write what cannot be printed from its value: `named` (values that have a name in the reader's code, such as `{ devices }`), `props` (source text by prop name, such as `{ icon: '<DownloadIcon />' }`), `code` (the whole snippet, hand-written) |
-| `kit` | the component | What the docs page cannot work out: `imports` when they are more than the component from its package; `switches` (controls that are not props); `guides` (links to longer documents) |
+| `kit` | the component | What the docs page cannot work out: `imports` when they are more than the component from its package; `switches` (controls that are not props); `guides` (links to longer documents); `example` for a page about an example and not one component (the table's parts): its code is shown under it and there is no Props section |
 | `covers` | a story | One line saying what the story pins down. It heads the recorded file |
 | `report` | the component | How each callback is written in a recording, by prop name |
 | `layout` | the component | `centered` by default; `padded` for a component that fills the width |
@@ -112,8 +116,15 @@ The reason is the vanilla kit. Its stories are meant to be these same files, com
 its own JSX. A JSX icon in a story's `args` (`icon: <DownloadIcon />`) is fine: it is only
 markup. A story that calls `useState` could not be shared.
 
-A controlled example (state held by the screen) is written as a scripted story with an `update`
-step (section 5), not as a component with a hook.
+A controlled example (state held by the screen) is not written as a component with a hook.
+The story says what the screen does, as plain functions (`parameters.respond`, section 5), and
+Storybook plays the screen.
+
+An example that needs code of its own is the one exception to "only settings", and the code is
+not in the stories file: it is a small component in the package's `src/examples/` folder
+(`packages/table/src/examples/SiteSections.tsx` composes the table's parts by hand). Its story
+is still only settings, and the code shown under it is that file (`snippet.code`, imported with
+`?raw`). The vanilla kit ports such a file like a component.
 
 ## 4. The docs page
 
@@ -191,7 +202,42 @@ export const Sorting = meta.story({
 
 - `click` presses the `nth` (default first) element matching a selector.
 - `update` pushes new settings, as a screen would after a fetch or a state change.
+- `wait: 'response'` lets the story's `respond` functions finish (below).
 - Callbacks are the `fn()` values in the story's `args`.
+
+### A back end, with none running
+
+A component in this kit never talks to a server. The table reports "sort by this column" and
+draws the rows it is given; asking a server is the screen's job. So to show a table sorted by a
+server, Storybook only has to play the screen, and a story says how with `parameters.respond`:
+
+```ts
+const sortOnServer: Respond<Props> = {
+  onSortingChange: async ({ update, delay }, sorting) => {
+    update({ state: { sorting }, status: 'loading' });   // the screen keeps the sort, and waits
+    await delay(600);
+    update({ data: sortRows(devices, sorting, valueOf), status: 'idle' });   // the answer
+  },
+};
+
+export const ServerSorting = meta.story({
+  args: { schema, data: devices, state: { sorting: [] } },
+  parameters: { respond: sortOnServer },
+});
+```
+
+- Each entry is named after a callback. When the component calls it, the story's own `fn()`
+  still hears the call (so it is logged and recorded), then the function runs.
+- The function is handed `update` (new settings, laid over the story's), `settings` (as they
+  stand) and `delay` (a wait).
+- In Storybook the wait is real: click a header and the table shows as loading, then the rows
+  arrive. In a scripted story, `wait: 'response'` ends the waits at once, so the recording has
+  exactly two parts: what the click changed and reported, then what the answer changed.
+- These are plain functions with no hooks, so the stories file can still be shared with the
+  vanilla kit.
+
+A screen in a product that does its own requests is a different thing: its Storybook would
+answer the requests (a mock of the network). The kit needs none of that.
 
 A hand-written `play` function works as in any Storybook, but cannot be shared with the vanilla
 kit if it uses anything React-specific. Prefer `steps`.
@@ -205,9 +251,6 @@ kit if it uses anything React-specific. Prefer `steps`.
 | Rules and calculations: the next sort, selection, the row model, schema validation, formatters | **The package's own tests**, beside them in `src/core/` | No browser needed; they are copied to the vanilla kit with the functions |
 
 `pnpm test` runs the packages' tests and `pnpm test:stories` runs the stories. CI runs both.
-
-Still to move: `packages/table/src/cells.test.tsx` checks the cells with data of its own. What it
-checks of drawn output belongs in the cells' stories.
 
 ## 7. Adding a component
 
@@ -246,22 +289,27 @@ order in `.storybook/main.ts`. A link to a document that has no page is shown as
 |---|---|
 | `main.ts` | Where stories are found, source aliases for the kit's packages, the sidebar's order, the `test-only` tag, telemetry off |
 | `preview.tsx` | Applies the rest to every story: the docs page, the code, `drawStory`, `checkStory`; the theme toolbar |
-| `drawStory.tsx` | Draws a story: once, once per entry of `each`, or once per width |
+| `drawStory.tsx` | Draws a story: once, once per entry of `each`, or once per width. Plays the screen for a story with `respond` |
 | `recording.ts` | Records what a story drew, `steps`, and `checkStory` |
 | `serialize.ts` | Turns markup into the stable text the recorded files are made of |
 | `snippets.ts` | The code under each example |
 | `DocsPage.tsx` | The page every component gets |
 | `guides/` | Markdown documents shown as pages |
 | `baselines.vitest.ts` | Lets a test run read and write the recorded files |
+| `product.css` | A stand-in for a product's stylesheet, for the Button page's example of a product's override |
+| `raw.d.ts` | Lets a stories file import an example's source as text |
 
 `vitest.config.ts` at the root runs the stories in Chromium.
 
 ## 10. Rules
 
 - A stories file gives the component and its stories. No rendering code, no test harness.
-- A story holds settings and scripted steps only.
+- A story holds settings and scripted steps only. What the screen does is `respond`; an example
+  with code of its own is a file in `src/examples/`.
+- Storybook is the only place examples live. There is no separate example app, and the published
+  page is this Storybook (`pnpm build-storybook`).
 - One example per thing that varies. One sidebar story per feature that changes what the
-  component is made of.
+  component is made of, named for that feature.
 - What a component draws is tested by a story. A package test is for React's own behaviour, or
   for logic.
 - A recorded file changes only on purpose, and the diff is reviewed.

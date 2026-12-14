@@ -225,7 +225,9 @@ Recommendation: merge, as its own step, after the tech lead's decision on framew
   with data of its own. Move those checks to the cells' stories.
 - Blocks (F1): none exist. The first candidate is the table with its filters.
 - The colours that fail the contrast check (section 5), then make accessibility fail a story.
-- The example pages in `apps/dev`: Storybook now shows the same things. Decide whether they go.
+- The example pages in `apps/dev`: decided 2026-12-14, on `feature/react-first`. They are
+  removed; what they showed is in Storybook
+  ([what was carried over](./react-first-with-ported-vanilla.md)).
 - The rest of Foundations Stage 2: `llms.txt`, per-component agent files, a registry, MCP.
   Storybook has agent-facing features of its own that should be looked at before building these.
 - Hiding Storybook's own "Get started" panel; a published, static copy of the Storybook.

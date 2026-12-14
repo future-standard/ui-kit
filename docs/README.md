@@ -51,8 +51,7 @@ docs/
 - **Schemas are JSON**. Anything documented under "runtime options" is code; everything else
   should round-trip through `JSON.stringify`.
 - **Examples live in Storybook** (`pnpm storybook`): a component's stories are its examples, its
-  docs page and the tests of what it draws. Whole-screen examples live in `apps/dev`, one hash
-  route each (`pnpm build && pnpm dev`).
+  docs page and the tests of what it draws. There is no separate example app.
 - **Longer documents stay markdown here** and are shown in Storybook under Guides.
 
 ## Coming next

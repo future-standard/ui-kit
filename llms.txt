@@ -62,5 +62,5 @@ un-hashed `data-ui="<part>"` attributes each component emits.
 `pnpm storybook` serves every component's page and examples, with their code. A component's stories are in `packages/<name>/src/*.stories.tsx`, and what each one
 draws is recorded in `packages/<name>/baselines/`.
 
-`pnpm build && pnpm dev` serves `apps/dev`, whole-screen examples as hash routes
-(`#/table-cameras`, `#/table-clips`, `#/table-responsive`, `#/table-cells`, `#/table-primitives`).
+Storybook is the only place examples live: there is no separate example app. A table sorted by a
+server is shown with no server running (`parameters.respond`, see `docs/storybook.md`).

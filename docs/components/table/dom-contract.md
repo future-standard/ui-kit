@@ -1,13 +1,13 @@
 # Table — DOM Contract
 
-The DOM contract is what makes the table framework-agnostic. Every renderer (React, vanilla DOM,
-anything else) emits the same **parts** and **state attributes**, so one CSS module styles all of
-them and consumer overrides written once work everywhere.
+The DOM contract is the table's markup as a product may rely on it: the **parts** and the
+**state attributes**. The stylesheet is written against it, a product's overrides are written
+against it, and a kit ported from this one has to produce the same.
 
-The source of truth is `packages/table-core/src/domContract.ts`. Renderers must call its helpers
-(`getRootAttributes`, `getElementAttributes`, `getHeadAttributes`, `getBodyAttributes`,
-`getHeaderCellAttributes`, `getCellAttributes`, `getRowAttributes`) rather than hand-writing
-attributes.
+The source of truth is `packages/table/src/core/domContract.ts`. The table's parts take their
+attributes from its functions (`getRootAttributes`, `getElementAttributes`, `getHeadAttributes`,
+`getBodyAttributes`, `getHeaderCellAttributes`, `getCellAttributes`, `getRowAttributes`) and
+never write them by hand.
 
 ## Rules
 
@@ -16,15 +16,15 @@ attributes.
 2. **Booleans are presence attributes.** `data-zebra="true"` when on, attribute omitted when off.
    Select with `[data-zebra]`.
 3. **Enumerations are values.** `data-align="end"`, `data-density="compact"`.
-4. **`aria-*` and explicit `role`s ship with the contract.** Renderers do not invent their own
+4. **`aria-*` and explicit `role`s ship with the contract.** A part does not invent its own
    accessibility. Roles are explicit because the stacked layout changes `display` on table parts,
    which strips implicit table semantics in some browsers. The helpers emit `table`, `rowgroup`,
    `columnheader`, `row` and `cell`.
-5. **Renderers drop `undefined`.** `compactAttributes()` does this for you.
+5. **`undefined` attributes are dropped.** `compactAttributes()` does this.
 
 ## Parts
 
-| `data-ui` | Element (React renderer) | Purpose |
+| `data-ui` | Element | Purpose |
 |---|---|---|
 | `table` | `div` | Root. Carries feature flags and status. Container for container queries. |
 | `table-scroll` | `div` | Horizontal scroll container. Pinned columns stick inside it. |
@@ -114,7 +114,7 @@ Body cells add:
 
 | Property | On | Value | From |
 |---|---|---|---|
-| `--table-pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.getColumnPinLayout(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
+| `--table-pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.pinLayout.get(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
 | `--table-max-height` | root | CSS length | `maxHeight` prop |
 | `--table-sticky-top` | root | CSS length | `stickyTop` prop (page layout) |
 | `--table-cell-thumbnail-width`, `--table-cell-thumbnail-height` | a thumbnail cell's image or placeholder | CSS length | the column's `width`, `height` and `aspectRatio` options |
@@ -125,47 +125,22 @@ Utility cells (select / expand) additionally carry `data-utility="select" \| "ex
 ## Responsive visibility is CSS
 
 `data-visible-from` / `data-visible-until` are emitted on every render; the CSS module hides the
-cells with container queries. The core does **not** drop these columns from the row model, so the
-same DOM serves every width and the vanilla renderer gets responsiveness for free. Named breakpoint
-widths are defined in the CSS module and mirrored in Figma.
+cells with container queries. These columns are **not** dropped from the rows, so the same markup
+serves every width and no script runs on resize. Named breakpoint widths are defined in the CSS
+module and mirrored in Figma.
 
-## Writing a renderer
+The stacked card layout is CSS too. Below the breakpoint the stylesheet marks the table element
+(`--table-stacked: true`) and the card layout follows from the mark.
 
-A renderer does not build the table. The core already describes every part as plain data
-(`describeTable(table, options)` returns the whole table: elements, attributes, state, handlers),
-so a renderer for another framework only has to draw descriptions. The two that exist are the
-references, and both are generic (neither mentions tables):
+## For a kit ported from this one
 
-- React: `packages/view/src/react.ts` (an interpreter from descriptions to React elements, about
-  120 lines).
-- Plain DOM: `packages/view/src/dom.ts` (a keyed updater that changes existing elements in place,
-  about 250 lines).
+A port does not have to work out the markup. It is written down, story by story, in
+`packages/table/baselines/`: what each story draws, and for the scripted ones what every step
+changes and reports. A port is right when it reproduces every file
+([how the files are made](../../storybook.md)).
 
-Both live in `@future-standard-ui/view` and draw every kit component, not only the table.
-
-The recipe:
-
-1. `createTable(options)` and `subscribe(draw)`. Push new props with `setOptions(patch)`
-   (`{ silent: true }` if your framework is already re-rendering). `getVersion()` tells a binding
-   when its view is out of date.
-2. On each draw, call `describeTable(table, viewOptions)` and turn the description into your
-   framework's elements. A description is `{ tag, key, attrs, props, style, on, children }`:
-   - `attrs` are HTML attribute names; translate the few your framework spells differently;
-   - `props` (`checked`, `indeterminate`, `disabled`) are element state, re-applied on every draw
-     so inputs stay controlled;
-   - `on.click` / `on.change` are called with `{ checked, value }`, never a framework event;
-   - a child `{ foreign: x }` is your framework's own content (what a screen returned from a
-     cell, slot or drawer): place it untouched.
-3. Load the stylesheets (`@future-standard-ui/table-core/styles.css`, and the cells' one). The
-   class names are already in the descriptions.
-4. Hold it to the recorded output. The table's scenarios are stories
-   (`packages/table/src/Table.stories.tsx`), each with what it draws, and what every scripted
-   step changes and reports, recorded in `packages/table/baselines/`. The React and plain-DOM
-   renderers must both reproduce every file; a third renderer is right when it does too
-   (`docs/storybook.md`).
-
-Everything in the tables above (parts, state attributes, custom properties) is produced by the
-core's descriptions; a renderer never writes them by hand.
+What a port takes as it is: the stylesheet, and `packages/table/src/core/`, which holds this
+contract's functions along with the table's other rules and has no React in it.
 
 ## Override example
 

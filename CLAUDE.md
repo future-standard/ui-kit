@@ -18,6 +18,7 @@ pnpm run build        # Build all packages
 pnpm run typecheck    # Type-check all packages
 pnpm run test         # Vitest across packages (Turbo)
 pnpm storybook        # Storybook on :6006: a docs page per component, with its examples
+pnpm build-storybook  # Storybook as a static site (what the published page shows)
 pnpm test:stories     # Every story as a test, in Chromium, against its recorded file
 pnpm typecheck:stories # Type-check the stories and .storybook
 pnpm run check        # Biome: lint + format + import sorting
@@ -40,8 +41,7 @@ Always use `pnpm` — never `npx`.
 ## Structure
 
 - `packages/` — `button`, `table`, `theme`, `ui-kit` (re-exports everything), `build-config`. Scope: `@future-standard-ui`
-- `apps/dev/` — whole-screen example pages (`pnpm dev`, hash routes such as `#/table-cameras`). Build first: the app resolves the packages from `dist`
-- `.storybook/` — one Storybook for the kit: the documentation hub, and where what a component draws is tested. **Read `docs/storybook.md` before writing stories or changing the setup**
+- `.storybook/` — one Storybook for the kit: the documentation hub, the only place examples live (there is no separate example app), and where what a component draws is tested. **Read `docs/storybook.md` before writing stories or changing the setup**
 - Docs index: `docs/README.md`. The approach on one page: `docs/approach.md`. Process: `docs/playbooks/building-a-component.md`. Table docs in `docs/components/table/`
 - CSS modules, with the stylesheet injected by the built JavaScript (`vite-plugin-lib-inject-css`): importing a component brings its styles
 - Shared Vite build config in `packages/build-config`
@@ -49,7 +49,7 @@ Always use `pnpm` — never `npx`.
 ## How components are written
 
 - **Ordinary React.** A component is a `.tsx` file with its own markup, a CSS module beside it, and its native element's props passed through (`className`, `ref`, `aria-*`, handlers). Hooks that serve React projects belong in the kit (`useTable`, `useThemeToggle`), exported from the package they belong to, as in `scorer-ui-kit`
-- **State is held by React**, in a hook (`useTable` holds the table's sorting, selection, open rows and so on, with `useState`). Not in a store of our own
+- **State is held by React**, in a hook (`useTable` holds the table's sorting, selection, open rows and so on, with `useState`). Not in a store of our own. A hook returns plain values and actions (`table.rows`, `table.toggleSort`), not getter functions
 - **Rules and calculations are plain functions in the package's `src/core/` folder**: what the next sort is after a click, what "select all" means, building the rows, formatting, validation, and the types. No React and no CSS imports there (`pnpm run check` fails on one). The hook and the components call them. `packages/table/src/core/` is the example; it is also importable as `@future-standard-ui/table/core`. This folder is copied, unchanged, to the vanilla kit, so a rule written there is written once for both
 - **A component file is markup; a hook is state.** If either grows a rule or a sum that could be tested by calling a function and looking at what comes back, move it to `core/`
 - What becomes a setting and what becomes a component: the same element with optional content is a setting (an icon, a loading state on `Button`); a different structure or behaviour is its own component (a split button, a toggle). Do not add a component that only wraps another to switch one thing on
@@ -72,9 +72,11 @@ Always use `pnpm` — never `npx`.
 ## Stories and tests
 
 - A stories file gives the React component and its stories, each only settings (`args`). No rendering code and no test harness: the shared setup draws the story, writes the docs page and the code under each example, and records and checks what was drawn
-- Write one example per thing that varies, showing every value together with `parameters.each` (Designs, Sizes), not one story per value. The sidebar lists Docs, `Default` and one story per feature that changes what the component is made of (an icon, loading; for the table: columns, rows, states, responsive)
+- Write one example per thing that varies, showing every value together with `parameters.each` (Designs, Sizes), not one story per value. The sidebar lists Docs, `Default` and one story per feature that changes what the component is made of, named for that feature (`With an icon`, `Loading`; for the table: `Pinned columns`, `Expandable rows`, `States`, `Responsive`, `Sorted by a server`), not for an area of the component
 - Tags: `!dev` for an example of one setting's values (Docs page only); `test-only` for a behaviour or a scripted scenario kept for the tests (off the Docs page, behind the sidebar's filter); `composition` for the component used with others
 - **Stories hold settings and scripted steps only: no hooks, nothing that needs React to run.** The same stories files are meant to be used, unchanged, by the vanilla kit
+- **What the screen around a component does is played by Storybook** (`parameters.respond`: plain functions by callback name). A table sorted by a server is shown this way, with no server running; a scripted `wait: 'response'` step records it. Do not write a wrapper component with state for this
+- An example that needs code of its own (the table's parts composed by hand) is a small component in the package's `src/examples/` folder, with a story that is still only settings
 - Every story is recorded in `packages/<name>/baselines/<story id>.txt` and must match it. A recorded file changes only on purpose: `pnpm test:stories -u`, then review the diff like code. Commit a new story's file with it; delete the file of a story you remove or rename. **The recorded files are the contract the vanilla port has to meet**, so a behaviour that matters must be in a story before it can be relied on there
 - What a component draws, and what pressing or clicking it does, is tested by its stories. A package's own tests (`*.test.ts(x)`) are for what a recording of markup cannot show (a `ref`, a hook, React content, state held in React) and for logic with nothing to draw. Do not add a test that draws a component and asserts on its markup; add or extend a story
 - Titles start with `Components/` or `Blocks/`. Longer documents stay markdown in `docs/` and are shown under Guides by a few lines in `.storybook/guides/`

@@ -14,7 +14,6 @@
     "changeset": "changeset",
     "version": "changeset version",
     "release": "pnpm build && changeset publish",
-    "dev": "pnpm --filter @future-standard-ui/dev dev",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "turbo run test",

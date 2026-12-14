@@ -3,7 +3,7 @@
 You are producing a **TableSchema**: a plain JSON object that describes a table for
 `@future-standard-ui/table`. Follow this page and the result will validate and render. The full
 property reference is [schema.md](./schema.md); the machine-readable definition is
-`@future-standard-ui/table-core/schema.json`; cell options are in [cells.md](./cells.md).
+`@future-standard-ui/table/schema.json`; cell options are in [cells.md](./cells.md).
 
 ## The ten rules
 
@@ -115,5 +115,5 @@ The `emphasis: "high"` column becomes the card title; give it one.
 - [ ] Pinned columns: no breakpoint visibility; inner pins have `width`.
 - [ ] Nothing in the object is a function, `Date`, `undefined` or `NaN`.
 
-Validation at runtime: `validateSchema(schema)` returns `[{ path, message }]`; `createTable` and
+Validation at runtime: `validateSchema(schema)` returns `[{ path, message }]`; `useTable` and
 `DataTable` throw a `SchemaError` listing every issue.

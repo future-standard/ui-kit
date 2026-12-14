@@ -11,13 +11,7 @@ Schema-driven, responsive data table, in one package: `@future-standard-ui/table
 | Schema types, `validateSchema`, formatters | The table's rules and calculations, in plain TypeScript. Also on their own, with no React and no stylesheet, as `@future-standard-ui/table/core` |
 
 Examples of every feature, with their code, are in Storybook (`pnpm storybook`, under
-Components → Table and Table cells). Background: [the table plan](../../plans/table.md).
-
-> **A table with no framework** is not part of this repository on the branch
-> `feature/react-first`: a vanilla kit is to be ported from this one into its own repository
-> ([plan](../../plans/react-first-with-ported-vanilla.md)). The "Without React" section below,
-> and parts of the [DOM contract](./dom-contract.md), describe the earlier framework-free
-> packages, which remain on `feature/table-framework-free-core-with-storybook`.
+Components → Table, Table cells and Table parts). Background: [the table plan](../../plans/table.md).
 
 ---
 
@@ -58,7 +52,7 @@ const schema: TableSchema = {
 
 The schema is plain JSON — see the [schema reference](./schema.md), the
 [quickstart for agents](./schema-quickstart.md), and the machine-readable
-`@future-standard-ui/table-core/schema.json`. Anything that needs code (renderers, accessors,
+`@future-standard-ui/table/schema.json`. Anything that needs code (renderers, accessors,
 comparators) goes in props.
 
 ### Controlled state (the list-screen pattern)
@@ -83,6 +77,10 @@ const { data, status } = useClips({ sort: sorting[0] }); // your fetch hook
 
 Any slice left out of `state` is uncontrolled and managed by the table. While `status` is
 `loading` and rows exist, the loading slot renders as an overlay; with no rows it renders in place.
+
+The table never talks to a server itself: it reports what the user asked for and draws the rows
+it is given. Storybook shows this with no server running (Components → Table → Sorted by a
+server).
 
 ### Row hints
 
@@ -126,7 +124,8 @@ features: { stacked: { below: 'md' } }
 
 Under the `md` container width every row becomes a card: the column header appears as a label
 beside each value, the `emphasis: 'high'` column is the card title, and the checkbox and expand
-toggle sit in the card header. It is CSS only, so it works in any renderer and with any cell type.
+toggle sit in the card header. It is CSS only, so it works with any cell type. It needs a browser
+with container style queries: Chrome 111, Safari 18 or Firefox 151 (May 2026).
 Pinning is meaningless in a stack and is switched off while stacked.
 
 ### Drawers, grouping, header groups
@@ -162,51 +161,77 @@ type CellRenderer<TRow> = (ctx: {
   value: unknown;            // resolved through the column accessor
   row: Row<TRow>;            // key, index, original, getValue()
   column: ColumnSchema;
-  table: TableInstance<TRow>;
+  table: TableHandle<TRow>;         // what useTable returns
   options: Record<string, unknown>;  // column.cell.options
   emit: (action: string, detail?: unknown) => void;  // reaches onCellAction
-}) => ReactNode | ViewChild;   // a React node, or a framework-free description
+}) => ReactNode;
 ```
 
-A cell renderer is a plain function: it is called while the table body is being described, so it
-must not call hooks itself. A cell that needs hooks returns a component:
+A cell renderer is a plain function: it is called while its row is drawn, so it must not call
+hooks itself. A cell that needs hooks returns a component:
 `custom: (context) => <MyCell {...context} />`.
 
-## Primitives
+## Composing from the parts
 
-For layouts `DataTable` does not express, compose the parts yourself. Everything reads from the
-context that `Table.Root` provides.
+For a structure `DataTable` does not offer, arrange the parts yourself. `useTable` holds the
+table's state; `Table.Root` passes it to the parts inside.
 
 ```tsx
 const table = useTable({ schema, data });
+const sites = [...new Set(table.rows.map((row) => row.original.site))];
 
 <Table.Root table={table} cells={cells}>
   <Table.Scroll>
     <Table.Element>
       <Table.Head />
-      {offices.map((office) => (
-        <Table.Body key={office}>
-          <Table.Status status='idle'>{office}</Table.Status>
-          {rowsFor(office).map((row) => <Table.Row key={row.key} row={row} />)}
-        </Table.Body>
-      ))}
+      {sites.map((site) => {
+        const rows = table.rows.filter((row) => row.original.site === site);
+        return (
+          <Table.Body key={site}>
+            <Table.GroupRow group={{ key: site, value: site, rows, isCollapsed: false }} />
+            {rows.map((row) => <Table.Row key={row.key} row={row} />)}
+          </Table.Body>
+        );
+      })}
     </Table.Element>
   </Table.Scroll>
 </Table.Root>
 ```
 
+This example runs in Storybook (Components → Table parts); its file is
+`packages/table/src/examples/SiteSections.tsx`.
+
 Parts: `Table.Root`, `.Scroll`, `.Element`, `.Head`, `.HeaderCell`, `.Body`, `.Row`, `.Cell`,
-`.GroupRow`, `.Drawer`, `.Status`. Each accepts its native element's props and renders its default
-children when given none. They are only exposed through the `Table` namespace so their names never
-collide with the core's `Row` / `Cell` model types.
+`.GroupRow`, `.Drawer`, `.Status`. Each accepts its native element's props, draws its usual
+content when given no children, and draws your children instead when given some. They are only
+exposed through the `Table` namespace so their names never collide with the `Row` and `Cell`
+types. `DataTable` is these same parts in the standard arrangement.
 
-A part does not decide what it contains. It asks the core for the description of that part
-(`describeRow`, `describeHeaderCell`, …), draws it, and layers your props and children on it. So a
-part looks the same whether `DataTable`, your own composition or the plain-DOM renderer drew it.
+The schema still says what the columns and cells are. What you write yourself is the
+arrangement.
 
-`useTable` returns a handle to the table whose identity changes whenever the table would draw
-differently (new state, new data, a changed option). Treat it like any React value: pass it to a
-memoised component or list it in a dependency array and it stays up to date.
+### What `useTable` returns
+
+`useTable(options)` takes the same options as `DataTable` (schema, data, `state`, the
+`on…Change` callbacks, `status`, `layout`, sorting options) and returns:
+
+| | |
+|---|---|
+| `schema`, `state`, `status` | What the table was given, and its state as it stands. `status` is `empty` when none was given and there are no rows |
+| `rows`, `groups` | The rows to draw, in order, and the same rows in their groups when the schema groups them |
+| `columns`, `headerGroups`, `pinLayout` | The columns to draw (hidden ones left out, pinned ones at their edge), the titles above them, and where each pinned column sticks |
+| `selection` | `'none'`, `'some'` or `'all'` |
+| `toggleSort(columnId)` | What a click on a header does |
+| `toggleRowSelected(key, value?)`, `toggleAllRowsSelected(value?)` | Select and deselect |
+| `toggleExpanded(key, value?)`, `toggleGroupCollapsed(groupKey, value?)` | Open and close a row's drawer or a group |
+| `rootAttributes`, `getHeaderCellAttributes(columnId)`, `getCellAttributes(columnId)`, `getRowAttributes(row, hints?)` | The attributes each part carries (the [DOM contract](./dom-contract.md)) |
+
+It is a new object whenever the table would draw differently (new state, new data, a changed
+option), and only then. Treat it like any React value: pass it to a memoised component or list it
+in a dependency array and it stays up to date.
+
+Hidden and pinned columns start from the schema. To change them while the table is shown, hold
+that part of the state yourself and pass it in `state`, as with sorting.
 
 ## Appearance
 
@@ -304,50 +329,13 @@ name on one table (as in the block above) to change only that table.
 
 ## Without React
 
-The table runs with no framework. `mountTable` takes the same schema, data, state options and
-callbacks as `DataTable`, draws the table into an element, and updates it in place when its state
-changes or you call `update`:
+This package is React. A kit with no framework is to be ported from this one into a repository
+of its own ([the plan](../../plans/react-first-with-ported-vanilla.md)); it will use the same
+schema, the same stylesheet, the same rules (`@future-standard-ui/table/core`, which has no React
+in it) and the same recorded stories.
 
-```ts
-import { createTableCells } from '@future-standard-ui/table-cells';
-import { mountTable } from '@future-standard-ui/table-dom';
-
-const mounted = mountTable(document.querySelector('#cameras'), {
-  schema,
-  data,
-  cells: createTableCells(),
-  onCellAction: ({ action, row }) => { /* … */ },
-});
-
-mounted.update({ data: nextPage });   // new data, controlled state, status, slots
-mounted.table.toggleSort('name');     // the core instance: read state or drive it
-mounted.destroy();
-```
-
-**Styles.** The framework-free packages never import CSS from JavaScript, so their files load
-anywhere. Load three stylesheets: `@future-standard-ui/theme/styles.css` (tokens),
-`@future-standard-ui/table-core/styles.css` and `@future-standard-ui/table-cells/styles.css`.
-
-**No bundler.** The built files are plain ES modules. A page can load them with an import map and
-nothing else; `apps/plain/` is that page (`pnpm build && pnpm plain`). It contains no React and has
-no build step.
-
-**Your own content** (a custom cell, a drawer, a slot) can be:
-
-- text;
-- a *description*, built with `h('span', { attrs: { class: 'x' } }, 'text')` or written as JSX in a
-  file that uses the core's JSX (see [cells](./cells.md#writing-your-own)). Descriptions are
-  updated in place;
-- a DOM node you built. It is placed as it is. Return the same node for the same row if it holds
-  state (a form, say): a different node replaces the old one.
-
-**Theme.** `getThemeController()` from `@future-standard-ui/theme` switches light and dark with no
-framework (`toggle`, `setDark`, `isDark`, `subscribe`).
-
-**Keeping two kits the same.** Every story of the table is recorded
-(`packages/table/baselines/`); thirteen are scripted scenarios, with what each step changes and
-reports. A table drawn another way is right when it reproduces every file. See
-`docs/storybook.md`.
+What already works with no React: `@future-standard-ui/table/core` loads anywhere, for example
+on a server that validates a schema or sorts rows the way the table does.
 
 ## Accessibility
 
@@ -362,6 +350,8 @@ controls, `:focus-visible` rings on every interactive part.
 - Columns sharing a header group must share `visibleFrom` / `visibleUntil`; pinned columns have
   neither, and inner pinned columns need `width`. The validator enforces all three.
 - Widths are CSS lengths (`px`, `%`, `rem`); there is no `fr`.
+- A table inside another table's drawer keeps its own density and its own stacking, but takes
+  the outer table's colours when the outer one is `boxed`.
 - Verified in Chromium; Safari and Firefox passes are pending.
 
 ## Migration from `TypeTable` (scorer-ui-kit)

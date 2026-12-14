@@ -99,21 +99,22 @@ Storybook story, Figma frame and test speak the same language. Decide and record
 
 - Entities and fields: cameras (id, name, route, km post, office, status, PTZ, storage, counts,
   last seen), clips (name, camera, start/created, duration, size, status, thumbnail), snapshots,
-  recording nodes, users. Start from `apps/dev/src/examples/table/data.ts`, which already mirrors
-  mlit-cctv shapes.
+  recording nodes, users. Start from the rows in `docs/figma/examples/` (`cameras.rows.json`,
+  `clips.rows.json`), which already mirror mlit-cctv shapes.
 - Japanese and English variants of names, offices and routes.
 - Edge cases every table must show: long text, empty values, thresholds, mixed statuses.
-- One home for it consumed by dev app, tests, Figma generator and Storybook (a small package,
+- One home for it consumed by tests, the Figma generator and Storybook (a small package,
   e.g. `@future-standard-ui/sample-data`, JSON with a generator for volume).
 
-Timing: **futures list** (decided 2026-09-04) — not needed for the current work; the dev app's mock
-data (`apps/dev/src/examples/table/data.ts`) is the interim sample set for the generator and stories.
+Timing: **futures list** (decided 2026-09-04) — not needed for the current work. Until then the
+generator uses the rows in `docs/figma/examples/`, and the stories their own
+(`packages/table/src/stories.shared.tsx`).
 
 ## Prompts
 
 **Agent recipe (today):** read the mockup or description → write `<id>.schema.json` (validate:
 `pnpm figma:table` fails on an invalid schema) → pick or write `<id>.rows.json` (realistic values;
-`apps/dev/src/examples/table/data.ts` is the interim source) → `pnpm figma:table … --out out.js` (add
+the files in `docs/figma/examples/` are the interim source) → `pnpm figma:table … --out out.js` (add
 `--container <px>` for the responsive / stacked view) → run `out.js` with `use_figma` → check the
 screenshot → hand back the frame and the schema JSON.
 
