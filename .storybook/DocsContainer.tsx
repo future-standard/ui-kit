@@ -1,3 +1,6 @@
+/** @jsxImportSource react */
+// Storybook's docs pages are React in any Storybook, so this file says so: it is shared with the
+// vanilla kit, whose own JSX is not React's.
 /**
  * What every docs page sits in. It follows the theme chosen in Storybook's toolbar, so a docs
  * page is light or dark together with the components shown on it.

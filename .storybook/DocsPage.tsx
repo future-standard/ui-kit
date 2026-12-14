@@ -1,3 +1,6 @@
+/** @jsxImportSource react */
+// Storybook's docs pages are React in any Storybook, so this file says so: it is shared with the
+// vanilla kit, whose own JSX is not React's.
 /**
  * The page every component gets, in one fixed order: what it is, how to install it, how to import
  * it, its props, a few examples with their code, how it is used with other components, and where
