@@ -94,6 +94,13 @@ settings) are produced from it.
 Longer writing (a guide, a schema reference) is markdown in `docs/`, shown in Storybook under
 Guides.
 
+Storybook is also the only place examples live: there is no separate example app. What a screen
+around a component would do, such as a server sorting a table's rows, is played by Storybook
+itself, so nothing else has to run.
+
+**In Figma**, a table is not drawn by hand. It is generated from the same schema the code
+takes: [Tables in Figma: the generator](./playbooks/figma-table-workflow.md).
+
 Detail: [Storybook: how it is put together](./storybook.md).
 
 ## 4. How it is tested
@@ -131,6 +138,8 @@ pnpm test:stories       # every story, against the recorded files
 | The table as one package | Decided, 2026-12-14. Done | |
 | One `Button` with optional icon and loading | Decided, 2026-12-11 | [Button](./components/button/README.md) |
 | Storybook as the documentation hub; tests of what is drawn live in stories | Decided, 2026-12-11 | [Storybook plan](./plans/storybook.md) |
+| Storybook is the only place examples live; no example app | Decided, 2026-12-14. Done | The plan, section 10.2 |
+| What is left open in the React kit before the vanilla kit starts | Listed, 2026-12-14 | The plan, section 12 |
 | How and when a port runs, and where ports land | Open. To be shown as a proof of concept in Phase 3 | The plan, sections 3.6 and 5 |
 | Where the longer documents show in Storybook | To review | [Storybook plan](./plans/storybook.md), section 7 |
 | Button colours that fail the contrast check | Open | [Storybook plan](./plans/storybook.md), section 5 |

@@ -83,8 +83,7 @@ describe('validateSchema', () => {
     const bad = {
       ...cameraSchema,
       features: {
-        // On or off. The words it took before (`'multiple'`, `'none'`) are refused.
-        selection: 'multiple',
+        selection: 'yes',
         density: 'tight',
         zebra: 'yes',
         stacked: { below: 'xs' },

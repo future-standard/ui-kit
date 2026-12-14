@@ -1,137 +1,235 @@
-# Playbook — Building Tables in Figma (with an agent)
+# Tables in Figma — the generator, and how to use it
 
-Status: **built 2026-09-04 (prototype).** All 16 `Cell Content/*` components, the `Table Columns` variables, the
-starting frame and the schema → Figma generator exist; the generator has produced the cameras table. Next: the
-limits listed under "Generator" below, then Code Connect (plan §9). Tables are classically hard to assemble in Figma:
-instances cannot gain or lose columns, and column widths must be edited cell by cell. We solve
-this with a workflow rather than a cleverer component. The table components in the Figma file
-are the vocabulary; an agent, guided by a person, does the assembly from the same JSON schema
-that drives the code.
+A table in Figma is built from **the same JSON schema that drives the table in code**. A script
+in this repository, the generator, reads a schema and some sample rows and writes a second
+script. An agent runs that second script inside Figma, where it assembles the table from the
+kit's Figma components. Nobody builds a table cell by cell, and the design and the code cannot
+describe two different tables.
 
-Related: [table plan](../plans/table.md) (Figma track), [schema quickstart](../components/table/schema-quickstart.md),
-[Figma build state](../figma/table-build-state.json), [consolidation log](../plans/design-code-consolidation.md).
+| | |
+|---|---|
+| What it is for | Putting a real, editable table into a Figma file from a description of that table |
+| What goes in | A table schema (JSON), sample rows (JSON), and optionally where to put the table |
+| What comes out | A frame in Figma made of the kit's table components, filled with the sample rows |
+| Who runs it | An agent that has the Figma tool. A designer asks for the table and reviews it |
+| The command | `pnpm figma:table <schema.json> <rows.json> --out out.js` |
+| Status | A working prototype, used on the kit's own file and on two product files. Limits are listed below |
 
-## The workflow
+Related: [schema quickstart](../components/table/schema-quickstart.md) (how to write a schema),
+[schema reference](../components/table/schema.md),
+[the record of what is in the Figma file](../figma/table-build-state.json),
+[table plan](../plans/table.md) (the Figma track).
+
+## Why a generator
+
+Tables are hard to assemble in Figma: an instance cannot gain or lose columns, and a column's
+width has to be edited cell by cell. A cleverer table component does not fix that. So the table
+components in the Figma file are the vocabulary, and the assembly is done by a script from a
+schema.
+
+## The process
 
 ```
-Designer                          Agent                                   Outputs
-────────                          ─────                                   ───────
-1. Rough mockup: places            2. Reads the mockup frame (get_metadata/  • Full Table frame in Figma,
-   Cell Content/* components          get_design_context): which cell types,   built from the real components,
-   in one or two example rows,        in what order, any labels/widths.        widths/alignment/emphasis set,
-   optionally a header row.        3. Asks the designer: what data is this?    populated with sample data
-   Or: describes the table in         Which product (cameras, clips, roads…)?  • The JSON TableSchema (optional)
-   words.                             Any specific values to show?             • Both stay in sync because the
-                                   4. Builds the TableSchema JSON (validated     schema is the single input
-                                      against table.schema.json).
-                                   5. Generates the Figma table from schema
-                                      + sample data (starting-frame pattern).
-                                   6. Screenshots, checks, hands back.
+Designer                              Agent                                    What you get
+────────                              ─────                                    ────────────
+1. A rough mockup: one or two         2. Reads the mockup: which cells, in     A table frame in Figma made
+   example rows made from the            what order, any labels and widths.    of the real components, with
+   Cell Content components,           3. Asks: what data is this, for which    widths, alignment and
+   with a header row if wanted.          product, any values to show?          emphasis set, filled with
+   Or: a description in words.        4. Writes the table schema (JSON).       sample data.
+                                      5. Runs the generator, then runs its     The schema (JSON), which is
+                                         script in Figma.                      also what the code takes.
+                                      6. Checks the screenshot, hands back.
 ```
 
-The mockup is an *input*, never the deliverable. The generated frame is the deliverable.
+The mockup is an input, never the deliverable. The generated frame is the deliverable, and a
+designer can edit it by hand afterwards like any other frame.
 
-## What the agent needs (1–3 built 2026-09-04)
+## Before you start
 
-1. **Starting-frame pattern.** ✅ `Table / Starting Frame` (node `105:267`, Table page) is the template
-   *frame* designers copy; header cells and cells stay instances so tokens, density, theme and states keep
-   working, while header row and rows are plain auto-layout frames the designer (or agent) owns. Row
-   states are set by swapping the row fill (`table/row/background-hover` etc.). The `Table` component
-   stays as the anatomy reference. Documented on the Table page.
-2. **Column-width variables.** ✅ Collection `Table Columns` with `column/1..12/width` (12 because the
-   cameras schema has 10 columns). Every header cell and body cell in a column binds its FIXED width to
-   the column's variable, so a column is resized with one edit. **One mode per table** (`Default` = 160
-   each, `Cameras` = the cameras schema widths); the generated frame pins its mode. The schema's `width`
-   maps onto these; `fr`/`%` widths need a pixel decision at generation time.
-3. **Schema → Figma generator.** ✅ Prototype: `pnpm figma:table <schema.json> <rows.json> --out out.js`
-   (`scripts/figma/generate-table.mjs`, Figma-side runtime in `scripts/figma/table-runtime.figma.js`).
-   It validates the schema with `table-core` (`pnpm build` first), formats every value the way
-   `table-cells` does (numbers, bytes, durations, timestamps + relative time, status tones, progress
-   thresholds, conditions), and emits a `use_figma` script. The script sets the table's `Table Columns`
-   mode (named after `schema.id`), builds the starting-frame structure, and per cell either sets the
-   Cell's Value or swaps in the `Cell Content/*` component with its properties. Utility columns follow
-   `features.selection` / `expandable`; the pinned-edge effect style goes on the innermost pinned column;
-   density pins the `Table` mode. Run the emitted file with the `use_figma` tool (it screenshots itself).
-   Example inputs: `docs/figma/examples/cameras.schema.json` + `cameras.rows.json` (from the dev-app data).
-   **Also generated (2026-09-04):** the header-group row (`column.group` → `Table/Header Group Cell`, width =
-   sum of the spanned columns), group rows (`features.grouping.by` → rows sorted by that accessor, one
-   `Table/Group Row` with label + count per group), and the **stacked layout**: with `--container <px>` below
-   `features.stacked.below` every row becomes a card (`Table/Card Header` with select / title / expand, one
-   `Table/Card Field` per visible column); `visibleFrom` / `visibleUntil` columns are dropped for that
-   container. Example: `cameras-grouped.schema.json` at `--container 400`.
-   **Icons (2026-09-09):** the kit's icon set is Lucide. `pnpm figma:icons --from docs/figma/examples/icons.json`
-   (or a list of Lucide names / custom `.svg` paths) creates `Icon/<name>` components on the **Icons** page
-   from `lucide-static`; record the returned IDs under `icons` in the ledger. `icons.json` maps schema icon
-   names (`options.icons`, `actions[].icon`) to Lucide names, mirroring the code's `icons` object; the table
-   generator swaps icon cells and action buttons to those components and binds their strokes to the table
-   text variables. Unknown names fall back to the placeholder with a warning.
-   **Review fixes (2026-12-10).** These mirror the code (commit `2d23e4b`):
-   - **Utility columns.** The select and expand columns are 40px at every density. They are bound to
-     `table/utility-width`, which has a single mode.
-   - **Expand toggles.** `features.expandable` may be `true` or `{ "when": Condition }`. Every row
-     gets a toggle. Rows for which the core's `canRowExpand` is false get
-     `Table/Expand Toggle` `Expanded=False, Disabled=True`, a ghosted chevron at 30% opacity in
-     `table/text/muted`. In stacked cards, the card header's nested toggle is set to `Disabled=True`.
-   - **Thumbnails.** The `aspectRatio`, `width` and `height` options follow the code rule:
-     `height = height ?? round(width / ratio)`, with width 64 and ratio 16:9 by default. They select
-     the `Cell Content/Thumbnail` variant `Ratio=16:9 | 4:3 | 1:1` (all 64px wide). A cell's content
-     slot cannot be resized on an instance (resize, unbinding and re-binding size variables were all
-     tried), so any other size is drawn with the closest ratio and a warning.
-   - **Variant fallback.** Variant lookups match on the properties a set has. A consumer file whose
-     library is not yet published with `Disabled` or `Ratio` gets the closest variant and a warning.
-   - **Bound paints.** Every bound paint carries the variable's resolved colour as its base. If
-     Figma drops a binding that equals the component's own binding, it paints that base colour, and
-     with a placeholder base it painted black.
+- **The packages are built** (`pnpm build`). The generator loads the table's own rules from
+  `packages/table/dist/core.js` and stops with a message if that file is missing.
+- **The agent can reach Figma** with a tool that runs a script in a file (`use_figma`).
+- **The kit's components exist in the file.** In the kit's own Figma file they are local. In a
+  product's file the kit must be switched on as a library, and published with the components the
+  table needs.
+- **Read [the record of the Figma file](../figma/table-build-state.json) first.** It holds the
+  file's address and the id of every component, variable and style the generator uses.
 
-   Example: `review-fixes.schema.json` / `.rows.json` (comfortable density, one offline row).
-   **Limits (prototype):** row tones/states are not applied; sticky header is not modelled (parked); non-`px` widths fall back to 160;
-   a schema may have at most 12 columns (`column/1..12/width`); the mode-per-table approach depends on the
-   plan's variable-mode limit.
-4. **Standard sample data.** See below.
-5. **Agent guide.** This page plus the schema quickstart are what an agent is given. Keep both
-   short, exact, and copy-paste ready.
+## The commands
 
-## Standard sample data (task)
+### `pnpm figma:table`: build a table
+
+```bash
+pnpm figma:table docs/figma/examples/cameras.schema.json docs/figma/examples/cameras.rows.json \
+  --out out.js
+```
+
+It writes `out.js` and prints one line saying what it made (`10 columns × 8 rows, header
+groups`), then any warnings. It does not talk to Figma. The agent then runs `out.js` in the
+Figma file. That builds the table, takes a screenshot of it, and returns the ids of what it
+made with any warnings.
+
+| Option | What it does | When it is left out |
+|---|---|---|
+| `--out <file>` | Where to write the script | The script is printed |
+| `--limit <n>` | How many of the rows to use | 8 |
+| `--name "<name>"` | The name of the frame in Figma | `Table / <schema id>`, or the name the target file gives |
+| `--mode <Name>` | The name of this table's set of column widths (see below) | The schema's `id` |
+| `--container <px>` | Draw the table as it is in a space that wide: columns that show by width are kept or dropped, and below `features.stacked.below` each row is a card | The full table |
+| `--target <file>` | Put the table into a product's file at a given place, and hide the old table (see below) | The table goes on the kit file's Table page |
+| `--icons <file>` | The list that maps icon names in the schema to icons in Figma | `docs/figma/examples/icons.json` |
+| `--locale`, `--time-zone` | How numbers and dates are written | `en-GB`, `Asia/Tokyo` |
+| `--now <ISO time>` | The time "3 hours ago" is counted from, so the same input always gives the same table | 2026-09-04 09:00 +09:00 |
+
+An invalid schema stops the generator with the same messages the code gives
+(`columns[2].align: must be one of start, center, end`).
+
+### `pnpm figma:icons`: add icons to the file
+
+```bash
+pnpm figma:icons --from docs/figma/examples/icons.json --out icons.js
+pnpm figma:icons camera pencil ./my-icons/custom.svg --out icons.js
+```
+
+The kit's icon set is Lucide. This writes a script that creates an `Icon/<name>` component on
+the file's Icons page for each name (or for an `.svg` file of your own). An icon that is already
+there is skipped, so it is safe to run again. After running it, add the ids it returns under
+`icons` in the record of the Figma file. A schema icon with no component in Figma is drawn as a
+placeholder, with a warning.
+
+## What the generator does
+
+**In the repository** (`scripts/figma/generate-table.mjs`):
+
+1. Reads the schema and the rows, and checks the schema with the table's own validation.
+2. Works out every cell as the code would: the value at its path, numbers, sizes, durations,
+   dates and "3 hours ago", which tone a status gets, where a progress bar crosses a threshold,
+   whether an action is enabled or shown, whether a row can open. These are the functions the
+   React table calls (`@future-standard-ui/table/core`), not a second copy of them.
+3. Writes the script, with that plan and the ids from the record of the Figma file.
+
+**In Figma** (the script, whose shared part is `scripts/figma/table-runtime.figma.js`):
+
+- Makes a frame with a header row and one row per data row. Rows are ordinary auto-layout
+  frames that a designer owns; header cells and cells are instances of the kit's components, so
+  tokens, density, theme and states keep working.
+- Gives each cell its content: a text value, or the right `Cell Content` component with its
+  properties set (status, timestamp, thumbnail, actions and so on).
+- Sets column widths through variables. The collection `Table Columns` has one width per column
+  (`column/1` to `column/12`) and **one mode per table**, named after the schema's `id`. Every
+  cell in a column is bound to that column's variable, so a column is resized with one edit.
+- Follows the schema's features: a select column (`selection`), expand toggles (`expandable`,
+  ghosted on rows that cannot open), the titles over groups of columns (`group`), group rows
+  (`grouping`), the density, and the edge of pinned columns.
+- With `--container`, draws the table as it is at that width, down to stacked cards.
+
+**With `--target`, in a product's file.** The target is a small JSON file: the page, the frame
+to put the table in, its position, and the ids of the old table to hide. The script then brings
+in the kit's components, variables and styles from the published library, keeps the table's
+column widths in that file, takes the colour mode of the frame it is placed in, and **hides**
+the old table. It never deletes it.
+
+## Limits
+
+- At most 12 columns.
+- A width that is not in pixels (`%`, `fr`) is drawn at 160px.
+- Row tones and states (`getRowHints`) are not drawn. A sticky header is not shown as stuck.
+- Thumbnails come in three shapes (16:9, 4:3, 1:1), all 64px wide. Any other size is drawn in
+  the closest shape, with a warning.
+- `emphasis: 'high'` makes a plain text cell bold. It does not yet reach a truncated cell, which
+  is bold in code.
+- One mode per table in `Table Columns` depends on how many variable modes the Figma plan
+  allows.
+- Code Connect is not set up.
+
+## Rules for working in the Figma file
+
+- **The agent does not publish the library.** A person does, in Figma. What is waiting to be
+  published is listed under `pending` in the record of the Figma file.
+- **Old tables are hidden, never deleted.**
+- **Read the record before changing the file, and update it after.** Check an id with a
+  read-only script before relying on it.
+- **Look at the screenshot** of every table that is generated before handing it back.
+
+## The files
+
+| File | What it is |
+|---|---|
+| `scripts/figma/generate-table.mjs` | The generator: schema and rows in, a script for Figma out |
+| `scripts/figma/table-runtime.figma.js` | The part of every generated script that runs in Figma. It is copied into the script as text |
+| `scripts/figma/generate-icons.mjs` | Icons from Lucide, or your own SVG files, into the Figma file |
+| `docs/figma/table-build-state.json` | The record of the Figma file: its address, the id of every component, variable, style and icon, what is pending, and notes |
+| `docs/figma/examples/` | Schemas and rows that have been generated, to copy from |
+| `docs/figma/examples/icons.json` | Icon names used in schemas → Lucide names |
+
+**Examples**
+
+| Files | Shows |
+|---|---|
+| `cameras.schema.json`, `cameras.rows.json` | Ten columns, groups of columns, most cell types |
+| `cameras-grouped.schema.json` (with `cameras.rows.json`) | Group rows; with `--container 400`, stacked cards |
+| `clips.schema.json`, `clips.rows.json` | Clips: thumbnails, durations, actions |
+| `review-fixes.schema.json`, `review-fixes.rows.json` | Comfortable density, a row that cannot open |
+| `cctv-experiment/`, `table-experiment/` | Tables placed into two product files with `--target`. Each folder has a note on what was done there |
+
+## Asking an agent
+
+**From a mockup:**
+
+> Here is a rough row mockup in Figma: [link to the frame]. Read which cell components it uses
+> and in what order, ask me what the data is and which product it belongs to, then write the
+> table schema (validate it) and build the full table in Figma from the kit's components with
+> realistic sample data. Follow docs/playbooks/figma-table-workflow.md and
+> docs/components/table/schema-quickstart.md.
+
+**From a description:**
+
+> Build a table for [purpose] showing [fields]. Write the table schema first, then build the
+> table in Figma from the kit's components with sample data, then tell me what you assumed.
+
+**What the agent then does:** read the mockup or the description → write `<id>.schema.json` →
+choose or write `<id>.rows.json` with realistic values (the files in `docs/figma/examples/` are
+the source for now) → `pnpm figma:table … --out out.js` → run `out.js` in Figma → check the
+screenshot → hand back the frame and the schema.
+
+## Keeping it in step with the code
+
+- The schema is the contract between design, code and agents. If the generator needs something
+  the schema cannot say, change the schema, not the generator.
+- The generator uses the table's own rules, so a change to how the code formats or decides is
+  picked up by building the packages again.
+- A change to **the schema's shape** has to be made in three places together: the table, the
+  example schemas here, and the generator. To check, generate every example before and after
+  and compare the scripts. (2026-12-14: `selection` became on/off; the eight example schemas and
+  the generator were changed with it, and the scripts differed only in that value.)
+- Components hold the design tokens and states; the generator holds the layout. Do not fight
+  Figma's instance model.
+
+## Sample data
 
 Our products are consistent: cameras, clips and snapshots, recording nodes, roads and kilometre
-posts, offices and routes, users. A shared, realistic sample dataset makes every table demo,
-Storybook story, Figma frame and test speak the same language. Decide and record:
+posts, offices and routes, users. A shared, realistic sample set would let every story, Figma
+frame and test speak the same language. It is on the futures list (decided 2026-09-04) and not
+needed yet. Until then the generator uses the rows in `docs/figma/examples/`, and the stories
+their own (`packages/table/src/stories.shared.tsx`). When it is taken up, decide:
 
-- Entities and fields: cameras (id, name, route, km post, office, status, PTZ, storage, counts,
-  last seen), clips (name, camera, start/created, duration, size, status, thumbnail), snapshots,
-  recording nodes, users. Start from the rows in `docs/figma/examples/` (`cameras.rows.json`,
-  `clips.rows.json`), which already mirror mlit-cctv shapes.
+- The entities and their fields: cameras, clips, snapshots, recording nodes, users.
 - Japanese and English variants of names, offices and routes.
-- Edge cases every table must show: long text, empty values, thresholds, mixed statuses.
-- One home for it consumed by tests, the Figma generator and Storybook (a small package,
-  e.g. `@future-standard-ui/sample-data`, JSON with a generator for volume).
+- The edge cases every table must show: long text, empty values, thresholds, mixed statuses.
+- One home for it, used by tests, the generator and Storybook.
 
-Timing: **futures list** (decided 2026-09-04) — not needed for the current work. Until then the
-generator uses the rows in `docs/figma/examples/`, and the stories their own
-(`packages/table/src/stories.shared.tsx`).
+## How it was built
 
-## Prompts
-
-**Agent recipe (today):** read the mockup or description → write `<id>.schema.json` (validate:
-`pnpm figma:table` fails on an invalid schema) → pick or write `<id>.rows.json` (realistic values;
-the files in `docs/figma/examples/` are the interim source) → `pnpm figma:table … --out out.js` (add
-`--container <px>` for the responsive / stacked view) → run `out.js` with `use_figma` → check the
-screenshot → hand back the frame and the schema JSON.
-
-**For the agent, when a designer hands over a mockup:**
-> Here is a rough row mockup in Figma: <node URL>. Read which cell components it uses and in what
-> order, ask me what the data is and which product it belongs to, then produce the TableSchema
-> JSON (validate it) and build the full table in Figma from the kit components with realistic
-> sample data. Follow docs/playbooks/figma-table-workflow.md and docs/components/table/schema-quickstart.md.
-
-**For the agent, from a description only:**
-> Build a table for <purpose> showing <fields>. Produce the TableSchema JSON first, then the Figma
-> table from the kit components with sample data, then tell me what you assumed.
-
-## Principles
-
-- The JSON schema is the contract between design, code and agents. If the generator needs
-  something the schema cannot say, change the schema, not the generator.
-- Components hold the design tokens and states; the workflow holds the layout. Do not fight
-  Figma's instance model.
-- Every generated table is a frame the designer can edit by hand afterwards.
+- **2026-09-04.** The starting frame (`Table / Starting Frame`), the `Table Columns` variables,
+  all 16 `Cell Content` components, and the generator. Then the titles over groups of columns,
+  group rows, and stacked cards with `--container`.
+- **2026-09-09.** Icons: Lucide, through `pnpm figma:icons`. Tables placed into a copy of a
+  product file (`cctv-experiment/`).
+- **2026-12-09.** Tables placed into a second product file (`table-experiment/`).
+- **2026-12-10.** Review fixes, mirroring the code: the select and expand columns are 40px at
+  every density; every row has an expand toggle, ghosted where it cannot open; thumbnails follow
+  `aspectRatio`, `width` and `height`; a file whose library is not yet published with a new
+  variant gets the closest one and a warning; every bound colour carries its real colour as a
+  base, so a dropped binding does not paint black.
+- **2026-12-14.** `selection` is on/off, with the table.

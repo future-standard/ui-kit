@@ -12,6 +12,8 @@ const PAGES: Record<string, string> = {
   'docs/components/table/schema.md': 'guides-table-schema--docs',
   'docs/components/table/dom-contract.md': 'guides-table-dom-contract--docs',
   'docs/components/table/cells.md': 'guides-table-cells--docs',
+  'docs/components/table/schema-quickstart.md': 'guides-table-schema-quickstart--docs',
+  'docs/playbooks/figma-table-workflow.md': 'guides-tables-in-figma--docs',
 };
 
 /** `./schema.md#options` as seen from `docs/components/table/README.md`, as a path in the repository. */

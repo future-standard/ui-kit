@@ -26,6 +26,7 @@ pnpm run check:fix    # Biome: auto-fix all
 pnpm run lint         # Lint only
 pnpm run format       # Format only
 pnpm biome check .    # Direct biome check
+pnpm figma:table      # Write the script that builds a table in Figma from a schema (see the Figma guide)
 ```
 
 Always use `pnpm` — never `npx`.
@@ -43,6 +44,7 @@ Always use `pnpm` — never `npx`.
 - `packages/` — `button`, `table`, `theme`, `ui-kit` (re-exports everything), `build-config`. Scope: `@future-standard-ui`
 - `.storybook/` — one Storybook for the kit: the documentation hub, the only place examples live (there is no separate example app), and where what a component draws is tested. **Read `docs/storybook.md` before writing stories or changing the setup**
 - Docs index: `docs/README.md`. The approach on one page: `docs/approach.md`. Process: `docs/playbooks/building-a-component.md`. Table docs in `docs/components/table/`
+- `scripts/figma/` — the generator that builds a table in Figma from a table schema (`pnpm figma:table`, `pnpm figma:icons`). **Read `docs/playbooks/figma-table-workflow.md` before using it or touching the Figma file.** A change to the schema's shape is made in the table, the example schemas in `docs/figma/examples/` and the generator together
 - CSS modules, with the stylesheet injected by the built JavaScript (`vite-plugin-lib-inject-css`): importing a component brings its styles
 - Shared Vite build config in `packages/build-config`
 

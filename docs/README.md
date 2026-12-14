@@ -13,18 +13,18 @@ source of truth; these pages explain it.
 | Generate a table schema fast (agents start here) | [Schema quickstart](./components/table/schema-quickstart.md) · [JSON Schema](../packages/table/schema/table.schema.json) |
 | Look up every schema property | [Schema reference](./components/table/schema.md) |
 | Configure cells from JSON | [Standard cells](./components/table/cells.md) |
-| Style or override a table, or render it without React | [DOM contract](./components/table/dom-contract.md) |
-| Build a table in Figma with an agent | [Figma table workflow](./playbooks/figma-table-workflow.md) · [Figma build state](./figma/table-build-state.json) |
+| Style or override a table, or see the markup a product may rely on | [DOM contract](./components/table/dom-contract.md) |
+| Build a table in Figma from a schema: what the generator does and how to use it | [Tables in Figma: the generator](./playbooks/figma-table-workflow.md) · [the record of the Figma file](./figma/table-build-state.json) |
 | Reconcile design and code values | [Consolidation log](./plans/design-code-consolidation.md) |
 | See the plan and the decisions behind it | [Table plan](./plans/table.md) |
-| See the plan for the framework-free rebuild (React and plain-DOM renderers over one core) | [Framework-free core plan](./plans/table-framework-free-core.md) |
+| See the plan for the earlier framework-free rebuild (React and plain-DOM renderers over one core), now pinned on its own branch | [Framework-free core plan](./plans/table-framework-free-core.md) |
 | See the direction being tried: components built in React first, and ported by Claude to a vanilla TypeScript kit in its own repository | [React first, with a ported vanilla kit](./plans/react-first-with-ported-vanilla.md) |
 | Write stories for a component, or understand how the docs pages and the tests of what a component draws are produced | [Storybook: how it is put together](./storybook.md) |
 | See what Storybook has to do for the kit, the decisions made and what building it for the button and the table found | [Storybook requirements, decisions and findings](./plans/storybook.md) |
 | See the starting point before the framework-free rebuild: what was missing without React (historical) | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |
-| Decide the kit's architecture: framework-free source with two renderers, or React only (overview and real code for each) | [Architecture options](./diagrams/table-architecture-options.pdf) (source: `.html` beside it) |
-| Read the same decision on the smallest example, the buttons (written when there were three button components; they are one `Button` now) | [Architecture options, the buttons](./diagrams/button-architecture-options.pdf) (source: `.html` beside it) |
-| Use the button with or without React, and see the smallest example of how a component is built | [Button](./components/button/README.md) |
+| See the architecture options as they were put before the React-first direction: framework-free source with two renderers, or React only (historical) | [Architecture options](./diagrams/table-architecture-options.pdf) (source: `.html` beside it) |
+| Read the same options on the smallest example, the buttons (historical: written when there were three button components; they are one `Button` now) | [Architecture options, the buttons](./diagrams/button-architecture-options.pdf) (source: `.html` beside it) |
+| Use the button, and see the smallest example of how a component is built | [Button](./components/button/README.md) |
 | Add a package or meta-package | [Meta-package strategy](./META_PACKAGES.md) |
 
 ## Layout
@@ -38,21 +38,22 @@ docs/
   playbooks/                 how we build (process, lessons)
   plans/                     one plan per initiative, with decisions and phases
   components/<name>/         per-component: README (guide), schema, dom-contract, cells, …
-  figma/                     Figma build state (node/variable IDs) for agents resuming Figma work
+  figma/                     the record of the Figma file (ids), and example schemas for the generator
   diagrams/                  architecture diagrams (PDF with its HTML source)
 ```
 
 ## Conventions
 
-- **Guides follow one format**: installation, import, usage, props, primitives, overrides,
-  accessibility, known limits, migration. The table guide is the template.
+- **Guides follow one format**: installation, import, usage, props, composing from the parts,
+  overrides, accessibility, known limits, migration. The table guide is the template.
 - **Decisions live in plans**, with a *why* per row. When a decision changes, the plan changes.
 - **Lessons live in the playbook** with a date. If something bit us, it is written down.
 - **Schemas are JSON**. Anything documented under "runtime options" is code; everything else
   should round-trip through `JSON.stringify`.
 - **Examples live in Storybook** (`pnpm storybook`): a component's stories are its examples, its
   docs page and the tests of what it draws. There is no separate example app.
-- **Longer documents stay markdown here** and are shown in Storybook under Guides.
+- **Longer documents stay markdown here** and are shown in Storybook under Guides: the table's
+  guides and the Figma generator's.
 
 ## Coming next
 

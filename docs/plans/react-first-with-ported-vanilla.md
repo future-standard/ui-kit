@@ -606,8 +606,6 @@ chose on/off over the two words ("Update it").
 - The eight Figma example schemas in `docs/figma/examples/` were changed with it, and the
   generator and its Figma script read on/off. The scripts the generator writes for all eight
   are the same as before apart from that value.
-- A schema that still says `'multiple'` or `'none'` is refused, with
-  `features.selection: must be a boolean`.
 
 ### 11.2 Sticky headers
 
@@ -696,4 +694,70 @@ Changed on purpose:
   sticky headers inside a table.
 - Six files have `data-selection="true"` where they had `"multiple"`.
 - `responsive` holds the table once where it held it three times.
+
+## 12. Loose ends before Phase 2 (2026-12-14)
+
+What is not finished, not checked, or left as it is on purpose, as the React kit stands on
+`feature/react-first`. Nothing here blocks the vanilla kit from starting.
+
+### 12.1 Built, but never run where it counts
+
+| | State |
+|---|---|
+| The two publishing workflows (`deploy.yml`, `pr-deploy.yml`) | Changed to build and publish Storybook. `pnpm build-storybook` works locally. Neither workflow has run |
+| CI (`ci.yml`), including the job that runs the stories in Chromium | Runs on pull requests only, and there is none for this branch. Every check passes locally |
+| Browsers | Everything was checked in Chromium. Safari and Firefox have not been looked at. The stacked card layout needs Firefox 151 (May 2026) or later, and an older Firefox was not tested |
+| Releasing | The release notes were rewritten to name the packages there are now (`.changeset/react-first-kit.md`); the release tool accepts them. Nothing has been released: every package is at 0.0.0 |
+
+### 12.2 Known gaps in the React kit
+
+| | State |
+|---|---|
+| A header that sticks to the screen on a table that also scrolls sideways or pins columns | Not built. Leonard: "That's a possibility". Needs a script that moves the header as the page scrolls (11.2) |
+| Sticky group headers | While one gives way to the next, the two overlap for a moment. Headers in one table cannot push each other out |
+| A table inside a boxed table | Keeps its own density and stacking, but takes the outer table's colours. Accepted (section 8) |
+| A table composed from the parts, with drawers | Its expand toggles are enabled by `renderDrawer` on `Table.Root`, even when the drawers are placed by hand |
+| The button's sizes | Written in its stylesheet, not theme tokens as the table's are. Asked twice, not decided |
+| Button colours that fail the contrast check | Open. Accessibility problems are reported in Storybook's panel and do not fail a story (`a11y: { test: 'todo' }`) |
+| What no story covers | Keyboard handling, where focus goes, timing. Not checked here, and so not something the vanilla kit can be held to |
+| Storybook's own frame | The sidebar and toolbar stay light when the page inside is switched to dark |
+| The theme's own small store | Left: it is shared by the whole page and follows the system setting |
+
+### 12.3 Figma
+
+| | State |
+|---|---|
+| Publishing the library | Waiting for a person. What is waiting is listed under `pending` in `docs/figma/table-build-state.json` (the review fixes of 2026-12-10) |
+| The Figma components against today's table | Not checked since the table changed: single selection is gone, and `selection` is on/off. The generator and the example schemas were updated; the components in the Figma file were not opened |
+| The generator | A prototype with the limits listed in [its guide](../playbooks/figma-table-workflow.md). Sticky headers and row tones are not drawn |
+| Code Connect | Not set up |
+
+### 12.4 Documents
+
+| | State |
+|---|---|
+| `docs/diagrams/*.pdf` (three reports) | Historical: they set out the choice between two renderers and React only, before this direction. The documents index says so |
+| `docs/plans/table.md`, `docs/plans/table-framework-free-core.md`, `docs/plans/storybook.md` | Records of earlier work, not descriptions of the kit today |
+| The project's pages in Notion | Not updated with this direction |
+
+### 12.5 To settle at the start of Phase 2
+
+These are not loose ends of the React kit. They are what the vanilla kit will meet first.
+
+- **Whether the stories files really run unchanged** in a Storybook with no framework. Three
+  things in them are React today: JSX in a story's settings (`icon: <DownloadIcon />`, the icons
+  in `stories.shared.tsx`), the example `examples/SiteSections.tsx` (a hook and React parts,
+  which is ported like a component), and the types they import.
+- **Storybook's shared setup.** `serialize.ts` does not depend on what draws a story, and
+  `recording.ts` nearly does not (one import from React). `drawStory.tsx` does: it is React, and
+  it now also plays the screen (`respond`), draws the bar across the top of a page, and the box
+  that is dragged. It has to be written again for the vanilla Storybook. `snippets.ts` writes
+  the code under an example as React JSX. The docs page and its container are React in any
+  Storybook, so they carry over.
+- **Something has to hold state in every interactive story.** A vanilla table is given its
+  state and reports what the user did. `parameters.respond` is the mechanism; the kit's small
+  example of holding state is what a story without `respond` would use.
+- **The code under each example.** It is written as React JSX from a story's settings. The
+  vanilla kit has to show JSX too (section 5).
+- **What the port is held to:** 41 recorded stories.
 

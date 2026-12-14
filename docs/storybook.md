@@ -40,7 +40,8 @@ Components
   Table cells    Docs · Default
   Table parts    Docs · Default
 Blocks           (composed patterns; none yet)
-Guides           Table · Table schema · Table cells · Table DOM contract
+Guides           Table · Table schema · Table schema quickstart · Table cells ·
+                 Table DOM contract · Tables in Figma
 ```
 
 Under a component:

@@ -1,11 +1,11 @@
 # @future-standard-ui
 
 > React 19 component library from Future Standard, published as individually installable
-> packages under the `@future-standard-ui` scope. Components are ordinary React; their state and
-> logic are plain TypeScript in a `core/` folder. A vanilla TypeScript kit, in its own
-> repository, is ported from this one and shares its CSS modules, logic and tests. CSS modules
-> with a data-attribute contract; design tokens as CSS custom properties from
-> `@future-standard-ui/theme`.
+> packages under the `@future-standard-ui` scope. Components are ordinary React, with state held
+> in hooks; their rules and calculations are plain TypeScript in a `core/` folder. A vanilla
+> TypeScript kit, in its own repository, is ported from this one and shares its CSS modules,
+> rules and tests. CSS modules with a data-attribute contract; design tokens as CSS custom
+> properties from `@future-standard-ui/theme`.
 
 Conventions: pnpm monorepo (Turborepo), Biome for lint/format, Vitest for tests, Storybook for
 documentation and for testing what components draw. Never `npx`. Rules for working in the
@@ -39,14 +39,16 @@ un-hashed `data-ui="<part>"` attributes each component emits.
   (`@future-standard-ui/table/schema.json`).
 - [Standard cells](docs/components/table/cells.md): cell types and their JSON options; the
   `onCellAction` channel.
-- [Table guide](docs/components/table/README.md): install, usage, props, primitives, overrides,
-  accessibility, migration from the old kit's `TypeTable`.
-- [DOM contract](docs/components/table/dom-contract.md): parts and attributes; how to write a
-  renderer for another framework.
+- [Table guide](docs/components/table/README.md): install, usage, props, sticky headers,
+  composing from the parts, overrides, accessibility, migration from the old kit's `TypeTable`.
+- [DOM contract](docs/components/table/dom-contract.md): the parts and attributes a product, a
+  stylesheet or a port may rely on.
 - [Plan and decisions](docs/plans/table.md): why the table is built this way.
-- [Figma table workflow](docs/playbooks/figma-table-workflow.md): how an agent builds a table in
-  Figma from a designer's mockup or a description, using the kit components and the schema.
-- [Figma build state](docs/figma/table-build-state.json): component/variable IDs in the Figma file.
+- [Tables in Figma: the generator](docs/playbooks/figma-table-workflow.md): what
+  `pnpm figma:table` does, how to use it, its limits, and the rules for working in the Figma
+  file. An agent builds a table in Figma from the same schema the code takes.
+- [The record of the Figma file](docs/figma/table-build-state.json): its address and the id of
+  every component, variable and style. Read before changing the file; update after.
 - [Design/code consolidation log](docs/plans/design-code-consolidation.md).
 
 ## Packages
