@@ -449,7 +449,8 @@ export const CellsGallery = meta.story({
           id: 'open',
           header: 'Open',
           accessor: 'name',
-          cell: { type: 'link', options: { action: 'open-clip' } },
+          // No `action` option: the action is named after the column.
+          cell: { type: 'link' },
         },
         {
           id: 'status',
@@ -601,6 +602,10 @@ export const CellsGallery = meta.story({
       label: 'click the icon-only delete on the second row',
     },
     { click: 'input[role="switch"]', nth: 0, label: 'flip the switch on the first row' },
-    { click: 'td[data-column="open"] button', nth: 0, label: 'click a link that has no URL' },
+    {
+      click: 'td[data-column="open"] button',
+      nth: 0,
+      label: 'click a link that has no URL: the action is named after its column',
+    },
   ]),
 });

@@ -10,30 +10,21 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css';
  *   entry?: string | Record<string, string>;
  *   dirname: string;
  *   additionalExternal?: Array<string | RegExp>;
- *   react?: boolean;
- *   injectCss?: boolean;
  *   test?: Record<string, unknown>;
  * }} options
  *   - `entry`: one entry file, or `{ name: file }` for several (each becomes `dist/<name>.js`).
- *   - `injectCss` (default `true`): make the built JavaScript import its stylesheet, so a bundler
- *     loads the CSS with the component. Set to `false` for framework-free packages, whose
- *     JavaScript must be importable with no bundler; their stylesheet is a file of its own.
- *   - `react` (default `true`): include the React plugin and externalise React. Set to
- *     `false` for a package with no React in it.
  *   - `test`: extra Vitest options merged over the defaults (e.g. `setupFiles`).
+ *
+ * The built JavaScript imports its stylesheet, so a bundler loads the CSS with the component.
  */
 export const createLibraryConfig = ({
   entry = 'src/index.ts',
   dirname,
   additionalExternal = [],
-  react: withReact = true,
-  injectCss = true,
   test = {},
-}) => {
-  const reactExternal = withReact ? ['react', 'react-dom', 'react/jsx-runtime'] : [];
-
-  return defineConfig({
-    plugins: [withReact && react(), injectCss && libInjectCss()].filter(Boolean),
+}) =>
+  defineConfig({
+    plugins: [react(), libInjectCss()],
     css: {
       modules: {
         localsConvention: 'camelCaseOnly',
@@ -53,17 +44,21 @@ export const createLibraryConfig = ({
       },
 
       rolldownOptions: {
-        // Other kit packages are dependencies, never bundled in: that covers their entry,
-        // their stylesheet (`…/styles.css`) and the core's JSX runtime.
-        external: [...reactExternal, /^@future-standard-ui\//, ...additionalExternal],
+        // React and the other kit packages are dependencies, never bundled in.
+        external: [
+          'react',
+          'react-dom',
+          'react/jsx-runtime',
+          /^@future-standard-ui\//,
+          ...additionalExternal,
+        ],
       },
     },
     // Vitest reads this block when a package runs `vitest run` against its vite.config.
     test: {
-      environment: withReact ? 'jsdom' : 'node',
+      environment: 'jsdom',
       include: ['src/**/*.test.{ts,tsx}'],
       passWithNoTests: true,
       ...test,
     },
   });
-};

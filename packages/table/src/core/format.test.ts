@@ -5,6 +5,8 @@ import {
   formatDuration,
   formatNumber,
   formatRelative,
+  parseAspectRatio,
+  thumbnailSize,
   toDate,
 } from './format';
 
@@ -64,5 +66,32 @@ describe('fillTemplate', () => {
       )
     ).toBe('/cameras/12/clips?c=north%20gate');
     expect(fillTemplate('/x/{missing}', () => undefined)).toBe('/x/');
+  });
+});
+
+describe('parseAspectRatio', () => {
+  it('reads ratios written as W/H, W:H or a number', () => {
+    expect(parseAspectRatio('16/9')).toBeCloseTo(16 / 9);
+    expect(parseAspectRatio('4:3')).toBeCloseTo(4 / 3);
+    expect(parseAspectRatio(' 1 / 1 ')).toBe(1);
+    expect(parseAspectRatio(1.5)).toBe(1.5);
+    expect(parseAspectRatio('2')).toBe(2);
+    expect(parseAspectRatio('0/3')).toBeUndefined();
+    expect(parseAspectRatio('wide')).toBeUndefined();
+    expect(parseAspectRatio(undefined)).toBeUndefined();
+  });
+});
+
+describe('thumbnailSize', () => {
+  it('is 64 by 36 (16:9) by default', () => {
+    expect(thumbnailSize({})).toEqual({ width: 64, height: 36 });
+  });
+
+  it('follows aspectRatio from the width, and lets an explicit height win', () => {
+    expect(thumbnailSize({ aspectRatio: '4/3' })).toEqual({ width: 64, height: 48 });
+    expect(thumbnailSize({ aspectRatio: '1:1', width: 40 })).toEqual({ width: 40, height: 40 });
+    expect(thumbnailSize({ aspectRatio: 2, width: 80 })).toEqual({ width: 80, height: 40 });
+    expect(thumbnailSize({ aspectRatio: '4/3', height: 30 })).toEqual({ width: 64, height: 30 });
+    expect(thumbnailSize({ aspectRatio: 'wide' })).toEqual({ width: 64, height: 36 });
   });
 });

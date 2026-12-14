@@ -60,6 +60,7 @@ export {
   formatTime,
   isEmpty,
   parseAspectRatio,
+  thumbnailSize,
   toDate,
 } from './format';
 export type { Cell, Row, RowGroup, RowModel, RowModelOptions } from './rowModel';

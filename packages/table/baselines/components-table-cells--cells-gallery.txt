@@ -424,6 +424,6 @@
 ! cellAction switch row=c1 column=enabled detail=false
 (markup unchanged)
 
-## click a link that has no URL
-! cellAction open-clip row=c1 column=open
+## click a link that has no URL: the action is named after its column
+! cellAction navigate:open row=c1 column=open
 (markup unchanged)

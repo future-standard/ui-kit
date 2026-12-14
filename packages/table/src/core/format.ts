@@ -145,3 +145,22 @@ export const parseAspectRatio = (value: unknown): number | undefined => {
   }
   return positive(Number(value));
 };
+
+const THUMBNAIL_WIDTH = 64;
+const THUMBNAIL_ASPECT_RATIO = 16 / 9;
+
+/**
+ * A thumbnail's size in pixels, from a cell's options: `width` (default 64), `aspectRatio`
+ * (default 16/9; anything `parseAspectRatio` does not read falls back to it), and `height`,
+ * which wins over the ratio when given.
+ */
+export const thumbnailSize = (options: {
+  width?: unknown;
+  height?: unknown;
+  aspectRatio?: unknown;
+}): { width: number; height: number } => {
+  const width = typeof options.width === 'number' ? options.width : THUMBNAIL_WIDTH;
+  const ratio = parseAspectRatio(options.aspectRatio) ?? THUMBNAIL_ASPECT_RATIO;
+  const height = typeof options.height === 'number' ? options.height : Math.round(width / ratio);
+  return { width, height };
+};
