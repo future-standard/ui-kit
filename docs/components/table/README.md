@@ -6,9 +6,9 @@ Schema-driven, responsive data table, in one package: `@future-standard-ui/table
 |---|---|
 | `DataTable` | The table for the common case: a schema, the rows, and the state you want to control |
 | `Table.*` | The parts (`Table.Root`, `Table.Head`, `Table.Row`, …), for a structure of your own |
-| `useTable` | The hook that binds React to the table's logic |
+| `useTable` | The hook that holds a table's state, for a structure built from the parts |
 | `createTableCells` | The 16 standard cells, configured once |
-| Schema types, `validateSchema`, formatters | The table's logic, in plain TypeScript. Also on its own, with no React and no stylesheet, as `@future-standard-ui/table/core` |
+| Schema types, `validateSchema`, formatters | The table's rules and calculations, in plain TypeScript. Also on their own, with no React and no stylesheet, as `@future-standard-ui/table/core` |
 
 Examples of every feature, with their code, are in Storybook (`pnpm storybook`, under
 Components → Table and Table cells). Background: [the table plan](../../plans/table.md).

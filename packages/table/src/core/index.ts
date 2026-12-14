@@ -1,6 +1,7 @@
 /**
- * The table's logic, in plain TypeScript: schema, state, sorting, the row model, the DOM contract,
- * validation, and the formatters the cells use. Nothing in this folder imports React or CSS, so it
+ * The table's rules and calculations, in plain TypeScript: the schema, the shape of its state and
+ * how it changes, sorting, selection, the row model, the DOM contract, validation, and the
+ * formatters the cells use. It holds no state: `useTable` does that. Nothing in this folder imports React or CSS, so it
  * runs anywhere (a server validating a schema, a script, a kit with no framework) and is the part
  * of the table that is shared, unchanged, with the vanilla kit.
  *
@@ -123,17 +124,21 @@ export type {
   SortingState,
   TableState,
   TableStateKey,
+  Updater,
 } from './state';
-// State
-export { createInitialState, TABLE_STATE_KEYS } from './state';
+// State: its shape, and the small rules for how it changes
+export {
+  createInitialState,
+  pinColumnTo,
+  resolveUpdater,
+  setColumnVisible,
+  setFlag,
+  TABLE_STATE_KEYS,
+} from './state';
 // Status
 export { getEffectiveStatus } from './status';
-export type { Listener, Store, Updater } from './store';
-// Store
-export { createStore, resolveUpdater } from './store';
+// What a table is given, and what its handle offers
 export type { TableInstance, TableOptions } from './table';
-// Table instance
-export { createTable } from './table';
 export type { SchemaIssue } from './validate';
 // Validation
 export { assertSchema, SchemaError, validateSchema } from './validate';

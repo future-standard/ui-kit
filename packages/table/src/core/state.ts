@@ -65,3 +65,50 @@ export const createInitialState = (
     ...overrides,
   };
 };
+
+/** A new value, or a function from the previous value to the new one. */
+export type Updater<T> = T | ((previous: T) => T);
+
+export const resolveUpdater = <T>(updater: Updater<T>, previous: T): T =>
+  typeof updater === 'function' ? (updater as (previous: T) => T)(previous) : updater;
+
+/**
+ * Open rows and collapsed groups are records of keys that are on: a key is in the record while
+ * it is on, and is removed, not set to `false`, when it goes off. Returns the same record when
+ * nothing changes.
+ */
+export const setFlag = (
+  flags: Record<string, boolean>,
+  key: string,
+  on: boolean
+): Record<string, boolean> => {
+  if (on === (flags[key] === true)) return flags;
+  if (on) return { ...flags, [key]: true };
+  const { [key]: _removed, ...rest } = flags;
+  return rest;
+};
+
+/** Column visibility records only the hidden columns. Returns the same record when nothing changes. */
+export const setColumnVisible = (
+  visibility: ColumnVisibilityState,
+  columnId: string,
+  visible: boolean
+): ColumnVisibilityState => {
+  if ((visibility[columnId] !== false) === visible) return visibility;
+  if (!visible) return { ...visibility, [columnId]: false };
+  const { [columnId]: _removed, ...rest } = visibility;
+  return rest;
+};
+
+/** Move a column to the start or the end pins, or unpin it with `undefined`. */
+export const pinColumnTo = (
+  pinning: ColumnPinningState,
+  columnId: string,
+  side: 'start' | 'end' | undefined
+): ColumnPinningState => {
+  const start = pinning.start.filter((id) => id !== columnId);
+  const end = pinning.end.filter((id) => id !== columnId);
+  if (side === 'start') start.push(columnId);
+  if (side === 'end') end.push(columnId);
+  return { start, end };
+};

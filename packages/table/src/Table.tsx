@@ -5,8 +5,8 @@
  * no children. Passing `children` replaces that content, which is how a screen composes its own
  * structure. Every part accepts its native element's props.
  *
- * State, sorting and layout sums come from the table's logic (`./core`); these components only
- * draw.
+ * The table's state comes from `useTable`, and its rules and sums from `./core`; these
+ * components only draw.
  */
 import {
   type ComponentPropsWithRef,
@@ -30,7 +30,6 @@ import {
   compactAttributes,
   defaultLabels,
   getBodyAttributes,
-  getEffectiveStatus,
   getElementAttributes,
   getHeadAttributes,
   getPinStyle,
@@ -168,7 +167,7 @@ export const Root = <TRow,>({
     [table, cells, slots, labels, getRowHints, renderDrawer, renderGroupHeader, onCellAction]
   );
 
-  const status = getEffectiveStatus(table);
+  const status = table.getStatus();
   const showOverlay = status === 'loading' && table.getRowModel().rows.length > 0;
 
   return (
@@ -357,7 +356,7 @@ export const HeaderCell = ({ column, children, className, style, ...props }: Hea
 export const Body = <TRow,>({ children, className, ...props }: ComponentPropsWithRef<'tbody'>) => {
   const { table, slots, renderDrawer } = useTableContext<TRow>();
   const model = table.getRowModel();
-  const status = getEffectiveStatus(table);
+  const status = table.getStatus();
 
   const withDrawer = (row: RowModelRow<TRow>) => [
     <Row key={`row:${row.key}`} row={row} />,

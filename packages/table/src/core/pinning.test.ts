@@ -3,7 +3,6 @@ import { getPinLayout, getPinStyle, getUtilityColumnCount } from './columns';
 import { getCellAttributes, getHeaderCellAttributes, getRootAttributes } from './domContract';
 import type { TableSchema } from './schema';
 import { createInitialState } from './state';
-import { createTable } from './table';
 import { validateSchema } from './validate';
 
 const schema: TableSchema = {
@@ -83,22 +82,6 @@ describe('pin attributes', () => {
   it('exposes layout on the root and defaults to contained', () => {
     expect(getRootAttributes(schema)['data-layout']).toBe('contained');
     expect(getRootAttributes(schema, { layout: 'page' })['data-layout']).toBe('page');
-  });
-});
-
-describe('table instance pinning', () => {
-  it('memoises the pin layout and ignores pins in page layout', () => {
-    const table = createTable({ schema, data: [] });
-    const a = table.getPinLayout();
-    expect(table.getPinLayout()).toBe(a);
-    expect(table.getColumnPinLayout('name')?.edge).toBe(true);
-    expect(table.getHeaderCellAttributes('name')['data-pin-edge']).toBe('true');
-
-    table.setOptions({ layout: 'page' });
-    expect(table.getPinLayout().size).toBe(0);
-    expect(table.getCellAttributes('name')['data-pin']).toBe('start');
-    expect(table.getCellAttributes('name')['data-pin-edge']).toBeUndefined();
-    expect(table.getRootAttributes()['data-layout']).toBe('page');
   });
 });
 

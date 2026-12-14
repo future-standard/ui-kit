@@ -201,8 +201,8 @@ kit if it uses anything React-specific. Prefer `steps`.
 | What | Where | Why |
 |---|---|---|
 | What a component draws, in every state; what a press or a click does; which callbacks fire | **Stories** | A real browser, a recorded result, and the same check for the vanilla kit |
-| What a recording of markup cannot show: a `ref`, a hook, React nodes as content, state held in React, the event a handler receives | **The package's own tests** (`*.test.tsx`) | They are about React, not about what is drawn |
-| Logic with nothing to draw: state, sorting, the row model, schema validation, formatters | **The package's own tests**, beside the logic in `src/core/` | No browser needed; they are copied to the vanilla kit with the logic |
+| What a recording of markup cannot show: a `ref`, the state a hook holds, React nodes as content, the event a handler receives | **The package's own tests** (`*.test.tsx`) | They are about React, not about what is drawn |
+| Rules and calculations: the next sort, selection, the row model, schema validation, formatters | **The package's own tests**, beside them in `src/core/` | No browser needed; they are copied to the vanilla kit with the functions |
 
 `pnpm test` runs the packages' tests and `pnpm test:stories` runs the stories. CI runs both.
 

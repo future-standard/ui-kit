@@ -50,12 +50,14 @@ packages/button/
   baselines/              what each story draws, recorded
 ```
 
-A component with state adds a `core/` folder of plain TypeScript and a hook that binds to it:
+A component with state adds a hook that holds it, and a `core/` folder of plain functions the
+hook and the components call:
 
 ```
 packages/table/src/
-  core/                   schema, state, sorting, row model, validation, formatters. No React
-  useTable.ts             the hook that binds React to the logic
+  useTable.ts             the hook that holds the table's state (useState)
+  core/                   rules and calculations: the next sort after a click, building the rows,
+                          formatting, validation, the types. No React, and no state
   Table.tsx               the parts (Table.Root, Table.Row, …), each with its own markup
   DataTable.tsx           the table for the common case, built from the parts
   cells/                  the 16 standard cells
@@ -64,9 +66,9 @@ packages/table/src/
 **Rules:**
 
 - A component is ordinary React with its native element's props passed through.
-- **State and logic go in `core/`, with no React in it** (the linter enforces this). That folder
-  is copied to the vanilla kit unchanged, so the less a component file holds beyond markup and
-  binding, the smaller and safer its port.
+- **State is held by React, in a hook.** Rules and calculations are plain functions in `core/`,
+  with no React in them (the linter enforces this). That folder is copied to the vanilla kit
+  unchanged, so a rule written there is written once for both kits.
 - The same element with optional content is a setting (an icon, loading); a different structure
   or behaviour is its own component.
 - Styles: CSS modules in `@layer component`, state as `data-*` attributes, an un-hashed
@@ -100,7 +102,8 @@ Detail: [Storybook: how it is put together](./storybook.md).
 |---|---|
 | What a component draws in every state, and what pressing or clicking it does | **Its stories**, run in a real browser. What each one draws is compared with a recorded file |
 | What a recording of markup cannot show: a `ref`, a hook, React content, state held in React | The package's own tests |
-| Logic with nothing to draw: state, sorting, validation, formatters | The package's own tests, beside the logic in `core/` |
+| Rules and calculations: the next sort, selection, building rows, validation, formatters | The package's own tests, beside them in `core/` |
+| The state a hook holds: what it keeps, what the screen controls, what it reports | The package's own tests, of the hook |
 
 The recorded files (`packages/<name>/baselines/`) do two jobs. Here, a component cannot start
 drawing something different without a file changing, and a file changes only on purpose. And
@@ -124,7 +127,7 @@ pnpm test:stories       # every story, against the recorded files
 | Build in React first; port to a vanilla kit in its own repository | **Being tried.** Phase 1 built | [The plan](./plans/react-first-with-ported-vanilla.md) |
 | One framework-free source drawn by two renderers | Pinned on `feature/table-framework-free-core-with-storybook`, the strongest version of that idea | [Architecture options](./diagrams/table-architecture-options.pdf) |
 | The vanilla kit: components, React's prop names, a basic renderer as an example | Decided, 2026-12-14. Not built | The plan, section 5 |
-| Logic in plain TypeScript, copied and not ported | Decided, 2026-12-14 | The plan, section 5 |
+| Rules and calculations in plain TypeScript, copied and not ported; state held by React hooks | Decided, 2026-12-14. Done for the table | The plan, sections 5 and 9 |
 | The table as one package | Decided, 2026-12-14. Done | |
 | One `Button` with optional icon and loading | Decided, 2026-12-11 | [Button](./components/button/README.md) |
 | Storybook as the documentation hub; tests of what is drawn live in stories | Decided, 2026-12-11 | [Storybook plan](./plans/storybook.md) |

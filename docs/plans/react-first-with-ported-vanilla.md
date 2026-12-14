@@ -49,7 +49,7 @@ complexity does not go away; it moves out of this repository into a second one a
 |---|---|---|
 | CSS modules (button, table, cells) | 1,828 | **Copied.** A check fails if a copy differs from its original |
 | Theme tokens | 1,353 | **Copied** |
-| Logic with nothing to draw: the table's schema, state, sorting, row model, validation; formatters | about 1,900 | **Copied**, with its tests |
+| Rules and calculations: the table's schema, the next sort, selection, the row model, validation, formatters | about 1,500 | **Copied**, with their tests |
 | Stories and their recorded output (36 stories today) | | **Copied.** They are the definition of "the same" |
 | Rendering: what each component is made of | about 1,450 | **Ported by Claude** |
 | The engine that draws and updates a page with no framework | 775 | **Written once**, vanilla only. It exists already |
@@ -126,14 +126,15 @@ trusted there. That is a discipline to add, and it is also simply good testing.
 
 A port is reliable when the React component is thin. The rule that makes it so:
 
-- **State and logic live in plain TypeScript modules**, with no React in them. React binds to
-  them with a hook. These modules are copied, never ported. The table already works this way.
-- **A component file is markup and binding.**
+- **Rules and calculations live in plain TypeScript functions**, with no React in them. These
+  are copied, never ported.
+- **State is held by React**, in a hook that calls those functions (decided 2026-12-14; see
+  section 9). The hook is React's own and is not copied.
+- **A component file is markup.**
 - Stories hold settings, not hooks.
 
-This keeps one rule from the pinned direction (logic outside React) and drops the other
-(markup outside React). To decide (3.5a): keep this rule. Recommended. Without it, every stateful
-component is ported in full each time, and that is where a port will go wrong.
+This keeps the rules written once for both kits, while the React kit holds state the way any
+React code does.
 
 ### 3.6 The pipeline
 
@@ -232,6 +233,7 @@ port needs, and the engine is the vanilla kit's foundation.
 | 6 | The table | **One package** |
 | 7 | When to port (3.6a) | Not important yet. The thinking: a merge to `main` in the lead repository starts a Claude task somewhere; it does the port on a new branch and opens a pull request to `main` in the vanilla repository. Possibly also a branch that every port is merged to automatically |
 | 8 | Names of CSS custom properties | **No underscore.** A value a product may want to change is a token in the theme, so it can be customised there. One the component uses for itself is named for what it is, component first (`--button-height`, `--button-label-line-height`) |
+| 9 | Where a component's state lives | **In React, in a hook.** The rules and calculations stay plain functions; the state-holding code leaves the logic folder |
 
 **On decision 3.** It follows that a vanilla component must not depend on the renderer: it
 returns a plain description of its markup, and the renderer is one small way of putting that on
@@ -379,3 +381,42 @@ each exactly the old file with the properties renamed in inline styles.
   name left to read the open colours from. No selector can stop it, because it is inheritance,
   not a rule matching the wrong element. Closing it means `--table-open-*` colour tokens, the
   same pattern as the sizes; about 15 of them. Left as an accepted edge case.
+
+## 9. Where the table's state lives (2026-12-14)
+
+The logic folder had held two different things. Only one of them was a compromise on the React
+side, and it has moved.
+
+| In `packages/table/src/core/` | What it is | Now |
+|---|---|---|
+| `schema.ts`, `domContract.ts`, `screen.ts`, `table.ts` | **Definitions.** What a schema is, the parts and their attributes, what a cell can see, the options a table takes and what its handle offers (types) | Stays |
+| `state.ts` | **The shape of the state**, and three small rules for changing it (open rows, hidden columns, pins) | Stays |
+| `sorting.ts`, `selection.ts`, `conditions.ts`, `status.ts` | **Rules.** The next sort after a click, single and multiple selection, select-all, when a row can open, which status to show | Stays |
+| `accessor.ts`, `columns.ts`, `rowModel.ts`, `format.ts`, `validate.ts` | **Calculations.** Reading a value by path, visible columns, header groups, pin offsets, building the rows and groups, formatting, schema validation | Stays |
+| `store.ts`, and `createTable` in `table.ts` | **Holding the state.** A store of our own, and an object that kept the state, resolved what the screen controlled, cached what was worked out, and told React when to draw | **Gone** (460 lines). `useTable` holds the state with `useState` (247 lines) |
+
+About 1,500 lines of definitions, rules and calculations stay, with their tests. They hold no
+state.
+
+**What `useTable` is now.** A hook that keeps each part of the state with `useState`, lets the
+screen control any part by passing it in `state`, works out the rows and columns with
+`useMemo`, and returns a handle the parts read from. The rules it applies are the functions in
+`core/`. It no longer subscribes to anything, and the version counter that the earlier store
+needed to keep memoised components in step is gone: React state does that by itself.
+
+**Check.** All 36 recorded stories are reproduced with no change, including the 13 scripted
+table scenarios (uncontrolled and controlled sorting, selection, open rows, groups, status).
+The tests of the table's state were moved from the store to the hook: 24 tests of what the
+table keeps, what the screen controls, what is reported, and when the handle changes.
+
+**What changed for anyone using it**
+
+- `createTable`, `createStore` and the handle's `subscribe`, `setOptions`, `getVersion` and
+  `getOptions` are gone. `getStatus()` is new on the handle.
+- `@future-standard-ui/table/core` still loads with no React, and now offers functions and types
+  only, not a ready-made table.
+
+**For the vanilla kit.** It gets the rules and calculations unchanged. It does not get a state
+holder from here: a vanilla table is given its state and reports what the user did, and the kit
+shows one small example of holding that state, which a project replaces with its own. The
+earlier `createTable` on the pinned branch is a ready reference for that example.

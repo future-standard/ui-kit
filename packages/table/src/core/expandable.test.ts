@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { evaluateCondition } from './conditions';
 import { getHeaderCellAttributes, getRowAttributes } from './domContract';
+import { buildRowModel } from './rowModel';
 import { canRowExpand, type TableSchema } from './schema';
-import { createTable } from './table';
+import { createInitialState } from './state';
 import { validateSchema } from './validate';
 
 type Camera = { id: string; name: string; status: 'online' | 'offline'; clips: number };
@@ -42,41 +43,14 @@ describe('features.expandable', () => {
   });
 
   it('marks rows in the row model and never reports a row that cannot expand as open', () => {
-    const table = createTable<Camera>({
-      schema: onlineOnly,
-      data: cameras,
-      initialState: { expanded: { a: true, b: true } },
-    });
-    const [gate, dock] = table.getRowModel().rows;
+    const state = createInitialState(onlineOnly, { expanded: { a: true, b: true } });
+    const [gate, dock] = buildRowModel(cameras, onlineOnly, state).rows;
     expect([gate.canExpand, gate.isExpanded]).toEqual([true, true]);
     expect([dock.canExpand, dock.isExpanded]).toEqual([false, false]);
   });
 
-  it('ignores a request to open a row that cannot expand, and still lets it be closed', () => {
-    const onExpandedChange = vi.fn();
-    const table = createTable<Camera>({ schema: onlineOnly, data: cameras, onExpandedChange });
-
-    table.toggleExpanded('b');
-    table.toggleExpanded('b', true);
-    expect(onExpandedChange).not.toHaveBeenCalled();
-
-    table.toggleExpanded('a');
-    expect(onExpandedChange).toHaveBeenLastCalledWith({ a: true });
-
-    // State from before the rule applied (a saved view, say) can be cleared.
-    const stale = createTable<Camera>({
-      schema: onlineOnly,
-      data: cameras,
-      initialState: { expanded: { b: true } },
-      onExpandedChange,
-    });
-    stale.toggleExpanded('b');
-    expect(onExpandedChange).toHaveBeenLastCalledWith({});
-  });
-
   it('announces only expandable rows as expandable, and disables the toggle on the others', () => {
-    const table = createTable<Camera>({ schema: onlineOnly, data: cameras });
-    const [gate, dock] = table.getRowModel().rows;
+    const [gate, dock] = buildRowModel(cameras, onlineOnly, createInitialState(onlineOnly)).rows;
 
     expect(getRowAttributes(gate, onlineOnly)['aria-expanded']).toBe('false');
     expect(getRowAttributes(dock, onlineOnly)['aria-expanded']).toBeUndefined();
