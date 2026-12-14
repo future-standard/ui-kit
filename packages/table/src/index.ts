@@ -1,58 +1,31 @@
-// The core is framework-free and does not load its own stylesheet; the React table loads it, so
-// a React screen gets the table's styles with the component.
-import '@future-standard-ui/table-core/styles.css';
+// The table's logic (schema types, state, validation, formatters): plain TypeScript, also
+// available on its own as `@future-standard-ui/table/core`.
 
-// Re-export the core so consumers need one import for schema types and helpers.
-export type {
-  Align,
-  Breakpoint,
-  CellSchema,
-  ColumnSchema,
-  ColumnSort,
-  Density,
-  Emphasis,
-  GroupingSchema,
-  PinSide,
-  Row as TableRow,
-  RowGroup,
-  RowModel,
-  RowSelectionState,
-  SelectionMode,
-  SortingState,
-  TableFeatures,
-  TableInstance,
-  TableLayout,
-  TableOptions,
-  TableSchema,
-  TableState,
-  TableStatus,
-} from '@future-standard-ui/table-core';
+// The standard cells, and the two every table has without registering anything.
 export {
-  assertSchema,
-  getEffectiveStatus,
-  SchemaError,
-  tableClasses,
-  validateSchema,
-} from '@future-standard-ui/table-core';
-// The generic React renderer, re-exported for screens that draw descriptions themselves.
-export { renderView, toReactNode, type ViewOverrides } from '@future-standard-ui/view/react';
-export { compositeCell, defaultCellRenderers, resolveCellRenderer, textCell } from './cells';
+  type CellKit,
+  type CreateTableCellsOptions,
+  compositeCell,
+  createTableCells,
+  defaultCellRenderers,
+  resolveCellRenderer,
+  standardCells,
+  type Tone,
+  textCell,
+} from './cells';
 export {
-  type CellActionEvent,
-  type CellContext,
   type CellRenderer,
   type CellRenderers,
-  defaultLabels,
-  type RowHints,
   TableContext,
   type TableContextValue,
-  type TableLabels,
   type TableSlots,
   useTableContext,
 } from './context';
+export type { Row as TableRow } from './core';
+export * from './core';
 export { DataTable, type DataTableProps } from './DataTable';
-// Primitives are exposed through the `Table` namespace (`Table.Root`, `Table.Row`, …) so their
-// names never collide with the core's row-model types when both packages are re-exported together.
+// The parts are exposed through the `Table` namespace (`Table.Root`, `Table.Row`, …) so their
+// names never collide with the row model's types.
 export {
   type CellProps,
   type DrawerProps,
@@ -63,4 +36,6 @@ export {
   type StatusProps,
   Table,
 } from './Table';
+// The class names of the table's stylesheet, for a screen that composes its own parts.
+export { default as tableClasses } from './Table.module.css';
 export { useTable } from './useTable';

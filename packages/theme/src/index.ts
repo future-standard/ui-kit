@@ -1,6 +1,5 @@
-// The design tokens. This entry has no framework in it: the built JavaScript does not import the
-// stylesheet either, so it loads anywhere. Load the tokens as
-// `@future-standard-ui/theme/styles.css`; React apps get them with `@future-standard-ui/theme/react`.
+// The design tokens, the hook that switches the theme in a React app, and the plain functions
+// the hook is built on.
 import './fonts.css';
 import './colors.css';
 import './colors.aliases.css';
@@ -9,4 +8,5 @@ import './layout.css';
 import './components.css';
 import './base.css';
 
+export { useThemeToggle } from './hooks/useThemeToggle';
 export { applyTheme, getThemeController, type ThemeController } from './theme';

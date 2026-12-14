@@ -1,11 +1,12 @@
 import { expect, fn } from 'storybook/test';
+import type { Each } from '../../../.storybook/drawStory';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
-import type { Each } from '../../../.storybook/renderers';
 import { Button, type ButtonProps } from './Button';
 
 /** The icon used in the examples. */
 const DownloadIcon = () => (
+  // biome-ignore lint/a11y/noSvgWithoutTitle: decorative; the button hides its icon from assistive technology itself.
   <svg
     width='16'
     height='16'
@@ -49,7 +50,7 @@ const meta = preview.meta({
   },
   parameters: {
     // An icon has no useful written form, so the code names it.
-    snippet: { react: { icon: '<DownloadIcon />' } },
+    snippet: { props: { icon: '<DownloadIcon />' } },
   },
 });
 

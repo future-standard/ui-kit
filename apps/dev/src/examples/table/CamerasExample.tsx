@@ -1,5 +1,9 @@
-import { type CellActionEvent, DataTable, type TableSchema } from '@future-standard-ui/table';
-import { createTableCells } from '@future-standard-ui/table-cells';
+import {
+  type CellActionEvent,
+  createTableCells,
+  DataTable,
+  type TableSchema,
+} from '@future-standard-ui/table';
 import { useMemo, useState } from 'react';
 import { type Camera, cameras } from './data';
 import { icons } from './icons';

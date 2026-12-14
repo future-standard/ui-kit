@@ -1,3 +1,7 @@
+import type { ComponentType } from 'react';
+import type { Each } from '../../../.storybook/drawStory';
+import preview from '../../../.storybook/preview';
+import { steps } from '../../../.storybook/recording';
 import {
   type Appearance,
   DEFAULT_FEATURES,
@@ -7,21 +11,9 @@ import {
   type RowGroup,
   type SelectionMode,
   type TableSchema,
-} from '@future-standard-ui/table-core';
-import type { ComponentType } from 'react';
-import preview from '../../../.storybook/preview';
-import { steps } from '../../../.storybook/recording';
-import type { Each } from '../../../.storybook/renderers';
+} from './core';
 import { DataTable, type DataTableProps } from './DataTable';
-import {
-  callbacks,
-  type Device,
-  devices,
-  part,
-  plainTable,
-  reports,
-  twoDevices,
-} from './stories.shared';
+import { callbacks, type Device, devices, part, reports, twoDevices } from './stories.shared';
 
 type Props = DataTableProps<Device>;
 
@@ -81,9 +73,8 @@ const rowHints = (row: Row<Device>) =>
   row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined;
 
 /**
- * The table's examples and its tested scenarios. A story is only its settings: Storybook draws it
- * with React (`DataTable`) and with no framework (`mountTable`), records what both drew, compares
- * them, and writes the code shown under it (see `.storybook/`).
+ * The table's examples and its tested scenarios. A story is only its settings: Storybook draws
+ * it, records what it drew, and writes the code shown under it (see `.storybook/`).
  *
  * The sidebar lists the Docs page, `Default` (where a control switches each feature on) and one
  * story per area of the table: columns, rows, states, responsive. The stories tagged `test-only`
@@ -133,29 +124,12 @@ const meta = preview.meta({
   },
   parameters: {
     layout: 'padded',
-    // The same table with no framework, from the same settings.
-    plain: plainTable<Device>(),
     toProps,
     // How the table's callbacks are written in a recording.
     report: reports,
-    // The table is several packages, so the page says what to install and import for each form.
     kit: {
       // The switches are not props, so the docs page shows them under the first example.
       switches: SWITCHES,
-      install: {
-        react: '@future-standard-ui/table',
-        plain: '@future-standard-ui/table-dom',
-      },
-      imports: {
-        react: "import { DataTable, type TableSchema } from '@future-standard-ui/table';",
-        plain: [
-          "import type { TableSchema } from '@future-standard-ui/table-core';",
-          "import { mountTable } from '@future-standard-ui/table-dom';",
-          '',
-          "import '@future-standard-ui/theme/styles.css';",
-          "import '@future-standard-ui/table-core/styles.css';",
-        ].join('\n'),
-      },
       guides: {
         'Guide: controlled state, composing your own structure, styling, accessibility':
           'guides-table--docs',

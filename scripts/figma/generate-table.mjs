@@ -5,8 +5,8 @@
  *   pnpm figma:table docs/figma/examples/cameras.schema.json docs/figma/examples/cameras.rows.json \
  *     --out /tmp/cameras.use_figma.js [--limit 8] [--name "Table / cameras"] [--mode Cameras] [--container 400]
  *
- * Validates the TableSchema with `@future-standard-ui/table-core` (build first), formats the rows the
- * way `@future-standard-ui/table-cells` would, and emits a `use_figma` script that assembles the
+ * Validates the TableSchema with `@future-standard-ui/table/core` (build first), formats the rows the
+ * way the table's cells would, and emits a `use_figma` script that assembles the
  * table on the Figma "Table" page from the kit components (starting-frame pattern, column widths
  * bound to the `Table Columns` variables, header groups, group rows, and the stacked card layout
  * when `--container` is below `features.stacked.below`). `features.expandable` may be `true` or
@@ -83,27 +83,25 @@ const lucideName = (name) => {
 };
 
 /**
- * The built packages, imported as they are: they are framework-free and their JavaScript does not
- * import CSS, so Node loads them directly.
+ * The table's logic, built, imported as it is: that entry has no React and no stylesheet in it,
+ * so Node loads it directly. Conditions, the expand rule and formatting all come from it, so
+ * Figma decides and formats exactly as the code does.
  */
-const loadBuilt = async (name) => {
-  const file = path.join(repoRoot, `packages/${name}/dist/index.js`);
-  if (!fs.existsSync(file)) {
-    throw new Error(`packages/${name}/dist is missing — run \`pnpm build\` first.`);
-  }
-  return import(pathToFileURL(file).href);
-};
-const core = await loadBuilt('table-core');
+const coreFile = path.join(repoRoot, 'packages/table/dist/core.js');
+if (!fs.existsSync(coreFile)) {
+  throw new Error('packages/table/dist is missing — run `pnpm build` first.');
+}
+const core = await import(pathToFileURL(coreFile).href);
 try {
   core.assertSchema(schema);
 } catch (error) {
   console.error(`Schema invalid: ${error.message}`);
   process.exit(1);
 }
-// Conditions and the expand rule come from the core, and formatting from the standard cells, so
-// Figma decides and formats exactly as the code does.
-const { resolvePath, evaluateCondition, canRowExpand } = core;
 const {
+  resolvePath,
+  evaluateCondition,
+  canRowExpand,
   isEmpty,
   formatNumber,
   formatBytes,
@@ -113,7 +111,7 @@ const {
   formatDate,
   formatRelative,
   parseAspectRatio,
-} = await loadBuilt('table-cells');
+} = core;
 
 const cap = (s) => (typeof s === 'string' && s ? s[0].toUpperCase() + s.slice(1) : s);
 

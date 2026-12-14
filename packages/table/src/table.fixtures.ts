@@ -1,4 +1,4 @@
-import type { TableSchema } from '@future-standard-ui/table-core';
+import type { TableSchema } from './core';
 
 export type User = {
   id: string;

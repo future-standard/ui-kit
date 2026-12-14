@@ -1,10 +1,10 @@
-import { createTableCells } from '@future-standard-ui/table-cells';
-import type { ViewCells } from '@future-standard-ui/table-core';
 import type { ComponentType } from 'react';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
+import { createTableCells } from './cells';
+import type { CellRenderers } from './context';
 import { DataTable, type DataTableProps } from './DataTable';
-import { type Clip, callbacks, clips, icons, NOW, plainTable, reports } from './stories.shared';
+import { type Clip, callbacks, clips, icons, NOW, reports } from './stories.shared';
 
 type Props = DataTableProps<Clip>;
 
@@ -18,10 +18,10 @@ type CellSettings = {
   placeholder?: string;
 };
 
-const made = new Map<string, ViewCells<Clip>>();
+const made = new Map<string, CellRenderers<Clip>>();
 
 /** One set of cells per combination of settings, so a table keeps the set it was given. */
-const cellsFor = ({ locale, timeZone, placeholder }: CellSettings): ViewCells<Clip> => {
+const cellsFor = ({ locale, timeZone, placeholder }: CellSettings): CellRenderers<Clip> => {
   const key = JSON.stringify([locale, timeZone, placeholder]);
   const cells =
     made.get(key) ??
@@ -84,7 +84,6 @@ const meta = preview.meta({
   },
   parameters: {
     layout: 'padded',
-    plain: plainTable<Clip>(),
     toProps,
     report: reports,
     controls: { include: ['locale', 'timeZone', 'placeholder'] },
@@ -94,48 +93,23 @@ const meta = preview.meta({
           'The 16 standard cells. A column names the cell it wants in the schema',
           "(`cell: { type: 'status', options: { … } }`) and the table is given the set once, as",
           '`cells`. A cell reads its settings from the column’s `options`, which are plain JSON,',
-          'and reports what the user does through the table’s `onCellAction`. The same set is',
-          'drawn by the React table and the table with no framework.',
+          'and reports what the user does through the table’s `onCellAction`.',
         ].join(' '),
       },
     },
     kit: {
-      install: {
-        react: '@future-standard-ui/table @future-standard-ui/table-cells',
-        plain: '@future-standard-ui/table-dom @future-standard-ui/table-cells',
-      },
-      imports: {
-        react: [
-          "import { DataTable } from '@future-standard-ui/table';",
-          "import { createTableCells } from '@future-standard-ui/table-cells';",
-          '',
-          "import '@future-standard-ui/table-cells/styles.css';",
-          '',
-          '// Once for the app. Every table is given the same set.',
-          "const cells = createTableCells({ locale: 'en-GB', timeZone: 'UTC' });",
-        ].join('\n'),
-        plain: [
-          "import { createTableCells } from '@future-standard-ui/table-cells';",
-          "import { mountTable } from '@future-standard-ui/table-dom';",
-          '',
-          "import '@future-standard-ui/theme/styles.css';",
-          "import '@future-standard-ui/table-core/styles.css';",
-          "import '@future-standard-ui/table-cells/styles.css';",
-          '',
-          '// Once for the page. Every table is given the same set.',
-          "const cells = createTableCells({ locale: 'en-GB', timeZone: 'UTC' });",
-        ].join('\n'),
-      },
+      imports: [
+        "import { createTableCells, DataTable } from '@future-standard-ui/table';",
+        '',
+        '// Once for the app. Every table is given the same set.',
+        "const cells = createTableCells({ locale: 'en-GB', timeZone: 'UTC' });",
+      ].join('\n'),
       guides: {
         'Reference: every cell, its options, and writing your own': 'guides-table-cells--docs',
       },
     },
     // The rows have a name in the reader's code, and so does the set of cells.
-    snippet: {
-      named: { clips },
-      react: { cells: 'cells' },
-      plain: { cells: 'cells' },
-    },
+    snippet: { named: { clips }, props: { cells: 'cells' } },
   },
 });
 

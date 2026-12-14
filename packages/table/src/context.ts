@@ -1,33 +1,16 @@
+import { createContext, type ReactNode, useContext } from 'react';
 import type {
   CellActionEvent,
+  CellContext,
   Row,
   RowGroup,
   RowHints,
   TableInstance,
   TableLabels,
-  TableViewOptions,
-  ViewCellContext,
-  ViewChild,
-} from '@future-standard-ui/table-core';
+} from './core';
 
-// These are defined once, in the core, and shared by every renderer.
-export {
-  type CellActionEvent,
-  defaultLabels,
-  type RowHints,
-  type TableLabels,
-} from '@future-standard-ui/table-core';
-
-import { createContext, type ReactNode, useContext } from 'react';
-
-/** Everything a cell renderer can see. The same context framework-free cells receive. */
-export type CellContext<TRow = unknown> = ViewCellContext<TRow>;
-
-/**
- * A cell: a function from its context to content. It may return a React node, or a framework-free
- * description (what the standard cells return), which the table draws.
- */
-export type CellRenderer<TRow = unknown> = (context: CellContext<TRow>) => ReactNode | ViewChild;
+/** A cell: a function from what it can see (value, row, column options) to what it shows. */
+export type CellRenderer<TRow = unknown> = (context: CellContext<TRow>) => ReactNode;
 
 /** Cell type name → renderer. Looked up by `column.cell.type`. */
 export type CellRenderers<TRow = unknown> = Record<string, CellRenderer<TRow>>;
@@ -41,8 +24,6 @@ export type TableSlots = {
 
 export type TableContextValue<TRow = unknown> = {
   table: TableInstance<TRow>;
-  /** Everything below in the core's terms: what the parts pass to the core's descriptions. */
-  view: TableViewOptions<TRow>;
   cells: CellRenderers<TRow>;
   slots: TableSlots;
   labels: TableLabels;

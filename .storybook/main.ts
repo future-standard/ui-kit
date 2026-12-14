@@ -36,21 +36,8 @@ const config: StorybookConfig = {
   viteFinal: (config) => {
     config.css = { ...config.css, modules: { localsConvention: 'camelCaseOnly' } };
     config.resolve ??= {};
-    // Kit packages resolve to their source, not their built files. The order matters: the first
-    // match wins, so the more specific names come first.
+    // Kit packages resolve to their source, not their built files.
     config.resolve.alias = [
-      {
-        find: /^@future-standard-ui\/view\/(jsx-runtime|jsx-dev-runtime|dom|react|testing)$/,
-        replacement: source('view/src/$1.ts'),
-      },
-      { find: /^@future-standard-ui\/view$/, replacement: source('view/src/index.ts') },
-      { find: /^@future-standard-ui\/theme$/, replacement: source('theme/src/index.ts') },
-      // A component's stylesheet is already loaded through its CSS module when read from source.
-      {
-        find: /^@future-standard-ui\/[a-z-]+\/styles\.css$/,
-        replacement: resolve(import.meta.dirname, 'empty.css'),
-      },
-      { find: /^@future-standard-ui\/([a-z-]+)\/core$/, replacement: source('$1/src/core.ts') },
       { find: /^@future-standard-ui\/([a-z-]+)$/, replacement: source('$1/src/index.ts') },
     ];
     return config;

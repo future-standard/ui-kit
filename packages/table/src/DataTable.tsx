@@ -1,4 +1,4 @@
-import type { TableOptions } from '@future-standard-ui/table-core';
+import type { TableOptions } from './core';
 import { type RootProps, Table } from './Table';
 import { useTable } from './useTable';
 

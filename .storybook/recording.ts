@@ -2,63 +2,43 @@
  * What a story drew, written down, and checked.
  *
  * Every story is recorded as text: the markup it drew at first, then, for a story with scripted
- * steps, what each step changed and which callbacks it fired. That recording is checked twice
- * after every story:
- *
- *  - **React against no framework.** When both forms are drawn (the tests draw both), their
- *    recordings must be the same, line for line.
- *  - **Now against before.** In a test run the recording must equal the file kept beside the
- *    package's stories (`packages/<name>/baselines/<story id>.txt`), so a change over time is
- *    noticed. Record the files again on purpose with `pnpm test:stories -u` and review the diff.
+ * steps, what each step changed and which callbacks it fired. After every story, in a test run,
+ * the recording must equal the file kept beside the package's stories
+ * (`packages/<name>/baselines/<story id>.txt`), so a change to what a component draws is noticed.
+ * Record the files again on purpose with `pnpm test:stories -u` and review the diff.
  *
  * A stories file needs no code for any of this. A story that clicks through a sequence says so
  * with `play: steps([...])`.
+ *
+ * The recorded files do not depend on what drew the markup. They are the contract a port of a
+ * component to another kit has to meet.
  */
-import { diffLines, serialize } from '@future-standard-ui/view/testing';
 import { act } from 'react';
-import { expect } from 'storybook/test';
-
-export type FormName = 'react' | 'plain';
-
-/** A form of the component that is on the page. */
-export type Form = { name: FormName; root: HTMLElement };
+import { diffLines, serialize } from './serialize';
 
 type Settings = Record<string, unknown>;
 
-/** Give the story new settings, laid over its own: both forms, or one. */
-type Update = (patch: Settings, form?: FormName) => void;
-
 type Running = {
-  forms: Form[];
-  update: Update;
-  /** Per form: the recording so far, and the markup as it was last written down. */
-  records: Map<FormName, { lines: string[]; seen: string[] }>;
+  /** The element the story is drawn in. */
+  root: HTMLElement;
+  /** Give the story new settings, laid over its own. */
+  update: (patch: Settings) => void;
+  /** The recording so far. */
+  lines: string[];
+  /** The markup as it was last written down. */
+  seen: string[];
 };
 
 const running = new Map<string, Running>();
 
-/** The forms drawn inside an element: one in Storybook, both in a test run. */
-export const formsIn = (container: HTMLElement): Form[] =>
-  Array.from(container.querySelectorAll<HTMLElement>('[data-renderer]')).map((root) => ({
-    name: root.dataset.renderer as FormName,
-    root,
-  }));
-
-/** Called when a story has been drawn (`renderers.tsx`): the recording starts with what is there. */
-export const beginRecording = (id: string, container: HTMLElement, update: Update): void => {
-  const forms = formsIn(container);
-  const records: Running['records'] = new Map();
-  for (const form of forms) {
-    const seen = serialize(form.root);
-    records.set(form.name, { lines: ['## initial', ...seen], seen });
-  }
-  running.set(id, { forms, update, records });
-};
-
-const story = (id: string): Running => {
-  const found = running.get(id);
-  if (!found) throw new Error(`No story with id "${id}" is drawn`);
-  return found;
+/** Called when a story has been drawn (`drawStory.tsx`): the recording starts with what is there. */
+export const beginRecording = (
+  id: string,
+  root: HTMLElement,
+  update: (patch: Settings) => void
+): void => {
+  const seen = serialize(root);
+  running.set(id, { root, update, lines: ['## initial', ...seen], seen });
 };
 
 // ---- Steps --------------------------------------------------------------------------------------
@@ -120,8 +100,7 @@ const settle = async (action: () => void): Promise<void> => {
 
 /**
  * A `play` function that performs steps and records each one: the callbacks it fired (`! …`) and
- * the lines of markup it changed. Each form is driven on its own, so the recording says what
- * that form did.
+ * the lines of markup it changed.
  *
  * ```ts
  * play: steps([
@@ -133,42 +112,39 @@ const settle = async (action: () => void): Promise<void> => {
 export const steps =
   (list: readonly Step[]) =>
   async (context: { id: string; args: object; parameters: Settings }): Promise<void> => {
-    const { forms, update, records } = story(context.id);
+    const story = running.get(context.id);
+    if (!story) throw new Error(`No story with id "${context.id}" is drawn`);
     const reports = (context.parameters.report ?? {}) as Reports;
 
     for (const step of list) {
-      for (const form of forms) {
-        forgetCalls(context.args);
-        await settle(() => {
-          if ('click' in step) {
-            const target = form.root.querySelectorAll<HTMLElement>(step.click)[step.nth ?? 0];
-            if (!target) {
-              throw new Error(
-                `Step "${step.label}": no element for ${step.click} [${step.nth ?? 0}] in the ${form.name} form`
-              );
-            }
-            target.click();
-          } else {
-            update(step.update, form.name);
+      forgetCalls(context.args);
+      await settle(() => {
+        if ('click' in step) {
+          const target = story.root.querySelectorAll<HTMLElement>(step.click)[step.nth ?? 0];
+          if (!target) {
+            throw new Error(
+              `Step "${step.label}": no element for ${step.click} [${step.nth ?? 0}]`
+            );
           }
-        });
+          target.click();
+        } else {
+          story.update(step.update);
+        }
+      });
 
-        const record = records.get(form.name);
-        if (!record) continue;
-        const next = serialize(form.root);
-        const changes = diffLines(record.seen, next);
-        record.lines.push(
-          '',
-          `## ${step.label}`,
-          ...callsOf(context.args, reports).map((call) => `! ${call}`),
-          ...(changes.length > 0 ? changes : ['(markup unchanged)'])
-        );
-        record.seen = next;
-      }
+      const next = serialize(story.root);
+      const changes = diffLines(story.seen, next);
+      story.lines.push(
+        '',
+        `## ${step.label}`,
+        ...callsOf(context.args, reports).map((call) => `! ${call}`),
+        ...(changes.length > 0 ? changes : ['(markup unchanged)'])
+      );
+      story.seen = next;
     }
   };
 
-// ---- The checks ---------------------------------------------------------------------------------
+// ---- The check ----------------------------------------------------------------------------------
 
 /**
  * In a test run, compare text with a recorded file beside the package's stories and fail if it
@@ -189,28 +165,17 @@ export const checkStory = async ({
   id: string;
   parameters: Settings;
 }): Promise<void> => {
-  const found = running.get(id);
-  if (!found) return;
+  const story = running.get(id);
+  if (!story) return;
   running.delete(id);
 
-  const recordings = found.forms.map((form) => {
-    const record = found.records.get(form.name) ?? { lines: [], seen: [] };
-    // Anything changed outside scripted steps, by a hand-written `play` function.
-    const changes = diffLines(record.seen, serialize(form.root));
-    return changes.length > 0 ? [...record.lines, '', '## at the end', ...changes] : record.lines;
-  });
-  const [first, ...others] = recordings;
-  if (!first) return;
-
-  for (const other of others) {
-    await expect(
-      diffLines(first, other),
-      'React (-) and the framework-free form (+) drew different markup'
-    ).toEqual([]);
-  }
+  // Anything changed outside scripted steps, by a hand-written `play` function.
+  const changes = diffLines(story.seen, serialize(story.root));
+  const lines =
+    changes.length > 0 ? [...story.lines, '', '## at the end', ...changes] : story.lines;
 
   // `parameters.covers` says what the story is there to pin down; it heads the recorded file.
   const covers = typeof parameters.covers === 'string' ? [`# ${parameters.covers}`] : [];
   const header = [`# ${id.split('--').pop()}`, ...covers, ''];
-  await matchBaseline(id, `${[...header, ...first].join('\n')}\n`);
+  await matchBaseline(id, `${[...header, ...lines].join('\n')}\n`);
 };

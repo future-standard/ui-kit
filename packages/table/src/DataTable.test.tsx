@@ -5,11 +5,12 @@
  * (`Table.stories.tsx`, recorded in `baselines/`). These tests cover what belongs to React only:
  * React nodes as content, state held in React, and the root element's own props.
  */
-import type { SortingState } from '@future-standard-ui/table-core';
+
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { CellRenderers } from './context';
+import type { SortingState } from './core';
 import { DataTable } from './DataTable';
 import { type User, userSchema, users } from './table.fixtures';
 

@@ -1,0 +1,139 @@
+/**
+ * The table's logic, in plain TypeScript: schema, state, sorting, the row model, the DOM contract,
+ * validation, and the formatters the cells use. Nothing in this folder imports React or CSS, so it
+ * runs anywhere (a server validating a schema, a script, a kit with no framework) and is the part
+ * of the table that is shared, unchanged, with the vanilla kit.
+ *
+ * On its own: `@future-standard-ui/table/core`.
+ */
+
+export type { Accessor } from './accessor';
+// Accessors
+export { createAccessor, getRowKey, resolvePath } from './accessor';
+export type { HeaderGroup, PinLayout } from './columns';
+// Columns
+export {
+  getColumnById,
+  getColumnPin,
+  getHeaderGroups,
+  getPinLayout,
+  getPinStyle,
+  getUtilityColumnCount,
+  getVisibleColumns,
+  hasHeaderGroups,
+  PIN_OFFSET_VAR,
+  UTILITY_WIDTH_VAR,
+} from './columns';
+export type { Condition } from './conditions';
+// Conditions
+export { evaluateCondition } from './conditions';
+export type {
+  Attributes,
+  Part,
+  RootAttributeOptions,
+  RowAttributeOptions,
+  TableLayout,
+  TableStatus,
+} from './domContract';
+// DOM contract
+export {
+  compactAttributes,
+  getBodyAttributes,
+  getCellAttributes,
+  getElementAttributes,
+  getHeadAttributes,
+  getHeaderCellAttributes,
+  getRootAttributes,
+  getRowAttributes,
+  PARTS,
+} from './domContract';
+export type { NumberFormatOptions, TimestampFormatOptions } from './format';
+// Formatting and parsing the cells share
+export {
+  fillTemplate,
+  formatBytes,
+  formatDate,
+  formatDuration,
+  formatNumber,
+  formatRelative,
+  formatTime,
+  isEmpty,
+  parseAspectRatio,
+  toDate,
+} from './format';
+export type { Cell, Row, RowGroup, RowModel, RowModelOptions } from './rowModel';
+// Row model
+export { buildAccessors, buildRowModel, groupAdjacentRows } from './rowModel';
+export type {
+  Align,
+  Appearance,
+  Breakpoint,
+  CellSchema,
+  ColumnSchema,
+  Density,
+  Emphasis,
+  ExpandableSchema,
+  GroupingSchema,
+  PinSide,
+  SelectionMode,
+  StackedSchema,
+  TableFeatures,
+  TableSchema,
+} from './schema';
+export {
+  ALIGNMENTS,
+  APPEARANCES,
+  BREAKPOINTS,
+  canRowExpand,
+  DEFAULT_CELL,
+  DEFAULT_FEATURES,
+  DENSITIES,
+  EMPHASES,
+  PIN_SIDES,
+  resolveFeatures,
+  SELECTION_MODES,
+} from './schema';
+export type { CellActionEvent, CellContext, RowHints, TableLabels } from './screen';
+// What a screen supplies and receives
+export { defaultLabels } from './screen';
+export type { SelectionSummary } from './selection';
+// Selection
+export {
+  getSelectedKeys,
+  getSelectionSummary,
+  setSelectionForKeys,
+  toggleRowSelection,
+} from './selection';
+export type { Comparator, ToggleSortOptions } from './sorting';
+// Sorting
+export {
+  defaultComparator,
+  getColumnSort,
+  isEmptyValue,
+  sortRows,
+  toggleColumnSort,
+} from './sorting';
+export type {
+  CollapsedGroupsState,
+  ColumnPinningState,
+  ColumnSort,
+  ColumnVisibilityState,
+  ExpandedState,
+  RowSelectionState,
+  SortingState,
+  TableState,
+  TableStateKey,
+} from './state';
+// State
+export { createInitialState, TABLE_STATE_KEYS } from './state';
+// Status
+export { getEffectiveStatus } from './status';
+export type { Listener, Store, Updater } from './store';
+// Store
+export { createStore, resolveUpdater } from './store';
+export type { TableInstance, TableOptions } from './table';
+// Table instance
+export { createTable } from './table';
+export type { SchemaIssue } from './validate';
+// Validation
+export { assertSchema, SchemaError, validateSchema } from './validate';

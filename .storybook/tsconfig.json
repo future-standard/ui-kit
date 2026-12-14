@@ -6,17 +6,14 @@
     "declaration": false,
     "declarationMap": false,
     "paths": {
-      "@future-standard-ui/view": ["../packages/view/src/index.ts"],
-      "@future-standard-ui/view/*": ["../packages/view/src/*.ts"],
-      "@future-standard-ui/theme": ["../packages/theme/src/index.ts"],
-      "@future-standard-ui/*/core": ["../packages/*/src/core.ts"],
       "@future-standard-ui/*": ["../packages/*/src/index.ts"]
     }
   },
   "include": [
     "./preview.tsx",
-    "./renderers.tsx",
+    "./drawStory.tsx",
     "./recording.ts",
+    "./serialize.ts",
     "./snippets.ts",
     "./DocsPage.tsx",
     "./guides/RepoDoc.tsx",

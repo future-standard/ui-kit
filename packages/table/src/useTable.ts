@@ -1,5 +1,5 @@
-import { createTable, type TableInstance, type TableOptions } from '@future-standard-ui/table-core';
 import { useMemo, useState, useSyncExternalStore } from 'react';
+import { createTable, type TableInstance, type TableOptions } from './core';
 
 /**
  * Bind a `table-core` instance to React. The instance is created once; every render syncs the

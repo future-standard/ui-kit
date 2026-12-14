@@ -75,17 +75,8 @@
     },
     {
       "includes": [
-        "packages/view/src/**",
-        "packages/table-core/src/**",
-        "packages/table-cells/src/**",
-        "packages/table-dom/src/**",
-        "packages/theme/src/index.ts",
+        "packages/*/src/core/**",
         "packages/theme/src/theme.ts",
-        "packages/*/src/core.ts",
-        "packages/*/src/describe.ts",
-        "packages/*/src/describe.tsx",
-        "apps/plain/**",
-        "!packages/view/src/react.ts",
         "!**/*.test.ts",
         "!**/*.test.tsx"
       ],
@@ -96,9 +87,9 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "react": "This file is framework-free: it has to run on a page with no React. Put React code in the package's React entry instead.",
-                  "react-dom": "This file is framework-free: it has to run on a page with no React. Put React code in the package's React entry instead.",
-                  "react/jsx-runtime": "This file is framework-free: it has to run on a page with no React. Put React code in the package's React entry instead."
+                  "react": "This file is the kit's plain TypeScript logic: it is shared, unchanged, with the vanilla kit, so it cannot use React. Put React code beside it, in the component or a hook.",
+                  "react-dom": "This file is the kit's plain TypeScript logic: it is shared, unchanged, with the vanilla kit, so it cannot use React. Put React code beside it, in the component or a hook.",
+                  "react/jsx-runtime": "This file is the kit's plain TypeScript logic: it is shared, unchanged, with the vanilla kit, so it cannot use React. Put React code beside it, in the component or a hook."
                 }
               }
             }

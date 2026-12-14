@@ -7,8 +7,8 @@ import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
 import { KitDocsPage } from './DocsPage';
+import { drawStory } from './drawStory';
 import { checkStory } from './recording';
-import { drawForms } from './renderers';
 import { storySnippet } from './snippets';
 
 export default definePreview({
@@ -19,8 +19,7 @@ export default definePreview({
     layout: 'centered',
     docs: {
       page: KitDocsPage,
-      // The code beside every example is written from the story's settings, for the form of the
-      // component being shown (React or no framework).
+      // The code beside every example is written from the story's settings.
       source: { language: 'tsx', transform: (_code: string, context) => storySnippet(context) },
     },
     // Accessibility violations are reported in Storybook's panel but do not fail the test yet:
@@ -29,19 +28,6 @@ export default definePreview({
     a11y: { test: 'todo' },
   },
   globalTypes: {
-    renderer: {
-      description: 'Which form of the component is shown',
-      toolbar: {
-        title: 'Shown with',
-        icon: 'component',
-        dynamicTitle: true,
-        items: [
-          { value: 'react', title: 'React' },
-          { value: 'plain', title: 'No framework' },
-          { value: 'both', title: 'Both, side by side' },
-        ],
-      },
-    },
     theme: {
       description: 'Light or dark theme',
       toolbar: {
@@ -55,14 +41,14 @@ export default definePreview({
       },
     },
   },
-  initialGlobals: { renderer: 'react', theme: 'light' },
+  initialGlobals: { theme: 'light' },
   decorators: [
-    drawForms,
+    drawStory,
     (Story, context) => {
       applyTheme(context.globals.theme === 'dark');
       return <Story />;
     },
   ],
-  // Every story, in every stories file: both forms must match each other and the recorded output.
+  // Every story, in every stories file: what it drew must match its recorded output.
   afterEach: checkStory,
 });

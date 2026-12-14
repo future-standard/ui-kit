@@ -1,5 +1,9 @@
-import { DataTable, type TableLayout, type TableSchema } from '@future-standard-ui/table';
-import { createTableCells } from '@future-standard-ui/table-cells';
+import {
+  createTableCells,
+  DataTable,
+  type TableLayout,
+  type TableSchema,
+} from '@future-standard-ui/table';
 import { useState } from 'react';
 import { icons } from './icons';
 

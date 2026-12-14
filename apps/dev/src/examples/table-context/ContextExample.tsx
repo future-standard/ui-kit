@@ -1,5 +1,4 @@
-import { DataTable, type TableSchema } from '@future-standard-ui/table';
-import { createTableCells } from '@future-standard-ui/table-cells';
+import { createTableCells, DataTable, type TableSchema } from '@future-standard-ui/table';
 import { Camera as CameraIcon, CircleArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import './context.css';

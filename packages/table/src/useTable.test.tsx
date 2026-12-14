@@ -1,7 +1,7 @@
-import type { SortingState, TableInstance } from '@future-standard-ui/table-core';
 import { act, render } from '@testing-library/react';
 import { memo, useMemo, useState } from 'react';
 import { describe, expect, it } from 'vitest';
+import type { SortingState, TableInstance } from './core';
 import { Table } from './Table';
 import { type User, userSchema, users } from './table.fixtures';
 import { useTable } from './useTable';

@@ -1,34 +1,9 @@
 /* Layout for Storybook itself. Nothing here styles a component. */
 
-/* A story is drawn by both renderers; only the chosen one is shown, unless both are asked for. */
-.renderers {
-  display: flex;
-  align-items: flex-start;
-  gap: 40px;
-}
-
-.renderers figure {
-  margin: 0;
+/* A component that fills the width: its examples sit one under the other. */
+.kit-story[data-fill] {
   display: grid;
-  gap: 10px;
-  justify-items: start;
-}
-
-.renderers figure[hidden] {
-  display: none;
-}
-
-.renderers figcaption {
-  display: none;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--grey-10);
-}
-
-.renderers[data-show="both"] figcaption {
-  display: block;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* Several settings of one component shown together in one example. */
@@ -37,47 +12,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-}
-
-/* The React / No framework switch at the top of a docs page. */
-.kit-flavour {
-  display: inline-flex;
-  margin: 8px 0 20px;
-  padding: 0;
-  min-width: 0;
-  border: 1px solid #c9ced6;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.kit-flavour button {
-  font: inherit;
-  font-size: 13px;
-  padding: 6px 14px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.kit-flavour button[aria-pressed="true"] {
-  background: #1b2230;
-  color: #fff;
-}
-
-.kit-example {
-  margin-bottom: 28px;
-}
-
-/* A component that fills the width: the forms, and several examples, sit one under the other. */
-.renderers[data-fill] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.renderers[data-fill] figure {
-  justify-items: stretch;
-  min-width: 0;
 }
 
 .kit-stack {
@@ -100,6 +34,10 @@
   font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--grey-10);
+}
+
+.kit-example {
+  margin-bottom: 28px;
 }
 
 /* Under a page that is a markdown file from the repository: where to edit it. */

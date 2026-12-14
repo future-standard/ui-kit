@@ -1,10 +1,8 @@
 /**
- * The code shown beside each example, written two ways from the story's own settings: as a React
- * screen would write it, and as a page with no framework would. Because both come from the
- * settings the story is drawn from, a snippet cannot drift from what is shown.
+ * The code shown beside each example, written from the story's own settings. Because it comes
+ * from the settings the story is drawn from, a snippet cannot drift from what is shown.
  */
-import { isViewElement, isViewForeign } from '@future-standard-ui/view';
-import { type PlainSpec, propsOf } from './renderers';
+import { propsOf } from './drawStory';
 
 /** How to write what cannot be printed from its value (`parameters.snippet`). */
 export type SnippetOverrides = {
@@ -14,11 +12,9 @@ export type SnippetOverrides = {
    */
   named?: Record<string, unknown>;
   /** Source text by prop name, e.g. `{ icon: '<StarIcon />' }`. */
-  react?: Record<string, string>;
-  /** Source text by option name, or `children` for the content, e.g. `{ children: 'starIcon' }`. */
-  plain?: Record<string, string>;
+  props?: Record<string, string>;
   /** The whole snippet, hand-written, for a story that is more than one component. */
-  code?: { react: string; plain: string };
+  code?: string;
 };
 
 const WIDTH = 100;
@@ -49,11 +45,10 @@ const lay = (open: string, items: string[], close: string, room: number): string
 };
 
 /** An object's members as `key: value` texts. A member with no written form is left out. */
-const members = (value: object, text: Writer, overrides: Record<string, string> = {}): string[] =>
+const members = (value: object, text: Writer): string[] =>
   Object.entries(value).flatMap(([key, member]) => {
-    // Not set, or a named thing (an icon) switched off.
-    if (member === undefined || (key in overrides && member === false)) return [];
-    const written = key in overrides ? overrides[key] : text(key, member);
+    if (member === undefined) return [];
+    const written = text(key, member);
     if (written === undefined) return [];
     return [written === key ? key : `${IDENTIFIER.test(key) ? key : quote(key)}: ${written}`];
   });
@@ -76,13 +71,14 @@ const write = (value: unknown, names: Names, depth = 0, lead = 0): string | unde
     const items = value.flatMap((member) => write(member, names, depth + 1) ?? []);
     return lay('[', items, ']', room);
   }
-  if ('$$typeof' in value || isViewElement(value) || isViewForeign(value)) return undefined;
+  // A React element has no useful written form: `snippet.props` names it instead.
+  if ('$$typeof' in value) return undefined;
   const inside: Writer = (key, member) => write(member, names, depth + 1, key.length + 2);
   return lay('{', members(value, inside), '}', room);
 };
 
-/** `<Button design='danger'>Delete</Button>` */
-const reactCall = (
+/** `<Button design='warning'>Delete</Button>` */
+const jsx = (
   component: string,
   props: Props,
   text: Writer,
@@ -113,48 +109,6 @@ const reactCall = (
   return `<${component}\n${written.map(indent).join('\n')}\n${end}`;
 };
 
-/** `describeButton({ design: 'danger' }, 'Delete')` */
-const describeCall = (
-  spec: PlainSpec<unknown>,
-  props: Props,
-  text: Writer,
-  overrides: Record<string, string> = {}
-): string => {
-  if (!spec.describe) return '';
-  const [options, children] = spec.from(props);
-  const content = overrides.children ?? text('children', children);
-  return `${spec.name}(${lay('{', members(options, text, overrides), '}', WIDTH)}${
-    content === undefined ? '' : `, ${content}`
-  })`;
-};
-
-/** `mountTable(element, { schema, data })` */
-const mountCall = (
-  spec: PlainSpec<unknown>,
-  props: Props,
-  text: Writer,
-  overrides: Record<string, string> = {}
-): string => {
-  const start = `${spec.name}(element, `;
-  return `${start}${lay('{', members(props, text, overrides), '}', WIDTH - start.length - 2)});`;
-};
-
-/** The code with no framework, for one set of props or several. */
-const plainCode = (
-  spec: PlainSpec<unknown>,
-  list: Props[],
-  text: Writer,
-  overrides?: Record<string, string>
-): string => {
-  if (spec.mount) return list.map((props) => mountCall(spec, props, text, overrides)).join('\n');
-  const calls = list.map((props) => describeCall(spec, props, text, overrides));
-  if (calls.length > 1) {
-    return `createRoot(element).render([\n${calls.map((call) => `  ${call},`).join('\n')}\n]);`;
-  }
-  const line = `createRoot(element).render(${calls[0]});`;
-  return line.length <= WIDTH ? line : `createRoot(element).render(\n  ${calls[0]}\n);`;
-};
-
 type Described = {
   title: string;
   component?: unknown;
@@ -174,21 +128,14 @@ export const componentName = ({ title, component }: Described): string => {
 };
 
 /**
- * The snippet for a story as it stands now: its current settings (so changing a control changes
- * the code), written for whichever form of the component is being shown. A story that shows
- * several settings together gets one line of code for each.
+ * The snippet for a story as it stands now: its current settings, so changing a control changes
+ * the code. A story that shows several settings together gets one line of code for each.
  */
 export const storySnippet = (
-  context: Described & {
-    args: Props;
-    parameters: Record<string, unknown>;
-    globals: Record<string, unknown>;
-  }
+  context: Described & { args: Props; parameters: Record<string, unknown> }
 ): string => {
-  const spec = context.parameters.plain as PlainSpec<unknown> | undefined;
   const overrides = (context.parameters.snippet ?? {}) as SnippetOverrides;
-  const plain = spec !== undefined && context.globals.renderer === 'plain';
-  if (overrides.code) return overrides.code[plain ? 'plain' : 'react'];
+  if (overrides.code) return overrides.code;
 
   const { one, each } = propsOf(context.args, context.parameters);
   const list = each ?? [one];
@@ -215,12 +162,9 @@ export const storySnippet = (
     return name;
   };
 
-  const code =
-    plain && spec
-      ? plainCode(spec, list, text, overrides.plain)
-      : list
-          .map((props) => reactCall(componentName(context), props, text, overrides.react))
-          .join('\n');
+  const code = list
+    .map((props) => jsx(componentName(context), props, text, overrides.props))
+    .join('\n');
   const above = [...constants].map(([name, written]) => `const ${name} = ${written};`);
   return [...above, code].join('\n\n');
 };

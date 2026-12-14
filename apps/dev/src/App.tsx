@@ -1,5 +1,5 @@
 import { Button } from '@future-standard-ui/button';
-import { useThemeToggle } from '@future-standard-ui/theme/react';
+import { useThemeToggle } from '@future-standard-ui/theme';
 import { useEffect, useState } from 'react';
 import { ButtonsExample } from './examples/ButtonsExample';
 import { CamerasExample } from './examples/table/CamerasExample';
@@ -9,7 +9,6 @@ import { PrimitivesExample } from './examples/table/PrimitivesExample';
 import { ResponsiveExample } from './examples/table/ResponsiveExample';
 import { ContextExample } from './examples/table-context/ContextExample';
 import { ResponsiveContextExample } from './examples/table-context/ResponsiveContextExample';
-import { VanillaExample } from './examples/table-vanilla/VanillaExample';
 
 const MoonIcon = () => (
   <svg
@@ -81,13 +80,6 @@ const pages = [
     intro:
       'The open table under stress: columns pinned to both edges, columns that appear at wider sizes, expandable rows and stacked cards. It is as tall as its rows and the page scrolls; narrow it with the slider and scroll it sideways. Scrolling inside the table is a switch.',
     render: () => <ResponsiveContextExample />,
-  },
-  {
-    id: 'table-vanilla',
-    title: 'Table — plain DOM',
-    intro:
-      'One schema drawn by React and by the plain-DOM renderer (table-dom, no framework). Both draw the same descriptions from the core. Sort, select and expand either; then compare the DOM contract both emit.',
-    render: () => <VanillaExample />,
   },
   {
     id: 'table-primitives',

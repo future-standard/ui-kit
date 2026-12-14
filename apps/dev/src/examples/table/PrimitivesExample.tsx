@@ -1,5 +1,4 @@
-import { Table, type TableSchema, useTable } from '@future-standard-ui/table';
-import { createTableCells } from '@future-standard-ui/table-cells';
+import { createTableCells, Table, type TableSchema, useTable } from '@future-standard-ui/table';
 import { type Camera, cameras } from './data';
 
 const schema: TableSchema = {

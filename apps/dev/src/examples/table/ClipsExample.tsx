@@ -1,19 +1,19 @@
 import { Button } from '@future-standard-ui/button';
 import {
   type CellActionEvent,
+  createTableCells,
   DataTable,
   type RowSelectionState,
   type SortingState,
   type TableSchema,
   type TableStatus,
 } from '@future-standard-ui/table';
-import { createTableCells } from '@future-standard-ui/table-cells';
 import { useEffect, useMemo, useState } from 'react';
 import { type Clip, fetchClips } from './data';
 import { icons } from './icons';
 
 /**
- * Every column uses a standard cell type from @future-standard-ui/table-cells, configured in JSON.
+ * Every column uses a standard cell type from @future-standard-ui/table, configured in JSON.
  * Row actions reach the screen through one `onCellAction` handler instead of per-row closures.
  */
 const schema: TableSchema = {
