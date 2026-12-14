@@ -300,8 +300,9 @@ order in `.storybook/main.ts`. A link to a document that has no page is shown as
 | `main.ts` | Where stories are found, source aliases for the kit's packages, the sidebar's order, the `test-only` tag, telemetry off |
 | `preview.tsx` | Applies the rest to every story: the docs page, the code, `drawStory`, `checkStory`; the theme toolbar |
 | `drawStory.tsx` | Draws a story: once, or once per entry of `each`; in a box that can be resized for a story with `widths`. Plays the screen for a story with `respond` |
-| `recording.ts` | Records what a story drew, `steps`, and `checkStory` |
-| `serialize.ts` | Turns markup into the stable text the recorded files are made of |
+| `recording.ts` | Records what a story drew, `steps`, and `checkStory`. Shared, unchanged, with the vanilla kit |
+| `settle.ts` | Waits for React to draw after a step. The vanilla kit has its own |
+| `serialize.ts` | Turns markup into the stable text the recorded files are made of. Shared with the vanilla kit |
 | `snippets.ts` | The code under each example |
 | `DocsPage.tsx` | The page every component gets |
 | `DocsContainer.tsx`, `theme.ts` | Docs pages follow the toolbar's light or dark theme, and so does an example in a window of its own |

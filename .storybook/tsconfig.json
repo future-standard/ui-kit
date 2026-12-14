@@ -13,6 +13,7 @@
     "./preview.tsx",
     "./drawStory.tsx",
     "./recording.ts",
+    "./settle.ts",
     "./serialize.ts",
     "./snippets.ts",
     "./DocsPage.tsx",

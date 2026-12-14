@@ -11,10 +11,12 @@
  * with `play: steps([...])`.
  *
  * The recorded files do not depend on what drew the markup. They are the contract a port of a
- * component to another kit has to meet.
+ * component to another kit has to meet. Nor does this file: it is shared, unchanged, with the
+ * vanilla kit. The one thing that differs there, waiting for what drew the story to catch up, is
+ * in `settle.ts`.
  */
-import { act } from 'react';
 import { diffLines, serialize } from './serialize';
+import { settle } from './settle';
 
 type Settings = Record<string, unknown>;
 
@@ -95,19 +97,6 @@ const callsOf = (args: object, reports: Reports): string[] =>
 
 const forgetCalls = (args: object): void => {
   for (const value of Object.values(args)) if (isSpy(value)) value.mockClear();
-};
-
-/** Do something to the page and wait until React has drawn the result. */
-const settle = async (action: () => void | Promise<void>): Promise<void> => {
-  const testing = (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT;
-  if (testing && typeof act === 'function') {
-    await act(async () => {
-      await action();
-    });
-  } else {
-    await action();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  }
 };
 
 /**
