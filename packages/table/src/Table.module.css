@@ -785,407 +785,52 @@
      `features.stacked.below` turns each row into a card under that container breakpoint. Column
      headers become inline labels via `attr(data-label)`; the high-emphasis column is the card
      title; select / expand controls sit in the card header. The visually hidden header row and
-     the explicit ARIA roles keep the table navigable. Pins are meaningless here and reset. */
+     the explicit ARIA roles keep the table navigable. Pins are meaningless here and reset.
+
+     In two steps, so that the card layout is written once. A container query cannot take its
+     width from a variable, so each breakpoint needs a rule of its own: those four rules only
+     mark the table element as stacked. The layout then asks for the mark, with a style query
+     (Chrome 111, Safari 18, Firefox 151). */
+
+  .table {
+    /* Every table says for itself whether it is stacked, so one inside another is not. */
+    --table-stacked: false;
+  }
 
   @container table (max-width: 479.98px) {
-    .root[data-stacked-below="sm"] {
-      .table,
-      .body {
-        display: block;
-      }
-
-      .head {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-
-      .row {
-        --table-cell-display: flex;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px var(--table-cell-padding-x);
-        padding: var(--table-cell-padding-x);
-        border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
-      }
-
-      .utilityCell {
-        position: static;
-        order: -3;
-        width: auto;
-        min-width: 0;
-        max-width: none;
-        height: auto;
-        padding: 0;
-        border: none;
-        left: auto;
-      }
-
-      .cell {
-        flex: 1 1 100%;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: var(--table-cell-padding-x);
-        height: auto;
-        padding: 0;
-        border-bottom: none;
-        background: transparent;
-        text-align: end;
-        position: static;
-        left: auto;
-        right: auto;
-        box-shadow: none;
-      }
-
-      .cellContent {
-        min-width: 0;
-      }
-
-      .cell::before {
-        content: attr(data-label);
-        flex: 0 0 auto;
-        color: var(--table-text-color-muted);
-        font-family: var(--font-ui);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        text-align: start;
-      }
-
-      .cell[data-label=""] {
-        justify-content: flex-end;
-      }
-
-      /* The card's header line: the controls, then any picture or icon at its own size, then the
-         title. The title is the high-emphasis column, or the first text column when no column
-         is marked. None of these show a label. */
-      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
-        order: -2;
-        flex: 0 0 auto;
-      }
-
-      .cell[data-emphasis="high"],
-      .row:not(:has(.cell[data-emphasis="high"]))
-        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-        ) {
-        order: -2;
-        flex: 1 1 0;
-        justify-content: flex-start;
-        min-width: 0;
-        font-size: 1.07em;
-        text-align: start;
-      }
-
-      .cell[data-label=""]::before,
-      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
-      .cell[data-emphasis="high"]::before,
-      .row:not(:has(.cell[data-emphasis="high"]))
-        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-        )::before {
-        display: none;
-      }
-
-      .groupCell,
-      .drawerCell,
-      .statusCell {
-        display: block;
-        height: auto;
-        position: static;
-      }
-
-      .drawerContent,
-      .statusContent,
-      .groupToggle {
-        position: static;
-        width: auto;
-      }
-
-      .groupRow,
-      .drawer,
-      .statusRow {
-        display: block;
-      }
-
-      .statusOverlay {
-        position: absolute;
-      }
+    .root[data-stacked-below="sm"] > .table,
+    .root[data-stacked-below="sm"] > .scroll > .table {
+      --table-stacked: true;
+      display: block;
     }
   }
 
   @container table (max-width: 719.98px) {
-    .root[data-stacked-below="md"] {
-      .table,
-      .body {
-        display: block;
-      }
-
-      .head {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-
-      .row {
-        --table-cell-display: flex;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px var(--table-cell-padding-x);
-        padding: var(--table-cell-padding-x);
-        border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
-      }
-
-      .utilityCell {
-        position: static;
-        order: -3;
-        width: auto;
-        min-width: 0;
-        max-width: none;
-        height: auto;
-        padding: 0;
-        border: none;
-        left: auto;
-      }
-
-      .cell {
-        flex: 1 1 100%;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: var(--table-cell-padding-x);
-        height: auto;
-        padding: 0;
-        border-bottom: none;
-        background: transparent;
-        text-align: end;
-        position: static;
-        left: auto;
-        right: auto;
-        box-shadow: none;
-      }
-
-      .cellContent {
-        min-width: 0;
-      }
-
-      .cell::before {
-        content: attr(data-label);
-        flex: 0 0 auto;
-        color: var(--table-text-color-muted);
-        font-family: var(--font-ui);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        text-align: start;
-      }
-
-      .cell[data-label=""] {
-        justify-content: flex-end;
-      }
-
-      /* The card's header line: the controls, then any picture or icon at its own size, then the
-         title. The title is the high-emphasis column, or the first text column when no column
-         is marked. None of these show a label. */
-      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
-        order: -2;
-        flex: 0 0 auto;
-      }
-
-      .cell[data-emphasis="high"],
-      .row:not(:has(.cell[data-emphasis="high"]))
-        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-        ) {
-        order: -2;
-        flex: 1 1 0;
-        justify-content: flex-start;
-        min-width: 0;
-        font-size: 1.07em;
-        text-align: start;
-      }
-
-      .cell[data-label=""]::before,
-      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
-      .cell[data-emphasis="high"]::before,
-      .row:not(:has(.cell[data-emphasis="high"]))
-        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-        )::before {
-        display: none;
-      }
-
-      .groupCell,
-      .drawerCell,
-      .statusCell {
-        display: block;
-        height: auto;
-        position: static;
-      }
-
-      .drawerContent,
-      .statusContent,
-      .groupToggle {
-        position: static;
-        width: auto;
-      }
-
-      .groupRow,
-      .drawer,
-      .statusRow {
-        display: block;
-      }
-
-      .statusOverlay {
-        position: absolute;
-      }
+    .root[data-stacked-below="md"] > .table,
+    .root[data-stacked-below="md"] > .scroll > .table {
+      --table-stacked: true;
+      display: block;
     }
   }
 
   @container table (max-width: 959.98px) {
-    .root[data-stacked-below="lg"] {
-      .table,
-      .body {
-        display: block;
-      }
-
-      .head {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
-
-      .row {
-        --table-cell-display: flex;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px var(--table-cell-padding-x);
-        padding: var(--table-cell-padding-x);
-        border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
-      }
-
-      .utilityCell {
-        position: static;
-        order: -3;
-        width: auto;
-        min-width: 0;
-        max-width: none;
-        height: auto;
-        padding: 0;
-        border: none;
-        left: auto;
-      }
-
-      .cell {
-        flex: 1 1 100%;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: var(--table-cell-padding-x);
-        height: auto;
-        padding: 0;
-        border-bottom: none;
-        background: transparent;
-        text-align: end;
-        position: static;
-        left: auto;
-        right: auto;
-        box-shadow: none;
-      }
-
-      .cellContent {
-        min-width: 0;
-      }
-
-      .cell::before {
-        content: attr(data-label);
-        flex: 0 0 auto;
-        color: var(--table-text-color-muted);
-        font-family: var(--font-ui);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        text-align: start;
-      }
-
-      .cell[data-label=""] {
-        justify-content: flex-end;
-      }
-
-      /* The card's header line: the controls, then any picture or icon at its own size, then the
-         title. The title is the high-emphasis column, or the first text column when no column
-         is marked. None of these show a label. */
-      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
-        order: -2;
-        flex: 0 0 auto;
-      }
-
-      .cell[data-emphasis="high"],
-      .row:not(:has(.cell[data-emphasis="high"]))
-        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-        ) {
-        order: -2;
-        flex: 1 1 0;
-        justify-content: flex-start;
-        min-width: 0;
-        font-size: 1.07em;
-        text-align: start;
-      }
-
-      .cell[data-label=""]::before,
-      .cell:is([data-cell-type="thumbnail"], [data-cell-type="icon"])::before,
-      .cell[data-emphasis="high"]::before,
-      .row:not(:has(.cell[data-emphasis="high"]))
-        .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-          .cell:not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-        )::before {
-        display: none;
-      }
-
-      .groupCell,
-      .drawerCell,
-      .statusCell {
-        display: block;
-        height: auto;
-        position: static;
-      }
-
-      .drawerContent,
-      .statusContent,
-      .groupToggle {
-        position: static;
-        width: auto;
-      }
-
-      .groupRow,
-      .drawer,
-      .statusRow {
-        display: block;
-      }
-
-      .statusOverlay {
-        position: absolute;
-      }
+    .root[data-stacked-below="lg"] > .table,
+    .root[data-stacked-below="lg"] > .scroll > .table {
+      --table-stacked: true;
+      display: block;
     }
   }
 
   @container table (max-width: 1199.98px) {
-    .root[data-stacked-below="xl"] {
-      .table,
+    .root[data-stacked-below="xl"] > .table,
+    .root[data-stacked-below="xl"] > .scroll > .table {
+      --table-stacked: true;
+      display: block;
+    }
+  }
+
+  @container style(--table-stacked: true) {
+    .root[data-stacked-below] {
       .body {
         display: block;
       }
@@ -1307,10 +952,6 @@
       .drawer,
       .statusRow {
         display: block;
-      }
-
-      .statusOverlay {
-        position: absolute;
       }
     }
   }
