@@ -266,17 +266,42 @@ Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `ove
     --table-row-hover-background: var(--primary-3);
   }
 
-  /* Structure: the private vars are not hashed either. */
+  /* Structure: the same way. */
   [data-ui='table'][data-density='compact'] {
-    --_row-height: 32px;
+    --table-row-height: 32px;
   }
 
   /* A project-specific tone. */
   [data-ui='table-row'][data-tone='maintenance'] {
-    --_row-background: var(--orange-3);
+    --table-row-background: var(--orange-3);
   }
 }
 ```
+
+The table's structural defaults are tokens in the theme, so a product can also change them for
+every table at once:
+
+```css
+:root {
+  --table-row-height: 44px;
+  --table-cell-padding-x: 16px;
+}
+```
+
+| Token | Default | Compact | Comfortable | Boxed |
+|---|---|---|---|---|
+| `--table-row-height` | 48px | 36px | 56px | |
+| `--table-cell-padding-x` | 12px | 8px | 16px | |
+| `--table-font-size` | 14px | 13px | | |
+| `--table-header-font-size` | 14px | | | 13px |
+| `--table-header-letter-spacing` | 0.4px | | | 0.02em |
+| `--table-cell-font-weight` | 400 | | | 500 |
+| `--table-radius` | 0px | | | 4px |
+| `--table-border-width` | 1px | | | |
+| `--table-utility-width` | 40px | | | |
+
+The theme holds the default column. The other columns are values the table gives itself for a
+density or an appearance; they are in the table's stylesheet today, not yet in the theme.
 
 ## Without React
 

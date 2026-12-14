@@ -122,7 +122,7 @@ What differs from React's JSX, on purpose:
 | | In a description | In React |
 |---|---|---|
 | Attribute names | HTML: `class`, `colspan`, `datetime`, `stroke-width` | `className`, `colSpan`, `dateTime`, `strokeWidth` |
-| `style` | CSS property names: `'min-width'`, `'--_width'` | camelCase |
+| `style` | CSS property names: `'min-width'`, `'--table-cell-thumbnail-width'` | camelCase |
 | Handlers | `onClick`, `onChange`, given `{ checked, value }` | React's event object |
 | State and hooks | None. A function used as a tag is called once with its props | Components with state |
 | Result | A plain object any renderer can draw | A React element |

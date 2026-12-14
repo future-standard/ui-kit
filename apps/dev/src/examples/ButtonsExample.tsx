@@ -64,7 +64,7 @@ export const ButtonsExample = () => {
         <Button disabled>Disabled</Button>
       </Section>
 
-      <Section title='Layer override (green + custom --_height)'>
+      <Section title='Layer override (green + custom --button-height)'>
         <Button>Default</Button>
         <Button className='demo-green-lg'>Overridden</Button>
       </Section>

@@ -56,7 +56,7 @@ const flag = (on: boolean | undefined): 'true' | undefined => (on ? 'true' : und
  * horizontal scroll container, which enables pinned columns but means a sticky header can only
  * stick to that container (give it a max height). `page` renders no wrapper: the table takes part
  * in the page's scroll, the header sticks to the nearest scrolling ancestor (offset by
- * `--_sticky-top`), and pinned columns are ignored.
+ * `--table-sticky-top`), and pinned columns are ignored.
  */
 export type TableLayout = 'contained' | 'page';
 

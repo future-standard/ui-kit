@@ -70,17 +70,17 @@
           <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
             <span class="headerText">
               "Kind"
-          <th class="headerCell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 160px; min-width: 160px; width: 160px">
+          <th class="headerCell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 160px; min-width: 160px; width: 160px">
             <span class="headerText">
               "Actions"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_height: 36px; --_width: 64px" width="64">
+              <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_height: 36px; --_width: 48px" width="48">
+              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 48px" width="48">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "Incident 1000"
@@ -174,14 +174,14 @@
                   "42%"
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="Note" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <span class="truncate" data-ui="cell-truncate" style="--_max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
+              <span class="truncate" data-ui="cell-truncate" style="--table-cell-truncate-max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
                 "A long descriptive note that will not fit in a narrow column"
           <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="Kind" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <span class="icon" data-icon="video" data-ui="cell-icon" title="Video">
                 <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
                   <path d="M4 2.5v11l9-5.5z">
-          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               <span class="actions" data-ui="cell-actions">
                 <button class="action" data-action="play" type="button">
@@ -198,10 +198,10 @@
         <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_height: 36px; --_width: 64px" width="64">
+              <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_height: 36px; --_width: 48px" width="48">
+              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 48px" width="48">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "Incident 1001"
@@ -296,14 +296,14 @@
                   "96%"
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="Note" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <span class="truncate" data-ui="cell-truncate" style="--_max-width: 160px" title="Short">
+              <span class="truncate" data-ui="cell-truncate" style="--table-cell-truncate-max-width: 160px" title="Short">
                 "Short"
           <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="Kind" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <span class="icon" data-icon="snapshot" data-ui="cell-icon" title="snapshot">
                 <svg aria-hidden="true" data-icon="camera" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
                   <path d="M2 5h3l1.5-2h3L11 5h3v8H2z">
-          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               <span class="actions" data-ui="cell-actions">
                 <button class="action" data-action="download" disabled="" type="button">
@@ -315,10 +315,10 @@
         <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <span aria-hidden="true" class="thumbnailPlaceholder" style="--_height: 36px; --_width: 64px">
+              <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <span aria-hidden="true" class="thumbnailPlaceholder" style="--_height: 36px; --_width: 48px">
+              <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 48px">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
           <td class="cell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
@@ -402,7 +402,7 @@
             <span class="cellContent">
               <span class="placeholder">
                 "—"
-          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               <span class="actions" data-ui="cell-actions">
                 <button class="action" data-action="download" disabled="" type="button">

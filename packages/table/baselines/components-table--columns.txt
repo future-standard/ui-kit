@@ -14,7 +14,7 @@
           <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
           <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
         <tr class="headerRow" data-ui="table-header-row">
-          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-pin="start" data-pin-edge="true" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 180px; min-width: 180px; width: 180px">
+          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-pin="start" data-pin-edge="true" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 180px; min-width: 180px; width: 180px">
             <button class="sortButton" data-ui="table-sort-button" type="button">
               <span class="headerText">
                 "Device"
@@ -44,12 +44,12 @@
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 240px">
             <span class="headerText">
               "Last seen"
-          <th class="headerCell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 120px; min-width: 120px; width: 120px">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 120px; min-width: 120px; width: 120px">
             <span class="headerText">
               "Firmware"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
-          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "North gate"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
@@ -67,11 +67,11 @@
           <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "2026-09-03T09:00:00Z"
-          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "4.2.1"
         <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
-          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "Concourse B"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
@@ -88,11 +88,11 @@
           <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "2026-09-03T08:15:00Z"
-          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "4.1.0"
         <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
-          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "Loading dock"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
@@ -107,11 +107,11 @@
             <span class="cellContent">
           <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
             <span class="cellContent">
-          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "3.9.7"
         <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
-          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "Atrium"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
@@ -129,6 +129,6 @@
           <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "2026-09-03T09:05:00Z"
-          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
             <span class="cellContent">
               "4.2.1"

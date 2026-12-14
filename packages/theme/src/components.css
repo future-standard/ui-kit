@@ -44,6 +44,17 @@
   --button-icon-size: 14px;
   --button-icon-h-padding: 8px;
 
+  /* Tables: structure. A density or an appearance gives these other values on the table itself. */
+  --table-row-height: 48px;
+  --table-cell-padding-x: 12px;
+  --table-font-size: 14px;
+  --table-header-font-size: 14px;
+  --table-header-letter-spacing: 0.4px;
+  --table-cell-font-weight: 400;
+  --table-utility-width: 40px;
+  --table-radius: 0px;
+  --table-border-width: 1px;
+
   /* Switches */
   --switch-height: 24px;
   --switch-width: 40px;

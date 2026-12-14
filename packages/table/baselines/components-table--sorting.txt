@@ -2,7 +2,7 @@
 # Header groups, alignment, emphasis, widths, breakpoint visibility, zebra, density, sticky header, an unknown cell type falling back to text, and uncontrolled client sorting
 
 ## initial
-<div class="root" data-appearance="open" data-density="compact" data-layout="contained" data-status="idle" data-sticky-header="true" data-table-id="devices" data-ui="table" data-zebra="true" style="--_max-height: 320px">
+<div class="root" data-appearance="open" data-density="compact" data-layout="contained" data-status="idle" data-sticky-header="true" data-table-id="devices" data-ui="table" data-zebra="true" style="--table-max-height: 320px">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">

@@ -7,9 +7,9 @@
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
-          <th class="utilityHeader" data-utility="select" scope="col" style="--_pin-offset: 0px">
+          <th class="utilityHeader" data-utility="select" scope="col" style="--table-pin-offset: 0px">
             <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
-          <th class="utilityHeader" data-utility="expand" scope="col" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+          <th class="utilityHeader" data-utility="expand" scope="col" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
             <span class="srOnly">
               "Expand"
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
@@ -26,9 +26,9 @@
               "Out"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr aria-expanded="false" aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
             <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
@@ -59,9 +59,9 @@
             <span class="cellContent">
               "1175"
         <tr aria-expanded="false" aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
             <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
@@ -91,9 +91,9 @@
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" data-visible-from="lg" role="cell">
             <span class="cellContent">
         <tr aria-expanded="false" aria-selected="false" class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--_pin-offset: 0px">
+          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
             <input :checked="false" aria-label="Select row d3" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--_pin-offset: calc(var(--_utility-width) * 1)">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">

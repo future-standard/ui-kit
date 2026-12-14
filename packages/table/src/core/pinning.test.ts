@@ -25,12 +25,12 @@ describe('getPinLayout', () => {
     expect(getUtilityColumnCount(schema)).toBe(2);
     expect(layout.get('code')).toEqual({
       side: 'start',
-      offset: 'calc(var(--_utility-width) * 2)',
+      offset: 'calc(var(--table-utility-width) * 2)',
       edge: false,
     });
     expect(layout.get('name')).toEqual({
       side: 'start',
-      offset: 'calc(var(--_utility-width) * 2 + 64px)',
+      offset: 'calc(var(--table-utility-width) * 2 + 64px)',
       edge: true,
     });
     expect(layout.has('a')).toBe(false);
@@ -62,7 +62,7 @@ describe('getPinLayout', () => {
   it('produces an inline style for renderers', () => {
     const layout = getPinLayout(schema, createInitialState(schema));
     expect(getPinStyle(layout.get('name'))).toEqual({
-      '--_pin-offset': 'calc(var(--_utility-width) * 2 + 64px)',
+      '--table-pin-offset': 'calc(var(--table-utility-width) * 2 + 64px)',
     });
     expect(getPinStyle(undefined)).toBeUndefined();
   });

@@ -110,13 +110,15 @@ Body cells add:
 | `aria-selected` | `true` `false` | only when selection is enabled |
 | `aria-expanded` | `true` `false` | only on rows that can expand (`features.expandable`, including its `when`) |
 
-## Custom properties renderers must set
+## Custom properties set on the table's elements
 
 | Property | On | Value | From |
 |---|---|---|---|
-| `--_pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.getColumnPinLayout(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--_utility-width) * n)` |
-| `--_max-height` | root | CSS length | `maxHeight` prop |
-| `--_sticky-top` | root | CSS length | `stickyTop` prop (page layout) |
+| `--table-pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.getColumnPinLayout(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
+| `--table-max-height` | root | CSS length | `maxHeight` prop |
+| `--table-sticky-top` | root | CSS length | `stickyTop` prop (page layout) |
+| `--table-cell-thumbnail-width`, `--table-cell-thumbnail-height` | a thumbnail cell's image or placeholder | CSS length | the column's `width`, `height` and `aspectRatio` options |
+| `--table-cell-truncate-max-width` | a truncate cell | CSS length | the column's `maxWidth` option |
 
 Utility cells (select / expand) additionally carry `data-utility="select" \| "expand" \| "group"`.
 

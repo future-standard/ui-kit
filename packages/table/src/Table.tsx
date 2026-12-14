@@ -177,7 +177,11 @@ export const Root = <TRow,>({
         {...compactAttributes({ ...table.getRootAttributes(), 'data-status': status })}
         className={cx(styles.root, className)}
         style={
-          { '--_max-height': maxHeight, '--_sticky-top': stickyTop, ...style } as CSSProperties
+          {
+            '--table-max-height': maxHeight,
+            '--table-sticky-top': stickyTop,
+            ...style,
+          } as CSSProperties
         }
         {...props}
       >

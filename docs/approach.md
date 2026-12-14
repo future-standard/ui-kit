@@ -72,6 +72,9 @@ packages/table/src/
 - Styles: CSS modules in `@layer component`, state as `data-*` attributes, an un-hashed
   `data-ui="<part>"` on every part for a product to override in `@layer overrides`. The vanilla
   kit uses the same files.
+- Custom properties are named for what they are, component first, with no underscore
+  (`--button-height`, `--table-row-height`). What a product may want to change is a token in
+  the theme; the component gives it another value on its own element for a variant.
 
 The full list, for anyone changing the code, is [`CLAUDE.md`](../CLAUDE.md). The smallest
 example is [the button](./components/button/README.md).

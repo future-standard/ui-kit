@@ -1,6 +1,6 @@
 /*
  * Standard cells — presentation only. State comes from data attributes set by the renderers;
- * colour from `--table-cell-*` theme aliases; structure from private `--_*` vars. Parts are
+ * colour from `--table-cell-*` theme aliases; structure from `--table-cell-*` properties set on the cell's own element. Parts are
  * `data-ui="cell-*"` so overrides can target one cell kind without touching the table.
  */
 @layer component {
@@ -60,34 +60,34 @@
   /* ---- status ---------------------------------------------------------- */
 
   .status {
-    --_tone: var(--table-cell-tone-neutral);
+    --table-cell-tone: var(--table-cell-tone-neutral);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     max-width: 100%;
 
     &[data-tone="info"] {
-      --_tone: var(--table-cell-tone-info);
+      --table-cell-tone: var(--table-cell-tone-info);
     }
 
     &[data-tone="success"] {
-      --_tone: var(--table-cell-tone-success);
+      --table-cell-tone: var(--table-cell-tone-success);
     }
 
     &[data-tone="warning"] {
-      --_tone: var(--table-cell-tone-warning);
+      --table-cell-tone: var(--table-cell-tone-warning);
     }
 
     &[data-tone="danger"] {
-      --_tone: var(--table-cell-tone-danger);
+      --table-cell-tone: var(--table-cell-tone-danger);
     }
 
     &[data-variant="badge"] {
       gap: 6px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--_tone) 16%, transparent);
-      color: var(--_tone);
+      background: color-mix(in srgb, var(--table-cell-tone) 16%, transparent);
+      color: var(--table-cell-tone);
       font-size: 0.86em;
       font-weight: 600;
     }
@@ -98,8 +98,8 @@
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    background: var(--_tone);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--_tone) 25%, transparent);
+    background: var(--table-cell-tone);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--table-cell-tone) 25%, transparent);
   }
 
   .status[data-variant="badge"] .statusDot {
@@ -128,15 +128,15 @@
      makes the row taller and never touches its neighbours. */
   .thumbnail,
   .thumbnailPlaceholder {
-    margin-block: calc(var(--_cell-padding-x, 12px) / 4);
+    margin-block: calc(var(--table-cell-padding-x, 12px) / 4);
   }
 
   .thumbnail {
-    --_width: 64px;
-    --_height: 36px;
+    --table-cell-thumbnail-width: 64px;
+    --table-cell-thumbnail-height: 36px;
     display: block;
-    width: var(--_width);
-    height: var(--_height);
+    width: var(--table-cell-thumbnail-width);
+    height: var(--table-cell-thumbnail-height);
     border-radius: 3px;
     background: var(--table-cell-thumbnail-background);
     object-fit: cover;
@@ -144,8 +144,8 @@
 
   .thumbnailPlaceholder {
     display: block;
-    width: var(--_width, 64px);
-    height: var(--_height, 36px);
+    width: var(--table-cell-thumbnail-width, 64px);
+    height: var(--table-cell-thumbnail-height, 36px);
     border-radius: 3px;
     background: var(--table-cell-thumbnail-background);
   }
@@ -311,7 +311,6 @@
   /* ---- progress -------------------------------------------------------- */
 
   .progress {
-    --_fill: var(--table-cell-progress-fill);
     display: inline-grid;
     grid-template-columns: minmax(60px, 1fr) auto;
     align-items: center;
@@ -320,15 +319,15 @@
     min-width: 90px;
 
     &[data-tone="warning"] {
-      --_fill: var(--table-cell-tone-warning);
+      --table-cell-progress-fill: var(--table-cell-tone-warning);
     }
 
     &[data-tone="danger"] {
-      --_fill: var(--table-cell-tone-danger);
+      --table-cell-progress-fill: var(--table-cell-tone-danger);
     }
 
     &[data-tone="success"] {
-      --_fill: var(--table-cell-tone-success);
+      --table-cell-progress-fill: var(--table-cell-tone-success);
     }
   }
 
@@ -345,7 +344,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--_fill);
+    background: var(--table-cell-progress-fill);
     transition: width var(--speed-normal, 0.25s) var(--easing-primary-out);
   }
 
@@ -360,7 +359,7 @@
 
   .truncate {
     display: block;
-    max-width: var(--_max-width, 100%);
+    max-width: var(--table-cell-truncate-max-width, 100%);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

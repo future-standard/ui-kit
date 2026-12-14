@@ -1,23 +1,19 @@
 @layer component {
   .button {
-    /* Component-owned structural contract. Defaults come from the central
-       theme; the size axis below reassigns them. Colors are read straight
-       from the theme tokens, which the theme remaps per [data-design]. */
-    --_height: var(--button-height);
-    --_h-padding: var(--button-h-padding);
-    --_font-size: var(--button-font-size);
-
+    /* Height, padding and text size come from the theme (`--button-height`, …); the size axis
+       below gives them other values on the button itself. Colours are read straight from the
+       theme tokens, which the theme remaps per [data-design]. */
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     box-sizing: border-box;
-    height: var(--_height);
-    padding: 0 var(--_h-padding);
+    height: var(--button-height);
+    padding: 0 var(--button-h-padding);
     border: var(--button-border-width) solid var(--button-border-color);
     border-radius: 3px;
     font-family: var(--font-ui);
-    font-size: var(--_font-size);
+    font-size: var(--button-font-size);
     font-weight: 600;
     color: var(--button-text-color);
     background-color: var(--button-background-color);
@@ -48,21 +44,21 @@
 
     /* Size axis — component owns its scale (theme exposes only the default). */
     &[data-size="xsmall"] {
-      --_height: 24px;
-      --_h-padding: 6px;
-      --_font-size: 12px;
+      --button-height: 24px;
+      --button-h-padding: 6px;
+      --button-font-size: 12px;
     }
 
     &[data-size="small"] {
-      --_height: 28px;
-      --_h-padding: 8px;
-      --_font-size: 13px;
+      --button-height: 28px;
+      --button-h-padding: 8px;
+      --button-font-size: 13px;
     }
 
     &[data-size="large"] {
-      --_height: 40px;
-      --_h-padding: 16px;
-      --_font-size: 16px;
+      --button-height: 40px;
+      --button-h-padding: 16px;
+      --button-font-size: 16px;
     }
 
     /* Only an icon: as wide as it is tall. Declared after size so it wins on ties. */

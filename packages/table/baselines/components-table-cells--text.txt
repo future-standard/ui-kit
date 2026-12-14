@@ -25,7 +25,7 @@
               "Incident 1000"
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="truncate" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <span class="truncate" data-ui="cell-truncate" style="--_max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
+              <span class="truncate" data-ui="cell-truncate" style="--table-cell-truncate-max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
                 "A long descriptive note that will not fit in a narrow column"
           <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="multiline" data-ui="table-cell" role="cell">
             <span class="cellContent">
@@ -51,7 +51,7 @@
               "Incident 1001"
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="truncate" data-ui="table-cell" role="cell">
             <span class="cellContent">
-              <span class="truncate" data-ui="cell-truncate" style="--_max-width: 160px" title="Short">
+              <span class="truncate" data-ui="cell-truncate" style="--table-cell-truncate-max-width: 160px" title="Short">
                 "Short"
           <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="multiline" data-ui="table-cell" role="cell">
             <span class="cellContent">

@@ -53,7 +53,17 @@ Always use `pnpm` — never `npx`.
 - **A component file is markup and binding.** If a component grows logic that could be tested without drawing anything, move it to `core/`
 - What becomes a setting and what becomes a component: the same element with optional content is a setting (an icon, a loading state on `Button`); a different structure or behaviour is its own component (a split button, a toggle). Do not add a component that only wraps another to switch one thing on
 - One package per component. The table is one package: `DataTable`, the `Table.*` parts, `useTable`, the standard cells and the logic
-- Styling contract: `@layer component`, state as `data-*` attributes, an un-hashed `data-ui="<part>"` on every part (unique across packages, checked by `pnpm run check`), structure in `--_*` custom properties, colour only through the theme's aliases
+- Styling contract: `@layer component`, state as `data-*` attributes, an un-hashed `data-ui="<part>"` on every part (unique across packages, checked by `pnpm run check`), colour only through the theme's aliases
+- **Custom properties are named for what they are, with the component's name first, and never
+  with an underscore:** `--button-height`, `--table-row-height`, `--table-cell-thumbnail-width`.
+  - **A value a product may want to change belongs in the theme** (`packages/theme/src/`:
+    `components.css` for sizes, `colors.aliases.css` for colour), so it can be customised there.
+    The component reads the token, and gives it another value on its own element for a variant
+    or a state (`&[data-size="small"] { --button-height: 28px; }`).
+  - **A value that belongs to one instance** (a table's maximum height, a pinned column's
+    offset) is a property set on that element, named the same way.
+  - A second name for the same thing is only for a value worked out from several tokens
+    (`--table-surface`).
 
 ## Stories and tests
 

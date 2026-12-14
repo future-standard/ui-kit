@@ -304,12 +304,12 @@ describe('thumbnail', () => {
     return {
       image: [image.getAttribute('width'), image.getAttribute('height')],
       imageBox: [
-        image.style.getPropertyValue('--_width'),
-        image.style.getPropertyValue('--_height'),
+        image.style.getPropertyValue('--table-cell-thumbnail-width'),
+        image.style.getPropertyValue('--table-cell-thumbnail-height'),
       ],
       placeholderBox: [
-        placeholder.style.getPropertyValue('--_width'),
-        placeholder.style.getPropertyValue('--_height'),
+        placeholder.style.getPropertyValue('--table-cell-thumbnail-width'),
+        placeholder.style.getPropertyValue('--table-cell-thumbnail-height'),
       ],
     };
   };

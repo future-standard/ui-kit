@@ -231,6 +231,7 @@ port needs, and the engine is the vanilla kit's foundation.
 | 5 | Logic in plain TypeScript, copied not ported (3.5a) | **Yes** |
 | 6 | The table | **One package** |
 | 7 | When to port (3.6a) | Not important yet. The thinking: a merge to `main` in the lead repository starts a Claude task somewhere; it does the port on a new branch and opens a pull request to `main` in the vanilla repository. Possibly also a branch that every port is merged to automatically |
+| 8 | Names of CSS custom properties | **No underscore.** A value a product may want to change is a token in the theme, so it can be customised there. One the component uses for itself is named for what it is, component first (`--button-height`, `--button-label-line-height`) |
 
 **On decision 3.** It follows that a vanilla component must not depend on the renderer: it
 returns a plain description of its markup, and the renderer is one small way of putting that on
@@ -343,3 +344,35 @@ are rewritten in Phase 3's documentation step; if not, nothing has been lost.
   the reference answer.
 - To verify first: that Storybook's no-framework flavour accepts these stories files as they
   are, and that a story's JSX (`icon: <DownloadIcon />`) compiles there with the kit's own JSX.
+
+## 8. Custom property names (2026-12-14)
+
+Decision 8 was applied to the three stylesheets before the vanilla kit copies them.
+
+- **Button.** The second name is gone. The button reads the theme's `--button-height`,
+  `--button-h-padding` and `--button-font-size`, and a size gives them other values on the
+  button itself.
+- **Table.** Nine structural defaults moved into the theme (`packages/theme/src/components.css`):
+  row height, cell padding, text sizes, header letter spacing, cell weight, radius, border
+  width, utility width. A product can now change them for every table from `:root`; before,
+  they could only be changed by targeting a table. A density or an appearance still gives them
+  other values on the table.
+- **A row's colour and a progress bar's fill** use the theme's token directly, given another
+  value on the element for each state.
+- **Values that belong to one table or one cell** kept a name of their own:
+  `--table-max-height`, `--table-sticky-top`, `--table-pin-offset`, `--table-surface`,
+  `--table-cell-thumbnail-width`, and so on.
+
+**Check.** Computed styles of 606 elements across 19 stories (heights, paddings, text sizes,
+colours, sticky and pinned offsets) were the same before and after. 14 recorded files changed,
+each exactly the old file with the properties renamed in inline styles.
+
+**Two things this leaves open**
+
+- The values a density or an appearance sets (compact 36px, comfortable 56px, boxed radius 4px)
+  are still in the table's stylesheet. To make those customisable from the theme too, each
+  needs a token of its own (`--table-compact-row-height`, say). The boxed colours already work
+  this way.
+- A table placed inside another table (in a drawer) takes the outer table's density and
+  appearance values unless it sets its own. That was already true of the boxed colours; it is
+  now true of the structural values as well.

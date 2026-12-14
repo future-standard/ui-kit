@@ -19,7 +19,10 @@ export const thumbnailCell =
     const width = num(options.width) ?? DEFAULT_WIDTH;
     const ratio = parseAspectRatio(options.aspectRatio) ?? DEFAULT_ASPECT_RATIO;
     const height = num(options.height) ?? Math.round(width / ratio);
-    const size = { '--_width': `${width}px`, '--_height': `${height}px` } as CSSProperties;
+    const size = {
+      '--table-cell-thumbnail-width': `${width}px`,
+      '--table-cell-thumbnail-height': `${height}px`,
+    } as CSSProperties;
     if (isEmpty(value)) {
       return <span className={styles.thumbnailPlaceholder} aria-hidden='true' style={size} />;
     }
