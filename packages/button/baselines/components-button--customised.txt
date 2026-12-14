@@ -1,0 +1,8 @@
+# customised
+
+## initial
+<div class="kit-row">
+  <button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
+    "Confirm"
+  <button class="button product-confirm" data-design="primary" data-size="normal" data-ui="button" type="button">
+    "Confirm"

@@ -10,6 +10,7 @@
     "src/**/*.test.tsx",
     "src/**/*.fixtures.ts",
     "src/**/*.stories.tsx",
-    "src/**/stories.shared.tsx"
+    "src/**/stories.shared.tsx",
+    "src/examples"
   ]
 }

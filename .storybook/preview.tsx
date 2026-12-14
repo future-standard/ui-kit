@@ -1,6 +1,8 @@
 // The design tokens. Aliased to the theme's source, which loads its stylesheets.
 import '@future-standard-ui/theme';
 import './preview.css';
+// A stand-in for a product's stylesheet, for the one example that shows a product's override.
+import './product.css';
 
 import { applyTheme } from '@future-standard-ui/theme';
 import addonA11y from '@storybook/addon-a11y';

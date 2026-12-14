@@ -33,6 +33,11 @@ type KitParameters = {
    */
   switches?: string[];
   /**
+   * For a page about an example and not one component with props of its own (the table's parts,
+   * composed by hand): the example's code is shown under it, and there is no Props section.
+   */
+  example?: boolean;
+  /**
    * Longer documents about the component, shown as pages under Guides: what the link says → the
    * page's id. They are markdown files in the repository (see `guides/`).
    */
@@ -73,7 +78,7 @@ export const KitDocsPage = () => {
       <Subtitle />
       <Description />
 
-      <Primary />
+      {kit.example ? <Canvas of={first.moduleExport} sourceState='shown' /> : <Primary />}
       {kit.switches && <Controls />}
 
       <h2 id='installation'>Installation</h2>
@@ -82,8 +87,12 @@ export const KitDocsPage = () => {
       <h2 id='import'>Import</h2>
       <Source code={imports} language='typescript' />
 
-      <h2 id='props'>Props</h2>
-      {kit.switches ? <ArgTypes exclude={kit.switches} /> : <Controls />}
+      {!kit.example && (
+        <>
+          <h2 id='props'>Props</h2>
+          {kit.switches ? <ArgTypes exclude={kit.switches} /> : <Controls />}
+        </>
+      )}
 
       {examples.length > 0 && <h2 id='examples'>Examples</h2>}
       {examples.map(section)}

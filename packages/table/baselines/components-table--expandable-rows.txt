@@ -1,14 +1,12 @@
-# rows
+# expandable-rows
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-expandable="true" data-grouped="true" data-layout="contained" data-selection="multiple" data-status="idle" data-ui="table">
+<div class="root" data-appearance="open" data-density="normal" data-expandable="true" data-layout="contained" data-status="idle" data-ui="table">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
-          <th class="utilityHeader" data-utility="select" scope="col" style="--table-pin-offset: 0px">
-            <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
-          <th class="utilityHeader" data-utility="expand" scope="col" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
+          <th class="utilityHeader" data-utility="expand" scope="col" style="--table-pin-offset: 0px">
             <span class="srOnly">
               "Expand"
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
@@ -27,20 +25,9 @@
             <span class="headerText">
               "Out"
       <tbody class="body" data-ui="table-body" role="rowgroup">
-        <tr class="groupRow" data-group="Shibuya" data-ui="table-group-row">
-          <td class="groupCell" colspan="7">
-            <button aria-expanded="true" class="groupToggle" type="button">
-              <svg aria-hidden="true" class="groupChevron" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
-                <path d="M4 2l4 4-4 4">
-              <span>
-                "Shibuya"
-              <span class="groupCount">
-                "2"
-        <tr aria-expanded="false" aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
-            <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
-            <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
+        <tr aria-expanded="true" class="row" data-expanded="true" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
+            <button aria-expanded="true" aria-label="Collapse row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
@@ -58,10 +45,12 @@
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
             <span class="cellContent">
               "1175"
-        <tr aria-expanded="false" aria-selected="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
-            <input :checked="false" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
+        <tr class="drawer" data-key="d1" data-ui="table-drawer">
+          <td class="drawerCell" colspan="6">
+            <div class="drawerContent">
+              "Firmware 4.2.1, last seen 2026-09-03T09:00:00Z"
+        <tr aria-expanded="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
@@ -79,19 +68,8 @@
               "310"
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
             <span class="cellContent">
-        <tr class="groupRow" data-group="Shinjuku" data-ui="table-group-row">
-          <td class="groupCell" colspan="7">
-            <button aria-expanded="true" class="groupToggle" type="button">
-              <svg aria-hidden="true" class="groupChevron" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
-                <path d="M4 2l4 4-4 4">
-              <span>
-                "Shinjuku"
-              <span class="groupCount">
-                "2"
-        <tr aria-selected="false" class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
-            <input :checked="false" aria-label="Select row d3" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
+        <tr class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" disabled="" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
@@ -108,10 +86,8 @@
             <span class="cellContent">
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
             <span class="cellContent">
-        <tr aria-expanded="false" aria-selected="false" class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
-            <input :checked="false" aria-label="Select row d4" class="checkbox" data-ui="table-select-row" type="checkbox">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: calc(var(--table-utility-width) * 1)">
+        <tr aria-expanded="false" class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">

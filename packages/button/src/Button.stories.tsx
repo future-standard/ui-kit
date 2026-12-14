@@ -122,7 +122,36 @@ export const Loading = meta.story({
   },
 });
 
-// ---- Behaviours: tested in both forms, not shown on the docs page -------------------------------
+/**
+ * A product changes a button by setting the values the button reads, in a layer of its own named
+ * after the kit's. Here the product's stylesheet makes one button taller and green:
+ *
+ * ```css
+ * @layer component, overrides;
+ *
+ * @layer overrides {
+ *   [data-ui="button"].product-confirm {
+ *     --button-height: 56px;
+ *     --button-background-color: var(--green-9);
+ *     --button-border-color: var(--green-9);
+ *     --button-text-color: var(--white-1);
+ *   }
+ * }
+ * ```
+ *
+ * `data-ui="button"` is the button's name for styling and does not change between versions. The
+ * hover and active colours are set the same way.
+ */
+export const Customised = meta.story({
+  name: 'Customised by a product',
+  tags: ['!dev'],
+  args: { children: 'Confirm' },
+  parameters: {
+    each: [{}, { className: 'product-confirm' }] satisfies Each<ButtonProps>,
+  },
+});
+
+// ---- Behaviours: kept for the tests, not shown on the docs page --------------------------------
 
 /** Pressing the button calls `onClick`. */
 export const Pressed = meta.story({

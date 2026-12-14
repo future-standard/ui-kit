@@ -1,0 +1,134 @@
+# pinned-columns
+
+## initial
+<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="groupHeaderRow" data-ui="table-group-header-row">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Location"
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Traffic"
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-pin="start" data-pin-edge="true" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 180px; min-width: 180px; width: 180px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 180px">
+            <span class="headerText">
+              "Site"
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+            <span class="headerText">
+              "Status"
+          <th aria-sort="none" class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "In"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th aria-sort="none" class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Out"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 240px">
+            <span class="headerText">
+              "Last seen"
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 120px; min-width: 120px; width: 120px">
+            <span class="headerText">
+              "Firmware"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1280"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1175"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2026-09-03T09:00:00Z"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Concourse B"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "310"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2026-09-03T08:15:00Z"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "3.9.7"
+        <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Atrium"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2045"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1990"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2026-09-03T09:05:00Z"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"

@@ -18,11 +18,17 @@ import { diffLines, serialize } from './serialize';
 
 type Settings = Record<string, unknown>;
 
-type Running = {
-  /** The element the story is drawn in. */
-  root: HTMLElement;
+/** What a scripted step can do to a story besides click in it (`drawStory.tsx` provides these). */
+type Controls = {
   /** Give the story new settings, laid over its own. */
   update: (patch: Settings) => void;
+  /** Resolves when the story's `respond` functions have finished, without their waits. */
+  responded: () => Promise<void>;
+};
+
+type Running = Controls & {
+  /** The element the story is drawn in. */
+  root: HTMLElement;
   /** The recording so far. */
   lines: string[];
   /** The markup as it was last written down. */
@@ -32,13 +38,9 @@ type Running = {
 const running = new Map<string, Running>();
 
 /** Called when a story has been drawn (`drawStory.tsx`): the recording starts with what is there. */
-export const beginRecording = (
-  id: string,
-  root: HTMLElement,
-  update: (patch: Settings) => void
-): void => {
+export const beginRecording = (id: string, root: HTMLElement, controls: Controls): void => {
   const seen = serialize(root);
-  running.set(id, { root, update, lines: ['## initial', ...seen], seen });
+  running.set(id, { root, ...controls, lines: ['## initial', ...seen], seen });
 };
 
 // ---- Steps --------------------------------------------------------------------------------------
@@ -55,6 +57,14 @@ export type Step =
       label: string;
       /** Push new settings, as a screen would after a fetch or a controlled state change. */
       update: Settings;
+    }
+  | {
+      label: string;
+      /**
+       * Let the story's `respond` functions finish (`parameters.respond`): the rows a server
+       * sends back arrive. The step does not sit through their waits.
+       */
+      wait: 'response';
     };
 
 /** How a callback's call is written in a recording, by prop name (`parameters.report`). */
@@ -88,12 +98,14 @@ const forgetCalls = (args: object): void => {
 };
 
 /** Do something to the page and wait until React has drawn the result. */
-const settle = async (action: () => void): Promise<void> => {
+const settle = async (action: () => void | Promise<void>): Promise<void> => {
   const testing = (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT;
   if (testing && typeof act === 'function') {
-    await act(async () => action());
+    await act(async () => {
+      await action();
+    });
   } else {
-    action();
+    await action();
     await new Promise((resolve) => setTimeout(resolve, 0));
   }
 };
@@ -106,6 +118,7 @@ const settle = async (action: () => void): Promise<void> => {
  * play: steps([
  *   { label: 'sort by name', click: '[data-ui="table-sort-button"]' },
  *   { label: 'rows arrive', update: { data: rows } },
+ *   { label: 'the server answers', wait: 'response' },
  * ]),
  * ```
  */
@@ -127,8 +140,10 @@ export const steps =
             );
           }
           target.click();
-        } else {
+        } else if ('update' in step) {
           story.update(step.update);
+        } else {
+          return story.responded();
         }
       });
 

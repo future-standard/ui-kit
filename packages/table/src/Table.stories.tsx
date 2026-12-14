@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { Each } from '../../../.storybook/drawStory';
+import type { Each, Respond } from '../../../.storybook/drawStory';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
 import {
@@ -10,6 +10,7 @@ import {
   type Row,
   type RowGroup,
   type SelectionMode,
+  sortRows,
   type TableSchema,
 } from './core';
 import { DataTable, type DataTableProps } from './DataTable';
@@ -77,8 +78,9 @@ const rowHints = (row: Row<Device>) =>
  * it, records what it drew, and writes the code shown under it (see `.storybook/`).
  *
  * The sidebar lists the Docs page, `Default` (where a control switches each feature on) and one
- * story per area of the table: columns, rows, states, responsive. The stories tagged `test-only`
- * are scripted scenarios kept for the tests; the sidebar's filter shows them.
+ * story for each thing a switch cannot show: pinned columns, rows that open, the loading, empty
+ * and error states, what changes with width, and sorting by a server. The stories tagged
+ * `test-only` are scripted scenarios kept for the tests; the sidebar's filter shows them.
  */
 const meta = preview.meta({
   title: 'Components/Table',
@@ -175,10 +177,14 @@ export const Default = meta.story({
 });
 
 /**
- * What a column says about itself: the group its header sits under, its alignment, emphasis and
- * width, that it sorts, and that it stays put (`pin`) while the others scroll sideways.
+ * A column with `pin` stays put at the start or the end while the others scroll sideways. Here
+ * the device stays at the start and the firmware at the end.
+ *
+ * The same schema shows the other things a column says about itself: the group its header sits
+ * under (`group`), its alignment, emphasis and width, and that it sorts.
  */
-export const Columns = meta.story({
+export const PinnedColumns = meta.story({
+  name: 'Pinned columns',
   args: {
     schema: {
       rowKey: 'id',
@@ -226,19 +232,19 @@ export const Columns = meta.story({
 });
 
 /**
- * What rows can do: be selected, open a drawer, sit in sections that fold, and carry a hint (the
- * offline device is toned and disabled). A row that fails `expandable.when` keeps its toggle, so
- * the column stays aligned, but cannot open.
+ * With `expandable` on, each row has a toggle that opens a drawer under it. What the drawer
+ * shows is yours (`renderDrawer`): text here, any content in a screen.
+ *
+ * `expandable.when` says which rows can open. The offline device cannot: it keeps its toggle, so
+ * the column stays aligned, but the toggle is disabled. That row also carries a hint
+ * (`getRowHints`), which tones and disables the whole row without styling its cells.
  */
-export const Rows = meta.story({
+export const ExpandableRows = meta.story({
+  name: 'Expandable rows',
   args: {
     schema: {
       rowKey: 'id',
-      features: {
-        selection: 'multiple',
-        expandable: { when: { accessor: 'status', not: 'offline' } },
-        grouping: { by: 'site', collapsible: true },
-      },
+      features: { expandable: { when: { accessor: 'status', not: 'offline' } } },
       columns: [
         { id: 'name', header: 'Device', emphasis: 'high' },
         { id: 'site', header: 'Site' },
@@ -250,6 +256,33 @@ export const Rows = meta.story({
     data: devices,
     renderDrawer: deviceDetails,
     getRowHints: rowHints,
+    // The first row starts open, so the drawer is seen without a click.
+    initialState: { expanded: { d1: true } },
+  },
+});
+
+/**
+ * With `stickyHeader` the header stays in view while the rows scroll under it. The table needs
+ * a height to scroll in (`maxHeight`). In the `page` layout the page scrolls instead, and the
+ * header rests `stickyTop` from its top, under a fixed bar for example.
+ */
+export const StickyHeader = meta.story({
+  name: 'Sticky header',
+  tags: ['!dev'],
+  args: {
+    schema: {
+      rowKey: 'id',
+      features: { stickyHeader: true },
+      columns: [
+        { id: 'name', header: 'Device', emphasis: 'high' },
+        { id: 'site', header: 'Site' },
+        { id: 'status', header: 'Status' },
+        { id: 'ingress', header: 'In', align: 'end' },
+        { id: 'egress', header: 'Out', align: 'end' },
+      ],
+    },
+    data: devices,
+    maxHeight: '180px',
   },
 });
 
@@ -322,7 +355,70 @@ export const Responsive = meta.story({
   parameters: { widths: [360, 600, 840] },
 });
 
-// ---- Scenarios: scripted, recorded and compared in both forms; not shown on the docs page -------
+/**
+ * The screen's and the server's part in sorting by a server, played by Storybook. No server is
+ * running: the rows are sorted here, after a wait.
+ */
+const sortOnServer: Respond<Props> = {
+  onSortingChange: async ({ update, delay }, sorting) => {
+    // The screen keeps the sort, and shows the table as loading while it asks for the rows.
+    update({ state: { sorting }, status: 'loading' });
+    await delay(600);
+    // The answer: the rows in that order.
+    const sorted = sortRows(devices, sorting, (device, id) => device[id as keyof Device]);
+    update({ data: sorted, status: 'idle' });
+  },
+};
+
+const serverSorted: Props = {
+  schema: {
+    rowKey: 'id',
+    columns: [
+      { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },
+      { id: 'site', header: 'Site', sortable: true },
+      { id: 'status', header: 'Status' },
+      { id: 'ingress', header: 'In', align: 'end', sortable: true },
+      { id: 'egress', header: 'Out', align: 'end', sortable: true },
+    ],
+  },
+  data: devices,
+  state: { sorting: [] },
+  slots: { loading: 'Loading devices…' },
+};
+
+/**
+ * When a server sorts the rows, the screen holds the sort: pass it in `state` and the table
+ * stops sorting for itself. A click on a header is only reported (`onSortingChange`). The screen
+ * asks the server for the rows in that order, shows the table as loading meanwhile, and passes
+ * the new rows when they arrive.
+ *
+ * The table never talks to a server, so none is needed to show this. In this example Storybook
+ * plays the screen and the server: click a header and the rows come back sorted after a moment.
+ */
+export const ServerSorting = meta.story({
+  name: 'Sorted by a server',
+  args: serverSorted,
+  parameters: {
+    respond: sortOnServer,
+    // What the screen writes. The request is the screen's own (`useDevices` stands for it).
+    snippet: {
+      code: `const [sorting, setSorting] = useState<SortingState>([]);
+// Your own request: it asks the server for the rows in this order.
+const { data, isLoading } = useDevices({ sorting });
+
+<DataTable
+  schema={schema}
+  data={data ?? []}
+  status={isLoading ? 'loading' : 'idle'}
+  state={{ sorting }}
+  onSortingChange={setSorting}
+  slots={{ loading: 'Loading devices…' }}
+/>`,
+    },
+  },
+});
+
+// ---- Scenarios: scripted, recorded and compared; not shown on the docs page -------
 //
 // Each one pins down a part of the table's behaviour. `parameters.covers` says which, and heads
 // the recorded file (`packages/table/baselines/components-table--<story>.txt`).
@@ -599,6 +695,24 @@ export const ControlledSorting = meta.story({
       update: { state: { sorting: [{ id: 'name', desc: false }] } },
       label: 'the screen applies the sort state (data order is the screen’s job)',
     },
+  ]),
+});
+
+export const ServerSortingSteps = meta.story({
+  tags: ['test-only'],
+  args: serverSorted,
+  parameters: {
+    respond: sortOnServer,
+    covers:
+      'Sorting by a server, with the screen and the server played by the story: a click is reported, the header and the loading overlay change at once, and the rows change only when the answer arrives',
+  },
+  play: steps([
+    { click: part(PARTS.sortButton), nth: 0, label: 'sort by device: reported, loading' },
+    { wait: 'response', label: 'the answer arrives: rows in order' },
+    { click: part(PARTS.sortButton), nth: 0, label: 'sort by device again: descending' },
+    { wait: 'response', label: 'the answer arrives: rows reversed' },
+    { click: part(PARTS.sortButton), nth: 2, label: 'sort by ingress' },
+    { wait: 'response', label: 'the answer arrives: empties last' },
   ]),
 });
 

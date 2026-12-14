@@ -17,6 +17,7 @@
     "./snippets.ts",
     "./DocsPage.tsx",
     "./guides/RepoDoc.tsx",
+    "./raw.d.ts",
     "../packages/*/src/**/*.stories.tsx",
     "../packages/build-config/css-modules.d.ts"
   ]
