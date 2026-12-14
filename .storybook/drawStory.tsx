@@ -1,9 +1,9 @@
 /**
  * How a story is drawn.
  *
- * A story is a component and its settings. `drawStory` draws it once, or several times when the
- * story asks: one per entry of `parameters.each`, or the same one in a box of each width in
- * `parameters.widths`. What was drawn is then recorded and checked by `recording.ts`.
+ * A story is a component and its settings. `drawStory` draws it once, or once per entry of
+ * `parameters.each` when the story asks. With `parameters.widths` it is drawn in a box that can
+ * be made narrower and wider. What was drawn is then recorded and checked by `recording.ts`.
  *
  * It also plays the screen around the component when a story asks (`parameters.respond`): what
  * happens when the component reports something, such as a server sending back sorted rows. And
@@ -12,8 +12,10 @@
 import type { Decorator } from '@storybook/react-vite';
 import {
   type ComponentType,
-  type CSSProperties,
   createElement,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -90,6 +92,107 @@ export const propsOf = (
   return { one: toProps(args), each: each?.map((entry) => toProps({ ...args, ...entry })) };
 };
 
+/** The narrowest the box goes, and how far an arrow key moves its edge. */
+const NARROWEST = 240;
+const NUDGE = 16;
+
+/**
+ * `parameters.widths`: the story in a box that can be made narrower and wider, for a component
+ * that responds to the width of what it is in. Drag the box's edge (or move it with the arrow
+ * keys), or press a button to jump to one of the widths the story names.
+ *
+ * The box is Storybook's. It is outside what is recorded: the component's markup is the same at
+ * every width, and it is the stylesheet that responds.
+ */
+const Resizable = ({ widths, children }: { widths: number[]; children: ReactNode }) => {
+  // The width asked for. None: as wide as there is room.
+  const [asked, setAsked] = useState<number>();
+  // The width the box has, which is less than what was asked when there is not the room.
+  const [actual, setActual] = useState<number>();
+  const box = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const measure = () => setActual(Math.round(element.getBoundingClientRect().width));
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+    return () => observer.disconnect();
+  }, []);
+
+  const drag = (event: PointerEvent<HTMLDivElement>) => {
+    const element = box.current;
+    if (!element) return;
+    const edge = event.currentTarget;
+    const { left } = element.getBoundingClientRect();
+    const follow = (moved: globalThis.PointerEvent) =>
+      setAsked(Math.max(NARROWEST, Math.round(moved.clientX - left)));
+    const stop = () => {
+      edge.removeEventListener('pointermove', follow);
+      edge.removeEventListener('pointerup', stop);
+      edge.removeEventListener('pointercancel', stop);
+    };
+    edge.setPointerCapture(event.pointerId);
+    edge.addEventListener('pointermove', follow);
+    edge.addEventListener('pointerup', stop);
+    edge.addEventListener('pointercancel', stop);
+    event.preventDefault();
+  };
+
+  const nudge = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.key === 'ArrowLeft' ? -NUDGE : event.key === 'ArrowRight' ? NUDGE : 0;
+    if (step === 0 || actual === undefined) return;
+    setAsked(Math.max(NARROWEST, actual + step));
+    event.preventDefault();
+  };
+
+  return (
+    <div className='kit-resizable'>
+      <div className='kit-resizable-bar'>
+        <span>Width</span>
+        {widths.map((width) => (
+          <button
+            key={width}
+            type='button'
+            aria-pressed={actual === width}
+            onClick={() => setAsked(width)}
+          >
+            {width}px
+          </button>
+        ))}
+        <button
+          type='button'
+          aria-pressed={asked === undefined}
+          onClick={() => setAsked(undefined)}
+        >
+          Full
+        </button>
+        <output>{actual === undefined ? '' : `${actual}px`}</output>
+      </div>
+      <div
+        ref={box}
+        className='kit-resizable-box'
+        style={asked === undefined ? undefined : { width: `${asked}px` }}
+      >
+        {children}
+        {/* biome-ignore lint/a11y/useSemanticElements: a splitter is a `separator` that takes focus; `<hr>` cannot be dragged. */}
+        <div
+          className='kit-resizable-edge'
+          role='separator'
+          aria-orientation='vertical'
+          aria-label='Drag to change the width'
+          aria-valuenow={actual}
+          aria-valuemin={NARROWEST}
+          tabIndex={0}
+          onPointerDown={drag}
+          onKeyDown={nudge}
+        />
+      </div>
+    </div>
+  );
+};
+
 const Drawn = ({
   Story,
   context,
@@ -163,24 +266,17 @@ const Drawn = ({
   // A component that fills the width (`layout: 'padded'`) has its examples one under the other;
   // a centred one has them in a row.
   const fill = context.parameters.layout !== 'centered';
-  // `parameters.widths`: the same story in a box of each width, for a component that responds to
-  // the width of what it is in.
+  // `parameters.widths`: the story in a box that can be made narrower and wider (`Resizable`).
   const widths = context.parameters.widths as number[] | undefined;
 
   const { one, each } = propsOf({ ...context.args, ...pushed, ...played }, context.parameters);
-  const several: { props: Args; width?: string }[] | undefined =
-    widths?.map((width) => ({ props: one, width: `${width}px` })) ??
-    each?.map((props) => ({ props }));
 
   const draw = () => {
-    if (!several || !component) return <Story args={one} />;
-    // A full-width component, and anything shown at a set width, gets a box of its own.
-    const boxed = fill || Boolean(widths);
-    const drawn = several.map(({ props, width }) => {
+    if (!each || !component) return <Story args={one} />;
+    const drawn = each.map((props) => {
       const example = createElement(component, props);
-      if (!boxed) return example;
-      const style = width ? ({ width } as CSSProperties) : undefined;
-      return createElement('div', { className: 'kit-item', 'data-width': width, style }, example);
+      // A full-width component gets a box of its own.
+      return fill ? createElement('div', { className: 'kit-item' }, example) : example;
     });
     return createElement('div', { className: fill ? 'kit-stack' : 'kit-row' }, ...drawn);
   };
@@ -190,6 +286,12 @@ const Drawn = ({
   const topBar = (context.parameters.page as { topBar?: string } | undefined)?.topBar;
 
   // What is inside `kit-story` is what gets recorded.
+  const story = (
+    <div ref={root} className='kit-story' data-fill={fill || undefined}>
+      {draw()}
+    </div>
+  );
+
   return (
     <>
       {topBar && (
@@ -197,9 +299,7 @@ const Drawn = ({
           A bar fixed across the top of the page, {topBar} high
         </div>
       )}
-      <div ref={root} className='kit-story' data-fill={fill || undefined}>
-        {draw()}
-      </div>
+      {widths ? <Resizable widths={widths}>{story}</Resizable> : story}
     </>
   );
 };

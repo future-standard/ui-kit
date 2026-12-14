@@ -56,5 +56,5 @@ export const cameraSchema: TableSchema = {
     { id: 'clipCount', header: 'Clips', align: 'end', sortable: true },
     { id: 'lastSeen', header: 'Last seen', cell: { type: 'timestamp' }, visibleFrom: 'lg' },
   ],
-  features: { selection: 'multiple', expandable: true, zebra: true },
+  features: { selection: true, expandable: true, zebra: true },
 };

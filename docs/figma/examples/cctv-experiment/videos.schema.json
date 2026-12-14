@@ -75,6 +75,6 @@
   ],
   "features": {
     "density": "normal",
-    "selection": "multiple"
+    "selection": true
   }
 }

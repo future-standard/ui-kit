@@ -57,7 +57,7 @@ ungrouped columns.
 | `data-table-id` | schema `id` | `schema.id` |
 | `data-density` | `compact` `normal` `comfortable` | `features.density` (default `normal`) |
 | `data-appearance` | `open` `boxed` | `features.appearance` (default `open`); always present |
-| `data-selection` | `multiple` (omitted for `none`) | `features.selection` |
+| `data-selection` | presence | `features.selection` |
 | `data-zebra` | presence | `features.zebra` |
 | `data-sticky-header` | presence | `features.stickyHeader` |
 | `data-expandable` | presence | `features.expandable` |

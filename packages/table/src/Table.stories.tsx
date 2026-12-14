@@ -9,7 +9,6 @@ import {
   PARTS,
   type Row,
   type RowGroup,
-  type SelectionMode,
   sortRows,
   type TableSchema,
 } from './core';
@@ -34,7 +33,7 @@ type Switches = {
   appearance?: Appearance;
   density?: Density;
   zebra?: boolean;
-  selection?: SelectionMode;
+  selection?: boolean;
   expandable?: boolean;
   grouping?: boolean;
 };
@@ -114,8 +113,7 @@ const meta = preview.meta({
       table: { category: 'schema.features' },
     },
     selection: {
-      control: 'inline-radio',
-      options: ['none', 'multiple'],
+      control: 'boolean',
       description: '`schema.features.selection`: rows can be selected, with a checkbox on each.',
       table: { category: 'schema.features' },
     },
@@ -177,7 +175,7 @@ export const Default = meta.story({
     appearance: 'open',
     density: 'normal',
     zebra: false,
-    selection: 'none',
+    selection: false,
     expandable: false,
     grouping: false,
   },
@@ -365,6 +363,9 @@ export const States = meta.story({
  * The table answers to the width of what it is in, not of the window. A column can be shown from
  * a breakpoint up (`visibleFrom`) or only below one (`visibleUntil`): here In and Out are one
  * combined column until there is room for two. Below `stacked.below` each row becomes a card.
+ *
+ * Drag the edge of the box to change its width, or press a button above it to jump to a width in
+ * each range.
  */
 export const Responsive = meta.story({
   args: {
@@ -395,7 +396,8 @@ export const Responsive = meta.story({
     },
     data: devices,
   },
-  // Narrower than `sm` (480px), between `sm` and `md` (720px), and wider than `md`.
+  // A box to drag, with a button for a width in each range: narrower than `sm` (480px), between
+  // `sm` and `md` (720px), and wider than `md`.
   parameters: { widths: [360, 600, 840] },
 });
 
@@ -524,7 +526,7 @@ export const SelectionExpansion = meta.story({
     schema: {
       rowKey: 'id',
       features: {
-        selection: 'multiple',
+        selection: true,
         expandable: { when: { accessor: 'status', not: 'offline' } },
       },
       columns: deviceColumns.slice(0, 3),
@@ -564,7 +566,7 @@ export const Grouping = meta.story({
     schema: {
       rowKey: 'id',
       features: {
-        selection: 'multiple',
+        selection: true,
         grouping: { by: 'site', collapsible: true, stickyGroupHeader: true },
         stickyHeader: true,
       },
@@ -603,7 +605,7 @@ export const PinnedContained = meta.story({
   args: {
     schema: {
       rowKey: 'id',
-      features: { selection: 'multiple', expandable: true, stickyHeader: true },
+      features: { selection: true, expandable: true, stickyHeader: true },
       columns: pinnedColumns,
     },
     data: twoDevices,
@@ -621,7 +623,7 @@ export const AppearanceBoxed = meta.story({
   args: {
     schema: {
       rowKey: 'id',
-      features: { appearance: 'boxed', selection: 'multiple' },
+      features: { appearance: 'boxed', selection: true },
       columns: deviceColumns.slice(0, 2),
     },
     data: twoDevices,
@@ -637,7 +639,7 @@ export const LayoutPage = meta.story({
   args: {
     schema: {
       rowKey: 'id',
-      features: { selection: 'multiple', stickyHeader: true },
+      features: { selection: true, stickyHeader: true },
       columns: pinnedColumns,
     },
     data: twoDevices,
@@ -674,7 +676,7 @@ export const StackedComposite = meta.story({
   args: {
     schema: {
       rowKey: 'id',
-      features: { stacked: { below: 'sm' }, selection: 'multiple', expandable: true },
+      features: { stacked: { below: 'sm' }, selection: true, expandable: true },
       columns: [
         { id: 'name', header: 'Device', emphasis: 'high' },
         {

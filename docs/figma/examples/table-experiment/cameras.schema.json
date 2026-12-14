@@ -119,6 +119,6 @@
   ],
   "features": {
     "density": "comfortable",
-    "selection": "multiple"
+    "selection": true
   }
 }

@@ -54,7 +54,7 @@ in sync with the TypeScript by a test. Agents should start from the
 
 | Property | Type | Default |
 |---|---|---|
-| `selection` | `'none' \| 'multiple'` | `'none'` |
+| `selection` | `boolean` | `false` |
 | `expandable` | `boolean \| { when?: Condition }` | `false` |
 | `stickyHeader` | `boolean` | `false` |
 | `zebra` | `boolean` | `false` |

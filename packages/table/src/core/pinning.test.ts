@@ -15,7 +15,7 @@ const schema: TableSchema = {
     { id: 'more', header: 'More', pin: 'end', width: '48px' },
     { id: 'actions', header: 'Actions', pin: 'end', width: '120px' },
   ],
-  features: { selection: 'multiple', expandable: true },
+  features: { selection: true, expandable: true },
 };
 
 describe('getPinLayout', () => {

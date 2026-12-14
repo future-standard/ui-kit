@@ -19,11 +19,6 @@ describe('toggleRowSelection', () => {
     expect(toggleRowSelection(selection, 'a', true)).toBe(selection);
     expect(toggleRowSelection({}, 'a', false)).toEqual({});
   });
-
-  it('is a no-op in none mode', () => {
-    const selection = {};
-    expect(toggleRowSelection(selection, 'a', true, 'none')).toBe(selection);
-  });
 });
 
 describe('setSelectionForKeys', () => {

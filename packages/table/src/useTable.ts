@@ -175,11 +175,11 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> =
         );
       },
       toggleRowSelected: (key, value) => {
-        const mode = resolveFeatures(latest.current.options.schema).selection;
-        update('rowSelection', (current) => toggleRowSelection(current, key, value, mode));
+        if (!resolveFeatures(latest.current.options.schema).selection) return;
+        update('rowSelection', (current) => toggleRowSelection(current, key, value));
       },
       toggleAllRowsSelected: (value) => {
-        if (resolveFeatures(latest.current.options.schema).selection !== 'multiple') return;
+        if (!resolveFeatures(latest.current.options.schema).selection) return;
         const { keys } = latest.current.rowModel;
         update('rowSelection', (current) =>
           setSelectionForKeys(current, keys, value ?? getSelectionSummary(keys, current) !== 'all')

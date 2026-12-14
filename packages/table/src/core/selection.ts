@@ -1,4 +1,3 @@
-import type { SelectionMode } from './schema';
 import type { RowSelectionState } from './state';
 
 /** What the select-all control should show. */
@@ -11,10 +10,8 @@ export type SelectionSummary = 'none' | 'some' | 'all';
 export const toggleRowSelection = (
   selection: RowSelectionState,
   key: string,
-  value: boolean = !selection[key],
-  mode: SelectionMode = 'multiple'
+  value: boolean = !selection[key]
 ): RowSelectionState => {
-  if (mode === 'none') return selection;
   if (!value) {
     if (!selection[key]) return selection;
     const { [key]: _removed, ...rest } = selection;

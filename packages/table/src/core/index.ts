@@ -78,7 +78,6 @@ export type {
   ExpandableSchema,
   GroupingSchema,
   PinSide,
-  SelectionMode,
   StackedSchema,
   TableFeatures,
   TableSchema,
@@ -94,7 +93,6 @@ export {
   EMPHASES,
   PIN_SIDES,
   resolveFeatures,
-  SELECTION_MODES,
 } from './schema';
 export type { CellActionEvent, CellContext, RowHints, TableLabels } from './screen';
 // What a screen supplies and receives

@@ -88,7 +88,7 @@ describe('useTable', () => {
     });
 
     it('selects nothing when selection is off', () => {
-      const { result } = make({ schema: { ...cameraSchema, features: { selection: 'none' } } });
+      const { result } = make({ schema: { ...cameraSchema, features: { selection: false } } });
       act(() => result.current.toggleAllRowsSelected(true));
       act(() => result.current.toggleRowSelected('1'));
       expect(Object.keys(result.current.state.rowSelection)).toEqual([]);

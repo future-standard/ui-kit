@@ -44,7 +44,7 @@ const schema: TableSchema = {
     { id: 'clips', header: 'Clips', accessor: 'counts.clips', align: 'end', sortable: true },
     { id: 'lastSeen', header: 'Last seen', cell: { type: 'timestamp' }, visibleFrom: 'lg' },
   ],
-  features: { selection: 'multiple', stickyHeader: true },
+  features: { selection: true, stickyHeader: true },
 };
 
 <DataTable schema={schema} data={cameras} clientSorting cells={{ timestamp: TimestampCell }} />

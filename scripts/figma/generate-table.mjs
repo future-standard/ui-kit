@@ -411,7 +411,7 @@ const plan = {
   target: options.target,
   modeName: options.mode ?? cap(schema.id ?? 'table'),
   density: cap(schema.features?.density ?? 'normal'),
-  selection: schema.features?.selection ?? 'none',
+  selection: Boolean(schema.features?.selection),
   // `true` or `{ when }`: every row gets a toggle; rows failing `when` get the disabled one.
   expandable: Boolean(schema.features?.expandable),
   columns,

@@ -548,7 +548,7 @@ Now four short rules, one per breakpoint, only mark the table element
 | | |
 |---|---|
 | Recorded stories | 41 (was 36) |
-| Package tests | 131: 3 for the button, 128 for the table |
+| Package tests | 130: 3 for the button, 127 for the table |
 | Table stylesheet | 972 lines (was 1,331) |
 | Example code outside Storybook | None |
 
@@ -597,9 +597,17 @@ Leonard's feedback on the tables, and what was done for each.
 
 ### 11.1 Selection
 
-`features.selection` is `'none'` or `'multiple'`. `'single'` is gone, with its radio buttons,
-its rule, its styles and its story. The value stays a word, not on/off, so the schemas already
-written (the Figma examples among them) are unchanged.
+`features.selection` is on or off: `selection: true`. Single selection is gone, with its radio
+buttons, its rule, its styles and its story; and with only "none" and "multiple" left, Leonard
+chose on/off over the two words ("Update it").
+
+- The root's attribute is `data-selection="true"` (was `data-selection="multiple"`), which is
+  how every on/off feature is written. Six recorded files changed by that one attribute.
+- The eight Figma example schemas in `docs/figma/examples/` were changed with it, and the
+  generator and its Figma script read on/off. The scripts the generator writes for all eight
+  are the same as before apart from that value.
+- A schema that still says `'multiple'` or `'none'` is refused, with
+  `features.selection: must be a boolean`.
 
 ### 11.2 Sticky headers
 
@@ -632,7 +640,8 @@ table picks by whether it has a height:
 
 Having both at once (stick to the page, and scroll sideways with pinned columns) would need a
 script that moves the header as the page scrolls, or the newer scroll-driven animations in CSS.
-Neither was built.
+Neither was built. Asked whether screens need both, Leonard said "That's a possibility", so it
+is a likely follow-up and not a settled no.
 
 One more thing a reader will see: while one sticky group header gives way to the next, the two
 overlap for a moment, the next sliding over the last. Headers inside one table cannot push each
@@ -661,10 +670,30 @@ The earlier example, a sticky header in a table with a height, stays on the Docs
 The last row before a group's header draws no line under it, in the table and in the stacked
 card layout. When that last row is open, its drawer draws none.
 
-### 11.5 Recorded files
+### 11.5 The Responsive story, in a box to drag
+
+Asked for by Leonard: "wrap it in a resizable container that allows us to drag to resize it and
+see it going from table down through the various stacked sizes", with "some toggles to jump to
+the key sizes".
+
+The story had drawn the table three times, in boxes of 360, 600 and 840px. It now draws it
+once, in a box whose edge is dragged (or moved with the arrow keys). Above the box are a button
+for each of those widths, one for full width, and the width the box has now. It is a setting
+any story can use (`parameters.widths`), and it replaces the three boxes, which nothing else
+used.
+
+The box is Storybook's and is not recorded. Nothing is lost by that: the table's markup is the
+same at every width, and it is the stylesheet that responds. Checked in the browser: stacked
+cards at 360px, the combined Traffic column at 600px, separate In and Out at 840px.
+
+### 11.6 Recorded files
 
 41 stories, as before: `SelectionSingle` is removed and `Sticky header` (on the page) is new.
-Three existing files changed on purpose: `sticky-header` was renamed `sticky-header-inside`
-with the same content; `layout-page` has the offset's new name; `grouping` gained a height, so
-that it still records sticky headers inside a table.
+Changed on purpose:
+
+- `sticky-header` was renamed `sticky-header-inside`, with the same content.
+- `layout-page` has the offset's new name; `grouping` gained a height, so that it still records
+  sticky headers inside a table.
+- Six files have `data-selection="true"` where they had `"multiple"`.
+- `responsive` holds the table once where it held it three times.
 

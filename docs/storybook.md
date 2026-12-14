@@ -99,7 +99,7 @@ reads as overload, and most of the entries differ only in colour.
 |---|---|---|
 | `respond` | a story | What the screen around the component does when the component reports something: plain functions by callback name. Storybook plays the screen, so no back end has to run (section 5) |
 | `each` | a story | A list of settings, each laid over the story's own: the story draws one component per entry. Centred components sit in a row; full-width ones one under the other |
-| `widths` | a story | The same story in a box of each width, for a component that responds to the width of what it is in (the table uses container queries) |
+| `widths` | a story | Draws the story in a box that can be made narrower and wider, for a component that responds to the width of what it is in (the table uses container queries). The box's edge is dragged, or moved with the arrow keys; above it is a button for each width listed, one for full width, and the width the box has now. The box is Storybook's and is not recorded: the markup is the same at every width |
 | `toProps` | the component | For controls that are not props. The table's feature switches are entries of its schema; `toProps` turns a story's settings into props. What is drawn and the code are both made from the result |
 | `snippet` | either | How to write what cannot be printed from its value: `named` (values that have a name in the reader's code, such as `{ devices }`), `props` (source text by prop name, such as `{ icon: '<DownloadIcon />' }`), `code` (the whole snippet, hand-written) |
 | `kit` | the component | What the docs page cannot work out: `imports` when they are more than the component from its package; `switches` (controls that are not props); `guides` (links to longer documents); `example` for a page about an example and not one component (the table's parts): its code is shown under it and there is no Props section |
@@ -295,7 +295,7 @@ order in `.storybook/main.ts`. A link to a document that has no page is shown as
 |---|---|
 | `main.ts` | Where stories are found, source aliases for the kit's packages, the sidebar's order, the `test-only` tag, telemetry off |
 | `preview.tsx` | Applies the rest to every story: the docs page, the code, `drawStory`, `checkStory`; the theme toolbar |
-| `drawStory.tsx` | Draws a story: once, once per entry of `each`, or once per width. Plays the screen for a story with `respond` |
+| `drawStory.tsx` | Draws a story: once, or once per entry of `each`; in a box that can be resized for a story with `widths`. Plays the screen for a story with `respond` |
 | `recording.ts` | Records what a story drew, `steps`, and `checkStory` |
 | `serialize.ts` | Turns markup into the stable text the recorded files are made of |
 | `snippets.ts` | The code under each example |

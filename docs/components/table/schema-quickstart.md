@@ -35,7 +35,7 @@ property reference is [schema.md](./schema.md); the machine-readable definition 
     { "id": "status", "header": "Status", "cell": { "type": "status", "options": { "tones": { "online": "success", "offline": "danger" } } } },
     { "id": "updatedAt", "header": "Updated", "cell": { "type": "timestamp", "options": { "secondary": "relative" } }, "sortable": true }
   ],
-  "features": { "selection": "multiple", "stickyHeader": true }
+  "features": { "selection": true, "stickyHeader": true }
 }
 ```
 
@@ -58,7 +58,7 @@ property reference is [schema.md](./schema.md); the machine-readable definition 
       { "id": "delete", "label": "Delete", "design": "danger", "iconOnly": true, "icon": "delete" }
     ] } }, "align": "end", "width": "96px", "pin": "end" }
   ],
-  "features": { "selection": "multiple", "stickyHeader": true }
+  "features": { "selection": true, "stickyHeader": true }
 }
 ```
 
@@ -93,7 +93,7 @@ Runtime (not schema): `state.sorting` + `onSortingChange`, `state.rowSelection` 
 **Mobile cards**
 
 ```json
-"features": { "stacked": { "below": "md" }, "selection": "multiple" }
+"features": { "stacked": { "below": "md" }, "selection": true }
 ```
 
 The `emphasis: "high"` column becomes the card title; give it one.

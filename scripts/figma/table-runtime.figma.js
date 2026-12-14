@@ -308,11 +308,9 @@ const run = async (PLAN, IDS, figma) => {
   // columns aligned but shows no control). Every body row of an expandable table gets a toggle;
   // rows that cannot expand (features.expandable.when fails) get the ghosted Disabled one.
   const utilities = async (parent, kind, canExpand = true) => {
-    if (PLAN.selection !== 'none') {
+    if (PLAN.selection) {
       const control =
-        PLAN.selection === 'multiple' && kind !== 'spacer'
-          ? ['Table/Selection Control', 'State=Unchecked']
-          : null;
+        PLAN.selection && kind !== 'spacer' ? ['Table/Selection Control', 'State=Unchecked'] : null;
       await utility(parent, kind === 'body' ? 'Select' : 'Select All', control, kind === 'header');
     }
     if (PLAN.expandable) {
@@ -491,14 +489,14 @@ const run = async (PLAN, IDS, figma) => {
     created.push(f.id);
     const titleSpec = stacked.titleIndex >= 0 ? specs[stacked.titleIndex] : null;
     const title = titleSpec && titleSpec.kind === 'text' ? titleSpec.value : '';
-    if (title || PLAN.selection !== 'none' || PLAN.expandable) {
+    if (title || PLAN.selection || PLAN.expandable) {
       const head = (await setNode('Table/Card Header')).createInstance();
       head.name = 'Card Header';
       f.appendChild(head);
       head.setProperties(
         propsByName(head, {
           Title: title,
-          Selectable: PLAN.selection === 'multiple',
+          Selectable: PLAN.selection,
           Expandable: PLAN.expandable,
         })
       );

@@ -94,7 +94,7 @@ export const getRootAttributes = (
     'data-table-id': schema.id,
     'data-density': features.density,
     'data-appearance': features.appearance,
-    'data-selection': features.selection === 'none' ? undefined : features.selection,
+    'data-selection': flag(features.selection),
     'data-zebra': flag(features.zebra),
     'data-sticky-header': flag(features.stickyHeader),
     'data-expandable': flag(Boolean(features.expandable)),
@@ -192,7 +192,7 @@ export const getRowAttributes = <TRow>(
   schema: TableSchema,
   { tone, state, hasDrawer = true }: RowAttributeOptions = {}
 ): Attributes => {
-  const selectable = resolveFeatures(schema).selection !== 'none';
+  const selectable = resolveFeatures(schema).selection;
   // A row opens only when its own rule allows it and there is something to show.
   const canOpen = row.canExpand && hasDrawer;
   return {

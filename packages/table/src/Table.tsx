@@ -247,7 +247,7 @@ export const Head = ({ children, className, ...props }: ComponentPropsWithRef<'t
   const { columns } = table;
   const features = resolveFeatures(table.schema);
   const utilityCount = getUtilityColumnCount(table.schema);
-  const selectable = features.selection !== 'none';
+  const selectable = features.selection;
 
   return (
     <thead {...getHeadAttributes()} className={cx(styles.head, className)} {...props}>
@@ -431,7 +431,7 @@ export type RowProps<TRow> = ComponentPropsWithRef<'tr'> & {
 export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow>) => {
   const { table, labels, getRowHints, renderDrawer } = useTableContext<TRow>();
   const features = resolveFeatures(table.schema);
-  const selectable = features.selection !== 'none';
+  const selectable = features.selection;
   const hints = { ...getRowHints?.(row), hasDrawer: Boolean(renderDrawer) };
 
   return (

@@ -83,7 +83,8 @@ describe('validateSchema', () => {
     const bad = {
       ...cameraSchema,
       features: {
-        selection: 'many',
+        // On or off. The words it took before (`'multiple'`, `'none'`) are refused.
+        selection: 'multiple',
         density: 'tight',
         zebra: 'yes',
         stacked: { below: 'xs' },
@@ -91,8 +92,8 @@ describe('validateSchema', () => {
       },
     };
     expect(paths(bad)).toEqual([
-      'features.selection',
       'features.density',
+      'features.selection',
       'features.zebra',
       'features.stacked.below',
       'features.grouping.by',

@@ -81,7 +81,7 @@ export type PinLayout = {
 /** Number of leading utility columns (selection, expand) a schema renders. */
 export const getUtilityColumnCount = (schema: TableSchema): number => {
   const features = resolveFeatures(schema);
-  return (features.selection !== 'none' ? 1 : 0) + (features.expandable ? 1 : 0);
+  return (features.selection ? 1 : 0) + (features.expandable ? 1 : 0);
 };
 
 const sum = (terms: readonly string[]): string =>

@@ -2,15 +2,7 @@
 // (This test reads the schema file from disk.)
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  ALIGNMENTS,
-  APPEARANCES,
-  BREAKPOINTS,
-  DENSITIES,
-  EMPHASES,
-  PIN_SIDES,
-  SELECTION_MODES,
-} from './schema';
+import { ALIGNMENTS, APPEARANCES, BREAKPOINTS, DENSITIES, EMPHASES, PIN_SIDES } from './schema';
 import { cameraSchema } from './table.fixtures';
 import { validateSchema } from './validate';
 
@@ -32,7 +24,7 @@ describe('table.schema.json', () => {
     expect(json.$defs.Column.properties.align.enum).toEqual([...ALIGNMENTS]);
     expect(json.$defs.Column.properties.emphasis.enum).toEqual([...EMPHASES]);
     expect(json.$defs.Column.properties.pin.enum).toEqual([...PIN_SIDES]);
-    expect(json.$defs.Features.properties.selection.enum).toEqual([...SELECTION_MODES]);
+    expect(json.$defs.Features.properties.selection.type).toBe('boolean');
     expect(json.$defs.Features.properties.density.enum).toEqual([...DENSITIES]);
     expect(json.$defs.Features.properties.appearance.enum).toEqual([...APPEARANCES]);
   });

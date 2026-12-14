@@ -139,7 +139,7 @@
     "density": "normal",
     "zebra": false,
     "stickyHeader": true,
-    "selection": "multiple",
+    "selection": true,
     "expandable": true,
     "grouping": {
       "by": "status",

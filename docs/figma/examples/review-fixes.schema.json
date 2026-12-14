@@ -33,7 +33,7 @@
   ],
   "features": {
     "density": "comfortable",
-    "selection": "multiple",
+    "selection": true,
     "expandable": { "when": { "accessor": "status", "not": "offline" } }
   }
 }

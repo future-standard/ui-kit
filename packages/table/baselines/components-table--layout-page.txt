@@ -2,7 +2,7 @@
 # The page layout: no scroll wrapper, pins ignored, sticky offset on the root
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-selection="multiple" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 56px">
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-selection="true" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 56px">
   <table class="table" data-ui="table-element" role="table">
     <thead class="head" data-ui="table-head" role="rowgroup">
       <tr class="headerRow" data-ui="table-header-row">

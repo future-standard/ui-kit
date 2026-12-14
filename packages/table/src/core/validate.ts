@@ -5,7 +5,6 @@ import {
   DENSITIES,
   EMPHASES,
   PIN_SIDES,
-  SELECTION_MODES,
   type TableSchema,
 } from './schema';
 
@@ -180,9 +179,6 @@ export const validateSchema = (schema: unknown): SchemaIssue[] => {
 
     if (isRecord(schema.features)) {
       const f = schema.features;
-      if (f.selection !== undefined && !isOneOf(f.selection, SELECTION_MODES)) {
-        issue('features.selection', `must be one of ${SELECTION_MODES.join(', ')}`);
-      }
       if (f.density !== undefined && !isOneOf(f.density, DENSITIES)) {
         issue('features.density', `must be one of ${DENSITIES.join(', ')}`);
       }
@@ -200,7 +196,7 @@ export const validateSchema = (schema: unknown): SchemaIssue[] => {
       } else if (f.expandable !== undefined && typeof f.expandable !== 'boolean') {
         issue('features.expandable', 'must be a boolean or { when: condition }');
       }
-      for (const prop of ['stickyHeader', 'zebra'] as const) {
+      for (const prop of ['selection', 'stickyHeader', 'zebra'] as const) {
         if (f[prop] !== undefined && typeof f[prop] !== 'boolean') {
           issue(`features.${prop}`, 'must be a boolean');
         }

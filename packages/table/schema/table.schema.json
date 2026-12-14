@@ -125,9 +125,9 @@
       "additionalProperties": true,
       "properties": {
         "selection": {
-          "type": "string",
-          "enum": ["none", "multiple"],
-          "default": "none"
+          "type": "boolean",
+          "default": false,
+          "description": "Rows can be selected: a checkbox on every row, and one in the header for all of them."
         },
         "expandable": {
           "default": false,

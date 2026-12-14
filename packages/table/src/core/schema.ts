@@ -33,13 +33,6 @@ export type Density = (typeof DENSITIES)[number];
 export const APPEARANCES = ['open', 'boxed'] as const;
 export type Appearance = (typeof APPEARANCES)[number];
 
-/**
- * Row selection. `multiple`: a checkbox on every row and one in the header for all of them.
- * `none` (default): no selection column.
- */
-export const SELECTION_MODES = ['none', 'multiple'] as const;
-export type SelectionMode = (typeof SELECTION_MODES)[number];
-
 /** Side a column is locked to while the rest scroll horizontally. */
 export const PIN_SIDES = ['start', 'end'] as const;
 export type PinSide = (typeof PIN_SIDES)[number];
@@ -111,7 +104,8 @@ export type ExpandableSchema = {
 };
 
 export type TableFeatures = {
-  selection?: SelectionMode;
+  /** Rows can be selected: a checkbox on every row, and one in the header for all of them. */
+  selection?: boolean;
   /** Stack rows into cards below a container breakpoint. */
   stacked?: StackedSchema;
   /** Rows can open a drawer beneath them: `true` for every row, or `{ when }` for some. */
@@ -141,7 +135,7 @@ export type TableSchema = {
 export const DEFAULT_CELL: CellSchema = { type: 'text' };
 
 export const DEFAULT_FEATURES: Required<Omit<TableFeatures, 'grouping' | 'stacked'>> = {
-  selection: 'none',
+  selection: false,
   expandable: false,
   stickyHeader: false,
   zebra: false,

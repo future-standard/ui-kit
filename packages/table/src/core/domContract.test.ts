@@ -20,7 +20,7 @@ describe('getRootAttributes', () => {
       'data-table-id': 'cameras',
       'data-density': 'normal',
       'data-appearance': 'open',
-      'data-selection': 'multiple',
+      'data-selection': 'true',
       'data-zebra': 'true',
       'data-expandable': 'true',
       'data-status': 'loading',
