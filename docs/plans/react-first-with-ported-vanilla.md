@@ -1,8 +1,12 @@
 # React First, with a Ported Vanilla Kit — Plan
 
-Status: **Proposed (2026-12-14), for review. Nothing built yet.** · Branch: `feature/react-first`
-(off `feature/table-framework-free-core-with-storybook`) · Vanilla kit: a separate repository,
-to begin as a local one beside this one
+Status: **Agreed as an experiment (2026-12-14). Phase 1, the React version, in progress.** ·
+Branch: `feature/react-first` (off `feature/table-framework-free-core-with-storybook`) · Vanilla
+kit: a separate repository, to begin as a local one beside this one
+
+This is an experimental phase. It may be taken through to the production kit, or what is learned
+may be redone from `main`. It does not have to be perfect; it has to show whether the direction
+works.
 
 The direction built so far (one framework-free source drawn by a React renderer and a plain-DOM
 renderer) is **pinned, not dropped**: it stays on
@@ -215,56 +219,64 @@ port needs, and the engine is the vanilla kit's foundation.
 | Vanilla user writes | Function calls | JSX, or function calls |
 | Auditing the vanilla kit | Shares a repository with React code | On its own |
 
-## 5. Carrying it out
+## 5. Decisions (Leonard, 2026-12-14)
 
-Each phase ends with a check that can be read off, and nothing moves on until it passes.
-
-**Phase 0 — Pin and agree.** Push the pinned branch so it is safe. Agree the decisions in
-section 6.
-
-**Phase 1 — The React-only kit** (`feature/react-first`).
-- `Button`, the table's parts and its cells become plain React components with their own markup.
-- Removed from this repository: the description format and its renderers (`packages/view`),
-  the plain-DOM table (`table-dom`), the `describe` files and `/core` entries, `apps/plain`.
-- Kept: the table's logic, the CSS modules, the theme, the stories and their recorded output,
-  Storybook as the documentation hub with its generated page, sidebar rules and guides.
-- The Storybook setup loses everything that existed for two forms.
-- **Done when:** all 36 recorded files are reproduced with no change, and lint, type-check,
-  tests and build pass.
-
-**Phase 2 — The vanilla kit, first pass** (a new local repository beside this one).
-- Starts from the engine on the pinned branch, and the same tooling as here.
-- A script copies the shared files and records which commit they came from.
-- Components are ported from the React ones, as components that work as JSX tags.
-- Its own Storybook, same stories, showing JSX; the page with no build step moves here.
-- A porting guide is written from what the port needed.
-- **Done when:** the same 36 recorded files pass unchanged, and nothing shipped mentions React.
-
-**Phase 3 — Prove the port (go or no-go).** Three real changes made in React, each ported by
-Claude run from the command line with only the change and the guide:
-1. a new setting on the button;
-2. a new cell;
-3. something with state and keyboard behaviour of its own.
-
-Recorded for each: did it pass unaided, how long, what it cost, what a person had to fix, what
-the tests missed.
-**Go when:** the first two pass unaided and the third needs only additions to the guide.
-
-**Phase 4 — Automate.** The workflow in the vanilla repository, started by a merge here; the
-copy script, the port, the checks, the pull request. Review by a person.
-**Done when:** a run of merges here is ported with no hand edits.
-
-**Phase 5 — Release and documentation.** Versions in step, published names, the two Storybooks
-linked, and the approach documents rewritten for this direction.
-
-## 6. Decisions needed before Phase 1
-
-| # | Decision | Recommended |
+| # | Question | Decided |
 |---|---|---|
-| 1 | How the vanilla kit updates the page (3.1) | Descriptions and the small renderer that exists |
-| 2 | React's prop names in vanilla JSX (3.2a) | Yes, so shared files are the same text |
-| 3 | Logic stays in plain TypeScript modules here, copied not ported (3.5a) | Yes |
-| 4 | Port after merge, or alongside the pull request (3.6a) | After merge, reviewed by a person, to begin with |
-| 5 | The table as one package in this repository, now that the plain-DOM package goes | Yes, as its own step after Phase 1's check passes |
+| 1 | What the React kit is | **Ordinary React, as in `scorer-ui-kit`**: components, and hooks that serve React projects (`useTable`, `useThemeToggle`, and the like as components need them) |
+| 2 | What the vanilla kit is | **Components.** What a component needs to work is ported. State management beyond that is the implementer's choice, so React-only conveniences such as hooks have no vanilla counterpart |
+| 3 | How the vanilla kit draws and updates (3.1) | **A basic renderer, offered as an example pattern.** It can be used in a project, but an engineer is expected to replace it with their own. The kit stays unopinionated about it |
+| 4 | Prop names in vanilla JSX (3.2a) | **React's names**, mirrored, to keep the two repositories as alike as possible |
+| 5 | Logic in plain TypeScript, copied not ported (3.5a) | **Yes** |
+| 6 | The table | **One package** |
+| 7 | When to port (3.6a) | Not important yet. The thinking: a merge to `main` in the lead repository starts a Claude task somewhere; it does the port on a new branch and opens a pull request to `main` in the vanilla repository. Possibly also a branch that every port is merged to automatically |
 
-Can wait: where the port runs (our own CI or the hosted tasks), published names, automatic merge.
+**On decision 3.** It follows that a vanilla component must not depend on the renderer: it
+returns a plain description of its markup, and the renderer is one small way of putting that on
+a page. Section 3.1's option A stands, with the renderer as an example and not the kit's engine.
+
+**On decision 7, the open point: what if a port's pull request is rejected.** Ports are made in
+order and each builds on the last, so one cannot simply be dropped: the next would be made on
+top of nothing. Two ways to keep it simple. A rejected port is **amended, not removed**: the fix
+goes on the same branch, or as a new change in the lead repository that is ported after it. And
+the automatically merged branch is the only place ports land unseen; `main` in the vanilla
+repository moves forward only to a commit on that branch that a person has accepted. Rolling
+back then means not moving `main` forward, and nothing has to be re-merged.
+
+## 6. Carrying it out
+
+Three phases, in the order agreed. Each ends with a check that can be read off.
+
+**Phase 1 — The React version** (`feature/react-first`). *In progress.*
+- `Button`, the table's parts and its cells become plain React components with their own markup.
+- The table becomes one package: `@future-standard-ui/table`, with its logic in plain TypeScript
+  under `src/core/` (also importable on its own as `@future-standard-ui/table/core`).
+- Removed from this repository: the description format and its renderers (`packages/view`),
+  the plain-DOM table (`table-dom`), the `describe` files, `apps/plain`.
+- Kept: the logic, the CSS modules, the theme, the stories and their recorded output, Storybook
+  as the documentation hub with its generated page, sidebar rules and guides.
+- The Storybook setup loses everything that existed for two forms.
+- **Done when:** every recorded file is reproduced with no change, and lint, type-check, tests
+  and build pass. Then the example components are reviewed before Phase 2 starts.
+
+**Phase 2 — The vanilla kit** (a new local repository beside this one).
+- The same import structure and the same tooling as here.
+- A script copies the shared files (CSS modules, theme, logic, stories, recorded output) and
+  records which commit they came from.
+- Components are ported from the React ones, usable as JSX tags, with a basic renderer as an
+  example.
+- Its own Storybook, same stories, showing JSX. The page with no build step moves here.
+- A porting guide is written from what the port needed.
+- **Done when:** the same recorded files pass unchanged, nothing shipped mentions React, and the
+  result has been looked at and judged good.
+
+**Phase 3 — The porting workflow, as a proof of concept.** Not a working pipeline yet: enough to
+show it can work.
+- A few real changes made in React (a new setting on the button, a new cell, something with
+  state and keyboard behaviour of its own), each ported by Claude run from the command line with
+  only the change and the porting guide.
+- Recorded for each: did it pass unaided, how long, what it cost, what a person had to fix, what
+  the tests missed.
+- A written design for the automated version (where it runs, what starts it, the branch that
+  ports land on), from what the trial showed.
+- **Done when:** there is enough evidence to say whether to build the pipeline.
