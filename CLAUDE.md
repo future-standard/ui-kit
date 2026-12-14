@@ -56,14 +56,17 @@ Always use `pnpm` — never `npx`.
 - Styling contract: `@layer component`, state as `data-*` attributes, an un-hashed `data-ui="<part>"` on every part (unique across packages, checked by `pnpm run check`), colour only through the theme's aliases
 - **Custom properties are named for what they are, with the component's name first, and never
   with an underscore:** `--button-height`, `--table-row-height`, `--table-cell-thumbnail-width`.
-  - **A value a product may want to change belongs in the theme** (`packages/theme/src/`:
+  - **A value a product may want to change is a token in the theme** (`packages/theme/src/`:
     `components.css` for sizes, `colors.aliases.css` for colour), so it can be customised there.
-    The component reads the token, and gives it another value on its own element for a variant
-    or a state (`&[data-size="small"] { --button-height: 28px; }`).
+  - **Where a value depends on a variant** (a density, an appearance), the theme has one token
+    per variant, `--<component>-<variant>-<thing>`, and the component has its own value,
+    `--<component>-<thing>`. The component sets its own value on its root to the standard
+    variant's token, then switches it by attribute:
+    `--table-row-height: var(--table-normal-row-height);` and
+    `&[data-density="compact"] { --table-row-height: var(--table-compact-row-height); }`.
+    Every instance sets its own, so one placed inside another does not take the outer one's.
   - **A value that belongs to one instance** (a table's maximum height, a pinned column's
     offset) is a property set on that element, named the same way.
-  - A second name for the same thing is only for a value worked out from several tokens
-    (`--table-surface`).
 
 ## Stories and tests
 

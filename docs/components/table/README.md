@@ -278,30 +278,29 @@ Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `ove
 }
 ```
 
-The table's structural defaults are tokens in the theme, so a product can also change them for
-every table at once:
+The table's sizes are tokens in the theme, one set per density and per appearance, so a product
+can change them for every table at once:
 
 ```css
 :root {
-  --table-row-height: 44px;
-  --table-cell-padding-x: 16px;
+  --table-normal-row-height: 44px;
+  --table-compact-row-height: 32px;
 }
 ```
 
-| Token | Default | Compact | Comfortable | Boxed |
-|---|---|---|---|---|
-| `--table-row-height` | 48px | 36px | 56px | |
-| `--table-cell-padding-x` | 12px | 8px | 16px | |
-| `--table-font-size` | 14px | 13px | | |
-| `--table-header-font-size` | 14px | | | 13px |
-| `--table-header-letter-spacing` | 0.4px | | | 0.02em |
-| `--table-cell-font-weight` | 400 | | | 500 |
-| `--table-radius` | 0px | | | 4px |
-| `--table-border-width` | 1px | | | |
-| `--table-utility-width` | 40px | | | |
+| What the table uses | Theme tokens it is set from |
+|---|---|
+| `--table-row-height` | `--table-normal-row-height` 48px · `--table-compact-row-height` 36px · `--table-comfortable-row-height` 56px |
+| `--table-cell-padding-x` | `--table-normal-cell-padding-x` 12px · `--table-compact-cell-padding-x` 8px · `--table-comfortable-cell-padding-x` 16px |
+| `--table-font-size` | `--table-normal-font-size` 14px · `--table-compact-font-size` 13px · `--table-comfortable-font-size` 14px |
+| `--table-header-font-size` | `--table-open-header-font-size` 14px · `--table-boxed-header-font-size` 13px |
+| `--table-header-letter-spacing` | `--table-open-header-letter-spacing` 0.4px · `--table-boxed-header-letter-spacing` 0.02em |
+| `--table-cell-font-weight` | `--table-open-cell-font-weight` 400 · `--table-boxed-cell-font-weight` 500 |
+| `--table-radius` | `--table-open-radius` 0px · `--table-boxed-radius` 4px |
+| `--table-border-width`, `--table-utility-width` | used as they are: 1px, 40px |
 
-The theme holds the default column. The other columns are values the table gives itself for a
-density or an appearance; they are in the table's stylesheet today, not yet in the theme.
+Change a theme token to change every table of that density or appearance. Set the left-hand
+name on one table (as in the block above) to change only that table.
 
 ## Without React
 

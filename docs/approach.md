@@ -74,7 +74,8 @@ packages/table/src/
   kit uses the same files.
 - Custom properties are named for what they are, component first, with no underscore
   (`--button-height`, `--table-row-height`). What a product may want to change is a token in
-  the theme; the component gives it another value on its own element for a variant.
+  the theme, one per variant where it varies (`--table-compact-row-height`); the component sets
+  its own value from the token for its variant.
 
 The full list, for anyone changing the code, is [`CLAUDE.md`](../CLAUDE.md). The smallest
 example is [the button](./components/button/README.md).

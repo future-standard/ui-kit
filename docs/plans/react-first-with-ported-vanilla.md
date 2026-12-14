@@ -349,14 +349,19 @@ are rewritten in Phase 3's documentation step; if not, nothing has been lost.
 
 Decision 8 was applied to the three stylesheets before the vanilla kit copies them.
 
-- **Button.** The second name is gone. The button reads the theme's `--button-height`,
+- **Table sizes are in the theme, one token per variant.** Per density: row height, cell
+  padding and text size (`--table-normal-row-height`, `--table-compact-row-height`,
+  `--table-comfortable-row-height`, and so on). Per appearance: header text size, header letter
+  spacing, cell weight and radius (`--table-open-*`, `--table-boxed-*`). The table has its own
+  value for each (`--table-row-height`), set on its root to the standard variant's token and
+  switched by attribute.
+- **A table inside another keeps its own density and structure**, because every table sets
+  those values for itself. Checked: a standard table placed inside a compact one gets 48px rows,
+  and an open one inside a boxed one gets no radius.
+- **Button.** The second name is gone: it reads the theme's `--button-height`,
   `--button-h-padding` and `--button-font-size`, and a size gives them other values on the
-  button itself.
-- **Table.** Nine structural defaults moved into the theme (`packages/theme/src/components.css`):
-  row height, cell padding, text sizes, header letter spacing, cell weight, radius, border
-  width, utility width. A product can now change them for every table from `:root`; before,
-  they could only be changed by targeting a table. A density or an appearance still gives them
-  other values on the table.
+  button itself. Its size scale (24, 28, 40px) is still written in its stylesheet; moving it to
+  theme tokens the same way as the table's densities is the natural next step.
 - **A row's colour and a progress bar's fill** use the theme's token directly, given another
   value on the element for each state.
 - **Values that belong to one table or one cell** kept a name of their own:
@@ -367,12 +372,10 @@ Decision 8 was applied to the three stylesheets before the vanilla kit copies th
 colours, sticky and pinned offsets) were the same before and after. 14 recorded files changed,
 each exactly the old file with the properties renamed in inline styles.
 
-**Two things this leaves open**
+**What is left**
 
-- The values a density or an appearance sets (compact 36px, comfortable 56px, boxed radius 4px)
-  are still in the table's stylesheet. To make those customisable from the theme too, each
-  needs a token of its own (`--table-compact-row-height`, say). The boxed colours already work
-  this way.
-- A table placed inside another table (in a drawer) takes the outer table's density and
-  appearance values unless it sets its own. That was already true of the boxed colours; it is
-  now true of the structural values as well.
+- An open table inside a boxed one still takes the boxed table's colours. The colours are the
+  one place a boxed table changes the theme's own tokens on itself, so an inner table has no
+  name left to read the open colours from. No selector can stop it, because it is inheritance,
+  not a rule matching the wrong element. Closing it means `--table-open-*` colour tokens, the
+  same pattern as the sizes; about 15 of them. Left as an accepted edge case.

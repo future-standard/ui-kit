@@ -6,9 +6,10 @@
  *  - States are data attributes emitted by table-core's DOM contract (see
  *    docs/components/table/dom-contract.md). Never rely on DOM shape.
  *  - Colour comes only from `--table-*` theme aliases (packages/theme/src/colors.aliases.css).
- *  - Structure a product may want to change (row height, padding, text sizes, radius) comes
- *    from `--table-*` tokens in the theme (packages/theme/src/components.css). A density or an
- *    appearance gives them other values on the table itself.
+ *  - Structure a product may want to change (row height, padding, text sizes, radius) is a
+ *    token in the theme (packages/theme/src/components.css), one per density or appearance
+ *    where it varies by one. The table sets its own value from the token for its density and
+ *    appearance, below.
  *  - Values that belong to one table (its maximum height, a pinned column's offset) are
  *    `--table-*` properties set on that table.
  *  - The old kit's CSS is unlayered and beats this layer, so every property our own anchors,
@@ -23,7 +24,20 @@
  */
 @layer component {
   .root {
-    /* This table's own values: set from its props, or worked out from the theme's. */
+    /* Density. The table's own sizes, from the theme's tokens: the standard density first,
+       then the others by attribute. Every table sets these for itself, so a table inside
+       another does not take the outer one's density. */
+    --table-row-height: var(--table-normal-row-height);
+    --table-cell-padding-x: var(--table-normal-cell-padding-x);
+    --table-font-size: var(--table-normal-font-size);
+
+    /* Appearance. The same way: `open` first, `boxed` by attribute further down. */
+    --table-header-font-size: var(--table-open-header-font-size);
+    --table-header-letter-spacing: var(--table-open-header-letter-spacing);
+    --table-cell-font-weight: var(--table-open-cell-font-weight);
+    --table-radius: var(--table-open-radius);
+
+    /* This table's own values: set from its props, or worked out from the ones above. */
     --table-max-height: none;
     --table-sticky-top: 0px;
     --table-header-height: var(--table-row-height);
@@ -46,22 +60,23 @@
     line-height: 1.4;
 
     &[data-density="compact"] {
-      --table-row-height: 36px;
-      --table-cell-padding-x: 8px;
-      --table-font-size: 13px;
+      --table-row-height: var(--table-compact-row-height);
+      --table-cell-padding-x: var(--table-compact-cell-padding-x);
+      --table-font-size: var(--table-compact-font-size);
     }
 
     &[data-density="comfortable"] {
-      --table-row-height: 56px;
-      --table-cell-padding-x: 16px;
+      --table-row-height: var(--table-comfortable-row-height);
+      --table-cell-padding-x: var(--table-comfortable-cell-padding-x);
+      --table-font-size: var(--table-comfortable-font-size);
     }
 
     /* Boxed: a bordered box with its own surface. */
     &[data-appearance="boxed"] {
-      --table-header-font-size: 13px;
-      --table-header-letter-spacing: 0.02em;
-      --table-cell-font-weight: 500;
-      --table-radius: 4px;
+      --table-header-font-size: var(--table-boxed-header-font-size);
+      --table-header-letter-spacing: var(--table-boxed-header-letter-spacing);
+      --table-cell-font-weight: var(--table-boxed-cell-font-weight);
+      --table-radius: var(--table-boxed-radius);
       --table-frame-color: var(--table-border-color);
       --table-surface: var(--table-background);
 
