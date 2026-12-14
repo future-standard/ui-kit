@@ -53,7 +53,7 @@ ungrouped columns.
 
 | Attribute | Values | From |
 |---|---|---|
-| `data-layout` | `contained` `page` | `layout`. Left out, `DataTable` works it out: `page` for a table with a sticky header and no `maxHeight`, otherwise `contained` |
+| `data-layout` | `contained` `page` | What scrolls up and down. `contained`: the table, which was given a height (`maxHeight`). `page`: the page, with the table as tall as its rows |
 | `data-table-id` | schema `id` | `schema.id` |
 | `data-density` | `compact` `normal` `comfortable` | `features.density` (default `normal`) |
 | `data-appearance` | `open` `boxed` | `features.appearance` (default `open`); always present |
@@ -75,7 +75,7 @@ ungrouped columns.
 | `data-align` | `start` `center` `end` | `column.align` (default `start`) |
 | `data-emphasis` | `low` `normal` `high` | `column.emphasis` (default `normal`) |
 | `data-pin` | `start` `end` (omitted when unpinned) | runtime `columnPinning` state, seeded from `column.pin` |
-| `data-pin-edge` | presence | innermost pinned column on its side; where the divider/shadow is drawn. Absent in `page` layout. |
+| `data-pin-edge` | presence | innermost pinned column on its side; where the divider/shadow is drawn. |
 | `data-visible-from` | `sm` `md` `lg` `xl` | `column.visibleFrom` — CSS hides below this container breakpoint |
 | `data-visible-until` | `sm` `md` `lg` `xl` | `column.visibleUntil` — CSS hides at and above this breakpoint |
 
@@ -116,7 +116,7 @@ Body cells add:
 |---|---|---|---|
 | `--table-pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.pinLayout.get(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
 | `--table-max-height` | root | CSS length | `maxHeight` prop |
-| `--table-sticky-offset` | root | CSS length | `stickyOffset` prop. Also a theme token, for every table at once. Used in the `page` layout |
+| `--table-sticky-offset` | root | CSS length | `stickyOffset` prop. Also a theme token, for every table at once. Where a sticky header rests below the top of the screen, in the `page` layout |
 | `--table-cell-thumbnail-width`, `--table-cell-thumbnail-height` | a thumbnail cell's image or placeholder | CSS length | the column's `width`, `height` and `aspectRatio` options |
 | `--table-cell-truncate-max-width` | a truncate cell | CSS length | the column's `maxWidth` option |
 

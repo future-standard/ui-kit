@@ -713,12 +713,12 @@ What is not finished, not checked, or left as it is on purpose, as the React kit
 
 | | State |
 |---|---|
-| A header that sticks to the screen on a table that also scrolls sideways or pins columns | Not built. Leonard: "That's a possibility". Needs a script that moves the header as the page scrolls (11.2) |
-| Sticky group headers | While one gives way to the next, the two overlap for a moment. Headers in one table cannot push each other out |
-| A table inside a boxed table | Keeps its own density and stacking, but takes the outer table's colours. Accepted (section 8) |
+| A header that sticks to the screen on a table that also scrolls sideways or pins columns | **Done, 2026-12-14** (section 13.1), in the stylesheet alone. Still open for sticky *group* headers |
+| Sticky group headers | While one gives way to the next, the two overlap for a moment. Making the next push the last away needs a script (section 13.2). Not built |
+| A table inside a boxed table | Keeps its own density and stacking, but takes the outer table's colours. Accepted (section 8; again 2026-12-14: "Color inheritance is fine") |
 | A table composed from the parts, with drawers | Its expand toggles are enabled by `renderDrawer` on `Table.Root`, even when the drawers are placed by hand |
-| The button's sizes | Written in its stylesheet, not theme tokens as the table's are. Asked twice, not decided |
-| Button colours that fail the contrast check | Open. Accessibility problems are reported in Storybook's panel and do not fail a story (`a11y: { test: 'todo' }`) |
+| The button's sizes | **Done, 2026-12-14**: theme tokens, one set per size (section 13.3) |
+| Button colours that fail the contrast check | Left for later, on purpose (Leonard, 2026-12-14: "we will address that in the future now we have that information"). Reported in Storybook's panel; does not fail a story |
 | What no story covers | Keyboard handling, where focus goes, timing. Not checked here, and so not something the vanilla kit can be held to |
 | Storybook's own frame | The sidebar and toolbar stay light when the page inside is switched to dark |
 | The theme's own small store | Left: it is shared by the whole page and follows the system setting |
@@ -759,5 +759,78 @@ These are not loose ends of the React kit. They are what the vanilla kit will me
   example of holding state is what a story without `respond` would use.
 - **The code under each example.** It is written as React JSX from a story's settings. The
   vanilla kit has to show JSX too (section 5).
-- **What the port is held to:** 41 recorded stories.
+- **What the port is held to:** 42 recorded stories.
+
+## 13. The last changes before Phase 2 (2026-12-14)
+
+Leonard's answers to the loose ends, and what was done. He then gave the go-ahead: "If we can
+address those, let's get started with phase 2."
+
+### 13.1 A sticky header no longer costs the table its sideways scroll
+
+Leonard: "the header as soon as we sticky it detaches from the horizontal scroll of the table?
+We should fix that before moving on."
+
+A table with `stickyHeader` and no height of its own now keeps its own sideways scroll and its
+pinned columns, and the header still stays at the top of the screen.
+
+- **How.** `position: sticky` cannot do it: inside a box that scrolls sideways it only ever
+  sticks to that box. So the header is moved by a scroll-driven animation: it goes down by
+  exactly as far as the table has gone up the page, and back up by as much once the table's last
+  row is a header's height from the top, so it leaves with the last row. It is in the stylesheet
+  alone; there is no script, and nothing for the vanilla kit to port.
+- **Simpler outside.** The `layout` option is gone. A table always has its scroll box; whether
+  the page scrolls or the table does follows from one thing, whether the table is given a height
+  (`maxHeight`). `data-layout` on the root says which (`page` or `contained`), and 23 recorded
+  files changed by that one attribute.
+- **Browsers.** Scroll-driven animations are in Chrome 115, Safari 26 and Firefox 159 (October
+  2026, by one report; not confirmed against Mozilla's own notes). Without them the stylesheet
+  falls back to what the table did before: the header sticks, and the table does not scroll
+  sideways by itself.
+- **Still limited: sticky group headers.** A table whose group headers stick to the screen uses
+  the same fallback, because each group would have to be measured (13.2).
+- **Checked in Chromium.** The header rests exactly under a 48px bar at every scroll position,
+  moves sideways with its columns while the pinned ones stay, and leaves with the last row. A
+  first version rested 1px low (the table's own border), which showed the rows passing behind
+  it; found by reading the screenshot's pixels.
+
+### 13.2 Could the next group header push the last one away?
+
+Leonard: "it should ideally push the next one away as it comes in. How doable is that?"
+
+Doable, but not in the stylesheet. Inside one table every sticky cell is held by the whole
+table, so nothing stops a group's header at the end of its group. To push, each header has to
+stop where its group ends, and for that the height of each group has to be known: a small script
+that measures the groups when the table is drawn or resized (not while scrolling) and gives
+each header its stopping point. The same script would let group headers stick while the table
+scrolls sideways (13.1). It would be the table's first script of this kind, and the vanilla kit
+would need it too. Not built.
+
+### 13.3 The button's sizes are theme tokens
+
+Leonard: "They're becoming more of a reference so we should follow our standards even if we
+replace it all later."
+
+One set of tokens per size (`--button-small-height` and so on, in the theme), and the button
+sets its own three values from the set for its size, as the table does for its densities. The
+sizes themselves are unchanged, and the example of a product's override still works.
+
+### 13.4 Storybook
+
+The table's cells and parts sit under Table in the sidebar (`Components/Table/Cells`,
+`Components/Table/Parts`). Their ids, and so their recorded files, are unchanged.
+
+### 13.5 Keyboard
+
+Leonard asked what was meant by keyboard handling being a loose end.
+
+Everything that can be operated in the kit is a native control (a button, a checkbox, a link),
+so Tab, Enter and Space work as the browser provides, and the kit adds no keyboard behaviour of
+its own. The loose end is only that no story presses a key or looks at where focus is, so
+nothing recorded says, for example, that focus stays on a header's button after it sorts. Two
+things could be done, and neither has been:
+
+- Record what is there: a scripted step that presses a key and notes the focused part.
+- Arrow-key movement between cells and rows (the "grid" pattern). That is a feature, and a
+  sizeable one.
 

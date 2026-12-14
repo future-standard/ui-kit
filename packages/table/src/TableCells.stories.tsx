@@ -56,7 +56,8 @@ const statusTones = { completed: 'success', processing: 'info', failed: 'danger'
  * every option in one table, kept for the tests.
  */
 const meta = preview.meta({
-  title: 'Components/Table cells',
+  // Under Table in the sidebar.
+  title: 'Components/Table/Cells',
   // The controls are the settings the cells are made with, not the table's props.
   component: DataTable as ComponentType<Props & CellSettings>,
   args: {

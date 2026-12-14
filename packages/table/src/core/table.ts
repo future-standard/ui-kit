@@ -4,7 +4,7 @@
  */
 import type { Accessor } from './accessor';
 import type { HeaderGroup, PinLayout } from './columns';
-import type { Attributes, RowAttributeOptions, TableLayout, TableStatus } from './domContract';
+import type { Attributes, RowAttributeOptions, TableStatus } from './domContract';
 import type { Row, RowGroup } from './rowModel';
 import type { ColumnSchema, TableSchema } from './schema';
 import type { SelectionSummary } from './selection';
@@ -30,12 +30,6 @@ export type TableOptions<TRow = unknown> = SliceChangeHandlers & {
   onStateChange?: (state: TableState) => void;
   /** Async status of `data`, surfaced as `data-status` on the root. */
   status?: TableStatus;
-  /**
-   * Whether the table has a scroll container of its own (`contained`, the default) or takes
-   * part in the page's scroll (`page`). `DataTable` works it out when it is not given
-   * (`resolveLayout`); with the parts, say which structure you built.
-   */
-  layout?: TableLayout;
   /** Sort `data` in the table from `state.sorting`. Default `false` (the screen sorts). */
   clientSorting?: boolean;
   comparators?: Record<string, Comparator>;
@@ -67,7 +61,7 @@ export type TableHandle<TRow = unknown> = {
   columns: ColumnSchema[];
   /** The titles above the column headers, when columns declare groups. */
   headerGroups: HeaderGroup[];
-  /** Where each pinned column sticks, by column id. Empty in the `page` layout. */
+  /** Where each pinned column sticks, by column id. */
   pinLayout: Map<string, PinLayout>;
   /** Whether none, some or all of the rows are selected. */
   selection: SelectionSummary;
@@ -81,7 +75,10 @@ export type TableHandle<TRow = unknown> = {
   toggleExpanded: (key: string, value?: boolean) => void;
   toggleGroupCollapsed: (groupKey: string, value?: boolean) => void;
 
-  /** The attributes each part carries: the table's DOM contract. */
+  /**
+   * The attributes each part carries: the table's DOM contract. `Table.Root` adds the root's
+   * `data-layout`, which depends on whether it is given a height.
+   */
   rootAttributes: Attributes;
   getHeaderCellAttributes: (columnId: string) => Attributes;
   getCellAttributes: (columnId: string) => Attributes;

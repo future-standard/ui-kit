@@ -256,7 +256,7 @@ describe('useTable', () => {
       expect(result.current.columns).toBe(columns);
     });
 
-    it('keeps the pin layout, and ignores pins in the page layout', () => {
+    it('keeps the pin layout while its inputs are unchanged', () => {
       const schema: TableSchema = {
         rowKey: 'id',
         columns: [
@@ -274,12 +274,6 @@ describe('useTable', () => {
       expect(result.current.pinLayout).toBe(layout);
       expect(result.current.pinLayout.get('name')?.edge).toBe(true);
       expect(result.current.getHeaderCellAttributes('name')['data-pin-edge']).toBe('true');
-
-      rerender({ schema, data: [], layout: 'page' });
-      expect(result.current.pinLayout.size).toBe(0);
-      expect(result.current.getCellAttributes('name')['data-pin']).toBe('start');
-      expect(result.current.getCellAttributes('name')['data-pin-edge']).toBeUndefined();
-      expect(result.current.rootAttributes['data-layout']).toBe('page');
     });
 
     it('gives each part its attributes from the state as it stands', () => {

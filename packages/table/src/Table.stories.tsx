@@ -128,7 +128,6 @@ const meta = preview.meta({
       table: { category: 'schema.features' },
     },
     status: { control: 'inline-radio', options: ['idle', 'loading', 'empty', 'error'] },
-    layout: { control: 'inline-radio', options: ['contained', 'page'] },
   },
   parameters: {
     // An open table is drawn on the page itself, so its examples reach the edges of the story.
@@ -179,9 +178,48 @@ export const Default = meta.story({
     expandable: false,
     grouping: false,
   },
-  // The controls are the switches, and the two props that change what the whole table shows.
-  parameters: { controls: { include: [...SWITCHES, 'status', 'layout'] } },
+  // The controls are the switches, and the prop that changes what the whole table shows.
+  parameters: { controls: { include: [...SWITCHES, 'status'] } },
 });
+
+/** Wider than most windows, with a column pinned at each end: a table that scrolls sideways. */
+const wideColumns: TableSchema['columns'] = [
+  {
+    id: 'name',
+    header: 'Device',
+    pin: 'start',
+    width: '180px',
+    sortable: true,
+    emphasis: 'high',
+  },
+  { id: 'site', header: 'Site', group: 'Location', minWidth: '180px' },
+  { id: 'status', header: 'Status', group: 'Location', minWidth: '160px' },
+  {
+    id: 'ingress',
+    header: 'In',
+    group: 'Traffic',
+    align: 'end',
+    sortable: true,
+    minWidth: '160px',
+  },
+  {
+    id: 'egress',
+    header: 'Out',
+    group: 'Traffic',
+    align: 'end',
+    sortable: true,
+    minWidth: '160px',
+  },
+  { id: 'seen', header: 'Last seen', accessor: 'meta.seen', minWidth: '240px' },
+  {
+    id: 'firmware',
+    header: 'Firmware',
+    accessor: 'meta.firmware',
+    emphasis: 'low',
+    pin: 'end',
+    width: '120px',
+  },
+];
 
 /**
  * A column with `pin` stays put at the start or the end while the others scroll sideways. Here
@@ -193,46 +231,7 @@ export const Default = meta.story({
 export const PinnedColumns = meta.story({
   name: 'Pinned columns',
   args: {
-    schema: {
-      rowKey: 'id',
-      columns: [
-        {
-          id: 'name',
-          header: 'Device',
-          pin: 'start',
-          width: '180px',
-          sortable: true,
-          emphasis: 'high',
-        },
-        { id: 'site', header: 'Site', group: 'Location', minWidth: '180px' },
-        { id: 'status', header: 'Status', group: 'Location', minWidth: '160px' },
-        {
-          id: 'ingress',
-          header: 'In',
-          group: 'Traffic',
-          align: 'end',
-          sortable: true,
-          minWidth: '160px',
-        },
-        {
-          id: 'egress',
-          header: 'Out',
-          group: 'Traffic',
-          align: 'end',
-          sortable: true,
-          minWidth: '160px',
-        },
-        { id: 'seen', header: 'Last seen', accessor: 'meta.seen', minWidth: '240px' },
-        {
-          id: 'firmware',
-          header: 'Firmware',
-          accessor: 'meta.firmware',
-          emphasis: 'low',
-          pin: 'end',
-          width: '120px',
-        },
-      ],
-    },
+    schema: { rowKey: 'id', columns: wideColumns },
     data: devices,
     clientSorting: true,
   },
@@ -279,20 +278,38 @@ const stickyColumns: TableSchema['columns'] = [
 
 /**
  * With `stickyHeader`, the header stays at the top of the screen once the page has scrolled the
- * table that far, and leaves with the table's last row.
+ * table that far, and leaves with the table's last row. The table still scrolls sideways in its
+ * own box, and its pinned columns stay put: scroll the example both ways.
  *
- * - `stickyOffset` is how far below the top it rests: the height of a bar fixed across the top
- *   of the product, 48px here. For every table in a product, set the theme's
- *   `--table-sticky-offset` once instead.
- * - `grouping.stickyGroupHeader` makes each group's header stay too. It rests under the column
- *   header when that is sticky, and at the offset when it is not.
- *
- * Scroll the example. A table that sticks to the page has no scroll area of its own, so it
- * does not scroll sideways by itself and pinned columns do not apply: see the next example for
- * a table that needs both.
+ * `stickyOffset` is how far below the top of the screen the header rests: the height of a bar
+ * fixed across the top of the product, 48px here. For every table in a product, set the
+ * theme's `--table-sticky-offset` once instead.
  */
 export const StickyHeader = meta.story({
   name: 'Sticky header',
+  args: {
+    schema: { rowKey: 'id', features: { stickyHeader: true }, columns: wideColumns },
+    data: manyDevices,
+    stickyOffset: '48px',
+  },
+  parameters: {
+    // The story's page has a bar fixed across its top, for the header to stick under.
+    page: { topBar: '48px' },
+    // On the Docs page the example gets a window of its own to scroll in.
+    docs: { story: { inline: false, height: '420px' } },
+  },
+});
+
+/**
+ * `grouping.stickyGroupHeader` keeps each group's header in view as well. It rests under the
+ * column header when that is sticky, and at the offset when it is not.
+ *
+ * A table whose group headers stick to the screen does not scroll sideways by itself, and
+ * pinned columns in it are plain columns. Give it a height (`maxHeight`) if it needs both.
+ */
+export const StickyGroupHeaders = meta.story({
+  name: 'Sticky group headers',
+  tags: ['!dev'],
   args: {
     schema: {
       rowKey: 'id',
@@ -306,17 +323,14 @@ export const StickyHeader = meta.story({
     stickyOffset: '48px',
   },
   parameters: {
-    // The story's page has a bar fixed across its top, for the header to stick under.
     page: { topBar: '48px' },
-    // On the Docs page the example gets a window of its own to scroll in.
     docs: { story: { inline: false, height: '420px' } },
   },
 });
 
 /**
- * Give the table a height (`maxHeight`) and it scrolls inside itself: the header sticks to the
- * top of the table, not of the page. The table keeps its own scroll area, so it can still
- * scroll sideways and pin columns.
+ * Give the table a height (`maxHeight`) and it scrolls inside itself: the header stays at the
+ * top of the table, not of the screen.
  */
 export const StickyHeaderInside = meta.story({
   name: 'Sticky header, in a table with a height',
@@ -634,7 +648,7 @@ export const AppearanceBoxed = meta.story({
   },
 });
 
-export const LayoutPage = meta.story({
+export const StickyOffset = meta.story({
   tags: ['test-only'],
   args: {
     schema: {
@@ -643,11 +657,11 @@ export const LayoutPage = meta.story({
       columns: pinnedColumns,
     },
     data: twoDevices,
-    layout: 'page',
     stickyOffset: '56px',
   },
   parameters: {
-    covers: 'The page layout: no scroll wrapper, pins ignored, sticky offset on the root',
+    covers:
+      'A sticky header in a table as tall as its rows: the page layout, the offset on the root, and pinned columns kept',
   },
 });
 

@@ -1,435 +1,554 @@
 # sticky-header
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-grouped="true" data-layout="page" data-status="idle" data-sticky-group-header="true" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 48px">
-  <table class="table" data-ui="table-element" role="table">
-    <thead class="head" data-ui="table-head" role="rowgroup">
-      <tr class="headerRow" data-ui="table-header-row">
-        <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
-          <span class="headerText">
-            "Device"
-        <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-          <span class="headerText">
-            "Site"
-        <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-          <span class="headerText">
-            "Status"
-        <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-          <span class="headerText">
-            "In"
-        <th class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-          <span class="headerText">
-            "Out"
-    <tbody class="body" data-ui="table-body" role="rowgroup">
-      <tr class="groupRow" data-group="Shibuya" data-ui="table-group-row">
-        <td class="groupCell" colspan="5">
-          <span class="groupToggle">
-            <span>
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 48px">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="groupHeaderRow" data-ui="table-group-header-row">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Location"
+          <th class="groupHeaderCell" colspan="2" data-ui="table-group-header-cell" scope="colgroup">
+            "Traffic"
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+          <th class="groupHeaderCell" colspan="1" data-empty="true" data-ui="table-group-header-cell" scope="colgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-pin="start" data-pin-edge="true" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 180px; min-width: 180px; width: 180px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 180px">
+            <span class="headerText">
+              "Site"
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+            <span class="headerText">
+              "Status"
+          <th aria-sort="none" class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "In"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th aria-sort="none" class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 160px">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Out"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col" style="min-width: 240px">
+            <span class="headerText">
+              "Last seen"
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--table-pin-offset: 0px; max-width: 120px; min-width: 120px; width: 120px">
+            <span class="headerText">
+              "Firmware"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="m1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
               "Shibuya"
-            <span class="groupCount">
-              "6"
-      <tr class="row" data-index="0" data-key="m1" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "North gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shibuya"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "200"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "180"
-      <tr class="row" data-index="1" data-key="m2" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "South gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shibuya"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "285"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "259"
-      <tr class="row" data-index="2" data-key="m3" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Concourse"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shibuya"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "degraded"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "370"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "338"
-      <tr class="row" data-index="3" data-key="m4" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Platform"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shibuya"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "offline"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "455"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "417"
-      <tr class="row" data-index="4" data-key="m5" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Car park"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shibuya"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "540"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "496"
-      <tr class="row" data-index="5" data-key="m6" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Loading dock"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shibuya"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "625"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "575"
-      <tr class="groupRow" data-group="Shinjuku" data-ui="table-group-row">
-        <td class="groupCell" colspan="5">
-          <span class="groupToggle">
-            <span>
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "200"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "180"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="1" data-key="m2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "South gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "285"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "259"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="2" data-key="m3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Concourse"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "370"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "338"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="3" data-key="m4" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Platform"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "455"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "417"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="4" data-key="m5" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Car park"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "540"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "496"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="5" data-key="m6" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shibuya"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "625"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "575"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="6" data-key="m7" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
               "Shinjuku"
-            <span class="groupCount">
-              "6"
-      <tr class="row" data-index="6" data-key="m7" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "North gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shinjuku"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "710"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "654"
-      <tr class="row" data-index="7" data-key="m8" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "South gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shinjuku"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "degraded"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "795"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "733"
-      <tr class="row" data-index="8" data-key="m9" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Concourse"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shinjuku"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "880"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "812"
-      <tr class="row" data-index="9" data-key="m10" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Platform"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shinjuku"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "965"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "891"
-      <tr class="row" data-index="10" data-key="m11" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Car park"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shinjuku"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "offline"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1050"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "970"
-      <tr class="row" data-index="11" data-key="m12" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Loading dock"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Shinjuku"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1135"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1049"
-      <tr class="groupRow" data-group="Ueno" data-ui="table-group-row">
-        <td class="groupCell" colspan="5">
-          <span class="groupToggle">
-            <span>
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "710"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "654"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="7" data-key="m8" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "South gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "795"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "733"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="8" data-key="m9" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Concourse"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "880"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "812"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="9" data-key="m10" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Platform"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "965"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "891"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="10" data-key="m11" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Car park"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1050"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "970"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="11" data-key="m12" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Shinjuku"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1135"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1049"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="12" data-key="m13" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
               "Ueno"
-            <span class="groupCount">
-              "6"
-      <tr class="row" data-index="12" data-key="m13" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "North gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ueno"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "degraded"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1220"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1128"
-      <tr class="row" data-index="13" data-key="m14" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "South gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ueno"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1305"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1207"
-      <tr class="row" data-index="14" data-key="m15" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Concourse"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ueno"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1390"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1286"
-      <tr class="row" data-index="15" data-key="m16" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Platform"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ueno"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1475"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1365"
-      <tr class="row" data-index="16" data-key="m17" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Car park"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ueno"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1560"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1444"
-      <tr class="row" data-index="17" data-key="m18" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Loading dock"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ueno"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "offline"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1645"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1523"
-      <tr class="groupRow" data-group="Ikebukuro" data-ui="table-group-row">
-        <td class="groupCell" colspan="5">
-          <span class="groupToggle">
-            <span>
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1220"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1128"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="13" data-key="m14" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "South gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ueno"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1305"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1207"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="14" data-key="m15" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Concourse"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ueno"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1390"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1286"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="15" data-key="m16" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Platform"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ueno"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1475"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1365"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="16" data-key="m17" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Car park"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ueno"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1560"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1444"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="17" data-key="m18" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ueno"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1645"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1523"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="18" data-key="m19" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
               "Ikebukuro"
-            <span class="groupCount">
-              "6"
-      <tr class="row" data-index="18" data-key="m19" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "North gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ikebukuro"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1730"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1602"
-      <tr class="row" data-index="19" data-key="m20" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "South gate"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ikebukuro"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1815"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1681"
-      <tr class="row" data-index="20" data-key="m21" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Concourse"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ikebukuro"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1900"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1760"
-      <tr class="row" data-index="21" data-key="m22" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Platform"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ikebukuro"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1985"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1839"
-      <tr class="row" data-index="22" data-key="m23" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Car park"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ikebukuro"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "degraded"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "2070"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1918"
-      <tr class="row" data-index="23" data-key="m24" data-ui="table-row" role="row">
-        <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Loading dock"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "Ikebukuro"
-        <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "online"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "2155"
-        <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-          <span class="cellContent">
-            "1997"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1730"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1602"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="19" data-key="m20" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "South gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ikebukuro"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1815"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1681"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="20" data-key="m21" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Concourse"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ikebukuro"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1900"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1760"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="21" data-key="m22" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Platform"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ikebukuro"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1985"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1839"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.2.1"
+        <tr class="row" data-index="22" data-key="m23" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Car park"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ikebukuro"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2070"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1918"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"
+        <tr class="row" data-index="23" data-key="m24" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-pin="start" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Ikebukuro"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2155"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1997"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="seen" data-emphasis="normal" data-label="Last seen" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="firmware" data-emphasis="low" data-label="Firmware" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--table-pin-offset: 0px">
+            <span class="cellContent">
+              "4.1.0"

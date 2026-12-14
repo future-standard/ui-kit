@@ -37,8 +37,8 @@ Components
   Button         Docs · Default · With an icon · Loading
   Table          Docs · Default · Pinned columns · Expandable rows · Sticky header · States ·
                  Responsive · Sorted by a server
-  Table cells    Docs · Default
-  Table parts    Docs · Default
+    Cells        Docs · Default
+    Parts        Docs · Default
 Blocks           (composed patterns; none yet)
 Guides           Table · Table schema · Table schema quickstart · Table cells ·
                  Table DOM contract · Tables in Figma
@@ -58,7 +58,10 @@ grouping). A control on `Default` covers it, and the Docs page shows it. Stories
 tests are hidden too; the sidebar's filter (the funnel icon, `test-only`) shows them when you
 want to watch one run.
 
-Titles start with `Components/` or `Blocks/`. Guides are markdown files from `docs/` (section 8).
+Titles start with `Components/` or `Blocks/`. A page that belongs to a component sits under it:
+the table's cells and parts are `Components/Table/Cells` and `Components/Table/Parts`, and their
+docs pages are headed "Table cells" and "Table parts". Guides are markdown files from `docs/`
+(section 8).
 
 ## 2. A stories file
 

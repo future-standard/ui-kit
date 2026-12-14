@@ -32,10 +32,22 @@
   --input-focused-box-shadow-blur: 3px;
   --input-focused-box-shadow-spread: 0;
 
-  /* Buttons */
-  --button-font-size: 14px;
-  --button-height: 32px;
-  --button-h-padding: 8px;
+  /* Buttons: sizes per size. A button sets its own `--button-height`, `--button-h-padding` and
+     `--button-font-size` from the three for its size. */
+  --button-xsmall-height: 24px;
+  --button-xsmall-h-padding: 6px;
+  --button-xsmall-font-size: 12px;
+  --button-small-height: 28px;
+  --button-small-h-padding: 8px;
+  --button-small-font-size: 13px;
+  --button-normal-height: 32px;
+  --button-normal-h-padding: 8px;
+  --button-normal-font-size: 14px;
+  --button-large-height: 40px;
+  --button-large-h-padding: 16px;
+  --button-large-font-size: 16px;
+
+  /* Buttons: the same at every size. */
   --button-h-padding-outline: 7px;
   --button-lift-default-x: 0px;
   --button-lift-default-y: 2px;

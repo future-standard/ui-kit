@@ -41,6 +41,7 @@ import {
   type RowHints,
   type Row as RowModelRow,
   resolveFeatures,
+  resolveLayout,
   type TableHandle,
   type TableLabels,
   type TableStatus,
@@ -128,12 +129,13 @@ export type RootProps<TRow> = Omit<ComponentPropsWithRef<'div'>, 'children'> & {
   /** Receives actions emitted by cells (action buttons, switches, links without a URL). */
   onCellAction?: (event: CellActionEvent<TRow>) => void;
   /**
-   * A height for the table to scroll in. A sticky header then sticks to the top of the table.
-   * Without it the page scrolls, and a sticky header sticks to the page.
+   * A height for the table to scroll in. A sticky header then stays at the top of the table.
+   * Without it the table is as tall as its rows, the page scrolls, and a sticky header stays at
+   * the top of the screen.
    */
   maxHeight?: string;
   /**
-   * How far below the top of the page a sticky header rests: the height of a bar fixed across
+   * How far below the top of the screen a sticky header rests: the height of a bar fixed across
    * the top, for example. For every table in a product, set the theme's `--table-sticky-offset`
    * instead. It has no effect in a table with `maxHeight`, whose header sticks inside it.
    */
@@ -177,7 +179,11 @@ export const Root = <TRow,>({
   return (
     <TableContext value={value}>
       <div
-        {...compactAttributes({ ...table.rootAttributes, 'data-status': status })}
+        {...compactAttributes({
+          ...table.rootAttributes,
+          'data-status': status,
+          'data-layout': resolveLayout(maxHeight),
+        })}
         className={cx(styles.root, className)}
         style={
           {

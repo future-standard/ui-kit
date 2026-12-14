@@ -52,45 +52,31 @@ export type Attributes = Record<string, string | undefined>;
 const flag = (on: boolean | undefined): 'true' | undefined => (on ? 'true' : undefined);
 
 /**
- * How the table relates to scrolling. `contained` wraps the table in a scroll container of its
- * own, which lets it scroll sideways and pin columns, but means a sticky header can only stick
- * to that container (give it a height with `maxHeight`). `page` has no wrapper: the table takes
- * part in the page's scroll, the header sticks to the page (or the nearest scrolling ancestor),
- * `--table-sticky-offset` below its top, and pinned columns are ignored.
+ * What scrolls up and down. `page`: the table is as tall as its rows and the page scrolls; a
+ * sticky header stays at the top of the screen, `--table-sticky-offset` below it. `contained`:
+ * the table has a height of its own (`maxHeight`) and scrolls inside itself; a sticky header
+ * stays at the top of the table. Either way the table scrolls sideways in its own box.
  */
 export type TableLayout = 'contained' | 'page';
 
-/**
- * The layout a table takes when it is not told one. A table with a sticky header, or sticky
- * group headers, and no height of its own to scroll in takes `page`: sticking to the page is
- * the only way they can stick. Every other table takes `contained`.
- *
- * A header cannot both stick to the page and sit inside a box that scrolls sideways; that is a
- * limit of CSS, and it is why the two layouts exist.
- */
-export const resolveLayout = (
-  schema: TableSchema,
-  { layout, maxHeight }: { layout?: TableLayout; maxHeight?: string } = {}
-): TableLayout => {
-  if (layout) return layout;
-  const features = resolveFeatures(schema);
-  const sticky = features.stickyHeader || features.grouping?.stickyGroupHeader === true;
-  return sticky && maxHeight === undefined ? 'page' : 'contained';
-};
+/** The layout a table has: `contained` when it is given a height of its own, `page` otherwise. */
+export const resolveLayout = (maxHeight?: string): TableLayout =>
+  maxHeight === undefined ? 'page' : 'contained';
 
 export type RootAttributeOptions = {
   status?: TableStatus;
-  layout?: TableLayout;
+  /** A height the table is given to scroll in. It decides `data-layout`. */
+  maxHeight?: string;
 };
 
 export const getRootAttributes = (
   schema: TableSchema,
-  { status = 'idle', layout = 'contained' }: RootAttributeOptions = {}
+  { status = 'idle', maxHeight }: RootAttributeOptions = {}
 ): Attributes => {
   const features = resolveFeatures(schema);
   return {
     'data-ui': PARTS.root,
-    'data-layout': layout,
+    'data-layout': resolveLayout(maxHeight),
     'data-table-id': schema.id,
     'data-density': features.density,
     'data-appearance': features.appearance,

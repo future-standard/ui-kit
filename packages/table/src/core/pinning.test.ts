@@ -79,9 +79,9 @@ describe('pin attributes', () => {
     expect(code['data-pin-edge']).toBeUndefined();
   });
 
-  it('exposes layout on the root and defaults to contained', () => {
-    expect(getRootAttributes(schema)['data-layout']).toBe('contained');
-    expect(getRootAttributes(schema, { layout: 'page' })['data-layout']).toBe('page');
+  it('says on the root whether the page scrolls or the table does', () => {
+    expect(getRootAttributes(schema)['data-layout']).toBe('page');
+    expect(getRootAttributes(schema, { maxHeight: '320px' })['data-layout']).toBe('contained');
   });
 });
 

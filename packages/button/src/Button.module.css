@@ -1,8 +1,12 @@
 @layer component {
   .button {
-    /* Height, padding and text size come from the theme (`--button-height`, …); the size axis
-       below gives them other values on the button itself. Colours are read straight from the
-       theme tokens, which the theme remaps per [data-design]. */
+    /* Size. The button's own values, from the theme's tokens: the normal size first, then the
+       others by attribute, further down. Every button sets these for itself. Colours are read
+       straight from the theme's tokens, which the theme remaps per [data-design]. */
+    --button-height: var(--button-normal-height);
+    --button-h-padding: var(--button-normal-h-padding);
+    --button-font-size: var(--button-normal-font-size);
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -42,23 +46,23 @@
       cursor: not-allowed;
     }
 
-    /* Size axis — component owns its scale (theme exposes only the default). */
+    /* The other sizes: the same three values, from that size's tokens. */
     &[data-size="xsmall"] {
-      --button-height: 24px;
-      --button-h-padding: 6px;
-      --button-font-size: 12px;
+      --button-height: var(--button-xsmall-height);
+      --button-h-padding: var(--button-xsmall-h-padding);
+      --button-font-size: var(--button-xsmall-font-size);
     }
 
     &[data-size="small"] {
-      --button-height: 28px;
-      --button-h-padding: 8px;
-      --button-font-size: 13px;
+      --button-height: var(--button-small-height);
+      --button-h-padding: var(--button-small-h-padding);
+      --button-font-size: var(--button-small-font-size);
     }
 
     &[data-size="large"] {
-      --button-height: 40px;
-      --button-h-padding: 16px;
-      --button-font-size: 16px;
+      --button-height: var(--button-large-height);
+      --button-h-padding: var(--button-large-h-padding);
+      --button-font-size: var(--button-large-font-size);
     }
 
     /* Only an icon: as wide as it is tall. Declared after size so it wins on ties. */

@@ -12,7 +12,6 @@ import {
   getRowAttributes,
   getSelectionSummary,
   getVisibleColumns,
-  type PinLayout,
   resolveFeatures,
   resolveUpdater,
   setFlag,
@@ -54,8 +53,7 @@ const handlerName = <K extends TableStateKey>(key: K) =>
  * hold that part of the state yourself and pass it in `state`.
  */
 export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> => {
-  const { schema, data, status, layout, clientSorting, comparators, accessors, skipValidation } =
-    options;
+  const { schema, data, status, clientSorting, comparators, accessors, skipValidation } = options;
 
   // A schema is checked when it is first seen, and again if it is replaced.
   useMemo(() => {
@@ -108,13 +106,9 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> =
     [schema, columnVisibility, columnPinning]
   );
   const headerGroups = useMemo(() => getHeaderGroups(columns), [columns]);
-  // Pins are ignored in the `page` layout, where the table does not scroll sideways itself.
   const pinLayout = useMemo(
-    () =>
-      layout === 'page'
-        ? new Map<string, PinLayout>()
-        : getPinLayout(schema, { columnVisibility, columnPinning }),
-    [schema, layout, columnVisibility, columnPinning]
+    () => getPinLayout(schema, { columnVisibility, columnPinning }),
+    [schema, columnVisibility, columnPinning]
   );
 
   // ---- Changing the state ---------------------------------------------------------------------
@@ -200,23 +194,12 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> =
         );
       },
 
-      rootAttributes: getRootAttributes(schema, { status, layout }),
+      rootAttributes: getRootAttributes(schema, { status }),
       getHeaderCellAttributes: (columnId) =>
         getHeaderCellAttributes(columnOf(columnId), state, pinLayout.get(columnId)),
       getCellAttributes: (columnId) =>
         getCellAttributes(columnOf(columnId), state, pinLayout.get(columnId)),
       getRowAttributes: (row, hints) => getRowAttributes(row, schema, hints),
     };
-  }, [
-    schema,
-    status,
-    layout,
-    state,
-    rowSelection,
-    rowModel,
-    columns,
-    headerGroups,
-    pinLayout,
-    update,
-  ]);
+  }, [schema, status, state, rowSelection, rowModel, columns, headerGroups, pinLayout, update]);
 };

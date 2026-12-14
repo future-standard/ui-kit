@@ -57,6 +57,12 @@ export const KitDocsPage = () => {
   const kit = (first.parameters.kit ?? {}) as KitParameters;
   const imports = kit.imports ?? `import { ${componentName(first)} } from '${packageName}';`;
 
+  // A page under another component in the sidebar (`Components/Table/Cells`) is headed with
+  // both names, "Table cells": "Cells" alone does not say what the page is about.
+  const [, ...names] = first.title.split('/');
+  const heading =
+    names.length > 1 ? `${names.at(-2)} ${names.at(-1)?.toLowerCase()}` : names.at(-1);
+
   // The page shows the examples a reader needs. A story tagged `test-only` is a state kept for
   // the tests (a behaviour, a scripted scenario): it runs like any other, off the page.
   const shown = stories.filter(
@@ -74,7 +80,7 @@ export const KitDocsPage = () => {
 
   return (
     <>
-      <Title />
+      <Title>{heading}</Title>
       <Subtitle />
       <Description />
 

@@ -17,7 +17,8 @@ import { type Device, devices, reports } from './stories.shared';
  * story holds only settings; the code under it is that file.
  */
 const meta = preview.meta({
-  title: 'Components/Table parts',
+  // Under Table in the sidebar.
+  title: 'Components/Table/Parts',
   component: SiteSections as ComponentType<TableOptions<Device>>,
   args: { onSortingChange: fn() },
   parameters: {

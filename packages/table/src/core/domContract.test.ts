@@ -16,7 +16,7 @@ describe('getRootAttributes', () => {
   it('emits feature flags as presence attributes and enums as values', () => {
     expect(compactAttributes(getRootAttributes(cameraSchema, { status: 'loading' }))).toEqual({
       'data-ui': 'table',
-      'data-layout': 'contained',
+      'data-layout': 'page',
       'data-table-id': 'cameras',
       'data-density': 'normal',
       'data-appearance': 'open',
@@ -108,26 +108,9 @@ describe('getCellAttributes', () => {
 });
 
 describe('resolveLayout', () => {
-  const plain = { rowKey: 'id', columns: [{ id: 'name', header: 'Name' }] };
-  const sticky = { ...plain, features: { stickyHeader: true } };
-  const stickyGroups = {
-    ...plain,
-    features: { grouping: { by: 'name', stickyGroupHeader: true } },
-  };
-
-  it('is contained unless something has to stick to the page', () => {
-    expect(resolveLayout(plain)).toBe('contained');
-    expect(resolveLayout(sticky)).toBe('page');
-    expect(resolveLayout(stickyGroups)).toBe('page');
-  });
-
-  it('keeps a table with a height of its own contained: its header sticks inside it', () => {
-    expect(resolveLayout(sticky, { maxHeight: '320px' })).toBe('contained');
-  });
-
-  it('takes the layout it is told', () => {
-    expect(resolveLayout(sticky, { layout: 'contained' })).toBe('contained');
-    expect(resolveLayout(plain, { layout: 'page' })).toBe('page');
+  it('is contained for a table given a height of its own, and page otherwise', () => {
+    expect(resolveLayout()).toBe('page');
+    expect(resolveLayout('320px')).toBe('contained');
   });
 });
 

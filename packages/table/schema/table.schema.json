@@ -144,7 +144,7 @@
         "stickyHeader": {
           "type": "boolean",
           "default": false,
-          "description": "The column header stays in view while the rows scroll: at the top of the screen, or at the top of the table when the table is given a height (maxHeight, at runtime). How far below the top of the screen it rests is set at runtime (stickyOffset) or in the theme (--table-sticky-offset)."
+          "description": "The column header stays in view while the rows scroll: at the top of the screen, or at the top of the table when the table is given a height (maxHeight, at runtime). The table still scrolls sideways and keeps its pinned columns. How far below the top of the screen the header rests is set at runtime (stickyOffset) or in the theme (--table-sticky-offset)."
         },
         "zebra": { "type": "boolean", "default": false },
         "density": {
@@ -169,7 +169,7 @@
             "stickyGroupHeader": {
               "type": "boolean",
               "default": false,
-              "description": "Each group's header stays in view while its rows scroll. It rests under the column header when stickyHeader is on, and at the top otherwise."
+              "description": "Each group's header stays in view while its rows scroll. It rests under the column header when stickyHeader is on, and at the top otherwise. A table whose group headers stick to the screen (no maxHeight) does not scroll sideways by itself."
             }
           }
         },

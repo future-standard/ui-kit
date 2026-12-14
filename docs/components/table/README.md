@@ -11,7 +11,7 @@ Schema-driven, responsive data table, in one package: `@future-standard-ui/table
 | Schema types, `validateSchema`, formatters | The table's rules and calculations, in plain TypeScript. Also on their own, with no React and no stylesheet, as `@future-standard-ui/table/core` |
 
 Examples of every feature, with their code, are in Storybook (`pnpm storybook`, under
-Components → Table, Table cells and Table parts). Background: [the table plan](../../plans/table.md).
+Components → Table, with Cells and Parts under it). Background: [the table plan](../../plans/table.md).
 
 ---
 
@@ -143,10 +143,7 @@ Pinning is meaningless in a stack and is switched off while stacked.
 
 ```tsx
 const schema = {
-  features: {
-    stickyHeader: true,
-    grouping: { by: 'site', stickyGroupHeader: true },
-  },
+  features: { stickyHeader: true },
   …
 };
 
@@ -154,24 +151,25 @@ const schema = {
 ```
 
 - `features.stickyHeader` keeps the column header at the top of the screen once the page has
-  scrolled the table that far. It leaves with the table's last row.
-- `stickyOffset` is how far below the top it rests: the height of a bar fixed across the top of
-  the product. To set it once for every table, set the theme's `--table-sticky-offset`
-  (`:root { --table-sticky-offset: 56px; }`).
+  scrolled the table that far. It leaves with the table's last row. The table still scrolls
+  sideways in its own box, and pinned columns stay pinned.
+- `stickyOffset` is how far below the top of the screen it rests: the height of a bar fixed
+  across the top of the product. To set it once for every table, set the theme's
+  `--table-sticky-offset` (`:root { --table-sticky-offset: 56px; }`).
 - `features.grouping.stickyGroupHeader` keeps each group's header in view as well. It rests under
   the column header when that is sticky, and at the offset when it is not.
+- Give the table a height (`maxHeight='420px'`) and it scrolls inside itself. The header then
+  stays at the top of the table, and the offset does not apply.
 
-There are two ways a header can stick, and the table picks by whether it has a height:
+**How it stays at the top of the screen.** `position: sticky` cannot do it for a table that
+scrolls sideways: inside a box that scrolls, it only ever sticks to that box. So the header is
+moved by a scroll-driven animation, in the stylesheet alone, by exactly as far as the page has
+scrolled. Two limits follow:
 
-| | Sticks to | The table |
-|---|---|---|
-| No `maxHeight` | The page (or the nearest ancestor that scrolls), below the offset | Has no scroll area of its own: it does not scroll sideways by itself, and pinned columns are ignored |
-| `maxHeight='420px'` | The top of the table | Scrolls inside itself, up and down and sideways. Pinned columns work. The offset does not apply |
-
-A header cannot both stick to the page and sit in a box that scrolls sideways. That is a limit
-of CSS, not a choice. A table that needs a sticky header and pinned columns gets a height.
-`layout` (`'page'` or `'contained'`) says which of the two to use when it should not be worked
-out; `DataTable` only works it out when a header is sticky.
+| | What happens |
+|---|---|
+| Group headers that stick to the screen (`stickyGroupHeader`, no `maxHeight`) | The table does not scroll sideways by itself, and pinned columns in it are plain columns. Each group would have to be measured for it to do both. Give the table a `maxHeight` if it needs both |
+| A browser without scroll-driven animations (before Chrome 115, Safari 26, Firefox 159) | The same: the header still sticks, and the table does not scroll sideways by itself |
 
 ## `DataTable` props
 
@@ -185,9 +183,8 @@ All [`TableOptions`](./schema.md#runtime-options-that-are-not-schema) plus:
 | `getRowHints` | `(row) => { tone?, state? }` | Row-level presentation hints. |
 | `renderDrawer` | `(row) => ReactNode` | Content for an open row's drawer. Without it an expandable table's toggles are disabled. |
 | `renderGroupHeader` | `(group) => ReactNode` | Custom group section label. |
-| `maxHeight` | `string` | A height for the table to scroll in. A sticky header then sticks to the top of the table, not of the page. |
-| `layout` | `'contained' \| 'page'` | Whether the table has a scroll area of its own (`contained`) or takes part in the page's scroll (`page`). Left out, it is `contained`, except for a table with a sticky header and no `maxHeight`, which is `page` ([sticky headers](#sticky-headers)). |
-| `stickyOffset` | `string` | How far below the top of the page a sticky header rests, e.g. the height of a bar fixed across the top. For every table at once, set the theme's `--table-sticky-offset`. No effect in a table with `maxHeight`. |
+| `maxHeight` | `string` | A height for the table to scroll in. Without it the table is as tall as its rows and the page scrolls. A sticky header stays at the top of whichever scrolls. |
+| `stickyOffset` | `string` | How far below the top of the screen a sticky header rests, e.g. the height of a bar fixed across the top. For every table at once, set the theme's `--table-sticky-offset`. No effect in a table with `maxHeight`. |
 | `className`, `style`, `id`, … | `div` props | Forwarded to the root. |
 
 ### Cell renderer signature
@@ -234,7 +231,7 @@ const sites = [...new Set(table.rows.map((row) => row.original.site))];
 </Table.Root>
 ```
 
-This example runs in Storybook (Components → Table parts); its file is
+This example runs in Storybook (Components → Table → Parts); its file is
 `packages/table/src/examples/SiteSections.tsx`.
 
 Parts: `Table.Root`, `.Scroll`, `.Element`, `.Head`, `.HeaderCell`, `.Body`, `.Row`, `.Cell`,
@@ -252,7 +249,7 @@ place `Table.Drawer` yourself.
 ### What `useTable` returns
 
 `useTable(options)` takes the same options as `DataTable` (schema, data, `state`, the
-`on…Change` callbacks, `status`, `layout`, sorting options) and returns:
+`on…Change` callbacks, `status`, sorting options) and returns:
 
 | | |
 |---|---|
@@ -362,7 +359,7 @@ can change them for every table at once:
 | `--table-cell-font-weight` | `--table-open-cell-font-weight` 400 · `--table-boxed-cell-font-weight` 500 |
 | `--table-radius` | `--table-open-radius` 0px · `--table-boxed-radius` 4px |
 | `--table-border-width`, `--table-utility-width` | used as they are: 1px, 40px |
-| `--table-sticky-offset` | used as it is: 0px. How far below the top of the page a sticky header rests |
+| `--table-sticky-offset` | used as it is: 0px. How far below the top of the screen a sticky header rests |
 
 Change a theme token to change every table of that density or appearance. Set the left-hand
 name on one table (as in the block above) to change only that table.
@@ -385,11 +382,12 @@ controls, `:focus-visible` rings on every interactive part.
 
 ## Known limits
 
-- A table cannot both scroll sideways by itself *and* stick its header to the page. With a
-  sticky header and no `maxHeight` it sticks to the page and pinned columns are ignored; give it
-  a `maxHeight` and it scrolls inside itself, with pins ([sticky headers](#sticky-headers)).
+- A table whose **group headers** stick to the screen does not scroll sideways by itself, and
+  the same goes for any sticky header in a browser without scroll-driven animations
+  ([sticky headers](#sticky-headers)).
 - While one sticky group header gives way to the next, the two overlap for a moment: the next
-  slides over the last. Headers in one table cannot push each other out.
+  slides over the last. Making the next push the last away needs each group measured by a
+  script; it cannot be done in the stylesheet.
 - Columns sharing a header group must share `visibleFrom` / `visibleUntil`; pinned columns have
   neither, and inner pinned columns need `width`. The validator enforces all three.
 - Widths are CSS lengths (`px`, `%`, `rem`); there is no `fr`.

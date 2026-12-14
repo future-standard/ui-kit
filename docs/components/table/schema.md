@@ -123,8 +123,7 @@ Supplied to `DataTable` or `useTable`, never serialised:
 | `state` / `on<Slice>Change` | Controlled state slices (`sorting`, `rowSelection`, `expanded`, `columnVisibility`, `columnPinning`, `collapsedGroups`). |
 | `initialState` | Seeds for uncontrolled slices. |
 | `status` | `'idle' \| 'loading' \| 'empty' \| 'error'`. |
-| `layout` | `'contained'` (own scroll area: scrolls sideways, pins work, a sticky header sticks inside it and needs `maxHeight`) or `'page'` (no scroll area of its own: the header sticks to the page, pins ignored). Left out, `DataTable` uses `contained`, except for a table with a sticky header and no `maxHeight`. |
-| `maxHeight`, `stickyOffset` (on `DataTable` and `Table.Root`) | A height for the table to scroll in; how far below the top of the page a sticky header rests. |
+| `maxHeight`, `stickyOffset` (on `DataTable` and `Table.Root`) | A height for the table to scroll in (without it the page scrolls); how far below the top of the screen a sticky header rests. |
 | `clientSorting`, `comparators`, `accessors` | Data processing. |
 | `multiSort`, `allowSortClear` | Header click behaviour. Defaults: single column, asc → desc → asc. |
 | `cells` (on `DataTable` and `Table.Root`) | Cell type name → renderer ([cells](./cells.md)). |

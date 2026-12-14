@@ -19,6 +19,8 @@ const config: StorybookConfig = {
     {
       order: [
         'Components',
+        // Under Table: its own stories, then the pages for its cells and its parts.
+        ['Button', 'Table', ['*', 'Cells', 'Parts']],
         'Blocks',
         'Guides',
         [
