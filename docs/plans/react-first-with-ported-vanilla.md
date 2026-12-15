@@ -884,19 +884,57 @@ No recorded file changed.
 - The porting guide is `docs/porting.md` in the vanilla repository, written from what the button
   needed.
 
-### 14.5 Next: the table
+### 14.5 The table (2026-12-15)
 
-The table is where the vanilla kit meets state. Its stories expect a table that sorts, selects
-and opens rows when clicked, and a component here holds no state. The proposal, following
-section 5 (decision 2) and section 9: the table's parts and cells are ported as components that
-are given their state; a small state holder (`createTable`, from the rules in `core/`, which are
-shared) is the example of holding it, and draws with the example renderer; Storybook's
-`drawStory` uses it for a story with state, and plays the screen (`respond`) as here. The
-earlier `createTable` on the pinned branch is the reference.
+Ported as proposed, following section 5 (decision 2) and section 9.
+
+| In the React kit | In the vanilla kit |
+|---|---|
+| `Table.tsx`, `DataTable.tsx`, the 16 cells, `examples/SiteSections.tsx` | **Ported.** The cells changed in their imports only; the parts in their type names, the root's memo and the select-all box |
+| `core/` with its tests, the stylesheets, the JSON Schema, the stories, the recorded files | **Shared**, unchanged. The 99 rule tests run there too |
+| `useTable`, which holds the state | `getTable`, which keeps nothing: the state is what it is given, and changes are reported |
+| | `createTableState`: a small example of keeping a table's state, for a page with no framework |
+
+**The check.** All 42 stories of this repository pass in the vanilla kit against its recorded
+files, with nothing re-recorded: the button's 12 and the table's 30, scripted ones included
+(sorting by clicking, selection, open rows, groups, status changes, sorting by a server). With
+the example state holder switched off, exactly the three stories where a click changes the
+table fail.
+
+**What the port needed in the vanilla kit's JSX**
+
+- **Context.** `Table.Root` hands the table to the parts inside it. The kit's JSX now notes a
+  component used as a tag and calls it later, from the outside in (`resolve`), so a part can
+  read what the root provides (`createContext`, `readContext`). The example renderer resolves
+  before it draws; a project's own renderer would too.
+- **Element props as real attributes**, plus `aria-*` and `data-*`, so `Omit<ElementProps, …>`
+  works as React's does, and a misspelt attribute is caught.
+- **`true` and `false` written as words** where React writes them (`aria-*`, `data-*`,
+  `focusable`). The one difference the recordings found.
+
+**In Storybook** the vanilla `drawStory` holds each example's state with the example holder,
+plays the screen (`respond`), and draws the bar across the top and the box that is dragged.
+
+**Changed here so the stories could be shared:** the table's stories no longer import React's
+types. No recorded file changed.
+
+**Known gaps** (the vanilla repository's `docs/porting.md`): a hand-written snippet in a shared
+story is React code; the docs pages there log an internal React error twice, though they draw in
+full; there is no page with no build step yet; `getTable` and `createTableState` have no tests of
+their own, beyond the stories.
+
+### 14.7 Phase 2: where it stands
+
+Of the plan's Phase 2 (section 6): the same tooling, the sync with a record of the commit, the
+components as JSX tags with a basic renderer as an example, the same stories in a Storybook of
+its own showing JSX, and a porting guide written from what the ports needed. Not done: the page
+with no build step. "Done when" asks for the same recorded files to pass unchanged (yes), nothing
+shipped mentioning React (yes, checked on source and build), and the result looked at and judged
+good (Leonard's review).
 
 ### 14.6 Open
 
 - **The npm scope**: `@future-standard-ui-vanilla` is a placeholder. The two kits cannot share
   package names on npm, so the vanilla one needs a scope or names of its own.
-- **Where the vanilla repository lives**: local only for now.
+- **Where the vanilla repository lives**: local only for now, three commits.
 
