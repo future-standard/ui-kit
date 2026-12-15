@@ -2,7 +2,6 @@
  * What the table's stories files share: the example data, the callbacks, and how each callback is
  * written in a recording.
  */
-import type { ReactNode } from 'react';
 import { fn } from 'storybook/test';
 import type { Reports } from '../../../.storybook/recording';
 import type { CellActionEvent } from './core';
@@ -189,7 +188,7 @@ export const clips: Clip[] = [
 export const NOW = Date.parse('2026-09-03T12:00:00Z');
 
 /** Named icons for the `icon` and `actions` cells: one path each. */
-export const icons: Record<string, ReactNode> = Object.fromEntries(
+export const icons = Object.fromEntries(
   Object.entries({
     play: 'M4 2.5v11l9-5.5z',
     camera: 'M2 5h3l1.5-2h3L11 5h3v8H2z',

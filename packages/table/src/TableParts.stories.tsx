@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react';
 import { fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import type { TableOptions } from './core';
@@ -19,7 +18,7 @@ import { type Device, devices, reports } from './stories.shared';
 const meta = preview.meta({
   // Under Table in the sidebar.
   title: 'Components/Table/Parts',
-  component: SiteSections as ComponentType<TableOptions<Device>>,
+  component: SiteSections as (props: TableOptions<Device>) => ReturnType<typeof SiteSections>,
   args: { onSortingChange: fn() },
   parameters: {
     layout: 'fullscreen',

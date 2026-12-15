@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react';
 import type { Each, Respond } from '../../../.storybook/drawStory';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
@@ -92,7 +91,7 @@ const rowHints = (row: Row<Device>) =>
 const meta = preview.meta({
   title: 'Components/Table',
   // The controls add the feature switches to the table's own props.
-  component: DataTable as ComponentType<Props & Switches>,
+  component: DataTable as (props: Props & Switches) => ReturnType<typeof DataTable>,
   args: callbacks(),
   argTypes: {
     appearance: {

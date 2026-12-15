@@ -1,4 +1,3 @@
-import type { ComponentType } from 'react';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
 import { createTableCells } from './cells';
@@ -59,7 +58,7 @@ const meta = preview.meta({
   // Under Table in the sidebar.
   title: 'Components/Table/Cells',
   // The controls are the settings the cells are made with, not the table's props.
-  component: DataTable as ComponentType<Props & CellSettings>,
+  component: DataTable as (props: Props & CellSettings) => ReturnType<typeof DataTable>,
   args: {
     ...callbacks(),
     data: clips,
