@@ -934,7 +934,12 @@ good (Leonard's review).
 
 ### 14.6 Open
 
-- **The npm scope**: `@future-standard-ui-vanilla` is a placeholder. The two kits cannot share
-  package names on npm, so the vanilla one needs a scope or names of its own.
-- **Where the vanilla repository lives**: local only for now, three commits.
+- **Names, for later** (Leonard, 2026-12-15: "Don't worry about the names for now. As we
+  formalise, we'll update those things for consistency"). To settle then, together: the npm
+  scope of the vanilla packages (`@future-standard-ui-vanilla` is a placeholder; the two kits
+  cannot share package names on npm), the vanilla repository's local folder name
+  (`ui-kit-vanilla`) against its GitHub name (`ui-kit-plain-js`), and "vanilla" or "plain JS"
+  in the documents.
+- **Where the vanilla repository lives**: https://github.com/future-standard/ui-kit-plain-js,
+  pushed 2026-12-15. Locally `../ui-kit-vanilla`.
 
