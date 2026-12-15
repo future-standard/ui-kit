@@ -25,7 +25,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && tsc --emitDeclarationOnly",
     "typecheck": "tsc --emitDeclarationOnly",
     "test": "vitest run"
   },

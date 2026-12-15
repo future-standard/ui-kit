@@ -87,7 +87,7 @@ const lucideName = (name) => {
  * so Node loads it directly. Conditions, the expand rule and formatting all come from it, so
  * Figma decides and formats exactly as the code does.
  */
-const coreFile = path.join(repoRoot, 'packages/table/dist/core.js');
+const coreFile = path.join(repoRoot, 'packages/table/dist/core/index.js');
 if (!fs.existsSync(coreFile)) {
   throw new Error('packages/table/dist is missing — run `pnpm build` first.');
 }

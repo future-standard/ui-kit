@@ -48,7 +48,7 @@ designer can edit it by hand afterwards like any other frame.
 ## Before you start
 
 - **The packages are built** (`pnpm build`). The generator loads the table's own rules from
-  `packages/table/dist/core.js` and stops with a message if that file is missing.
+  `packages/table/dist/core/index.js` and stops with a message if that file is missing.
 - **The agent can reach Figma** with a tool that runs a script in a file (`use_figma`).
 - **The kit's components exist in the file.** In the kit's own Figma file they are local. In a
   product's file the kit must be switched on as a library, and published with the components the
