@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>React first, with a ported plain JS kit: architecture</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --ink: #1b2230;
+    --muted: #586170;
+    --faint: #8a93a2;
+    --rule: #d5dbe4;
+    --panel: #f5f6f9;
+    --copy: #12806f;
+    --copy-ink: #0b5c50;
+    --copy-bg: #e6f4f1;
+    --port: #5053c4;
+    --port-ink: #37399b;
+    --port-bg: #ededfb;
+    --own: #7a8291;
+    --own-bg: #f1f2f5;
+    --flow: #b5651d;
+    --flow-bg: #fbf1e6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 8pt;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  code { font-family: Menlo, 'SF Mono', Consolas, monospace; font-size: 7pt; letter-spacing: -0.01em; }
+  .page {
+    width: 297mm;
+    height: 210mm;
+    padding: 8.5mm 10mm 7mm;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ---------- header ---------- */
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+  .eyebrow { font-size: 7pt; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 16pt; line-height: 1.12; margin: 1mm 0 0; font-weight: 700; letter-spacing: -0.012em; }
+  .sub { margin: 1.2mm 0 0; color: var(--muted); font-size: 9pt; max-width: 175mm; }
+  .legend { display: flex; flex-direction: column; gap: 1.1mm; flex: none; font-size: 7.4pt; }
+  .key { display: flex; align-items: center; gap: 1.6mm; }
+  .swatch { width: 7mm; height: 3.2mm; border-radius: 0.8mm; flex: none; }
+  .swatch.copy { background: var(--copy-bg); border: 0.35mm solid var(--copy); }
+  .swatch.port { background: var(--port-bg); border: 0.35mm solid var(--port); }
+  .swatch.own { background: var(--own-bg); border: 0.35mm solid var(--own); }
+  hr.top { border: 0; border-top: 0.3mm solid var(--ink); margin: 2.4mm 0 2.6mm; }
+
+  /* ---------- the two repositories ---------- */
+  .repos {
+    display: grid;
+    grid-template-columns: 1fr 31mm 1fr;
+    grid-auto-rows: auto;
+    column-gap: 0;
+    row-gap: 2mm;
+  }
+  .repo-head {
+    padding: 2mm 3mm;
+    border-radius: 1.6mm 1.6mm 0 0;
+    background: var(--ink);
+    color: #fff;
+  }
+  .repo-head .name { font-size: 10.2pt; font-weight: 700; letter-spacing: -0.005em; }
+  .repo-head .what { font-size: 7.4pt; opacity: 0.78; margin-top: 0.4mm; }
+  .repo-head code { color: #fff; font-size: 7pt; opacity: 0.9; }
+  .lane-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: center;
+    padding-bottom: 1.4mm;
+    font-size: 6.8pt;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .layer {
+    border-radius: 1.2mm;
+    padding: 1.6mm 2.4mm 1.7mm;
+    border: 0.3mm solid;
+    min-height: 15.6mm;
+  }
+  .layer.copy { background: var(--copy-bg); border-color: var(--copy); }
+  .layer.port { background: var(--port-bg); border-color: var(--port); }
+  .layer.own { background: var(--own-bg); border-color: var(--own); border-style: dashed; }
+  .layer .title { font-weight: 700; font-size: 8.4pt; display: flex; justify-content: space-between; gap: 2mm; }
+  .layer .title .tag { font-weight: 600; font-size: 6.6pt; letter-spacing: 0.06em; text-transform: uppercase; }
+  .layer.copy .tag { color: var(--copy-ink); }
+  .layer.port .tag { color: var(--port-ink); }
+  .layer.own .tag { color: var(--own); }
+  .layer .detail { color: var(--muted); margin-top: 0.6mm; font-size: 7.8pt; }
+  .layer .detail code { color: var(--ink); }
+
+  .lane { display: flex; align-items: center; justify-content: center; padding: 0 1.2mm; }
+  .arrow { position: relative; width: 100%; text-align: center; font-size: 6.6pt; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .arrow .shaft { height: 0.55mm; margin: 0.9mm 2.4mm 0 0; position: relative; }
+  .arrow .shaft::after {
+    content: '';
+    position: absolute;
+    right: -2.4mm;
+    top: -1.25mm;
+    border-left: 2.6mm solid currentColor;
+    border-top: 1.5mm solid transparent;
+    border-bottom: 1.5mm solid transparent;
+  }
+  .arrow.copy { color: var(--copy); }
+  .arrow.copy .shaft { background: var(--copy); }
+  .arrow.port { color: var(--port); }
+  .arrow.port .shaft { background: var(--port); }
+  .arrow.none { color: var(--faint); font-weight: 600; }
+  .arrow .note { display: block; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 6.4pt; color: var(--muted); margin-top: 0.6mm; }
+
+  .facts {
+    margin-top: 4mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.4mm;
+  }
+  .fact { border-top: 0.3mm solid var(--ink); padding-top: 1.2mm; font-size: 7.4pt; color: var(--muted); }
+  .fact b { display: block; color: var(--ink); font-size: 11pt; letter-spacing: -0.01em; }
+
+  /* ---------- the workflow ---------- */
+  .flow-intro { display: grid; grid-template-columns: 1fr 72mm; gap: 8mm; align-items: start; }
+  .flow-intro p { margin: 0; color: var(--muted); font-size: 8.4pt; }
+  .callout { padding: 2mm 2.8mm; border-radius: 1.4mm; background: var(--panel); border: 0.3mm dashed var(--muted); color: var(--muted); font-size: 7.6pt; }
+  .callout b { display: block; color: var(--ink); font-size: 7pt; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5mm; }
+
+  .swim { margin-top: 6mm; display: grid; grid-template-columns: 26mm 1fr; row-gap: 0; }
+  .swim-label { font-size: 7.2pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 5mm; line-height: 1.5; }
+  .lane-rule { grid-column: 1 / -1; border-top: 0.3mm dashed var(--rule); margin: 0; }
+  .connector { display: flex; height: 11mm; }
+  .connector .slot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 7pt; }
+  .connector .slot.on::before { content: ''; width: 0.5mm; height: 6mm; background: var(--ink); }
+  .connector .slot.on::after { content: ''; border-top: 2.4mm solid var(--ink); border-left: 1.5mm solid transparent; border-right: 1.5mm solid transparent; }
+  .connector .spacer { flex: none; width: 6mm; }
+  .steps { display: flex; align-items: stretch; gap: 0; }
+  .step {
+    flex: 1;
+    border-radius: 1.3mm;
+    padding: 2mm 2.4mm;
+    border: 0.3mm solid var(--rule);
+    background: #fff;
+    min-height: 33mm;
+  }
+  .step .n { display: inline-flex; align-items: center; justify-content: center; width: 4.4mm; height: 4.4mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 6.8pt; font-weight: 700; margin-right: 1.2mm; }
+  .step .t { font-weight: 700; font-size: 9.2pt; }
+  .step .d { color: var(--muted); margin-top: 1.2mm; font-size: 8pt; line-height: 1.35; }
+  .step.react { border-color: var(--ink); }
+  .step.claude { background: var(--port-bg); border-color: var(--port); }
+  .step.check { background: var(--copy-bg); border-color: var(--copy); }
+  .step.person { background: var(--flow-bg); border-color: var(--flow); }
+  .gap { flex: none; width: 6mm; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 11pt; }
+  .gap.empty { visibility: hidden; }
+
+  .outcomes-head { margin-top: 7mm; font-size: 7.2pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .outcomes { margin-top: 2mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.4mm; }
+  .outcome { border-radius: 1.3mm; padding: 2mm 2.6mm; border: 0.3mm solid var(--rule); }
+  .outcome { padding: 2.6mm 3mm; }
+  .outcome .t { font-weight: 700; font-size: 9pt; }
+  .outcome .d { color: var(--muted); margin-top: 0.8mm; font-size: 8pt; line-height: 1.35; }
+  .outcome.pass { border-color: var(--copy); }
+  .outcome.fail { border-color: #c2371c; }
+  .outcome.reject { border-color: var(--flow); }
+
+  footer { margin-top: auto; display: flex; justify-content: space-between; color: var(--faint); font-size: 6.6pt; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================== Page 1: the two repositories ============================== -->
+<section class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Future Standard UI kit · architecture, high level</div>
+      <h1>React first, with a ported plain JS kit</h1>
+      <p class="sub">Components are built and tested in the React kit. The plain JS kit copies everything that does not depend on React, unchanged, and ports only what draws. The recorded output of the stories is the contract both must meet.</p>
+    </div>
+    <div class="legend">
+      <div class="key"><span class="swatch copy"></span>Copied unchanged (<code>pnpm sync</code>)</div>
+      <div class="key"><span class="swatch port"></span>Ported by Claude, same markup and props</div>
+      <div class="key"><span class="swatch own"></span>Each repository's own</div>
+    </div>
+  </header>
+  <hr class="top">
+
+  <div class="repos">
+    <div class="repo-head">
+      <div class="name">ui-kit · React</div>
+      <div class="what">The lead. <code>future-standard/ui-kit</code> · packages <code>button</code>, <code>table</code>, <code>theme</code></div>
+    </div>
+    <div class="lane-head">How it gets across</div>
+    <div class="repo-head">
+      <div class="name">ui-kit-plain-js · plain TypeScript, no React</div>
+      <div class="what">Follows. <code>future-standard/ui-kit-plain-js</code> · the same packages, plus <code>view</code></div>
+    </div>
+
+    <!-- components -->
+    <div class="layer port">
+      <div class="title">Components<span class="tag">React</span></div>
+      <div class="detail"><code>Button.tsx</code>, the table's parts, <code>DataTable</code>, the 16 cells. Ordinary React with native props passed through.</div>
+    </div>
+    <div class="lane"><div class="arrow port">Ported<div class="shaft"></div><span class="note">markup and prop names kept</span></div></div>
+    <div class="layer port">
+      <div class="title">Components<span class="tag">The kit's JSX</span></div>
+      <div class="detail">The same files, written in the kit's own JSX with React's prop names. A component returns a plain description of its markup and holds no state.</div>
+    </div>
+
+    <!-- state -->
+    <div class="layer own">
+      <div class="title">Hooks that hold state<span class="tag">React only</span></div>
+      <div class="detail"><code>useTable</code> keeps sorting, selection, open rows with <code>useState</code>. <code>useThemeToggle</code>.</div>
+    </div>
+    <div class="lane"><div class="arrow none">Rewritten<span class="note">no hooks in plain JS</span></div></div>
+    <div class="layer own">
+      <div class="title">State, given and reported<span class="tag">Plain JS only</span></div>
+      <div class="detail"><code>getTable</code> keeps nothing: it is given the state and reports changes. <code>createTableState</code> is a small example of holding it, which a project may replace.</div>
+    </div>
+
+    <!-- rules -->
+    <div class="layer copy">
+      <div class="title">Rules and calculations<span class="tag">Plain TypeScript</span></div>
+      <div class="detail"><code>table/src/core</code>: schema and validation, sorting, selection, row model, formatting, the DOM contract. With their 99 tests. No React allowed.</div>
+    </div>
+    <div class="lane"><div class="arrow copy">Copied<div class="shaft"></div><span class="note">written once for both</span></div></div>
+    <div class="layer copy">
+      <div class="title">Rules and calculations<span class="tag">Same files</span></div>
+      <div class="detail">Identical. The 99 tests run here too.</div>
+    </div>
+
+    <!-- styles -->
+    <div class="layer copy">
+      <div class="title">Styles and tokens<span class="tag">CSS</span></div>
+      <div class="detail">CSS modules beside each component, <code>@layer component</code>, <code>data-ui</code> parts; theme tokens light and dark.</div>
+    </div>
+    <div class="lane"><div class="arrow copy">Copied<div class="shaft"></div><span class="note">never diverge</span></div></div>
+    <div class="layer copy">
+      <div class="title">Styles and tokens<span class="tag">Same files</span></div>
+      <div class="detail">Identical, so a product's overrides work on either kit.</div>
+    </div>
+
+    <!-- stories -->
+    <div class="layer copy">
+      <div class="title">Stories and recorded output<span class="tag">The contract</span></div>
+      <div class="detail">42 stories, settings and scripted steps only. What each one draws, and what each step changes and reports, is recorded in <code>baselines/</code>.</div>
+    </div>
+    <div class="lane"><div class="arrow copy">Copied<div class="shaft"></div><span class="note">never re-recorded there</span></div></div>
+    <div class="layer copy">
+      <div class="title">Stories and recorded output<span class="tag">Must match</span></div>
+      <div class="detail">The same 42 stories run here, against the same files. A port is right when every file is reproduced.</div>
+    </div>
+
+    <!-- storybook -->
+    <div class="layer own">
+      <div class="title">Storybook<span class="tag">Docs and tests</span></div>
+      <div class="detail">The docs page, the JSX under each example and the recording are shared; how a story is drawn (React) is this kit's own.</div>
+    </div>
+    <div class="lane"><div class="arrow copy">Partly copied<div class="shaft"></div><span class="note">drawing is each kit's own</span></div></div>
+    <div class="layer own">
+      <div class="title">Storybook, no framework<span class="tag">Docs and tests</span></div>
+      <div class="detail">Same docs page, same JSX snippets. Its own drawing: the example renderer, a state holder for each story, the screen played for server sorting.</div>
+    </div>
+
+    <!-- own only -->
+    <div class="layer own">
+      <div class="title">Only here<span class="tag">Lead repo</span></div>
+      <div class="detail">React's own tests (a <code>ref</code>, a hook), the guides and plans, the Figma generator.</div>
+    </div>
+    <div class="lane"><div class="arrow none">Stays</div></div>
+    <div class="layer own">
+      <div class="title">Only here<span class="tag">Plain JS repo</span></div>
+      <div class="detail"><code>view</code>: the kit's JSX and one small renderer, as an example. Checks: shared files unchanged, no React anywhere.</div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b>42 of 42</b>stories pass in both kits against the same recorded files</div>
+    <div class="fact"><b>1 line</b>changed porting the button; about 10% of the table's 1,400 lines</div>
+    <div class="fact"><b>115 files</b>shared unchanged, each recorded against the React kit commit it came from</div>
+    <div class="fact"><b>0</b>imports of React in anything the plain JS kit ships, checked on source and build</div>
+  </div>
+
+  <footer><span>As built, 15 December 2026 · button and table</span><span>Detail: docs/plans/react-first-with-ported-vanilla.md · ui-kit-plain-js/docs/porting.md</span></footer>
+</section>
+
+<!-- ============================== Page 2: the workflow ============================== -->
+<section class="page">
+  <header>
+    <div>
+      <div class="eyebrow">Future Standard UI kit · architecture, high level</div>
+      <h1>How a change travels: the porting workflow</h1>
+      <p class="sub">Conceptual. Nobody hand-ports a change: a merge in the React kit starts a Claude task that ports it, checks it against the shared stories, and opens a pull request for a person to accept.</p>
+    </div>
+    <div class="legend">
+      <div class="key"><span class="swatch" style="background:#fff;border:0.35mm solid var(--ink)"></span>A person, in the React kit</div>
+      <div class="key"><span class="swatch port"></span>Claude, unattended</div>
+      <div class="key"><span class="swatch copy"></span>Checks that decide</div>
+      <div class="key"><span class="swatch" style="background:var(--flow-bg);border:0.35mm solid var(--flow)"></span>A person, in the plain JS kit</div>
+    </div>
+  </header>
+  <hr class="top">
+
+  <div class="flow-intro">
+    <p>The React kit stays the only place a component is designed, documented and tested. The plain JS kit never changes on its own: everything in it either is a copy of the React kit at a known commit, or was ported from one, or is the small amount of code that only it needs. The recorded output of the stories is what makes an unattended port safe to judge.</p>
+    <div class="callout"><b>Status</b>Phases 1 and 2 are built. This workflow is a design: Phase 3 is to try it on a few real changes, by hand from the command line, and measure how well ports pass before anything is automated.</div>
+  </div>
+
+  <div class="swim">
+    <div class="swim-label">ui-kit<br>React</div>
+    <div class="steps">
+      <div class="step react"><span class="n">1</span><span class="t">A change is merged</span><div class="d">A component, a style, a rule or a story changes in the React kit, with its recorded files, and is merged to <code>main</code>.</div></div>
+      <div class="gap empty">→</div>
+      <div class="step" style="visibility:hidden"></div>
+      <div class="gap empty">→</div>
+      <div class="step" style="visibility:hidden"></div>
+      <div class="gap empty">→</div>
+      <div class="step" style="visibility:hidden"></div>
+      <div class="gap empty">→</div>
+      <div class="step" style="visibility:hidden"></div>
+    </div>
+
+    <div></div>
+    <div class="connector">
+      <div class="slot on"></div><div class="spacer"></div>
+      <div class="slot"></div><div class="spacer"></div>
+      <div class="slot"></div><div class="spacer"></div>
+      <div class="slot"></div><div class="spacer"></div>
+      <div class="slot"></div>
+    </div>
+
+    <div class="swim-label">ui-kit-plain-js<br>plain TS</div>
+    <div class="steps">
+      <div class="step claude"><span class="n">2</span><span class="t">A port is started</span><div class="d">The merge starts a Claude task in this repository, given the React kit's commit, the change, and the porting guide.</div></div>
+      <div class="gap">→</div>
+      <div class="step claude"><span class="n">3</span><span class="t">Copy what is shared</span><div class="d"><code>pnpm sync</code> takes the rules, styles, stories and recorded files at that commit, exactly, and records which commit.</div></div>
+      <div class="gap">→</div>
+      <div class="step claude"><span class="n">4</span><span class="t">Port what draws</span><div class="d">Claude ports the changed component files, keeping markup and prop names, following the porting guide.</div></div>
+      <div class="gap">→</div>
+      <div class="step check"><span class="n">5</span><span class="t">Check</span><div class="d">Shared files unchanged · no React · types · tests · <b>every story against the recorded files</b>, nothing re-recorded.</div></div>
+      <div class="gap">→</div>
+      <div class="step person"><span class="n">6</span><span class="t">Pull request</span><div class="d">On a branch of its own, with what was ported and the check results. A person reviews and merges to <code>main</code>.</div></div>
+    </div>
+  </div>
+
+  <div class="outcomes-head">What happens to the pull request</div>
+  <div class="outcomes">
+    <div class="outcome pass"><div class="t">Every check passes</div><div class="d">The pull request is ready to review. It can also be merged to a branch that collects every port automatically; <code>main</code> moves forward only to ports a person has accepted.</div></div>
+    <div class="outcome fail"><div class="t">A story does not match</div><div class="d">The pull request opens marked as needing help, with the stories that failed and how. Nothing is re-recorded in the plain JS kit to make it pass.</div></div>
+    <div class="outcome reject"><div class="t">A port is rejected</div><div class="d">It is amended, not removed: the fix goes on the same branch, or as a change in the React kit that is ported after it. Ports build on each other, in order.</div></div>
+  </div>
+
+  <footer><span>Open: where the task runs, what it costs, how often a port passes unaided. Phase 3 measures these.</span><span>Detail: docs/plans/react-first-with-ported-vanilla.md, sections 3.6, 5 and 6</span></footer>
+</section>
+
+</body>
+</html>

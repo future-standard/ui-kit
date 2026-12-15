@@ -34,8 +34,10 @@ Claude when a change lands on `main`, and is judged by tests the two kits share.
   management beyond that is the choice of whoever uses it. It comes with a basic renderer as an
   example, which a project may replace.
 
-Only Phase 1, the React kit, exists so far. Plan, decisions and phases:
-[React first, with a ported vanilla kit](./plans/react-first-with-ported-vanilla.md).
+Plan, decisions and phases:
+[React first, with a ported vanilla kit](./plans/react-first-with-ported-vanilla.md). The two
+repositories and the porting workflow as a diagram:
+[react-first-architecture.pdf](./diagrams/react-first-architecture.pdf).
 
 ## 2. What a component consists of
 

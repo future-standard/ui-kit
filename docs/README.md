@@ -8,6 +8,7 @@ source of truth; these pages explain it.
 | I want to… | Read |
 |---|---|
 | Understand how this kit is built and why, on one page | [How this kit is built](./approach.md) |
+| See the two repositories and the porting workflow as a diagram, on two pages | [Architecture: React first, with a ported plain JS kit](./diagrams/react-first-architecture.pdf) (source: `.html` beside it) |
 | Follow the process for building a component, with its lessons log | [Building a Component playbook](./playbooks/building-a-component.md) |
 | Use the table | [Table guide](./components/table/README.md) |
 | Generate a table schema fast (agents start here) | [Schema quickstart](./components/table/schema-quickstart.md) · [JSON Schema](../packages/table/schema/table.schema.json) |
