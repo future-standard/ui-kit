@@ -43,6 +43,11 @@ The new kit runs alongside the old one. Before naming anything:
 - Remember unlayered CSS beats `@layer component`. Set every property your module relies on
   explicitly on your own elements.
 - No global JS state; registries are instance-scoped.
+- Nothing the kit ships may reach outside its own parts. The alongside test found the theme
+  doing it three ways: `color-scheme` on the product's own `light-theme` / `dark-theme` classes
+  (the menu logo went white in dark mode), its own `@font-face` for a family the product also
+  declares (V3's text moved by a pixel or two), and page-wide `body` rules. A product next to V3
+  imports the theme's tokens only ([the notes](../plans/alongside-v3.md), 2–5).
 
 ## 3. Housekeeping (Phase 0)
 
@@ -198,7 +203,24 @@ Definition of done includes the Figma side (see the plan's Figma track):
 
 Direction is code → Figma; Code Connect is the link back.
 
-## 11. Release
+## 11. Try it in a product
+
+Before a release, swap the component into real screens of a product that keeps the V3 kit, and
+work in cycles until a pass finds nothing new. The table's first run is written up in
+[Using the kit alongside the V3 kit](../plans/alongside-v3.md).
+
+- **The product as it is, with only the component changed.** Its usual back end, a real
+  sign-in, every other view untouched. No sample data, stand-in users or blocked requests: they
+  change what is being judged.
+- **Prove nothing else moved.** Compare the computed style and position of every element outside
+  the component with the same screen without the kit, in light and dark.
+- **One cycle:** note what was found (cause, what the test did, the action) → fix it in the kit,
+  with a story and its recording when it changes what is drawn → pack the package (`pnpm pack`)
+  and install it in the product's branch → check the screens again → note the result.
+- **Before blaming the component, measure.** A flash on load turned out to be the screen's own
+  code, and V3 showed it too (notes, 17). Record what each frame paints, with both kits.
+
+## 12. Release
 
 - One changeset per package touched, written for a reader who did not see the PR.
 - One package per component. The table is one package: `DataTable`, the parts, `useTable`, the
@@ -291,4 +313,16 @@ Short, dated notes on what we learned the hard way, to feed back into the steps 
 - **2026-12-14 (CSS)** — Checking a stylesheet change by measuring computed styles: Chrome lists
   an element's custom properties among them, so a new custom property shows as a difference on
   every element that inherits it. Leave names that start with `--` out of the comparison.
-
+- **2026-12-15 (alongside)** — The theme changed a product's menu logo and V3's text widths,
+  though no V3 variable changed: `color-scheme` on the product's own theme classes, and a second
+  `@font-face` for a family the product declares. Diff the computed style of every element outside
+  the component, in both themes, before calling a kit safe to add.
+- **2026-12-16 (alongside)** — A test of the kit in a product ran on sample data with a stand-in
+  user. It hid most of the menu and broke links, and was not the product. Test in the product as
+  it runs, with only the component changed.
+- **2026-12-16 (alongside)** — A behaviour keyed on cell type names in CSS (no row line before the
+  first text column) broke when a product registered a changed thumbnail under a name of its own.
+  Decide such things in the core, from the schema, and let a column override it (`divider`).
+- **2026-12-16 (alongside)** — A table that flashed into another order on load was drawing exactly
+  what the screen gave it: the screen stored a fetched list unsorted and sorted it in an effect.
+  Screens derive the rows they show during render.
