@@ -1034,11 +1034,9 @@ variables that classes switch (`button-design-*`, `button-size-*`):
 - **Markup and state as the kit writes them:** a `<button>` with its native props passed through
   (`ref`, `aria-*`, handlers), `data-ui="button"`, state as `data-design`, `data-size`,
   `data-loading`, `data-icon-only`. A CSS module in `@layer component`.
-- **Colours by the naming rule.** Today the theme sets `--button-background-color` and the rest
-  on the page's theme classes, under V3's own names, so a change to our button's colours would
-  change V3's buttons. The theme gets one token per design (`--button-primary-background-color`,
-  …; V3 defines no such names), and the button sets its own `--button-*` values on itself and
-  switches them by `data-design`, as the sizes already do.
+- **Colours share V3's variables.** The theme sets `--button-background-color` and the rest under
+  V3's own names, on the page's theme classes, so the new kit's values override V3's where both
+  are loaded. Decided to keep it so (below).
 - **The V3 look carried over** where the designs keep it: the icon in its own area with a divider,
   the drop shadow, the hover sweep and the pressed animation, using the theme's speed and easing
   tokens. Nothing on the page outside the button (V3's `button + button { margin-left }` goes:
@@ -1051,7 +1049,14 @@ variables that classes switch (`button-design-*`, `button-size-*`):
   (designs, sizes, icon positions, loading, full width), scripted ones for pressing and starting to
   load. The guide gains a table mapping V3's props to these.
 
-**To settle first:** the designs in Figma are the visual source (sizes, the icon area, shadows);
-V3's code is the source for behaviour. For a button with no icon, `ButtonWithLoading` slides a
-spinner area in; whether the new button does that, or puts the spinner where the icon would be,
-is a design call.
+**Decided** (Leonard, 2026-12-16):
+
+| | Decided | Leonard's words |
+|---|---|---|
+| 1 | **The suggestions and improvements above go ahead** | "the suggestions and improvements are good to go ahead with" |
+| 2 | **Shared variables with V3 are fine.** One kit's values override the other's where both are loaded; products move from one to the other over time | "They can share the same variables, at some point we'd jump from using one them to the newest, so we can let it override" |
+| 3 | **Button first, then Figma.** Port from V3's code, then list where it differs from the Figma component; Leonard chooses which side is brought into line | "Those should be in sync, so go with the button first and let me know any difference" |
+| 4 | **The icon keeps its own area, with a divider** | "Keep it for now" |
+| 5 | **Loading slides a spinner area in**, as `ButtonWithLoading` does, for a button with no icon | "Slide in is the pattern I believe, and if it's not there now, we should add it" |
+| 6 | **V3's shadow, hover sweep and pressed animation are kept** | "Keep those" |
+| 7 | **Code Connect next.** Once the button is in, work out Figma Code Connect between a component and the repository, as the pattern for the components that follow | "provide Figma code connect between a component and a repo. We should do this once our button is in" |
