@@ -118,13 +118,16 @@ their pinned neighbours, so those neighbours must declare `width`.
 
 ### Stacked cards on small containers
 
+On by default. Under the `md` container width (720px) every row becomes a card, rather than the
+columns squeezing. Pick another breakpoint, or switch it off to keep rows at every width:
+
 ```tsx
-features: { stacked: { below: 'md' } }
+features: { stacked: { below: 'lg' } }
+features: { stacked: false }
 ```
 
-Under the `md` container width every row becomes a card: the column header appears as a label
-beside each value, the `emphasis: 'high'` column is the card title, and the checkbox and expand
-toggle sit in the card header. It is CSS only, so it works with any cell type. It needs a browser
+In a card the column header appears as a label beside each value, the `emphasis: 'high'` column
+is the card title, and the checkbox and expand toggle sit in the card header. It is CSS only, so it works with any cell type. It needs a browser
 with container style queries: Chrome 111, Safari 18 or Firefox 151 (May 2026).
 Pinning is meaningless in a stack and is switched off while stacked.
 

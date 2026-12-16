@@ -364,7 +364,8 @@ for (const c of visibleColumns) {
     );
   }
 }
-const stackedBelow = schema.features?.stacked?.below;
+// On by default (below `md`), as in the table; `stacked: false` switches it off.
+const stackedBelow = core.resolveStacked(schema)?.below;
 const stacked =
   container !== undefined && stackedBelow !== undefined && container < BREAKPOINT_PX[stackedBelow];
 

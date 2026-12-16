@@ -76,7 +76,7 @@ made with any warnings.
 | `--limit <n>` | How many of the rows to use | 8 |
 | `--name "<name>"` | The name of the frame in Figma | `Table / <schema id>`, or the name the target file gives |
 | `--mode <Name>` | The name of this table's set of column widths (see below) | The schema's `id` |
-| `--container <px>` | Draw the table as it is in a space that wide: columns that show by width are kept or dropped, and below `features.stacked.below` each row is a card | The full table |
+| `--container <px>` | Draw the table as it is in a space that wide: columns that show by width are kept or dropped, and below the table's stacking breakpoint (`md` unless `features.stacked` says otherwise) each row is a card | The full table |
 | `--target <file>` | Put the table into a product's file at a given place, and hide the old table (see below) | The table goes on the kit file's Table page |
 | `--icons <file>` | The list that maps icon names in the schema to icons in Figma | `docs/figma/examples/icons.json` |
 | `--locale`, `--time-zone` | How numbers and dates are written | `en-GB`, `Asia/Tokyo` |

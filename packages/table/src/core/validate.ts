@@ -204,7 +204,7 @@ export const validateSchema = (schema: unknown): SchemaIssue[] => {
           issue(`features.${prop}`, 'must be a boolean');
         }
       }
-      if (f.stacked !== undefined) {
+      if (f.stacked !== undefined && typeof f.stacked !== 'boolean') {
         if (!isRecord(f.stacked) || !isOneOf(f.stacked.below, BREAKPOINTS)) {
           issue('features.stacked.below', `must be one of ${BREAKPOINTS.join(', ')}`);
         }

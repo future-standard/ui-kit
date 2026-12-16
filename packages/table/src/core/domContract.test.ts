@@ -23,6 +23,7 @@ describe('getRootAttributes', () => {
       'data-selection': 'true',
       'data-zebra': 'true',
       'data-expandable': 'true',
+      'data-stacked-below': 'md',
       'data-status': 'loading',
     });
   });
@@ -33,10 +34,13 @@ describe('getRootAttributes', () => {
     expect(getRootAttributes(boxed)['data-appearance']).toBe('boxed');
   });
 
-  it('emits the stacked breakpoint', () => {
-    const stacked = { ...cameraSchema, features: { stacked: { below: 'md' as const } } };
-    expect(getRootAttributes(stacked)['data-stacked-below']).toBe('md');
-    expect(getRootAttributes(cameraSchema)['data-stacked-below']).toBeUndefined();
+  it('emits the stacked breakpoint: md unless the schema chooses one, none when switched off', () => {
+    const at = (stacked: boolean | { below: 'lg' } | undefined) =>
+      getRootAttributes({ ...cameraSchema, features: { stacked } })['data-stacked-below'];
+    expect(getRootAttributes(cameraSchema)['data-stacked-below']).toBe('md');
+    expect(at(true)).toBe('md');
+    expect(at({ below: 'lg' })).toBe('lg');
+    expect(at(false)).toBeUndefined();
   });
 
   it('flags grouping and sticky group headers', () => {

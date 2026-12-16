@@ -2,7 +2,7 @@
 # A sticky header in a table as tall as its rows: the page layout, the offset on the root, and pinned columns kept
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-selection="true" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 56px">
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-selection="true" data-stacked-below="md" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 56px">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">

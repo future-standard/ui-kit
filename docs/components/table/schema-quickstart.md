@@ -92,8 +92,12 @@ Runtime (not schema): `state.sorting` + `onSortingChange`, `state.rowSelection` 
 
 **Mobile cards**
 
+On by default: below a table width of 720px (`md`) every row becomes a card. Choose another
+breakpoint, or keep rows at every width:
+
 ```json
-"features": { "stacked": { "below": "md" }, "selection": true }
+"features": { "stacked": { "below": "lg" } }
+"features": { "stacked": false }
 ```
 
 The `emphasis: "high"` column becomes the card title; give it one.

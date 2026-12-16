@@ -63,7 +63,7 @@ ungrouped columns.
 | `data-expandable` | presence | `features.expandable` |
 | `data-grouped` | presence | `features.grouping` set |
 | `data-sticky-group-header` | presence | `features.grouping.stickyGroupHeader` |
-| `data-stacked-below` | `sm` `md` `lg` `xl` | `features.stacked.below` — CSS stacks rows into cards under this container width |
+| `data-stacked-below` | `sm` `md` `lg` `xl` (omitted when `stacked: false`) | `features.stacked`, `md` by default — CSS stacks rows into cards under this container width |
 | `data-status` | `idle` `loading` `empty` `error` | `TableOptions.status` (default `idle`) |
 
 ## Column attributes — on header cells **and** body cells

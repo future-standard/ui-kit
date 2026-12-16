@@ -91,10 +91,12 @@ export {
   canRowExpand,
   DEFAULT_CELL,
   DEFAULT_FEATURES,
+  DEFAULT_STACKED,
   DENSITIES,
   EMPHASES,
   PIN_SIDES,
   resolveFeatures,
+  resolveStacked,
 } from './schema';
 export type { CellActionEvent, CellContext, RowHints, TableLabels } from './screen';
 // What a screen supplies and receives

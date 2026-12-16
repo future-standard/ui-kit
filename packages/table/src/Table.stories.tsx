@@ -35,9 +35,21 @@ type Switches = {
   selection?: boolean;
   expandable?: boolean;
   grouping?: boolean;
+  stacked?: boolean;
 };
 
-const SWITCHES = ['appearance', 'density', 'zebra', 'selection', 'expandable', 'grouping'];
+const SWITCHES = [
+  'appearance',
+  'density',
+  'zebra',
+  'selection',
+  'expandable',
+  'grouping',
+  'stacked',
+];
+
+/** What each switch is when a schema does not mention it: `stacked` is the one that starts on. */
+const SWITCH_DEFAULTS: Record<string, unknown> = { ...DEFAULT_FEATURES, stacked: true };
 
 /** A story's settings as the table's props: the switches that are on become schema features. */
 const toProps = ({
@@ -47,6 +59,7 @@ const toProps = ({
   selection,
   expandable,
   grouping,
+  stacked,
   ...props
 }: Props & Switches): Props => {
   const asked: Record<string, unknown> = {
@@ -56,13 +69,11 @@ const toProps = ({
     selection,
     expandable,
     grouping: grouping ? { by: 'site', collapsible: true } : undefined,
+    stacked,
   };
   // Only what is switched on and is not the default anyway, so the schema shown stays short.
   const on = Object.entries(asked).filter(
-    ([name, value]) =>
-      value !== undefined &&
-      value !== false &&
-      value !== (DEFAULT_FEATURES as Record<string, unknown>)[name]
+    ([name, value]) => value !== undefined && value !== (SWITCH_DEFAULTS[name] ?? false)
   );
   if (on.length === 0) return props;
   const { columns, ...schema } = props.schema;
@@ -126,6 +137,12 @@ const meta = preview.meta({
       description: '`schema.features.grouping`: rows sit in sections, here by site.',
       table: { category: 'schema.features' },
     },
+    stacked: {
+      control: 'boolean',
+      description:
+        '`schema.features.stacked`: on by default, so below a container width of 720px (`md`) each row becomes a card. Switch it off to keep rows at every width.',
+      table: { category: 'schema.features' },
+    },
     status: { control: 'inline-radio', options: ['idle', 'loading', 'empty', 'error'] },
   },
   parameters: {
@@ -176,6 +193,7 @@ export const Default = meta.story({
     selection: false,
     expandable: false,
     grouping: false,
+    stacked: true,
   },
   // The controls are the switches, and the prop that changes what the whole table shows.
   parameters: { controls: { include: [...SWITCHES, 'status'] } },

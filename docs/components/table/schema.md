@@ -62,7 +62,7 @@ in sync with the TypeScript by a test. Agents should start from the
 | `density` | `'compact' \| 'normal' \| 'comfortable'` | `'normal'` |
 | `appearance` | `'open' \| 'boxed'` | `'open'` |
 | `grouping` | `{ by: columnId, collapsible?, stickyGroupHeader? }` | — |
-| `stacked` | `{ below: 'sm' \| 'md' \| 'lg' \| 'xl' }` | — |
+| `stacked` | `boolean \| { below: 'sm' \| 'md' \| 'lg' \| 'xl' }` | `true` (below `md`) |
 
 `stickyHeader: true` keeps the column header in view while the rows scroll, and
 `grouping.stickyGroupHeader: true` each group's header, under it. Where they stick depends on
@@ -86,10 +86,11 @@ with its own surface. See [Appearance](./README.md#appearance) in the guide.
 The select and expand columns have a fixed width (40px). They never shrink or grow, so the offsets
 of pinned columns, which are computed from that width, always line up.
 
-`stacked` turns each row into a card below the given **container** breakpoint (mobile layout):
-column headers become inline labels, the `emphasis: 'high'` column becomes the card title, and
-select / expand controls move into the card header. Pins are neutralised while stacked. Pure CSS:
-no script runs on resize.
+`stacked` turns each row into a card below a **container** breakpoint, rather than letting the
+columns squeeze: column headers become inline labels, the `emphasis: 'high'` column becomes the
+card title, and select / expand controls move into the card header. It is on by default, below
+`md` (720px); `{ below }` picks another breakpoint and `false` keeps rows at every width. Pins
+are neutralised while stacked. Pure CSS: no script runs on resize.
 
 Grouping groups **adjacent** rows by the column's value. Rows are expected to arrive sorted by that
 column; unsorted data yields fragmented groups by design rather than reordering the consumer's data.

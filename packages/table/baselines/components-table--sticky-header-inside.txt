@@ -1,7 +1,7 @@
 # sticky-header-inside
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-max-height: 180px">
+<div class="root" data-appearance="open" data-density="normal" data-layout="contained" data-stacked-below="md" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-max-height: 180px">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">

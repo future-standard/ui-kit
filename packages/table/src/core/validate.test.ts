@@ -100,6 +100,11 @@ describe('validateSchema', () => {
       'features.grouping.by',
     ]);
     expect(paths({ ...cameraSchema, features: { stacked: { below: 'md' } } })).toEqual([]);
+    expect(paths({ ...cameraSchema, features: { stacked: false } })).toEqual([]);
+    expect(paths({ ...cameraSchema, features: { stacked: true } })).toEqual([]);
+    expect(paths({ ...cameraSchema, features: { stacked: 'yes' } })).toEqual([
+      'features.stacked.below',
+    ]);
   });
 
   it('ignores unknown properties for forward compatibility', () => {

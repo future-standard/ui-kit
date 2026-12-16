@@ -112,8 +112,12 @@ export type ExpandableSchema = {
 export type TableFeatures = {
   /** Rows can be selected: a checkbox on every row, and one in the header for all of them. */
   selection?: boolean;
-  /** Stack rows into cards below a container breakpoint. */
-  stacked?: StackedSchema;
+  /**
+   * Below a container breakpoint each row becomes a card, rather than the columns squeezing. On
+   * by default, below `md` (`DEFAULT_STACKED`). `false` keeps rows at every width; `{ below }`
+   * picks the breakpoint.
+   */
+  stacked?: boolean | StackedSchema;
   /** Rows can open a drawer beneath them: `true` for every row, or `{ when }` for some. */
   expandable?: boolean | ExpandableSchema;
   /**
@@ -147,6 +151,17 @@ export const DEFAULT_FEATURES: Required<Omit<TableFeatures, 'grouping' | 'stacke
   zebra: false,
   density: 'normal',
   appearance: 'open',
+};
+
+/** Where rows become cards when a schema does not say. */
+export const DEFAULT_STACKED: StackedSchema = { below: 'md' };
+
+/** The breakpoint below which rows become cards, or `undefined` when a schema switches it off. */
+export const resolveStacked = (schema: TableSchema): StackedSchema | undefined => {
+  const stacked = schema.features?.stacked;
+  if (stacked === false) return undefined;
+  if (stacked === undefined || stacked === true) return DEFAULT_STACKED;
+  return stacked;
 };
 
 /** Feature flags with defaults applied. */

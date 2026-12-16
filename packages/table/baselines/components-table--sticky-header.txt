@@ -1,7 +1,7 @@
 # sticky-header
 
 ## initial
-<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 48px">
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-sticky-header="true" data-ui="table" style="--table-sticky-offset: 48px">
   <div class="scroll" data-ui="table-scroll">
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">

@@ -16,7 +16,7 @@
 
 import { getColumnPin, type PinLayout } from './columns';
 import type { Row } from './rowModel';
-import { type ColumnSchema, resolveFeatures, type TableSchema } from './schema';
+import { type ColumnSchema, resolveFeatures, resolveStacked, type TableSchema } from './schema';
 import { getColumnSort } from './sorting';
 import type { TableState } from './state';
 
@@ -86,7 +86,7 @@ export const getRootAttributes = (
     'data-expandable': flag(Boolean(features.expandable)),
     'data-grouped': flag(features.grouping !== undefined),
     'data-sticky-group-header': flag(features.grouping?.stickyGroupHeader),
-    'data-stacked-below': features.stacked?.below,
+    'data-stacked-below': resolveStacked(schema)?.below,
     'data-status': status,
   };
 };

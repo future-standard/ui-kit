@@ -3,7 +3,7 @@
 ## initial
 <div class="kit-stack">
   <div class="kit-item">
-    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-status="idle" data-ui="table">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
       <div class="scroll" data-ui="table-scroll">
         <table class="table" data-ui="table-element" role="table">
           <thead class="head" data-ui="table-head" role="rowgroup">
@@ -73,7 +73,7 @@
                   <span class="placeholder">
                     "—"
   <div class="kit-item">
-    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-status="idle" data-ui="table">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
       <div class="scroll" data-ui="table-scroll">
         <table class="table" data-ui="table-element" role="table">
           <thead class="head" data-ui="table-head" role="rowgroup">
@@ -143,7 +143,7 @@
                   <span class="placeholder">
                     "—"
   <div class="kit-item">
-    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-status="idle" data-ui="table">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
       <div class="scroll" data-ui="table-scroll">
         <table class="table" data-ui="table-element" role="table">
           <thead class="head" data-ui="table-head" role="rowgroup">

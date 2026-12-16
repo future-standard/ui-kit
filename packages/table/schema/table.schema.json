@@ -178,11 +178,17 @@
           }
         },
         "stacked": {
-          "type": "object",
-          "required": ["below"],
-          "additionalProperties": false,
-          "description": "Below this container breakpoint, rows render as cards (mobile layout).",
-          "properties": { "below": { "$ref": "#/$defs/Breakpoint" } }
+          "description": "Below a container breakpoint each row becomes a card, rather than the columns squeezing. On by default, below md. false keeps rows at every width; { below } picks the breakpoint.",
+          "default": true,
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "required": ["below"],
+              "additionalProperties": false,
+              "properties": { "below": { "$ref": "#/$defs/Breakpoint" } }
+            }
+          ]
         }
       }
     }
