@@ -57,6 +57,15 @@ export type Step =
     }
   | {
       label: string;
+      /**
+       * The `nth` (default first) picture matching this selector fails to load: its `error`
+       * event fires, as when its URL answers with an error. No picture is fetched.
+       */
+      fail: string;
+      nth?: number;
+    }
+  | {
+      label: string;
       /** Push new settings, as a screen would after a fetch or a controlled state change. */
       update: Settings;
     }
@@ -121,14 +130,14 @@ export const steps =
     for (const step of list) {
       forgetCalls(context.args);
       await settle(() => {
-        if ('click' in step) {
-          const target = story.root.querySelectorAll<HTMLElement>(step.click)[step.nth ?? 0];
+        if ('click' in step || 'fail' in step) {
+          const selector = 'click' in step ? step.click : step.fail;
+          const target = story.root.querySelectorAll<HTMLElement>(selector)[step.nth ?? 0];
           if (!target) {
-            throw new Error(
-              `Step "${step.label}": no element for ${step.click} [${step.nth ?? 0}]`
-            );
+            throw new Error(`Step "${step.label}": no element for ${selector} [${step.nth ?? 0}]`);
           }
-          target.click();
+          if ('click' in step) target.click();
+          else target.dispatchEvent(new Event('error'));
         } else if ('update' in step) {
           story.update(step.update);
         } else {

@@ -316,9 +316,13 @@
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px">
+                <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
           <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
             <span class="cellContent">
               <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 48px">
+                <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
             <span class="cellContent">
           <td class="cell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">

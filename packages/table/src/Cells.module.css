@@ -142,12 +142,16 @@
     object-fit: cover;
   }
 
+  /* No picture, or one that did not load: the same block, with the screen's `no-image` icon
+     centred in it when one was supplied. */
   .thumbnailPlaceholder {
-    display: block;
+    display: grid;
+    place-items: center;
     width: var(--table-cell-thumbnail-width, 64px);
     height: var(--table-cell-thumbnail-height, 36px);
     border-radius: 3px;
     background: var(--table-cell-thumbnail-background);
+    color: var(--table-text-color-muted);
   }
 
   /* ---- link ------------------------------------------------------------ */

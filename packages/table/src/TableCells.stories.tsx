@@ -330,8 +330,9 @@ export const StatusAndFlags = meta.story({
 });
 
 /**
- * `thumbnail` is a picture at a fixed size, with a placeholder when there is none. `link` goes
- * to a URL made from the row, or reports an action for the screen to handle.
+ * `thumbnail` is a picture at a fixed size, with a placeholder when there is none or it does not
+ * load; the placeholder shows the `no-image` icon when the screen supplies one. `link` goes to a
+ * URL made from the row, or reports an action for the screen to handle.
  */
 export const PicturesAndLinks = meta.story({
   name: 'Pictures and links',
@@ -607,5 +608,30 @@ export const CellsGallery = meta.story({
       nth: 0,
       label: 'click a link that has no URL: the action is named after its column',
     },
+  ]),
+});
+
+export const PictureThatFailsToLoad = meta.story({
+  name: 'Picture that fails to load',
+  tags: ['test-only'],
+  args: {
+    schema: {
+      rowKey: 'id',
+      columns: [
+        {
+          id: 'thumb',
+          header: 'Preview',
+          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },
+        },
+        { id: 'name', header: 'Clip' },
+      ],
+    },
+  },
+  parameters: {
+    covers:
+      'A thumbnail whose picture does not load, and one with no picture: both show the placeholder with the no-image icon, the first keeping its description',
+  },
+  play: steps([
+    { fail: '[data-ui="cell-thumbnail"]', nth: 0, label: "the first row's picture fails to load" },
   ]),
 });

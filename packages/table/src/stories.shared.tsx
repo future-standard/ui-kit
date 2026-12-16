@@ -193,6 +193,8 @@ export const icons = Object.fromEntries(
     play: 'M4 2.5v11l9-5.5z',
     camera: 'M2 5h3l1.5-2h3L11 5h3v8H2z',
     delete: 'M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9',
+    // For a picture that is missing or did not load (the thumbnail cell asks for it by name).
+    'no-image': 'M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12',
   }).map(([name, d]) => [
     name,
     <svg
