@@ -957,3 +957,51 @@ before we really push this through."
 
 Order: the alongside test, then the decision on the button, then the table's pass.
 
+
+## 16. The road to the first pull request (2026-12-16)
+
+| | Decided | Leonard's words |
+|---|---|---|
+| 1 | **The pull request is the end result, squashed.** A copy of the development branch, squashed onto `main`, without the history of the experiments. One large pull request, accepted as a one-off | "we'll probably want to clone our development branch and then… squash it? We basically don't want all the historical experiments at that point in the branch but just the end result. I know this will be a big PR but as a one off this is understood" |
+| 2 | **The action buttons keep their size** (the alongside notes, 8) | "The action icons are the right size" |
+| 3 | **Rows stack into cards by default**, with a switch to keep them rows. Built: `features.stacked` is on below `md` unless a schema says otherwise; `false` switches it off | "it should be on by default though we might end up switching it off for projects" |
+| 4 | **The order from here:** the first pull request, code first; then its documentation; then the vanilla port workflow, formally | "Let's focus on the initial PR and being code focused. Then we shall consider the documentation side. And then after that, we'll look at the vanilla js port workflow formally" |
+
+### 16.1 The supporting documentation, kept for after the code
+
+- **For people using the table:** the table guide brought up to date, with the "Migration from
+  the old kit" section its own format calls for; a guide to using the kit alongside V3, summed up
+  from [the alongside notes](./alongside-v3.md) (what to import, adapting sort and selection,
+  widths, deriving rows in render, icons); the schema, cells and DOM contract references checked
+  against the final table; Storybook published as the documentation site; `llms.txt` for agents.
+- **For people building the kit:** `approach.md`, the playbook, `storybook.md` and `CLAUDE.md`
+  checked against the final state; this plan condensed into a page of current decisions, with
+  the dated history kept as an archive.
+- **For reviewers:** the pull request's description (how to run it, what to look at, what is
+  out of scope) and the Storybook preview link.
+- **For the project:** the table's task in Notion (TD-1177) updated.
+
+### 16.2 The vanilla port so far: key points
+
+Notes for when the porting workflow is taken up formally (Phase 3). The port itself is an
+experiment (section 15).
+
+- **What held:** copying the shared files unchanged, with a record of the commit they came from,
+  a check that fails when a copy differs and a check that nothing shipped mentions React. The
+  recorded files worked as the contract: all 42 stories passed in the vanilla kit with nothing
+  re-recorded. The rules (`core/`) and their 99 tests ran there unchanged.
+- **JSX with React's prop names kept the ports close to the React code.** The cells changed in
+  their imports only. What it needed: context resolved from the outside in, real attribute types,
+  and `true` / `false` written as words where React writes them (14.5).
+- **Storybook was most of the work:** drawing a story, holding its state, playing the screen,
+  writing the code under an example as JSX. Storybook reads the preview file without running it,
+  and shows no prop types without a framework (14.4).
+- **What the recordings do not hold** — keyboard, focus, timing — can drift between the kits
+  unnoticed.
+- **Keeping in step costs on every change.** Each change to the React kit since the port has
+  touched shared files: the recorder's `fail` step and the thumbnail fallback, the `divider`
+  setting (the vanilla table must pass it to its cells), and the stacking default. The vanilla
+  kit falls behind on each and has to port before it can sync again. This is the case for an
+  automated workflow, and the measure of one.
+- **Faults found in one kit's packaging were in the other's too** (the `core` entry's layout,
+  section 14 and the alongside notes, 1).
