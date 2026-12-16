@@ -49,9 +49,14 @@ Keyboard focus draws a ring (`--button-focus-ring-*`).
 The two kits share their `--button-*` variables, so where both are loaded one kit's theme sets
 both kits' button colours. That is intended: a product moves from one kit to the other over time.
 
-**Where it differs from V3, on purpose.** Measured side by side, every design, size, icon size
-and position, the disabled state, the shadow and full width are the same to the pixel in both
-themes. What differs:
+**Where it differs from V3, on purpose.** Measured side by side, every design and size, the
+disabled state and the shadow are the same to the pixel in both themes. What differs:
+
+- Two V3 bugs are fixed, to the Figma library: the icon's area is the icon with its own padding
+  either side (30px at the normal size; V3 padded it with the label's padding, counted twice, for
+  47px), and while loading the label dims per design (V3 left the secondary button's label white
+  on grey). Products that load V3's theme after this kit's keep V3's loading colours for the
+  designs V3 sets, since the two share their variables.
 
 - The icon goes at the start when no position is given. V3 puts it on the right, but the cameras
   product sets `left` in 34 of 36 uses, and 11 of 18 for the spinner.

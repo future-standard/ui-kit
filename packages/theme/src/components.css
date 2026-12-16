@@ -33,27 +33,32 @@
   --input-focused-box-shadow-spread: 0;
 
   /* Buttons: sizes per size, as the V3 kit's. A button sets its own `--button-height`,
-     `--button-h-padding`, `--button-font-size`, `--button-icon-size` and `--button-spinner-size`
-     from the five for its size. */
+     `--button-h-padding`, `--button-font-size`, `--button-icon-size`, `--button-icon-h-padding`
+     and `--button-spinner-size` from the six for its size, as the Figma library's "Button Sizes"
+     modes give them. */
   --button-xsmall-height: 20px;
   --button-xsmall-h-padding: 4px;
   --button-xsmall-font-size: 12px;
   --button-xsmall-icon-size: 12px;
+  --button-xsmall-icon-h-padding: 4px;
   --button-xsmall-spinner-size: 12px;
   --button-small-height: 24px;
   --button-small-h-padding: 4px;
   --button-small-font-size: 12px;
   --button-small-icon-size: 12px;
+  --button-small-icon-h-padding: 8px;
   --button-small-spinner-size: 12px;
   --button-normal-height: 32px;
   --button-normal-h-padding: 8px;
   --button-normal-font-size: 14px;
   --button-normal-icon-size: 14px;
+  --button-normal-icon-h-padding: 8px;
   --button-normal-spinner-size: 16px;
   --button-large-height: 40px;
   --button-large-h-padding: 8px;
   --button-large-font-size: 16px;
   --button-large-icon-size: 16px;
+  --button-large-icon-h-padding: 8px;
   --button-large-spinner-size: 16px;
 
   /* Buttons: the same at every size. The lift is the drop shadow of a button with `shadow`. */

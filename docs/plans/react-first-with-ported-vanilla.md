@@ -1068,14 +1068,15 @@ states Default / Hover / Focus / Active / Disabled / Loading, themes Primary / S
 (32), radius (3), border (1px; 2px for Outline), label padding (8), font (Monorale, Figma's
 "Raleway-v4020", SemiBold 14), the shadow (0 2 4 2), the loading area (Primary/A7, divider
 Primary/A8, a 16px spinner). Where they differ, for Leonard to choose which side is brought into
-line:
+line (an earlier reading had Figma with one size; its sizes are modes of variables, not
+variants):
 
 | | Figma | V3 code, and so the port |
 |---|---|---|
-| The icon's area | 30px: the icon with 8 either side | 47px: V3 pads the area on top of its width, so the padding counts twice |
-| The label while loading | White/A11 (translucent) | white |
+| The icon's area | 30px: the icon with its own padding (`IconArea/hPadding`) either side | **Fixed to Figma** (2026-12-16). V3 used the label's padding, counted twice: 47px |
+| The label while loading | dims per theme: White/A11, Grey/10, White/10, Grey/8, Grey/10 | **Fixed to Figma** (2026-12-16). V3 set white for every design, so the grey button's label went white |
 | The spinner's default side | right (Loader Right on) | V3: right; the port: start, from the cameras product's use |
-| Sizes | one, 32px | four: 20, 24, 32, 40 |
+| Sizes | four, as modes of the "Button Sizes" variables (XSmall, Small, Default, Large): heights 20, 24, 32, 40, as in code. One value differs: XSmall's label padding is 8, more than Small's 4 | XSmall's label padding is 4 |
 | The red design | Danger | `warning` (V3 replaced `danger`) |
 | Focus | one state with hover (Hover / Focus) | a focus ring of its own, new in the port |
 | The icon's side | left only; no icon-only variant | start or end; icon only |

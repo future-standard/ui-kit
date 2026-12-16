@@ -1,6 +1,7 @@
 /* The button, ported from the V3 kit's Button, ButtonWithIcon and ButtonWithLoading: their look
    (an icon in an area of its own, the hover sweep, the press, the shadow, the loading area that
-   slides open) on one element whose state is in data attributes. Colours come from the theme's
+   slides open) on one element whose state is in data attributes, with the icon area's size and
+   the loading label's colour as the Figma library has them. Colours come from the theme's
    `--button-*` values, which the theme sets per design. */
 @layer component {
   .button {
@@ -10,12 +11,13 @@
     --button-h-padding: var(--button-normal-h-padding);
     --button-font-size: var(--button-normal-font-size);
     --button-icon-size: var(--button-normal-icon-size);
+    --button-icon-h-padding: var(--button-normal-icon-h-padding);
     --button-spinner-size: var(--button-normal-spinner-size);
 
-    /* The icon's area: the icon with twice the padding either side, as V3 draws it. The area a
-       button with no icon opens for its spinner: the icon's size with the padding once. */
-    --button-icon-area-width: calc(var(--button-h-padding) * 4 + var(--button-icon-size));
-    --button-loading-area-width: calc(var(--button-h-padding) * 2 + var(--button-icon-size));
+    /* The icon's area, which is also the area a button with no icon opens for its spinner: the
+       icon with its own padding either side, as in the Figma library. (V3 padded it with the
+       label's padding, counted twice.) */
+    --button-area-width: calc(var(--button-icon-h-padding) * 2 + var(--button-icon-size));
 
     /* The spinner's colours, as V3 picks them by design. */
     --button-spinner-track-color: var(--spinner-simple-base);
@@ -117,6 +119,7 @@
       --button-h-padding: var(--button-xsmall-h-padding);
       --button-font-size: var(--button-xsmall-font-size);
       --button-icon-size: var(--button-xsmall-icon-size);
+      --button-icon-h-padding: var(--button-xsmall-icon-h-padding);
       --button-spinner-size: var(--button-xsmall-spinner-size);
     }
 
@@ -125,6 +128,7 @@
       --button-h-padding: var(--button-small-h-padding);
       --button-font-size: var(--button-small-font-size);
       --button-icon-size: var(--button-small-icon-size);
+      --button-icon-h-padding: var(--button-small-icon-h-padding);
       --button-spinner-size: var(--button-small-spinner-size);
     }
 
@@ -133,6 +137,7 @@
       --button-h-padding: var(--button-large-h-padding);
       --button-font-size: var(--button-large-font-size);
       --button-icon-size: var(--button-large-icon-size);
+      --button-icon-h-padding: var(--button-large-icon-h-padding);
       --button-spinner-size: var(--button-large-spinner-size);
     }
 
@@ -183,7 +188,9 @@
   .area {
     position: relative;
     display: flex;
-    flex: 0 0 var(--button-icon-area-width);
+    /* The divider is inside the area's width, as in Figma. */
+    box-sizing: border-box;
+    flex: 0 0 var(--button-area-width);
     order: 0;
     align-items: center;
     justify-content: center;
@@ -223,7 +230,7 @@
     }
 
     .button:not([data-icon])[data-loading] & {
-      flex-basis: var(--button-loading-area-width);
+      flex-basis: var(--button-area-width);
       opacity: 1;
       transition:
         flex-basis var(--speed-slow) var(--easing-primary-in-out),
