@@ -1,8 +1,9 @@
 # Button
 
 One button: a label, an icon, or both, in any design and size, and any of those while loading.
-It is the smallest worked example of how a kit component is built; read it before the table. Its
-page in Storybook (`pnpm storybook`) shows every example with its code.
+It is the V3 kit's button (`Button`, `ButtonWithIcon`, `ButtonWithLoading`) brought to this kit's
+pattern, and the smallest worked example of how a kit component is built; read it before the
+table. Its page in Storybook (`pnpm storybook`) shows every example with its code.
 
 ```tsx
 import { Button } from '@future-standard-ui/button';
@@ -19,11 +20,47 @@ The stylesheet arrives with the component. Every native `<button>` prop passes t
 | Prop | Type | Default | |
 |---|---|---|---|
 | `design` | `'primary' \| 'secondary' \| 'warning' \| 'outline' \| 'text-only'` | `primary` | Colours come from the theme through `data-design`. |
-| `size` | `'xsmall' \| 'small' \| 'normal' \| 'large'` | `normal` | |
-| `icon` | a React node | | Shown beside the label, or on its own when there is no label. An icon-only button needs `aria-label`. |
-| `iconPosition` | `'start' \| 'end'` | `start` | Which side of the label the icon sits on. |
-| `loading` | `boolean` | `false` | Busy: a spinner takes the icon's place and the button cannot be pressed. |
+| `size` | `'xsmall' \| 'small' \| 'normal' \| 'large'` | `normal` | Height, padding, text, icon and spinner sizes, from the theme's tokens per size. |
+| `icon` | a React node | | In an area of its own, set off from the label by a divider; or on its own when there is no label. An icon-only button needs `aria-label`, and warns in development without one. |
+| `iconPosition` | `'start' \| 'end'` | `start` | Which side of the label the icon, or the spinner, sits on. |
+| `loading` | `boolean` | `false` | Busy: the button cannot be pressed (`aria-busy`), and a spinner shows where the icon is. A button with no icon slides an area open for the spinner. |
+| `fullWidth` | `boolean` | `false` | Fills the width given, with the label at the start, so stacked buttons line up their labels. |
+| `shadow` | `boolean` | `false` | A drop shadow that lifts the button off the page, deepening on hover. |
 | `disabled`, `type` | as on `<button>` | `type='button'` | |
+
+Hover sweeps a gradient across the button and pressing swells an inner shadow, as in V3.
+Keyboard focus draws a ring (`--button-focus-ring-*`).
+
+## Moving from the V3 kit
+
+| V3 | Here |
+|---|---|
+| `<Button design size>` | `<Button design size>` |
+| `<ButtonWithIcon icon='Download' position='left'>` | `<Button icon={<Icon icon='Download' />}>`: the icon is any React node, so V3's `Icon` works as it is |
+| `position='right'` | `iconPosition='end'` |
+| `<ButtonWithLoading loading position='left'>` | `<Button loading>` |
+| `<ButtonWithLoading loading>` (no position: the right) | `<Button loading iconPosition='end'>` |
+| `isFullWidth` | `fullWidth` |
+| `shadow` | `shadow` |
+| `design='danger'` | `design='warning'` (V3 already marks `danger` as replaced) |
+| `noPadding`, `weight` | gone: `noPadding` was internal to V3's own composites, and `weight` is unused |
+| `IconButton` (an icon with no button around it), `SplitButton` | not this component; to come as components of their own |
+
+The two kits share their `--button-*` variables, so where both are loaded one kit's theme sets
+both kits' button colours. That is intended: a product moves from one kit to the other over time.
+
+**Where it differs from V3, on purpose.** Measured side by side, every design, size, icon size
+and position, the disabled state, the shadow and full width are the same to the pixel in both
+themes. What differs:
+
+- The icon goes at the start when no position is given. V3 puts it on the right, but the cameras
+  product sets `left` in 34 of 36 uses, and 11 of 18 for the spinner.
+- A focus ring, `aria-busy` while loading, and a warning for an icon-only button with no name.
+  V3 draws no focus at all.
+- A button with no icon, while idle, is as wide as V3's `Button`, which is 1px narrower than V3's
+  `ButtonWithLoading`; the loading area's divider only appears while it is open.
+- No rule reaches outside the button. V3's `button + button { margin-left: 20px }` is gone:
+  spacing belongs to what holds the buttons.
 
 ## Why one button, not three
 
@@ -39,8 +76,9 @@ evidence from the cameras product (`mlit-cctv/ui`):
 | `IconButton` (icon only) | 0 | |
 
 The three in use are one button with two optional extras, and the old kit duplicated layout code
-across them. `shadow` (0 uses) and `noPadding` (1) were dropped, and `danger`, which the old kit
-already marks as replaced by `warning`.
+across them. On 2026-12-16 the button was ported from V3 in full: its icon area with a divider,
+the loading area that slides open, the shadow, the hover sweep and the press (Leonard: "Keep
+those"), on this one component.
 
 The rule for what becomes a setting and what becomes a component: **the same element with optional
 content is a setting; a different structure or behaviour is its own component.** A split button
@@ -55,7 +93,7 @@ packages/button/
     Button.module.css     its styles
     index.ts              what the package exports
     Button.stories.tsx    its examples and tested states: the docs page, and the tests of what it draws
-    Button.test.tsx       what a story cannot check: the ref, the event, React content
+    Button.test.tsx       what a story cannot check: the ref, the event, React content, a warning
   baselines/
     components-button--<story>.txt   what each story draws, recorded
 ```
@@ -63,6 +101,9 @@ packages/button/
 - **`Button.tsx` is the component**: ordinary React, with the native button's props passed
   through. The button has no state of its own, so it has no `core/` folder; a component with
   logic keeps it there, in plain TypeScript (see the table).
+- **One structure for every case**: the label, then an area that holds the icon and the spinner.
+  With no icon the area is folded away; with no label it is the whole button. So starting to load
+  never replaces an element, and the transitions have something to move.
 - **The stories are its documentation and its tests.** Each story is drawn in a browser and what
   it drew is compared with its recorded file in `baselines/`. Record again on purpose with
   `pnpm test:stories -u` and review the diff (`docs/storybook.md`).
@@ -73,4 +114,6 @@ packages/button/
 ## Overriding styles
 
 The button carries `data-ui="button"` and its state as `data-design`, `data-size`,
-`data-loading` and `data-icon-only`. Override in `@layer overrides`, as with every kit component.
+`data-icon-position`, and, when they apply, `data-icon`, `data-icon-only`, `data-loading`,
+`data-full-width` and `data-shadow`. Its parts are `data-ui="button-label"` and
+`data-ui="button-area"`. Override in `@layer overrides`, as with every kit component.

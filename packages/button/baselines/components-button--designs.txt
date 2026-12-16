@@ -2,13 +2,43 @@
 
 ## initial
 <div class="kit-row">
-  <button class="button" data-design="primary" data-size="normal" data-ui="button" type="button">
-    "Primary"
-  <button class="button" data-design="secondary" data-size="normal" data-ui="button" type="button">
-    "Secondary"
-  <button class="button" data-design="warning" data-size="normal" data-ui="button" type="button">
-    "Warning"
-  <button class="button" data-design="outline" data-size="normal" data-ui="button" type="button">
-    "Outline"
-  <button class="button" data-design="text-only" data-size="normal" data-ui="button" type="button">
-    "Text only"
+  <button class="button" data-design="primary" data-icon-position="start" data-size="normal" data-ui="button" type="button">
+    <span class="label" data-ui="button-label">
+      "Primary"
+    <span aria-hidden="true" class="area" data-ui="button-area">
+      <span class="busy">
+        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
+          <circle class="track" cx="8" cy="8" r="6.5">
+          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+  <button class="button" data-design="secondary" data-icon-position="start" data-size="normal" data-ui="button" type="button">
+    <span class="label" data-ui="button-label">
+      "Secondary"
+    <span aria-hidden="true" class="area" data-ui="button-area">
+      <span class="busy">
+        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
+          <circle class="track" cx="8" cy="8" r="6.5">
+          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+  <button class="button" data-design="warning" data-icon-position="start" data-size="normal" data-ui="button" type="button">
+    <span class="label" data-ui="button-label">
+      "Warning"
+    <span aria-hidden="true" class="area" data-ui="button-area">
+      <span class="busy">
+        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
+          <circle class="track" cx="8" cy="8" r="6.5">
+          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+  <button class="button" data-design="outline" data-icon-position="start" data-size="normal" data-ui="button" type="button">
+    <span class="label" data-ui="button-label">
+      "Outline"
+    <span aria-hidden="true" class="area" data-ui="button-area">
+      <span class="busy">
+        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
+          <circle class="track" cx="8" cy="8" r="6.5">
+          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+  <button class="button" data-design="text-only" data-icon-position="start" data-size="normal" data-ui="button" type="button">
+    <span class="label" data-ui="button-label">
+      "Text only"
+    <span aria-hidden="true" class="area" data-ui="button-area">
+      <span class="busy">
+        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
+          <circle class="track" cx="8" cy="8" r="6.5">
+          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">

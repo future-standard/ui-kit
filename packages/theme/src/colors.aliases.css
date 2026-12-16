@@ -331,6 +331,9 @@
 
   --button-gradient-start: var(--primary-gradient-start);
   --button-gradient-end: var(--primary-gradient-end);
+
+  /* Keyboard focus, every design. */
+  --button-focus-ring-color: var(--primary-8);
 }
 
 .light-theme [data-design="secondary"],

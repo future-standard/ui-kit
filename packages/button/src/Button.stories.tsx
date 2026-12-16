@@ -45,6 +45,8 @@ const meta = preview.meta({
     },
     size: { control: 'select', options: ['xsmall', 'small', 'normal', 'large'] },
     iconPosition: { control: 'inline-radio', options: ['start', 'end'] },
+    fullWidth: { control: 'boolean' },
+    shadow: { control: 'boolean' },
     // An icon is not something a text field can hold: the control switches the example icon on.
     icon: { control: 'boolean', mapping: { true: icon, false: undefined } },
   },
@@ -85,8 +87,9 @@ export const Sizes = meta.story({
 });
 
 /**
- * An icon sits before the label, or after it with `iconPosition='end'`. With no label the button
- * is only the icon, and then it needs `aria-label`: there is no text to read out.
+ * An icon sits in an area of its own, set off from the label by a divider: before the label, or
+ * after it with `iconPosition='end'`. With no label the button is only the icon, and then it needs
+ * `aria-label`: there is no text to read out.
  */
 export const WithIcon = meta.story({
   name: 'With an icon',
@@ -101,14 +104,15 @@ export const WithIcon = meta.story({
 });
 
 /**
- * While loading, a spinner takes the icon's place and the button cannot be pressed. A button
- * with no icon gains the spinner before its label.
+ * While loading, the button cannot be pressed and a spinner shows where the icon is. A button with
+ * no icon slides an area open for the spinner, before the label or after it.
  */
 export const Loading = meta.story({
   args: { loading: true },
   parameters: {
     each: [
       { children: 'Saving…' },
+      { iconPosition: 'end', children: 'Saving…' },
       { design: 'secondary', icon, children: 'Exporting…' },
       { design: 'secondary', icon, children: undefined, 'aria-label': 'Exporting' },
     ] satisfies Each<ButtonProps>,
@@ -119,6 +123,35 @@ export const Loading = meta.story({
       await userEvent.click(button);
     }
     await expect(args.onClick).not.toHaveBeenCalled();
+  },
+});
+
+/** `shadow` lifts the button off the page with a drop shadow, which deepens on hover. */
+export const Shadow = meta.story({
+  tags: ['!dev'],
+  parameters: {
+    each: [
+      { children: 'Flat' },
+      { shadow: true, children: 'Lifted' },
+      { design: 'secondary', shadow: true, children: 'Lifted' },
+    ] satisfies Each<ButtonProps>,
+  },
+});
+
+/**
+ * `fullWidth` fills the width it is given and starts the label at the start edge, so buttons of
+ * equal width line up their labels whatever each label's length.
+ */
+export const FullWidth = meta.story({
+  name: 'Full width',
+  tags: ['!dev'],
+  args: { design: 'secondary', fullWidth: true },
+  parameters: {
+    each: [
+      { icon, children: 'Export the selected clips' },
+      { icon, children: 'Export' },
+      { icon, iconPosition: 'end', children: 'Next' },
+    ] satisfies Each<ButtonProps>,
   },
 });
 
@@ -186,6 +219,16 @@ export const Submit = meta.story({
 export const ExtraClass = meta.story({
   tags: ['test-only'],
   args: { className: 'my-own-class' },
+});
+
+/** Starting to load opens the spinner's area on a button with no icon, and finishing closes it. */
+export const StartsLoadingWithoutIcon = meta.story({
+  tags: ['test-only'],
+  args: { children: 'Save' },
+  play: steps([
+    { label: 'starts loading', update: { loading: true } },
+    { label: 'finishes', update: { loading: false } },
+  ]),
 });
 
 /** Starting to load swaps the icon for the spinner, and finishing swaps it back. */

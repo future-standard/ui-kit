@@ -1,117 +1,355 @@
+/* The button, ported from the V3 kit's Button, ButtonWithIcon and ButtonWithLoading: their look
+   (an icon in an area of its own, the hover sweep, the press, the shadow, the loading area that
+   slides open) on one element whose state is in data attributes. Colours come from the theme's
+   `--button-*` values, which the theme sets per design. */
 @layer component {
   .button {
     /* Size. The button's own values, from the theme's tokens: the normal size first, then the
-       others by attribute, further down. Every button sets these for itself. Colours are read
-       straight from the theme's tokens, which the theme remaps per [data-design]. */
+       others by attribute, further down. Every button sets these for itself. */
     --button-height: var(--button-normal-height);
     --button-h-padding: var(--button-normal-h-padding);
     --button-font-size: var(--button-normal-font-size);
+    --button-icon-size: var(--button-normal-icon-size);
+    --button-spinner-size: var(--button-normal-spinner-size);
 
+    /* The icon's area: the icon with twice the padding either side, as V3 draws it. The area a
+       button with no icon opens for its spinner: the icon's size with the padding once. */
+    --button-icon-area-width: calc(var(--button-h-padding) * 4 + var(--button-icon-size));
+    --button-loading-area-width: calc(var(--button-h-padding) * 2 + var(--button-icon-size));
+
+    /* The spinner's colours, as V3 picks them by design. */
+    --button-spinner-track-color: var(--spinner-simple-base);
+    --button-spinner-arc-color: var(--spinner-simple-top);
+    /* The label keeps its place whatever the border's width (the outline design's is 2px). */
+    --button-label-padding: calc(var(--button-h-padding) + 1px - var(--button-border-width));
+
+    position: relative;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+    align-items: stretch;
     box-sizing: border-box;
     height: var(--button-height);
-    padding: 0 var(--button-h-padding);
+    padding: 0;
+    overflow: hidden;
+    vertical-align: middle;
     border: var(--button-border-width) solid var(--button-border-color);
     border-radius: 3px;
     font-family: var(--font-ui);
     font-size: var(--button-font-size);
     font-weight: 600;
     color: var(--button-text-color);
+    /* The hover sweep: a gradient parked at the far end, brought across on hover. */
+    background: linear-gradient(
+      135deg,
+      transparent,
+      transparent,
+      var(--button-gradient-start),
+      var(--button-gradient-end)
+    );
     background-color: var(--button-background-color);
+    background-size: 400%;
+    background-position: 99%;
+    box-shadow: 0 0 0 var(--button-inner-shadow-color) inset;
     cursor: pointer;
+    user-select: none;
     outline: none;
     transition:
-      background-color var(--speed-fast) var(--easing-primary-out),
-      border-color var(--speed-fast) var(--easing-primary-out),
-      color var(--speed-fast) var(--easing-primary-out),
-      box-shadow var(--speed-fast) var(--easing-primary-out);
+      border-color var(--speed-normal) var(--easing-primary-in-out),
+      background-color var(--speed-normal) var(--easing-primary-in-out),
+      background-position var(--speed-normal) var(--easing-primary-out),
+      box-shadow var(--speed-normal) var(--easing-primary-out),
+      opacity var(--speed-normal) var(--easing-primary-out),
+      color var(--speed-normal) var(--easing-primary-in-out);
+
+    &:focus-visible {
+      outline: var(--button-focus-ring-width) solid var(--button-focus-ring-color);
+      outline-offset: var(--button-focus-ring-offset);
+    }
+
+    &[data-shadow] {
+      box-shadow:
+        var(--button-lift-default-x) var(--button-lift-default-y) var(--button-lift-default-blur)
+        var(--button-lift-default-spread) var(--button-drop-shadow-color),
+        0 0 0 var(--button-inner-shadow-color) inset;
+    }
 
     &:hover:not(:disabled) {
+      background-position: 1%;
       background-color: var(--button-hover-background-color);
       border-color: var(--button-hover-border-color);
       color: var(--button-hover-text-color);
+      box-shadow: 0 0 5px var(--button-hover-inner-shadow-color) inset;
+    }
+
+    &[data-shadow]:hover:not(:disabled) {
+      box-shadow:
+        0 4px 8px var(--button-hover-drop-shadow-color),
+        0 0 5px var(--button-hover-inner-shadow-color) inset;
     }
 
     &:active:not(:disabled) {
       background-color: var(--button-active-background-color);
       border-color: var(--button-active-border-color);
       color: var(--button-active-text-color);
+      animation: button-press var(--speed-normal) var(--easing-primary-in-out) forwards;
+    }
+
+    &[data-shadow]:active:not(:disabled) {
+      animation-name: button-press-lifted;
     }
 
     &:disabled {
-      opacity: 0.5;
       cursor: not-allowed;
+      opacity: 0.5;
+      color: var(--button-disabled-text-color);
+      border-color: var(--button-disabled-border-color, transparent);
     }
 
-    /* The other sizes: the same three values, from that size's tokens. */
+    /* Busy rather than unavailable: full strength, and the wait cursor. */
+    &[data-loading]:disabled {
+      opacity: 1;
+      cursor: wait;
+      color: var(--button-loading-text-color);
+    }
+
+    /* The other sizes: the same four values, from that size's tokens. */
     &[data-size="xsmall"] {
       --button-height: var(--button-xsmall-height);
       --button-h-padding: var(--button-xsmall-h-padding);
       --button-font-size: var(--button-xsmall-font-size);
+      --button-icon-size: var(--button-xsmall-icon-size);
+      --button-spinner-size: var(--button-xsmall-spinner-size);
     }
 
     &[data-size="small"] {
       --button-height: var(--button-small-height);
       --button-h-padding: var(--button-small-h-padding);
       --button-font-size: var(--button-small-font-size);
+      --button-icon-size: var(--button-small-icon-size);
+      --button-spinner-size: var(--button-small-spinner-size);
     }
 
     &[data-size="large"] {
       --button-height: var(--button-large-height);
       --button-h-padding: var(--button-large-h-padding);
       --button-font-size: var(--button-large-font-size);
+      --button-icon-size: var(--button-large-icon-size);
+      --button-spinner-size: var(--button-large-spinner-size);
     }
 
-    /* Only an icon: as wide as it is tall. Declared after size so it wins on ties. */
+    &[data-design="primary"] {
+      --button-spinner-track-color: var(--spinner-primary-base);
+      --button-spinner-arc-color: var(--spinner-primary-top);
+    }
+
+    &[data-design="secondary"] {
+      --button-spinner-track-color: var(--spinner-secondary-base);
+      --button-spinner-arc-color: var(--spinner-secondary-top);
+    }
+
+    &[data-design="warning"] {
+      --button-spinner-track-color: var(--spinner-warning-base);
+      --button-spinner-arc-color: var(--spinner-warning-top);
+    }
+
+    &[data-full-width] {
+      display: flex;
+      width: 100%;
+    }
+
+    /* Only an icon: as wide as it is tall. */
     &[data-icon-only] {
-      padding: 0;
       aspect-ratio: 1;
     }
-
-    &[data-loading] {
-      cursor: wait;
-      color: var(--button-loading-text-color);
-
-      /* Keep full opacity while busy even though the element is disabled. */
-      &:disabled {
-        opacity: 1;
-      }
-    }
   }
 
-  /* The icon, or the spinner that takes its place while loading. One box, so a button does not
-     change shape when it starts loading. */
-  .adornment {
-    display: inline-flex;
-    flex: none;
+  /* The label. Full width starts it at the start edge, so buttons of equal width line up their
+     labels whatever each label's length. */
+  .label {
+    display: flex;
+    flex: 1;
+    order: 1;
     align-items: center;
     justify-content: center;
-    width: 1em;
-    height: 1em;
-    font-size: var(--button-icon-size);
+    padding: 0 var(--button-label-padding);
+    white-space: nowrap;
 
-    & > svg {
-      width: 100%;
-      height: 100%;
+    .button[data-full-width] & {
+      justify-content: flex-start;
     }
   }
 
+  /* The icon's area, at the start or the end, set off from the label by a divider. It is also
+     where the spinner shows while loading. */
+  .area {
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--button-icon-area-width);
+    order: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 0 solid var(--button-divider-color);
+    border-inline-end-width: 1px;
+    transition: border-color var(--speed-fast) var(--easing-primary-out);
+
+    .button[data-icon-position="end"] & {
+      order: 2;
+      border-inline-end-width: 0;
+      border-inline-start-width: 1px;
+    }
+
+    .button[data-loading] & {
+      border-color: var(--button-loading-area-divider-color);
+    }
+
+    /* Only an icon: the area is the whole button, with nothing to divide it from. */
+    .button[data-icon-only] & {
+      flex-basis: 100%;
+      border-width: 0;
+    }
+
+    /* No icon: the area is folded away, divider and all, and slides open while loading. Opening,
+       it widens and then shows; closing, it hides and then narrows. */
+    .button:not([data-icon]) & {
+      flex-basis: 0;
+      opacity: 0;
+      transition:
+        flex-basis var(--speed-slow) var(--easing-primary-in-out) var(--speed-slow),
+        opacity var(--speed-slow) var(--easing-primary-in-out);
+    }
+
+    .button:not([data-icon]):not([data-loading]) & {
+      border-width: 0;
+    }
+
+    .button:not([data-icon])[data-loading] & {
+      flex-basis: var(--button-loading-area-width);
+      opacity: 1;
+      transition:
+        flex-basis var(--speed-slow) var(--easing-primary-in-out),
+        opacity var(--speed-slow) var(--easing-primary-in-out) var(--speed-slow);
+    }
+  }
+
+  .icon {
+    display: flex;
+    transition: opacity var(--speed-fast) var(--easing-primary-out);
+
+    & svg {
+      display: block;
+      width: var(--button-icon-size);
+      height: var(--button-icon-size);
+    }
+
+    /* Lines take the button's text colour, as it changes on hover, press and disable. */
+    & :is(svg, svg *)[stroke]:not([stroke="none"]) {
+      stroke: currentColor;
+    }
+
+    .button[data-loading] & {
+      opacity: 0;
+    }
+  }
+
+  /* The spinner, on the loading area's own background, over the icon. */
+  .busy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--button-loading-area-background-color);
+    opacity: 0;
+    transition: opacity var(--speed-fast) var(--easing-primary-out);
+
+    .button[data-loading] & {
+      opacity: 1;
+    }
+  }
+
+  /* As the V3 kit's spinner: a track, and an arc that turns once a second while its length
+     swells and shrinks over four. Its stroke is a fifth of its size or so (3 of 16). */
   .spinner {
-    width: 100%;
-    height: 100%;
-    box-sizing: border-box;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
-    border-radius: 50%;
-    animation: button-spin var(--speed-slow) linear infinite;
+    width: var(--button-spinner-size);
+    height: var(--button-spinner-size);
+    animation: button-spin 1s linear infinite paused;
+
+    .button[data-loading] & {
+      animation-play-state: running;
+    }
+  }
+
+  .track,
+  .arc {
+    fill: none;
+    stroke-width: 3;
+  }
+
+  .track {
+    stroke: var(--button-spinner-track-color);
+  }
+
+  .arc {
+    stroke: var(--button-spinner-arc-color);
+    stroke-dasharray: 100;
+    stroke-dashoffset: -50;
+    stroke-linecap: round;
+    animation: button-arc 4s linear infinite paused;
+
+    .button[data-loading] & {
+      animation-play-state: running;
+    }
   }
 
   @keyframes button-spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  @keyframes button-arc {
+    0%,
+    100% {
+      stroke-dashoffset: -85;
+    }
+
+    50% {
+      stroke-dashoffset: -50;
+    }
+  }
+
+  /* The press: an inner shadow that swells and settles. */
+  @keyframes button-press {
+    0% {
+      box-shadow: 0 0 0 var(--button-hover-inner-shadow-color) inset;
+    }
+
+    75% {
+      box-shadow: 0 0 24px var(--button-active-inner-shadow-color) inset;
+    }
+
+    100% {
+      box-shadow: 0 0 16px var(--button-active-inner-shadow-color) inset;
+    }
+  }
+
+  @keyframes button-press-lifted {
+    0% {
+      box-shadow:
+        0 0 0 var(--button-hover-inner-shadow-color) inset,
+        0 4px 8px var(--button-hover-drop-shadow-color);
+    }
+
+    75% {
+      box-shadow:
+        0 0 24px var(--button-active-inner-shadow-color) inset,
+        0 4px 6px var(--button-active-drop-shadow-color);
+    }
+
+    100% {
+      box-shadow:
+        0 0 16px var(--button-active-inner-shadow-color) inset,
+        0 4px 6px var(--button-active-drop-shadow-color);
     }
   }
 }
