@@ -966,6 +966,8 @@ Order: the alongside test, then the decision on the button, then the table's pas
 | 2 | **The action buttons keep their size** (the alongside notes, 8) | "The action icons are the right size" |
 | 3 | **Rows stack into cards by default**, with a switch to keep them rows. Built: `features.stacked` is on below `md` unless a schema says otherwise; `false` switches it off | "it should be on by default though we might end up switching it off for projects" |
 | 4 | **The order from here:** the first pull request, code first; then its documentation; then the vanilla port workflow, formally | "Let's focus on the initial PR and being code focused. Then we shall consider the documentation side. And then after that, we'll look at the vanilla js port workflow formally" |
+| 5 | **The last step before the pull request is submitted is Leonard's own check of the code.** Small design differences are addressed later (2026-12-16) | "Code final check on my side will be the last thing before PR submits. Small design discrepencies will be addressed later" |
+| 6 | **`feature/react-first` is backed up to GitHub** (pushed 2026-12-16), though the pull request may come from a squashed copy. **When the work is finished, the branch is marked for clean-up** | "You can do a push of this branch so we have the data backed up too… Once we finish we should mark it for clean up" |
 
 ### 16.1 The supporting documentation, kept for after the code
 
