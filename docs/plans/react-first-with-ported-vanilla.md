@@ -1081,3 +1081,17 @@ variants):
 | Focus | one state with hover (Hover / Focus) | a focus ring of its own, new in the port |
 | The icon's side | left only; no icon-only variant | start or end; icon only |
 | Loading with an icon | not shown (the Loading variant has no icon area) | the spinner over the icon |
+
+**What to bring into line** (Leonard, 2026-12-16):
+
+| | Decided | Leonard's words |
+|---|---|---|
+| The spinner's default side | Left as it is: the start | "Leave as is" |
+| XSmall's label padding | **Figma** is fixed, to the code's 4px | "Figma fix" |
+| The red design's name | Left: Danger in Figma, `warning` in code | "Leave" |
+| Focus | **Figma** gains a focus state: off by default, drawn absolutely positioned, out of the auto layout, so it never changes the button's size or breaks a layout. The code's focus ring is already an outline, which takes no space, shown on keyboard focus only | "Add a focus state please, off by default, and shouldn't affect the size of our button… absolutely position and out of the flow" |
+| The icon at the end, icon only | Left for now | "Leave for now" |
+| Loading with an icon | Nothing to do: they look the same | "I think they look the same, so nothing there" |
+
+The two V3 bugs (the icon area, the loading label) are also fixed in the V3 kit itself, in a
+pull request to scorer-ui-kit.
