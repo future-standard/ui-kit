@@ -1005,3 +1005,53 @@ experiment (section 15).
   automated workflow, and the measure of one.
 - **Faults found in one kit's packaging were in the other's too** (the `core` entry's layout,
   section 14 and the alongside notes, 1).
+
+### 16.3 The button stays: ported from V3, with what we learned (2026-12-16)
+
+Leonard: "I want to have a simple component in here to get us started, not just the table, so the
+button makes most sense, including the refactor work we've done." The scaffold is replaced by a
+port of the V3 kit's button (scorer-ui-kit, `main` at 3.1.1), brought to this kit's pattern.
+
+**What V3 has.** Four components in styled-components, sized and coloured through `--button-*`
+variables that classes switch (`button-design-*`, `button-size-*`):
+
+| V3 | What it is | Used in mlit-cctv |
+|---|---|---|
+| `Button` | `design` (primary, secondary, warning, `danger` deprecated for warning, text-only, outline), `size` (xsmall to large), `shadow`, `loading`, and `noPadding` for the composites below. A gradient sweeps on hover and an inner shadow animates when pressed | 74 times |
+| `ButtonWithIcon` | `Button` plus an icon (a V3 icon name) in an area of its own, set off by a divider, on the left or right; `loading` swaps the icon for a spinner. Also `weight` and `isFullWidth` | 36, always with a position, never with weight, full width, shadow or loading |
+| `ButtonWithLoading` | `Button` plus a spinner area that slides in on the left or right while loading | 18 |
+| `IconButton` | An icon with no button around it (`color`, `hoverColor`) | none |
+
+`SplitButton` (used once) and `IconButton` are other components, and stay out of this one.
+
+**Brought to the pattern** (section 5, `CLAUDE.md`):
+
+- **One `Button`.** The icon and the loading state are settings of the same element, not
+  components of their own: `icon` (any React node, so no icon dependency, as in the table's
+  cells), `iconPosition` (`start` / `end`, not left / right), `loading`, and `fullWidth`.
+  `danger` maps to `warning`. `noPadding` was internal and goes. `weight` is unused and goes
+  unless the designs need it.
+- **Markup and state as the kit writes them:** a `<button>` with its native props passed through
+  (`ref`, `aria-*`, handlers), `data-ui="button"`, state as `data-design`, `data-size`,
+  `data-loading`, `data-icon-only`. A CSS module in `@layer component`.
+- **Colours by the naming rule.** Today the theme sets `--button-background-color` and the rest
+  on the page's theme classes, under V3's own names, so a change to our button's colours would
+  change V3's buttons. The theme gets one token per design (`--button-primary-background-color`,
+  …; V3 defines no such names), and the button sets its own `--button-*` values on itself and
+  switches them by `data-design`, as the sizes already do.
+- **The V3 look carried over** where the designs keep it: the icon in its own area with a divider,
+  the drop shadow, the hover sweep and the pressed animation, using the theme's speed and easing
+  tokens. Nothing on the page outside the button (V3's `button + button { margin-left }` goes:
+  spacing belongs to what holds the buttons).
+- **Improvements:** a visible focus ring (V3 removes the outline and draws none); `aria-busy`
+  while loading; a warning in development for an icon-only button without `aria-label`;
+  `type="button"` by default; the spinner in the icon's place, so a button with an icon does not
+  change shape when it starts loading.
+- **Stories and recordings** in the kit's form: `Default`, one example per thing that varies
+  (designs, sizes, icon positions, loading, full width), scripted ones for pressing and starting to
+  load. The guide gains a table mapping V3's props to these.
+
+**To settle first:** the designs in Figma are the visual source (sizes, the icon area, shadows);
+V3's code is the source for behaviour. For a button with no icon, `ButtonWithLoading` slides a
+spinner area in; whether the new button does that, or puts the spinner where the icon would be,
+is a design call.
