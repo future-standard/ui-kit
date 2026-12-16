@@ -1,3 +1,4 @@
+import type { Each } from '../../../.storybook/drawStory';
 import preview from '../../../.storybook/preview';
 import { steps } from '../../../.storybook/recording';
 import { createTableCells } from './cells';
@@ -366,6 +367,75 @@ export const PicturesAndLinks = meta.story({
         },
       ],
     },
+  },
+});
+
+/** The columns of the row-lines example: a picture and an icon before the first text column. */
+const lineColumns = {
+  thumb: {
+    id: 'thumb',
+    header: 'Preview',
+    cell: { type: 'thumbnail', options: { altAccessor: 'name' } },
+  },
+  kind: {
+    id: 'kind',
+    header: '',
+    cell: { type: 'icon', options: { icons: { video: 'play', snapshot: 'camera' } } },
+  },
+  name: { id: 'name', header: 'Clip' },
+  status: {
+    id: 'status',
+    header: 'Status',
+    cell: { type: 'status', options: { tones: statusTones } },
+  },
+};
+
+/**
+ * The line under a row starts at the first text column: the pictures before it, `thumbnail` and
+ * `icon` cells, draw none, nor do the select and expand columns. A column's `divider` overrides
+ * that, in its header too: `true` draws the line under it, `false` leaves it out. In the boxed
+ * appearance every column draws it.
+ */
+export const RowLines = meta.story({
+  name: 'Row lines',
+  tags: ['!dev'],
+  args: {
+    schema: {
+      rowKey: 'id',
+      columns: [lineColumns.thumb, lineColumns.kind, lineColumns.name, lineColumns.status],
+    },
+  },
+  parameters: {
+    each: [
+      {
+        schema: {
+          rowKey: 'id',
+          columns: [lineColumns.thumb, lineColumns.kind, lineColumns.name, lineColumns.status],
+        },
+      },
+      {
+        schema: {
+          rowKey: 'id',
+          columns: [
+            { ...lineColumns.thumb, divider: true },
+            { ...lineColumns.kind, divider: true },
+            lineColumns.name,
+            lineColumns.status,
+          ],
+        },
+      },
+      {
+        schema: {
+          rowKey: 'id',
+          columns: [
+            lineColumns.thumb,
+            lineColumns.kind,
+            lineColumns.name,
+            { ...lineColumns.status, divider: false },
+          ],
+        },
+      },
+    ] satisfies Each<Props>,
   },
 });
 

@@ -75,6 +75,12 @@ export type ColumnSchema = {
   visibleUntil?: Breakpoint;
   /** Header group title. Adjacent columns with the same title are merged into one group header. */
   group?: string;
+  /**
+   * Whether this column draws the line under its row, and under its header. Left out, the table
+   * decides: in the open appearance the line starts at the first text column, so the pictures
+   * before it (`thumbnail` and `icon` cells) draw none. `true` or `false` overrides that.
+   */
+  divider?: boolean;
 };
 
 export type GroupingSchema = {

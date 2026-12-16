@@ -16,12 +16,14 @@ export type { HeaderGroup, PinLayout } from './columns';
 export {
   getColumnById,
   getColumnPin,
+  getColumnsWithoutDivider,
   getHeaderGroups,
   getPinLayout,
   getPinStyle,
   getUtilityColumnCount,
   getVisibleColumns,
   hasHeaderGroups,
+  PICTURE_CELL_TYPES,
   PIN_OFFSET_VAR,
   UTILITY_WIDTH_VAR,
 } from './columns';

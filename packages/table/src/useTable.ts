@@ -4,6 +4,7 @@ import {
   buildRowModel,
   createInitialState,
   getCellAttributes,
+  getColumnsWithoutDivider,
   getEffectiveStatus,
   getHeaderCellAttributes,
   getHeaderGroups,
@@ -106,6 +107,10 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> =
     [schema, columnVisibility, columnPinning]
   );
   const headerGroups = useMemo(() => getHeaderGroups(columns), [columns]);
+  const withoutDivider = useMemo(
+    () => getColumnsWithoutDivider(schema, columns),
+    [schema, columns]
+  );
   const pinLayout = useMemo(
     () => getPinLayout(schema, { columnVisibility, columnPinning }),
     [schema, columnVisibility, columnPinning]
@@ -196,10 +201,31 @@ export const useTable = <TRow>(options: TableOptions<TRow>): TableHandle<TRow> =
 
       rootAttributes: getRootAttributes(schema, { status }),
       getHeaderCellAttributes: (columnId) =>
-        getHeaderCellAttributes(columnOf(columnId), state, pinLayout.get(columnId)),
+        getHeaderCellAttributes(
+          columnOf(columnId),
+          state,
+          pinLayout.get(columnId),
+          !withoutDivider.has(columnId)
+        ),
       getCellAttributes: (columnId) =>
-        getCellAttributes(columnOf(columnId), state, pinLayout.get(columnId)),
+        getCellAttributes(
+          columnOf(columnId),
+          state,
+          pinLayout.get(columnId),
+          !withoutDivider.has(columnId)
+        ),
       getRowAttributes: (row, hints) => getRowAttributes(row, schema, hints),
     };
-  }, [schema, status, state, rowSelection, rowModel, columns, headerGroups, pinLayout, update]);
+  }, [
+    schema,
+    status,
+    state,
+    rowSelection,
+    rowModel,
+    columns,
+    headerGroups,
+    pinLayout,
+    withoutDivider,
+    update,
+  ]);
 };

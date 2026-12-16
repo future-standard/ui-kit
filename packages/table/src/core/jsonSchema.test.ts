@@ -47,6 +47,7 @@ describe('table.schema.json', () => {
         'visibleFrom',
         'visibleUntil',
         'group',
+        'divider',
       ].sort()
     );
     expect(Object.keys(json.$defs.Features.properties).sort()).toEqual(

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { getColumnPin, getHeaderGroups, getVisibleColumns, hasHeaderGroups } from './columns';
+import {
+  getColumnPin,
+  getColumnsWithoutDivider,
+  getHeaderGroups,
+  getVisibleColumns,
+  hasHeaderGroups,
+} from './columns';
+import type { ColumnSchema, TableSchema } from './schema';
 import { createInitialState } from './state';
 import { cameraSchema } from './table.fixtures';
 
@@ -84,5 +91,37 @@ describe('getHeaderGroups', () => {
   it('hasHeaderGroups detects any group', () => {
     expect(hasHeaderGroups(cameraSchema.columns)).toBe(true);
     expect(hasHeaderGroups([{ id: 'a', header: 'A' }])).toBe(false);
+  });
+});
+
+describe('getColumnsWithoutDivider', () => {
+  const picture: ColumnSchema = { id: 'thumb', header: '', cell: { type: 'thumbnail' } };
+  const icon: ColumnSchema = { id: 'kind', header: '', cell: { type: 'icon' } };
+  const name: ColumnSchema = { id: 'name', header: 'Name' };
+  const status: ColumnSchema = { id: 'status', header: 'Status', cell: { type: 'status' } };
+  const without = (columns: ColumnSchema[], features?: TableSchema['features']) =>
+    [...getColumnsWithoutDivider({ rowKey: 'id', columns, features }, columns)].sort();
+
+  it('starts the line at the first text column in the open appearance', () => {
+    expect(without([picture, icon, name, status])).toEqual(['kind', 'thumb']);
+  });
+
+  it('draws it under a picture column that comes after the first text column', () => {
+    expect(without([name, picture, icon])).toEqual([]);
+  });
+
+  it('draws it under every column in the boxed appearance', () => {
+    expect(without([picture, icon, name], { appearance: 'boxed' })).toEqual([]);
+  });
+
+  it('lets a column decide with divider, either way', () => {
+    expect(without([{ ...picture, divider: true }, icon, name])).toEqual(['kind']);
+    expect(without([picture, name, { ...status, divider: false }])).toEqual(['status', 'thumb']);
+    expect(without([{ ...name, divider: false }], { appearance: 'boxed' })).toEqual(['name']);
+  });
+
+  it('follows the order the columns are drawn in', () => {
+    const schema: TableSchema = { rowKey: 'id', columns: [name, picture] };
+    expect([...getColumnsWithoutDivider(schema, [picture, name])]).toEqual(['thumb']);
   });
 });

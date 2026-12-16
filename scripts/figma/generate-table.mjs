@@ -355,6 +355,15 @@ const isVisible = (c) => {
   return true;
 };
 const visibleColumns = schema.columns.filter(isVisible);
+// Row lines: in Figma each row frame draws one line across the whole row, so a column's own
+// `divider` setting (see the table's `getColumnsWithoutDivider`) is not drawn yet.
+for (const c of visibleColumns) {
+  if (c.divider !== undefined) {
+    warnings.push(
+      `${c.id}: divider ${c.divider} is not drawn in Figma; the row's line runs across`
+    );
+  }
+}
 const stackedBelow = schema.features?.stacked?.below;
 const stacked =
   container !== undefined && stackedBelow !== undefined && container < BREAKPOINT_PX[stackedBelow];

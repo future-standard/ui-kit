@@ -37,6 +37,31 @@ export const getVisibleColumns = (
   return [...start, ...middle, ...end];
 };
 
+/** Cell types that draw a picture rather than text. */
+export const PICTURE_CELL_TYPES: readonly string[] = ['thumbnail', 'icon'];
+
+/**
+ * The columns that draw no line under their row (or their header), by id. A column's `divider`
+ * decides when it is set. Otherwise, in the open appearance the line starts at the first text
+ * column: the picture columns before it draw none. Pass the columns as drawn, in order
+ * (`getVisibleColumns`).
+ */
+export const getColumnsWithoutDivider = (
+  schema: TableSchema,
+  columns: readonly ColumnSchema[]
+): Set<string> => {
+  const open = resolveFeatures(schema).appearance === 'open';
+  const without = new Set<string>();
+  let beforeText = true;
+  for (const column of columns) {
+    const picture = PICTURE_CELL_TYPES.includes(column.cell?.type ?? 'text');
+    if (!picture) beforeText = false;
+    const byDefault = !(open && beforeText && picture);
+    if (!(column.divider ?? byDefault)) without.add(column.id);
+  }
+  return without;
+};
+
 export type HeaderGroup = {
   /** `undefined` for columns without a group; they still occupy a slot with `span: 1`. */
   title: string | undefined;

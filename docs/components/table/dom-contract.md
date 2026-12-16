@@ -78,6 +78,7 @@ ungrouped columns.
 | `data-pin-edge` | presence | innermost pinned column on its side; where the divider/shadow is drawn. |
 | `data-visible-from` | `sm` `md` `lg` `xl` | `column.visibleFrom` — CSS hides below this container breakpoint |
 | `data-visible-until` | `sm` `md` `lg` `xl` | `column.visibleUntil` — CSS hides at and above this breakpoint |
+| `data-divider` | `none` (omitted when the column draws the line) | `column.divider`, or the default worked out by `getColumnsWithoutDivider` in the core: the column draws no line under its row (or its header) |
 
 Header cells add:
 

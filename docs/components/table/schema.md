@@ -49,6 +49,7 @@ in sync with the TypeScript by a test. Agents should start from the
 | `visibleFrom` | `'sm' \| 'md' \| 'lg' \| 'xl'` | — | Rendered only at this container width and above. |
 | `visibleUntil` | `'sm' \| 'md' \| 'lg' \| 'xl'` | — | Rendered only below this width. Must be larger than `visibleFrom`. |
 | `group` | `string` | — | Header group title. Adjacent columns with the same title merge. Columns in one group must share `visibleFrom` / `visibleUntil` (a merged header's `colspan` cannot respond to container queries). |
+| `divider` | `boolean` | decided by the table | Whether this column draws the line under its row, and under its header. Left out: in the `open` appearance the line starts at the first text column, so the `thumbnail` and `icon` columns before it draw none; in `boxed` every column draws it. `true` or `false` overrides that. The select and expand columns follow the appearance. |
 
 ## `TableFeatures`
 

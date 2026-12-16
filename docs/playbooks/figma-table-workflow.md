@@ -135,6 +135,10 @@ the old table. It never deletes it.
 - At most 12 columns.
 - A width that is not in pixels (`%`, `fr`) is drawn at 160px.
 - Row tones and states (`getRowHints`) are not drawn. A sticky header is not shown as stuck.
+- Row lines run across the whole row: each row frame draws one. The code leaves the line out
+  under picture columns before the first text column, and under any column with
+  `divider: false`; Figma does not yet (a column's `divider` is reported with a warning). Whether
+  the row or its cells own the line in Figma is still to decide.
 - Thumbnails come in three shapes (16:9, 4:3, 1:1), all 64px wide. Any other size is drawn in
   the closest shape, with a warning.
 - `emphasis: 'high'` makes a plain text cell bold. It does not yet reach a truncated cell, which

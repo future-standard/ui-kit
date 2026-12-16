@@ -339,13 +339,11 @@
     text-align: center;
   }
 
-  /* Open: the row line starts at the first text column. The select and expand columns, and any
-     media columns before the first text column, carry no line (in the header too). */
+  /* Which columns draw the line under their row, and under their header, is decided in the core
+     (`getColumnsWithoutDivider`, from each column's `divider`) and arrives as `data-divider`.
+     In the open appearance the select and expand columns draw none either. */
   .root[data-appearance="open"] :is(.utilityCell, .utilityHeader),
-  .root[data-appearance="open"]
-    :is(.cell, .headerCell):is([data-cell-type="thumbnail"], [data-cell-type="icon"]):not(
-      :is(.cell, .headerCell):not([data-cell-type="thumbnail"], [data-cell-type="icon"]) ~ *
-    ) {
+  :is(.cell, .headerCell)[data-divider="none"] {
     border-bottom-color: transparent;
   }
 

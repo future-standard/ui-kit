@@ -108,9 +108,12 @@ export const getBodyAttributes = ({ busy = false }: { busy?: boolean } = {}): At
 const getColumnAttributes = (
   column: ColumnSchema,
   pinning: TableState['columnPinning'],
-  pin: PinLayout | undefined
+  pin: PinLayout | undefined,
+  divider: boolean
 ): Attributes => ({
   'data-column': column.id,
+  // Whether the column draws the line under its row: see `getColumnsWithoutDivider`.
+  'data-divider': divider ? undefined : 'none',
   'data-align': column.align ?? 'start',
   'data-emphasis': column.emphasis ?? 'normal',
   'data-pin': pin?.side ?? getColumnPin(column.id, pinning),
@@ -122,14 +125,15 @@ const getColumnAttributes = (
 export const getHeaderCellAttributes = (
   column: ColumnSchema,
   state: Pick<TableState, 'sorting' | 'columnPinning'>,
-  pin?: PinLayout
+  pin?: PinLayout,
+  divider = true
 ): Attributes => {
   const sort = getColumnSort(state.sorting, column.id);
   const direction = sort ? (sort.desc ? 'desc' : 'asc') : undefined;
   return {
     'data-ui': PARTS.headerCell,
     role: 'columnheader',
-    ...getColumnAttributes(column, state.columnPinning, pin),
+    ...getColumnAttributes(column, state.columnPinning, pin, divider),
     // The kind of cell this column holds, so a header can be styled to match its column.
     'data-cell-type': column.cell?.type ?? 'text',
     'data-sortable': flag(column.sortable),
@@ -147,11 +151,12 @@ export const getHeaderCellAttributes = (
 export const getCellAttributes = (
   column: ColumnSchema,
   state: Pick<TableState, 'columnPinning'>,
-  pin?: PinLayout
+  pin?: PinLayout,
+  divider = true
 ): Attributes => ({
   'data-ui': PARTS.cell,
   role: 'cell',
-  ...getColumnAttributes(column, state.columnPinning, pin),
+  ...getColumnAttributes(column, state.columnPinning, pin, divider),
   'data-cell-type': column.cell?.type ?? 'text',
   // Stacked (card) layout shows this beside the value via CSS `attr(data-label)`.
   'data-label': column.header,

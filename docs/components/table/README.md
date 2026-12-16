@@ -277,7 +277,7 @@ A table has two appearances, chosen in the schema with `features.appearance`.
 |---|---|---|
 | Container | none: no border, no radius | bordered box with rounded corners |
 | Surface | none: the page shows through | its own, with a header band |
-| Lines | hairline under the header and between rows, starting at the first text column | full-width row lines |
+| Lines | hairline under the header and between rows, starting at the first text column (a column's `divider` changes that) | full-width row lines |
 | Selected rows | shown by the checkbox | checkbox and a tinted row |
 | Controls and text | outlined checkboxes, lighter body text, quiet status badges | the browser's checkboxes, heavier text, coloured badges |
 

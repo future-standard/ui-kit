@@ -84,6 +84,10 @@
           "$ref": "#/$defs/Breakpoint",
           "description": "Render only below this breakpoint (exclusive). Must be larger than visibleFrom. Pair with visibleFrom on sibling columns for a combined-on-small layout."
         },
+        "divider": {
+          "type": "boolean",
+          "description": "Whether this column draws the line under its row, and under its header. Left out, the table decides: in the open appearance the line starts at the first text column, so the pictures before it (thumbnail and icon cells) draw none. true or false overrides that."
+        },
         "group": {
           "type": "string",
           "description": "Header group title; adjacent columns with the same title merge. Grouped columns must share visibleFrom/visibleUntil."

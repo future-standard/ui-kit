@@ -45,6 +45,8 @@ describe('validateSchema', () => {
     expect(paths(withColumn({ emphasis: 'bold' }))).toEqual(['columns[0].emphasis']);
     expect(paths(withColumn({ pin: 'left' }))).toEqual(['columns[0].pin']);
     expect(paths(withColumn({ visibleFrom: 'xs' }))).toEqual(['columns[0].visibleFrom']);
+    expect(paths(withColumn({ divider: 'none' }))).toEqual(['columns[0].divider']);
+    expect(paths(withColumn({ divider: false }))).toEqual([]);
   });
 
   it('requires CSS length strings for widths', () => {

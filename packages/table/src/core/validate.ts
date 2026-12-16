@@ -123,6 +123,9 @@ export const validateSchema = (schema: unknown): SchemaIssue[] => {
       if (column.group !== undefined && typeof column.group !== 'string') {
         issue(at('group'), 'must be a string');
       }
+      if (column.divider !== undefined && typeof column.divider !== 'boolean') {
+        issue(at('divider'), 'must be a boolean');
+      }
     });
 
     // Pinned columns are always-visible anchors, and sticky offsets are computed from declared
