@@ -1073,7 +1073,7 @@ variants):
 
 | | Figma | V3 code, and so the port |
 |---|---|---|
-| The icon's area | 30px: the icon with its own padding (`IconArea/hPadding`) either side | **Fixed to Figma** (2026-12-16). V3 used the label's padding, counted twice: 47px |
+| The icon's area | 30px: the icon with its own padding (`IconArea/hPadding`) either side | **Fixed to Figma** (2026-12-16). V3 used the label's padding: in apps with V3's `BaseStyles` (which V3 requires) its areas were 20, 20, 30, 32px, so only the small size was wrong; without `BaseStyles` the padding counted twice, 47px at the normal size, which is what the first side-by-side page showed |
 | The label while loading | dims per theme: White/A11, Grey/10, White/10, Grey/8, Grey/10 | **Fixed to Figma** (2026-12-16). V3 set white for every design, so the grey button's label went white |
 | The spinner's default side | right (Loader Right on) | V3: right; the port: start, from the cameras product's use |
 | Sizes | four, as modes of the "Button Sizes" variables (XSmall, Small, Default, Large): heights 20, 24, 32, 40, as in code. One value differs: XSmall's label padding is 8, more than Small's 4 | XSmall's label padding is 4 |
@@ -1093,5 +1093,8 @@ variants):
 | The icon at the end, icon only | Left for now | "Leave for now" |
 | Loading with an icon | Nothing to do: they look the same | "I think they look the same, so nothing there" |
 
-The two V3 bugs (the icon area, the loading label) are also fixed in the V3 kit itself, in a
-pull request to scorer-ui-kit.
+The two V3 bugs (the icon area, the loading label) are also fixed in the V3 kit itself:
+https://github.com/future-standard/scorer-ui-kit/pull/752. Its icon areas measure 20, 28, 30,
+32px with or without `BaseStyles`. Left in it on purpose: `ButtonWithLoading`'s loading area is
+`2 × --button-h-padding + icon`, so 20px at the small size against `ButtonWithIcon`'s 28px (this
+kit uses one width for both).
