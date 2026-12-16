@@ -1060,3 +1060,23 @@ variables that classes switch (`button-design-*`, `button-size-*`):
 | 5 | **Loading slides a spinner area in**, as `ButtonWithLoading` does, for a button with no icon | "Slide in is the pattern I believe, and if it's not there now, we should add it" |
 | 6 | **V3's shadow, hover sweep and pressed animation are kept** | "Keep those" |
 | 7 | **Code Connect next.** Once the button is in, work out Figma Code Connect between a component and the repository, as the pattern for the components that follow | "provide Figma code connect between a component and a repo. We should do this once our button is in" |
+
+**The port beside Figma** (2026-12-16). The port matches V3 3.1 to the pixel in every static
+state. Against the `Button` component in the Figma library (SCORER - UI Kit Library: one size,
+states Default / Hover / Focus / Active / Disabled / Loading, themes Primary / Secondary / Danger
+/ Text Only / Outline, a Shadow switch, an Icon switch, Loader left or right) it agrees on height
+(32), radius (3), border (1px; 2px for Outline), label padding (8), font (Monorale, Figma's
+"Raleway-v4020", SemiBold 14), the shadow (0 2 4 2), the loading area (Primary/A7, divider
+Primary/A8, a 16px spinner). Where they differ, for Leonard to choose which side is brought into
+line:
+
+| | Figma | V3 code, and so the port |
+|---|---|---|
+| The icon's area | 30px: the icon with 8 either side | 47px: V3 pads the area on top of its width, so the padding counts twice |
+| The label while loading | White/A11 (translucent) | white |
+| The spinner's default side | right (Loader Right on) | V3: right; the port: start, from the cameras product's use |
+| Sizes | one, 32px | four: 20, 24, 32, 40 |
+| The red design | Danger | `warning` (V3 replaced `danger`) |
+| Focus | one state with hover (Hover / Focus) | a focus ring of its own, new in the port |
+| The icon's side | left only; no icon-only variant | start or end; icon only |
+| Loading with an icon | not shown (the Loading variant has no icon area) | the spinner over the icon |
