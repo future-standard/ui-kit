@@ -6,8 +6,9 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!**/node_modules", "!**/.turbo"]
+    "includes": ["**", "!**/dist", "!**/node_modules", "!**/.turbo", "!**/storybook-static"]
   },
+  "plugins": ["./biome-plugins/arrow-functions.grit"],
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -15,7 +16,13 @@
     "lineWidth": 100,
     "lineEnding": "lf"
   },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -30,7 +37,9 @@
         "noExplicitAny": "error",
         "noConsole": {
           "level": "error",
-          "options": { "allow": ["warn", "error", "info", "debug"] }
+          "options": {
+            "allow": ["warn", "error", "info", "debug"]
+          }
         }
       },
       "style": {
@@ -60,6 +69,30 @@
         "rules": {
           "suspicious": {
             "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/*/src/core/**",
+        "packages/theme/src/theme.ts",
+        "!**/*.test.ts",
+        "!**/*.test.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "react": "This file is the kit's plain TypeScript logic: it is shared, unchanged, with the vanilla kit, so it cannot use React. Put React code beside it, in the component or a hook.",
+                  "react-dom": "This file is the kit's plain TypeScript logic: it is shared, unchanged, with the vanilla kit, so it cannot use React. Put React code beside it, in the component or a hook.",
+                  "react/jsx-runtime": "This file is the kit's plain TypeScript logic: it is shared, unchanged, with the vanilla kit, so it cannot use React. Put React code beside it, in the component or a hook."
+                }
+              }
+            }
           }
         }
       }

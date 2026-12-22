@@ -6,11 +6,9 @@ A React 19 component library built as independently versioned, individually inst
 
 | Package | Description |
 |---|---|
-| `@future-standard-ui/button` | Base button with `primary`/`secondary` variants |
-| `@future-standard-ui/loading-button` | Button with a loading spinner state |
-| `@future-standard-ui/icon-button` | Icon-only button (requires `aria-label`) |
-| `@future-standard-ui/theme` | Design tokens, fonts, colors, and dark mode support |
-| `@future-standard-ui/ui-kit` | Kitchen-sink re-export of all components |
+| `@future-standard-ui/button` | Button: a label, an icon or both, in any design and size, with a loading state |
+| `@future-standard-ui/theme` | Design tokens as CSS custom properties, light and dark, and `useThemeToggle` |
+| `@future-standard-ui/ui-kit` | Everything above in one install |
 
 ## Installation
 
@@ -31,18 +29,25 @@ npm install @future-standard-ui/ui-kit
 ```tsx
 import { Button } from '@future-standard-ui/button';
 
-function App() {
-  return <Button variant='primary'>Click me</Button>;
-}
+const App = () => <Button design='primary'>Click me</Button>;
 ```
 
 With the kitchen-sink package:
 
 ```tsx
-import { Button, LoadingButton, IconButton } from '@future-standard-ui/ui-kit';
+import { Button } from '@future-standard-ui/ui-kit';
 ```
 
 CSS is automatically injected when you import a component — no separate style import needed.
+
+### Without React
+
+A vanilla TypeScript version of the kit is planned as a separate repository, ported from this
+one and sharing its styles, logic and tests. See
+[`docs/plans/react-first-with-ported-vanilla.md`](./docs/plans/react-first-with-ported-vanilla.md).
+
+Documentation lives in [`docs/`](./docs/README.md): component guides, schema references, the
+build playbook and plans.
 
 ## Development
 
@@ -67,7 +72,19 @@ pnpm check:fix    # Auto-fix all Biome issues
 pnpm lint         # Lint only
 pnpm lint:fix     # Lint and auto-fix
 pnpm format       # Format all files
+pnpm test         # Each package's own tests
+pnpm storybook    # Storybook on :6006: every component's page, for React or no framework
+pnpm test:stories # Every story as a test, in Chromium
 ```
+
+### Storybook
+
+A component's stories are its examples, its documentation page and the tests of what it draws.
+Each story is drawn with React and with no framework, the two are compared, and the result is
+compared with a recorded file in `packages/<name>/baselines/`. See
+[`docs/storybook.md`](./docs/storybook.md).
+
+The stories run in Chromium. Install it once with `pnpm exec playwright install chromium`.
 
 ### Linting & Formatting
 
@@ -103,8 +120,6 @@ pnpm changeset
 packages/
   build-config/     # Shared Vite 8 library config (internal, not published)
   button/           # @future-standard-ui/button
-  loading-button/   # @future-standard-ui/loading-button
-  icon-button/      # @future-standard-ui/icon-button
   theme/            # @future-standard-ui/theme
   ui-kit/           # @future-standard-ui/ui-kit
 ```

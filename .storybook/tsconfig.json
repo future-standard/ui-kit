@@ -1,0 +1,27 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "emitDeclarationOnly": false,
+    "declaration": false,
+    "declarationMap": false,
+    "paths": {
+      "@future-standard-ui/*": ["../packages/*/src/index.ts"]
+    }
+  },
+  "include": [
+    "./preview.tsx",
+    "./drawStory.tsx",
+    "./recording.ts",
+    "./settle.ts",
+    "./serialize.ts",
+    "./snippets.ts",
+    "./DocsPage.tsx",
+    "./DocsContainer.tsx",
+    "./theme.ts",
+    "./guides/RepoDoc.tsx",
+    "./raw.d.ts",
+    "../packages/*/src/**/*.stories.tsx",
+    "../packages/build-config/css-modules.d.ts"
+  ]
+}

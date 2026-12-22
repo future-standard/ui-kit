@@ -30,11 +30,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build library packages
-        run: pnpm run build --filter '!@future-standard-ui/dev'
-
-      - name: Build dev app
-        run: pnpm run build --filter @future-standard-ui/dev -- --base /ui-kit/
+      # Storybook reads the packages' source, so nothing is built first. Its files use relative
+      # addresses, so the same build works at any path.
+      - name: Build Storybook
+        run: pnpm build-storybook
 
       - name: Deploy to gh-pages
         env:
@@ -62,7 +61,7 @@ jobs:
           fi
 
           rm -rf gh-pages-dir/*
-          cp -r apps/dev/dist/* gh-pages-dir/
+          cp -r storybook-static/* gh-pages-dir/
 
           if [ -d "/tmp/gh-pages-preserve/pr" ]; then
             mv /tmp/gh-pages-preserve/pr gh-pages-dir/
