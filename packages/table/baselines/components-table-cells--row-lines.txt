@@ -1,0 +1,214 @@
+# row-lines
+
+## initial
+<div class="kit-stack">
+  <div class="kit-item">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Preview"
+              <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Clip"
+              <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="icon" data-icon="video" data-ui="cell-icon" title="video">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Incident 1000"
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="status" data-tone="success" data-ui="cell-status" data-variant="dot">
+                    <span aria-hidden="true" class="statusDot">
+                    <span class="statusLabel">
+                      "completed"
+            <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="icon" data-icon="snapshot" data-ui="cell-icon" title="snapshot">
+                    <svg aria-hidden="true" data-icon="camera" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M2 5h3l1.5-2h3L11 5h3v8H2z">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Incident 1001"
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="status" data-tone="danger" data-ui="cell-status" data-variant="dot">
+                    <span aria-hidden="true" class="statusDot">
+                    <span class="statusLabel">
+                      "failed"
+            <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px">
+                    <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="placeholder">
+                    "—"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="placeholder">
+                    "—"
+  <div class="kit-item">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Preview"
+              <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Clip"
+              <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="icon" data-icon="video" data-ui="cell-icon" title="video">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Incident 1000"
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="status" data-tone="success" data-ui="cell-status" data-variant="dot">
+                    <span aria-hidden="true" class="statusDot">
+                    <span class="statusLabel">
+                      "completed"
+            <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="icon" data-icon="snapshot" data-ui="cell-icon" title="snapshot">
+                    <svg aria-hidden="true" data-icon="camera" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M2 5h3l1.5-2h3L11 5h3v8H2z">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Incident 1001"
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="status" data-tone="danger" data-ui="cell-status" data-variant="dot">
+                    <span aria-hidden="true" class="statusDot">
+                    <span class="statusLabel">
+                      "failed"
+            <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px">
+                    <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="placeholder">
+                    "—"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="placeholder">
+                    "—"
+  <div class="kit-item">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Preview"
+              <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Clip"
+              <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="icon" data-icon="video" data-ui="cell-icon" title="video">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Incident 1000"
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-divider="none" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="status" data-tone="success" data-ui="cell-status" data-variant="dot">
+                    <span aria-hidden="true" class="statusDot">
+                    <span class="statusLabel">
+                      "completed"
+            <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px" width="64">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="icon" data-icon="snapshot" data-ui="cell-icon" title="snapshot">
+                    <svg aria-hidden="true" data-icon="camera" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M2 5h3l1.5-2h3L11 5h3v8H2z">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Incident 1001"
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-divider="none" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="status" data-tone="danger" data-ui="cell-status" data-variant="dot">
+                    <span aria-hidden="true" class="statusDot">
+                    <span class="statusLabel">
+                      "failed"
+            <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span aria-hidden="true" class="thumbnailPlaceholder" style="--table-cell-thumbnail-height: 36px; --table-cell-thumbnail-width: 64px">
+                    <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
+              <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-divider="none" data-emphasis="normal" data-label="" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="placeholder">
+                    "—"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+              <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-divider="none" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  <span class="placeholder">
+                    "—"

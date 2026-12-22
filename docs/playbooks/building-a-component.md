@@ -1,6 +1,6 @@
 # Playbook — Building a Component
 
-Status: **v1 — formed while building the table**. This is the
+Status: **v1 — formed while building the table** ([plan](../plans/table.md)). This is the
 process every component follows, for humans and agents alike. It will keep changing; when it does,
 change it here and date the lesson that caused it.
 
@@ -49,7 +49,7 @@ The new kit runs alongside the old one. Before naming anything:
   doing it three ways: `color-scheme` on the product's own `light-theme` / `dark-theme` classes
   (the menu logo went white in dark mode), its own `@font-face` for a family the product also
   declares (V3's text moved by a pixel or two), and page-wide `body` rules. A product next to V3
-  imports the theme's tokens only.
+  imports the theme's tokens only ([the notes](../plans/alongside-v3.md), 2–5).
 
 ## 3. Housekeeping (Phase 0)
 
@@ -81,7 +81,7 @@ The new kit runs alongside the old one. Before naming anything:
 
 What a component decides and works out is written as plain functions, in the package's
 `src/core/` folder: what the next sort is after a click, what "select all" means, building the
-rows, formatting a value, validating a schema. The table's core is the worked example.
+rows, formatting a value, validating a schema. `packages/table/src/core/` is the example.
 
 - **No React and no CSS imports there.** `pnpm run check` fails on one. This folder is copied,
   unchanged, to the vanilla kit, so a rule written here is written once for both kits.
@@ -221,8 +221,8 @@ Direction is code → Figma; Code Connect is the link back.
 ## 11. Try it in a product
 
 Before a release, swap the component into real screens of a product that keeps the V3 kit, and
-work in cycles until a pass finds nothing new. The table's first run is written up with the
-table.
+work in cycles until a pass finds nothing new. The table's first run is written up in
+[Using the kit alongside the V3 kit](../plans/alongside-v3.md).
 
 - **The product as it is, with only the component changed.** Its usual back end, a real
   sign-in, every other view untouched. No sample data, stand-in users or blocked requests: they

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Above Gate",
+    "status": "online",
+    "thumbnailUrl": "https://example.invalid/cam-1.jpg",
+    "snapshotUrl": "https://example.invalid/snap-1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Roadway",
+    "status": "degraded",
+    "thumbnailUrl": "https://example.invalid/cam-2.jpg",
+    "snapshotUrl": "https://example.invalid/snap-2.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Reservoir East",
+    "status": "offline",
+    "thumbnailUrl": "https://example.invalid/cam-3.jpg",
+    "snapshotUrl": "https://example.invalid/snap-3.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Water Level",
+    "status": "online",
+    "thumbnailUrl": "https://example.invalid/cam-4.jpg",
+    "snapshotUrl": null
+  }
+]

@@ -26,6 +26,7 @@ pnpm run check:fix    # Biome: auto-fix all
 pnpm run lint         # Lint only
 pnpm run format       # Format only
 pnpm biome check .    # Direct biome check
+pnpm figma:table      # Write the script that builds a table in Figma from a schema (see the Figma guide)
 pnpm typecheck:figma  # Type-check the Code Connect templates (*.figma.ts)
 pnpm figma:connect    # Publish the Code Connect templates to Figma (token in .env as FIGMA_ACCESS_TOKEN, not committed; Leonard runs it)
 ```
@@ -42,10 +43,11 @@ Always use `pnpm` — never `npx`.
 
 ## Structure
 
-- `packages/` — `button`, `theme`, `ui-kit` (re-exports everything), `build-config`. Scope: `@future-standard-ui`
+- `packages/` — `button`, `table`, `theme`, `ui-kit` (re-exports everything), `build-config`. Scope: `@future-standard-ui`
 - **Shared with the vanilla kit** (`../ui-kit-vanilla`, on GitHub as `future-standard/ui-kit-plain-js`, which copies them unchanged with `pnpm sync` and fails if its copy differs): the CSS modules, the theme's stylesheets and `theme.ts`, the stories files, the recorded files, and in `.storybook/` `recording.ts`, `serialize.ts`, `snippets.ts`, `DocsPage.tsx`, `DocsContainer.tsx`, `theme.ts`, `preview.css`, `product.css`. The list is the vanilla repo's `scripts/shared.mjs`. Keep React out of the shared Storybook files other than the two docs page files, which say on their first line that their JSX is React's
 - `.storybook/` — one Storybook for the kit: the documentation hub, the only place examples live (there is no separate example app), and where what a component draws is tested. **Read `docs/storybook.md` before writing stories or changing the setup**
-- Docs index: `docs/README.md`. The approach on one page: `docs/approach.md`. Process: `docs/playbooks/building-a-component.md`
+- Docs index: `docs/README.md`. The approach on one page: `docs/approach.md`. Process: `docs/playbooks/building-a-component.md`. Table docs in `docs/components/table/`
+- `scripts/figma/` — the generator that builds a table in Figma from a table schema (`pnpm figma:table`, `pnpm figma:icons`). **Read `docs/playbooks/figma-table-workflow.md` before using it or touching the Figma file.** A change to the schema's shape is made in the table, the example schemas in `docs/figma/examples/` and the generator together
 - CSS modules, with the stylesheet injected by the built JavaScript (`vite-plugin-lib-inject-css`): importing a component brings its styles
 - Shared Vite build config in `packages/build-config`
 
@@ -53,7 +55,7 @@ Always use `pnpm` — never `npx`.
 
 - **Ordinary React.** A component is a `.tsx` file with its own markup, a CSS module beside it, and its native element's props passed through (`className`, `ref`, `aria-*`, handlers). Hooks that serve React projects belong in the kit (`useTable`, `useThemeToggle`), exported from the package they belong to, as in `scorer-ui-kit`
 - **State is held by React**, in a hook (`useTable` holds the table's sorting, selection, open rows and so on, with `useState`). Not in a store of our own. A hook returns plain values and actions (`table.rows`, `table.toggleSort`), not getter functions
-- **Rules and calculations are plain functions in the package's `src/core/` folder**: what the next sort is after a click, what "select all" means, building the rows, formatting, validation, and the types. No React and no CSS imports there (`pnpm run check` fails on one). The hook and the components call them. The table, which follows these foundations, is the worked example. This folder is copied, unchanged, to the vanilla kit, so a rule written there is written once for both
+- **Rules and calculations are plain functions in the package's `src/core/` folder**: what the next sort is after a click, what "select all" means, building the rows, formatting, validation, and the types. No React and no CSS imports there (`pnpm run check` fails on one). The hook and the components call them. `packages/table/src/core/` is the example; it is also importable as `@future-standard-ui/table/core`. This folder is copied, unchanged, to the vanilla kit, so a rule written there is written once for both
 - **A component file is markup; a hook is state.** If either grows a rule or a sum that could be tested by calling a function and looking at what comes back, move it to `core/`
 - What becomes a setting and what becomes a component: the same element with optional content is a setting (an icon, a loading state on `Button`); a different structure or behaviour is its own component (a split button, a toggle). Do not add a component that only wraps another to switch one thing on
 - One package per component. The table is one package: `DataTable`, the `Table.*` parts, `useTable`, the standard cells and the logic

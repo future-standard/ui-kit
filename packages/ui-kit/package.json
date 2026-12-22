@@ -32,6 +32,7 @@
   },
   "dependencies": {
     "@future-standard-ui/button": "workspace:*",
+    "@future-standard-ui/table": "workspace:*",
     "@future-standard-ui/theme": "workspace:*"
   },
   "peerDependencies": {

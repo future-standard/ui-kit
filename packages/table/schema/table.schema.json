@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://future-standard.github.io/ui-kit/schema/table.schema.json",
+  "title": "TableSchema",
+  "description": "A table for @future-standard-ui/table. Plain JSON: string accessor paths, cell type names, CSS lengths. Anything that needs a function is a runtime option, not schema. Mirrors packages/table-core/src/schema.ts; validated at runtime by validateSchema().",
+  "type": "object",
+  "required": ["rowKey", "columns"],
+  "additionalProperties": true,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for persistence and saved views. Emitted as data-table-id."
+    },
+    "rowKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Dot path to a value unique per row, e.g. \"id\" or \"meta.uuid\". Selection and expansion are keyed by it."
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/Column" }
+    },
+    "features": { "$ref": "#/$defs/Features" }
+  },
+  "$defs": {
+    "Breakpoint": {
+      "type": "string",
+      "enum": ["sm", "md", "lg", "xl"],
+      "description": "Container-width breakpoints of the table itself (not the viewport): sm 480px, md 720px, lg 960px, xl 1200px."
+    },
+    "Column": {
+      "type": "object",
+      "required": ["id", "header"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Unique within the table. Also the default accessor."
+        },
+        "header": {
+          "type": "string",
+          "description": "Display text, already translated. May be empty for icon/action columns."
+        },
+        "accessor": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Dot path into the row, e.g. \"location.route\", \"tags.0\". Defaults to id."
+        },
+        "cell": { "$ref": "#/$defs/Cell" },
+        "sortable": {
+          "type": "boolean",
+          "default": false,
+          "description": "Header becomes a sort control; the table emits sorting changes."
+        },
+        "align": { "type": "string", "enum": ["start", "center", "end"], "default": "start" },
+        "emphasis": {
+          "type": "string",
+          "enum": ["low", "normal", "high"],
+          "default": "normal",
+          "description": "Visual weight. The high-emphasis column becomes the card title in the stacked layout."
+        },
+        "width": {
+          "type": "string",
+          "description": "CSS length (\"200px\", \"20%\", \"12rem\"). Acts as a floor: the table scrolls rather than squeezing declared columns."
+        },
+        "minWidth": { "type": "string", "description": "CSS length. Defaults to width." },
+        "maxWidth": {
+          "type": "string",
+          "description": "CSS length. Pinned columns are locked to width automatically."
+        },
+        "pin": {
+          "type": "string",
+          "enum": ["start", "end"],
+          "description": "Lock to an edge while the body scrolls. Pinned columns cannot have visibleFrom/visibleUntil; every pinned column except the outermost on its side must declare width."
+        },
+        "visibleFrom": {
+          "$ref": "#/$defs/Breakpoint",
+          "description": "Render only at this container breakpoint and above."
+        },
+        "visibleUntil": {
+          "$ref": "#/$defs/Breakpoint",
+          "description": "Render only below this breakpoint (exclusive). Must be larger than visibleFrom. Pair with visibleFrom on sibling columns for a combined-on-small layout."
+        },
+        "divider": {
+          "type": "boolean",
+          "description": "Whether this column draws the line under its row, and under its header. Left out, the table decides: in the open appearance the line starts at the first text column, so the pictures before it (thumbnail and icon cells) draw none. true or false overrides that."
+        },
+        "group": {
+          "type": "string",
+          "description": "Header group title; adjacent columns with the same title merge. Grouped columns must share visibleFrom/visibleUntil."
+        }
+      }
+    },
+    "Cell": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Renderer name. Built in: text, composite. Standard set (createTableCells): number, bytes, duration, boolean, timestamp, multiline, status, thumbnail, link, actions, switch, progress, truncate, icon. Projects may register more. Unknown types fall back to text."
+        },
+        "options": {
+          "type": "object",
+          "description": "Passed to the renderer untouched. See docs/components/table/cells.md for each type's options.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "Condition": {
+      "type": "object",
+      "required": ["accessor"],
+      "additionalProperties": false,
+      "description": "JSON-safe test against the row, used by features.expandable.when and by actions/switch options (enabledWhen, visibleWhen).",
+      "properties": {
+        "accessor": { "type": "string" },
+        "equals": {},
+        "not": {},
+        "in": { "type": "array" },
+        "truthy": { "type": "boolean" }
+      }
+    },
+    "Features": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "selection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Rows can be selected: a checkbox on every row, and one in the header for all of them."
+        },
+        "expandable": {
+          "default": false,
+          "description": "Rows get a toggle and a drawer (content supplied at runtime via renderDrawer). true: every row can expand. { when }: only rows passing the condition can; the others keep a disabled, ghosted toggle.",
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": { "when": { "$ref": "#/$defs/Condition" } }
+            }
+          ]
+        },
+        "stickyHeader": {
+          "type": "boolean",
+          "default": false,
+          "description": "The column header stays in view while the rows scroll: at the top of the screen, or at the top of the table when the table is given a height (maxHeight, at runtime). The table still scrolls sideways and keeps its pinned columns. How far below the top of the screen the header rests is set at runtime (stickyOffset) or in the theme (--table-sticky-offset)."
+        },
+        "zebra": { "type": "boolean", "default": false },
+        "density": {
+          "type": "string",
+          "enum": ["compact", "normal", "comfortable"],
+          "default": "normal"
+        },
+        "appearance": {
+          "type": "string",
+          "enum": ["open", "boxed"],
+          "default": "open",
+          "description": "How the table sits on the page. open: no container or surface of its own; the page shows through and rows are separated by hairlines. boxed: a bordered box with its own surface."
+        },
+        "grouping": {
+          "type": "object",
+          "required": ["by"],
+          "additionalProperties": false,
+          "description": "Group adjacent rows by a column's value. Pass data sorted by that column.",
+          "properties": {
+            "by": { "type": "string", "description": "A column id." },
+            "collapsible": { "type": "boolean", "default": false },
+            "stickyGroupHeader": {
+              "type": "boolean",
+              "default": false,
+              "description": "Each group's header stays in view while its rows scroll. It rests under the column header when stickyHeader is on, and at the top otherwise. A table whose group headers stick to the screen (no maxHeight) does not scroll sideways by itself."
+            }
+          }
+        },
+        "stacked": {
+          "description": "Below a container breakpoint each row becomes a card, rather than the columns squeezing. On by default, below md. false keeps rows at every width; { below } picks the breakpoint.",
+          "default": true,
+          "oneOf": [
+            { "type": "boolean" },
+            {
+              "type": "object",
+              "required": ["below"],
+              "additionalProperties": false,
+              "properties": { "below": { "$ref": "#/$defs/Breakpoint" } }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

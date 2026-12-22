@@ -1,0 +1,102 @@
+[
+  {
+    "id": "clip-0",
+    "thumbnailUrl": "https://example.invalid/clip-0.jpg",
+    "kind": "clip",
+    "name": "My Example Clip",
+    "createdAt": "2024-06-09T03:33:30.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 2700
+  },
+  {
+    "id": "clip-1",
+    "thumbnailUrl": "https://example.invalid/clip-1.jpg",
+    "kind": "clip",
+    "name": "Clip 9",
+    "createdAt": "2024-06-09T03:24:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 2240
+  },
+  {
+    "id": "clip-2",
+    "thumbnailUrl": "https://example.invalid/clip-2.jpg",
+    "kind": "clip",
+    "name": "Clip 8",
+    "createdAt": "2024-06-09T01:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-3",
+    "thumbnailUrl": "https://example.invalid/clip-3.jpg",
+    "kind": "clip",
+    "name": "Clip 7",
+    "createdAt": "2024-06-08T03:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-4",
+    "thumbnailUrl": "https://example.invalid/clip-4.jpg",
+    "kind": "clip",
+    "name": "Custom Name",
+    "createdAt": "2024-06-08T02:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-5",
+    "thumbnailUrl": "https://example.invalid/clip-5.jpg",
+    "kind": "clip",
+    "name": "Clip 5",
+    "createdAt": "2024-06-08T01:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-6",
+    "thumbnailUrl": "https://example.invalid/clip-6.jpg",
+    "kind": "clip",
+    "name": "Clip 4",
+    "createdAt": "2024-06-02T03:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-7",
+    "thumbnailUrl": "https://example.invalid/clip-7.jpg",
+    "kind": "clip",
+    "name": "Clip 3",
+    "createdAt": "2024-04-09T03:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-8",
+    "thumbnailUrl": "https://example.invalid/clip-8.jpg",
+    "kind": "clip",
+    "name": "Clip 2",
+    "createdAt": "2024-03-09T03:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  },
+  {
+    "id": "clip-9",
+    "thumbnailUrl": "https://example.invalid/clip-9.jpg",
+    "kind": "clip",
+    "name": "Clip 1",
+    "createdAt": "2024-03-08T03:34:00.000Z",
+    "startTime": "2024-06-06T10:00:00+09:00",
+    "sizeBytes": 28700000,
+    "durationSec": 1200
+  }
+]
