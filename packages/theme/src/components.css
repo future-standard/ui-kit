@@ -3,11 +3,13 @@
    ============================================================ */
 
 :root {
-  /* Typography */
+  /* Typography. The UI font follows the language: Noto Sans, and Noto Sans JP in Japanese (below).
+     Japanese text in an English page still gets Noto Sans JP, next in the list. The fonts
+     themselves come from `@future-standard-ui/theme/fonts.css`; without it, the system's. */
   --font-ui:
-    Monorale, Hiragino Sans, "ヒラギノ角ゴシック", Hiragino Kaku Gothic ProN, "ヒラギノ角ゴ ProN W3", Roboto, YuGothic, "游ゴシック", Meiryo, "メイリオ", sans-serif;
+    "Noto Sans Variable", "Noto Sans", "Noto Sans JP Variable", "Noto Sans JP", Hiragino Sans, "ヒラギノ角ゴシック", Hiragino Kaku Gothic ProN, "ヒラギノ角ゴ ProN W3", Roboto, YuGothic, "游ゴシック", Meiryo, "メイリオ", sans-serif;
   --font-data:
-    Lato, Hiragino Sans, "ヒラギノ角ゴシック", Hiragino Kaku Gothic ProN, "ヒラギノ角ゴ ProN W3", Roboto, YuGothic, "游ゴシック", Meiryo, "メイリオ", sans-serif;
+    Lato, "Noto Sans JP Variable", "Noto Sans JP", Hiragino Sans, "ヒラギノ角ゴシック", Hiragino Kaku Gothic ProN, "ヒラギノ角ゴ ProN W3", Roboto, YuGothic, "游ゴシック", Meiryo, "メイリオ", sans-serif;
   --font-size: 14px;
 
   /* Common */
@@ -80,4 +82,11 @@
   --label-font: var(--font-ui);
   --label-font-size: 14px;
   --label-weight: 500;
+}
+
+/* Japanese: the UI font is Noto Sans JP. `:lang(ja)` matches `lang="ja"` and `lang="ja-JP"` on the
+   page or on any part of it. */
+:lang(ja) {
+  --font-ui:
+    "Noto Sans JP Variable", "Noto Sans JP", Hiragino Sans, "ヒラギノ角ゴシック", Hiragino Kaku Gothic ProN, "ヒラギノ角ゴ ProN W3", Roboto, YuGothic, "游ゴシック", Meiryo, "メイリオ", sans-serif;
 }

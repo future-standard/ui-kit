@@ -1,5 +1,7 @@
 // The design tokens. Aliased to the theme's source, which loads its stylesheets.
 import '@future-standard-ui/theme';
+// The fonts, which the theme leaves to a separate import.
+import '../packages/theme/src/fonts.css';
 import './preview.css';
 // A stand-in for a product's stylesheet, for the one example that shows a product's override.
 import './product.css';
