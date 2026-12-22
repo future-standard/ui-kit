@@ -1,0 +1,70 @@
+# switches-and-actions
+
+## initial
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Clip"
+          <th class="headerCell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "switch"
+          <th class="headerCell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "actions"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Incident 1000"
+          <td class="cell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-label="switch" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <input :checked="true" aria-checked="true" aria-label="Enable clip" class="switch" data-ui="cell-switch" role="switch" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="actions" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="play" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+                  "Play"
+                <button class="action" data-action="download" type="button">
+                  "Download"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" title="Delete" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+        <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Incident 1001"
+          <td class="cell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-label="switch" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <input :checked="false" aria-checked="false" aria-label="Enable clip" class="switch" data-ui="cell-switch" disabled="" role="switch" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="actions" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="download" disabled="" type="button">
+                  "Download"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" title="Delete" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+        <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-label="switch" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <input :checked="false" aria-checked="false" aria-label="Enable clip" class="switch" data-ui="cell-switch" role="switch" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="actions" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="download" disabled="" type="button">
+                  "Download"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" title="Delete" type="button">
+                  <span class="actionIcon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">

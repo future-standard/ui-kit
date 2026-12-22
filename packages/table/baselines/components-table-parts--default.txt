@@ -1,0 +1,97 @@
+# default
+
+## initial
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th aria-sort="none" class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Device"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText">
+              "Status"
+          <th aria-sort="none" class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "In"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+          <th aria-sort="none" class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-sortable="true" data-ui="table-header-cell" role="columnheader" scope="col">
+            <button class="sortButton" data-ui="table-sort-button" type="button">
+              <span class="headerText">
+                "Out"
+              <svg aria-hidden="true" class="sortIcon" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
+                <path class="sortIconUp" d="M3 5l3-3 3 3">
+                <path class="sortIconDown" d="M3 7l3 3 3-3">
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="groupRow" data-group="Shibuya" data-ui="table-group-row">
+          <td class="groupCell" colspan="4">
+            <span class="groupToggle">
+              <span>
+                "Shibuya"
+              <span class="groupCount">
+                "2"
+        <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "North gate"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1280"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1175"
+        <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Concourse B"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "degraded"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "310"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="groupRow" data-group="Shinjuku" data-ui="table-group-row">
+          <td class="groupCell" colspan="4">
+            <span class="groupToggle">
+              <span>
+                "Shinjuku"
+              <span class="groupCount">
+                "2"
+        <tr class="row" data-index="2" data-key="d3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Loading dock"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "offline"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+        <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "Atrium"
+          <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "online"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "2045"
+          <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
+            <span class="cellContent">
+              "1990"

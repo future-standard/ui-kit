@@ -1,0 +1,144 @@
+# active-row
+
+## initial
+<div class="kit-stack">
+  <div class="kit-item">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-selection="true" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="utilityHeader" data-utility="select" scope="col" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "online"
+            <tr aria-selected="true" class="row" data-index="1" data-key="d2" data-selected="true" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="true" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "degraded"
+            <tr aria-current="true" aria-selected="false" class="row" data-active="true" data-index="2" data-key="d3" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select row d3" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "offline"
+            <tr aria-selected="false" class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select row d4" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "online"
+  <div class="kit-item">
+    <div class="root" data-appearance="boxed" data-density="normal" data-layout="page" data-selection="true" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="utilityHeader" data-utility="select" scope="col" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr aria-selected="false" class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select row d1" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "online"
+            <tr aria-selected="true" class="row" data-index="1" data-key="d2" data-selected="true" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="true" aria-label="Select row d2" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "degraded"
+            <tr aria-current="true" aria-selected="false" class="row" data-active="true" data-index="2" data-key="d3" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select row d3" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "offline"
+            <tr aria-selected="false" class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="utilityCell" data-utility="select" style="--table-pin-offset: 0px">
+                <input :checked="false" aria-label="Select row d4" class="checkbox" data-ui="table-select-row" type="checkbox">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent">
+                  "online"
+
+## at the end
+@@ line 9
+- <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
++ <input :checked="false" :indeterminate="true" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
+@@ line 75
+- <input :checked="false" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">
++ <input :checked="false" :indeterminate="true" aria-label="Select all rows" class="checkbox" data-ui="table-select-all" type="checkbox">

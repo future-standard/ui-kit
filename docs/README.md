@@ -10,8 +10,17 @@ source of truth; these pages explain it.
 | Understand how this kit is built and why, on one page | [How this kit is built](./approach.md) |
 | See the two repositories and the porting workflow as a diagram, on two pages | [Architecture: React first, with a ported plain JS kit](./diagrams/react-first-architecture.pdf) (source: `.html` beside it) |
 | Follow the process for building a component, with its lessons log | [Building a Component playbook](./playbooks/building-a-component.md) |
+| Use the table | [Table guide](./components/table/README.md) |
+| Generate a table schema fast (agents start here) | [Schema quickstart](./components/table/schema-quickstart.md) · [JSON Schema](../packages/table/schema/table.schema.json) |
+| Look up every schema property | [Schema reference](./components/table/schema.md) |
+| Configure cells from JSON | [Standard cells](./components/table/cells.md) |
+| Style or override a table, or see the markup a product may rely on | [DOM contract](./components/table/dom-contract.md) |
+| Build a table in Figma from a schema: what the generator does and how to use it | [Tables in Figma: the generator](./playbooks/figma-table-workflow.md) · [the record of the Figma file](./figma/table-build-state.json) |
+| Reconcile design and code values | [Consolidation log](./plans/design-code-consolidation.md) |
+| See the plan and the decisions behind it | [Table plan](./plans/table.md) |
 | See the plan for the earlier framework-free rebuild (React and plain-DOM renderers over one core), now pinned on its own branch | [Framework-free core plan](./plans/table-framework-free-core.md) |
 | See the direction being tried: components built in React first, and ported by Claude to a vanilla TypeScript kit in its own repository | [React first, with a ported vanilla kit](./plans/react-first-with-ported-vanilla.md) |
+| See what using the kit inside a product that keeps the V3 kit took: every conflict and concession from the mlit-cctv test, with causes and actions | [Using the kit alongside the V3 kit](./plans/alongside-v3.md) |
 | Write stories for a component, or understand how the docs pages and the tests of what a component draws are produced | [Storybook: how it is put together](./storybook.md) |
 | See what Storybook has to do for the kit, the decisions made and what building it for the button and the table found | [Storybook requirements, decisions and findings](./plans/storybook.md) |
 | See the starting point before the framework-free rebuild: what was missing without React (historical) | [Core vs React diagram](./diagrams/table-core-vs-react.pdf) (source: `.html` beside it) |

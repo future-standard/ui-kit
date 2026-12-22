@@ -69,6 +69,40 @@
   --button-focus-ring-width: 2px;
   --button-focus-ring-offset: 2px;
 
+  /* Tables: sizes per density. A table sets its own `--table-row-height`,
+     `--table-cell-padding-x` and `--table-font-size` from the three for its density. */
+  --table-normal-row-height: 48px;
+  --table-normal-cell-padding-x: 12px;
+  --table-normal-font-size: 14px;
+
+  --table-compact-row-height: 36px;
+  --table-compact-cell-padding-x: 8px;
+  --table-compact-font-size: 13px;
+
+  --table-comfortable-row-height: 56px;
+  --table-comfortable-cell-padding-x: 16px;
+  --table-comfortable-font-size: 14px;
+
+  /* Tables: structure per appearance. A table sets its own `--table-header-font-size`,
+     `--table-header-letter-spacing`, `--table-cell-font-weight` and `--table-radius` from the
+     four for its appearance. */
+  --table-open-header-font-size: 14px;
+  --table-open-header-letter-spacing: 0.4px;
+  --table-open-cell-font-weight: 400;
+  --table-open-radius: 0px;
+
+  --table-boxed-header-font-size: 13px;
+  --table-boxed-header-letter-spacing: 0.02em;
+  --table-boxed-cell-font-weight: 500;
+  --table-boxed-radius: 4px;
+
+  /* Tables: the same at every density and appearance. */
+  --table-utility-width: 40px;
+  --table-border-width: 1px;
+  /* How far below the top of the page a table's sticky header rests: the height of a bar fixed
+     across the top of the product, if it has one. */
+  --table-sticky-offset: 0px;
+
   /* Switches */
   --switch-height: 24px;
   --switch-width: 40px;

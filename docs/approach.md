@@ -100,6 +100,9 @@ Storybook is also the only place examples live: there is no separate example app
 around a component would do, such as a server sorting a table's rows, is played by Storybook
 itself, so nothing else has to run.
 
+**In Figma**, a table is not drawn by hand. It is generated from the same schema the code
+takes: [Tables in Figma: the generator](./playbooks/figma-table-workflow.md).
+
 Detail: [Storybook: how it is put together](./storybook.md).
 
 ## 4. How it is tested
