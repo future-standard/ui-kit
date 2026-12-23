@@ -27,7 +27,7 @@ pnpm run lint         # Lint only
 pnpm run format       # Format only
 pnpm biome check .    # Direct biome check
 pnpm typecheck:figma  # Type-check the Code Connect templates (*.figma.ts)
-pnpm figma:connect    # Publish the Code Connect templates to Figma (token in .env as FIGMA_ACCESS_TOKEN, not committed; Leonard runs it)
+pnpm figma:connect    # Publish the Code Connect templates to Figma. The `Publish to Figma` workflow runs it; do not run it by hand unless asked (README, "Publishing to Figma")
 ```
 
 Always use `pnpm` — never `npx`.

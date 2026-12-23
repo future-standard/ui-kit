@@ -1,0 +1,50 @@
+name: Publish to Figma
+
+# Publishes the Code Connect templates (packages/*/src/**/*.figma.ts). Called by the npm
+# release workflow after a stable publish, or run by hand from the Actions tab.
+# Token setup and renewal: README.md, "Figma token".
+on:
+  workflow_call:
+    secrets:
+      FIGMA_ACCESS_TOKEN:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-figma
+
+jobs:
+  publish-figma:
+    name: Publish Code Connect
+    # A manual run can pick any branch, and what it publishes is visible to the whole organisation.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Typecheck the templates
+        run: pnpm typecheck:figma
+
+      - name: Publish
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$FIGMA_ACCESS_TOKEN" ]; then
+            echo "::error::The FIGMA_ACCESS_TOKEN secret is not set. See 'Figma token' in README.md."
+            exit 1
+          fi
+          pnpm figma:connect
