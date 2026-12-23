@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/4 API error</a><span class="filter-pill ok" aria-disabled="true">48 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">33/48 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/4 API error</a><span class="filter-pill ok" aria-disabled="true">49 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">34/49 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1725,7 +1725,7 @@ reports to `onCellAction`, and a condition on the row can disable or hide a cont
       <div class="badges">
         <label for="c-2-components-table-props" class="badge ok as-toggle">27 prop types</label>
         
-        <label for="c-2-components-table-stories" class="badge ok as-toggle">22 stories · 22 incomplete</label>
+        <label for="c-2-components-table-stories" class="badge ok as-toggle">23 stories · 23 incomplete</label>
         
         
       </div>
@@ -2178,6 +2178,54 @@ plays the screen and the server: click a header and the rows come back sorted af
     data={devices}
     state={{ sorting: [] }}
     slots={{ loading: &#39;Loading devices…&#39; }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Customised by a product</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A product changes one table by setting the table&#39;s own values (`--_&lt;thing&gt;`) in a layer of its
+own, declared after the kit&#39;s. Here the product&#39;s stylesheet gives a table shorter rows and a
+green header and hover, whatever its density and appearance, and its own colour for the rows
+the screen marks as a problem (`getRowHints` gives the offline device the `danger` tone):
+
+```css
+@layer component, overrides;
+
+@layer overrides {
+  [data-ui=&quot;table&quot;].product-sites {
+    --_row-height: 40px;
+    --_header-background: var(--green-a3);
+    --_row-hover-background: var(--green-a2);
+  }
+
+  [data-ui=&quot;table&quot;].product-sites [data-ui=&quot;table-row&quot;][data-tone=&quot;danger&quot;] {
+    --_row-background: var(--orange-a3);
+  }
+}
+```
+
+`data-ui=&quot;table&quot;` and the names of the table&#39;s parts (`table-row`, `table-header-cell` and the
+rest, in the DOM contract) are for styling and do not change between versions. To change every
+table, set the theme&#39;s tokens instead (`--table-normal-row-height`,
+`--table-open-header-background`).</div>
+              <pre><code>const Customised = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+      ],
+    }}
+    data={devices}
+    getRowHints={(row: Row&lt;Device&gt;) =&gt;
+      row.original.status === &#39;offline&#39; ? ({ tone: &#39;danger&#39;, state: &#39;disabled&#39; } as const) : undefined}
   /&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>

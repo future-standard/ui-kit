@@ -493,6 +493,47 @@
           "description": "When a server sorts the rows, the screen holds the sort: pass it in `state` and the table\nstops sorting for itself. A click on a header is only reported (`onSortingChange`). The screen\nasks the server for the rows in that order, shows the table as loading meanwhile, and passes\nthe new rows when they arrive.\n\nThe table never talks to a server, so none is needed to show this. In this example Storybook\nplays the screen and the server: click a header and the rows come back sorted after a moment.",
           "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
         },
+        "components-table--customised": {
+          "id": "components-table--customised",
+          "name": "Customised by a product",
+          "snippet": "const Customised = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n      ],\n    }}\n    data={devices}\n    getRowHints={(row: Row<Device>) =>\n      row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined}\n  />\n);",
+          "template": [
+            "const Customised = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "getRowHints",
+              "text": "\n    getRowHints={(row: Row<Device>) =>\n      row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "getRowHints"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A product changes one table by setting the table's own values (`--_<thing>`) in a layer of its\nown, declared after the kit's. Here the product's stylesheet gives a table shorter rows and a\ngreen header and hover, whatever its density and appearance, and its own colour for the rows\nthe screen marks as a problem (`getRowHints` gives the offline device the `danger` tone):\n\n```css\n@layer component, overrides;\n\n@layer overrides {\n  [data-ui=\"table\"].product-sites {\n    --_row-height: 40px;\n    --_header-background: var(--green-a3);\n    --_row-hover-background: var(--green-a2);\n  }\n\n  [data-ui=\"table\"].product-sites [data-ui=\"table-row\"][data-tone=\"danger\"] {\n    --_row-background: var(--orange-a3);\n  }\n}\n```\n\n`data-ui=\"table\"` and the names of the table's parts (`table-row`, `table-header-cell` and the\nrest, in the DOM contract) are for styling and do not change between versions. To change every\ntable, set the theme's tokens instead (`--table-normal-row-height`,\n`--table-open-header-background`).",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
         "components-table--sorting": {
           "id": "components-table--sorting",
           "name": "Sorting",
