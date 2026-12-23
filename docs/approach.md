@@ -73,13 +73,16 @@ packages/table/src/
   unchanged, so a rule written there is written once for both kits.
 - The same element with optional content is a setting (an icon, loading); a different structure
   or behaviour is its own component.
-- Styles: CSS modules in `@layer component`, state as `data-*` attributes, an un-hashed
-  `data-ui="<part>"` on every part for a product to override in `@layer overrides`. The vanilla
-  kit uses the same files.
-- Custom properties are named for what they are, component first, with no underscore
-  (`--button-height`, `--table-row-height`). What a product may want to change is a token in
-  the theme, one per variant where it varies (`--table-compact-row-height`); the component sets
-  its own value from the token for its variant.
+- Styles, the pattern from PR #12: CSS modules in `@layer component`, state as `data-*`
+  attributes, an un-hashed `data-ui="<part>"` on every part for a product to override in
+  `@layer overrides`, which the product declares after `component`. The vanilla kit uses the
+  same files.
+- Custom properties: a component's own values are private, `--_<thing>` (`--_height`,
+  `--_background-color`), and each reads a theme token, which is public and named
+  component-first, one per variant where it varies (`--button-small-height`,
+  `--button-secondary-background-color`). Retheme through the tokens; change one instance by
+  setting its own values in `@layer overrides`. The theme never sets values on a component's
+  element.
 
 The full list, for anyone changing the code, is [`CLAUDE.md`](../CLAUDE.md). The smallest
 example is [the button](./components/button/README.md).

@@ -40,6 +40,37 @@ import { Button } from '@future-standard-ui/ui-kit';
 
 CSS is automatically injected when you import a component — no separate style import needed.
 
+### Styling: layers and overrides
+
+The kit's component styles are in a cascade layer named `component`. A product declares the order
+of the layers once, **first** in its global stylesheet, before any of the kit's CSS loads:
+
+```css
+@layer component, overrides;
+```
+
+Its own changes then go in `@layer overrides`, which wins over the kit whatever the selectors, with
+no `!important` and no extra weight:
+
+```css
+@layer overrides {
+  /* One button: the button's own values, through its data-ui name and your class. */
+  [data-ui="button"].confirm {
+    --_height: 40px;
+    --_background-color: var(--green-9);
+  }
+}
+```
+
+- **Every part has a `data-ui` name** (`button`, `button-label`, `table-row`, …) that does not
+  change between versions. Target those and your own classes, never the kit's hashed classes.
+- **To change every instance, set the theme's tokens** (`--button-secondary-background-color`,
+  `--button-small-height`). **To change one, set its own values** (`--_<thing>`) on it, as above.
+- **Declare the order first.** A layer's place is set where it is first named, so if a product's
+  `@layer overrides` loaded before the kit's CSS, `overrides` would come first and lose. The theme
+  declares the same order at the top of its stylesheet, which covers a product that loads the
+  theme first; declaring it yourself is what guarantees it.
+
 ### Without React
 
 A vanilla TypeScript version of the kit is planned as a separate repository, ported from this

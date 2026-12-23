@@ -103,10 +103,19 @@ export const Button = ({
       {/* The icon's area, which is also where the spinner shows while loading. With no icon it is
           folded away, and slides open while loading. */}
       <span data-ui='button-area' className={styles.area} aria-hidden='true'>
-        {hasIcon && <span className={styles.icon}>{icon}</span>}
-        <span className={styles.busy}>
+        {hasIcon && (
+          <span data-ui='button-icon' className={styles.icon}>
+            {icon}
+          </span>
+        )}
+        <span data-ui='button-busy' className={styles.busy}>
           {/* A track and an arc that turns and changes length, as the V3 kit's spinner. */}
-          <svg className={styles.spinner} viewBox='0 0 16 16' aria-hidden='true'>
+          <svg
+            data-ui='button-spinner'
+            className={styles.spinner}
+            viewBox='0 0 16 16'
+            aria-hidden='true'
+          >
             <circle className={styles.track} cx='8' cy='8' r='6.5' />
             <circle className={styles.arc} cx='8' cy='8' r='6.5' pathLength='100' />
           </svg>
