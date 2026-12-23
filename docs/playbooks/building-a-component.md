@@ -40,8 +40,10 @@ The new kit runs alongside the old one. Before naming anything:
 
 - Grep the old kit for the CSS variable prefix you intend to use (`--table-*`). New component
   aliases must be names the old kit does not define. Shared *scale* tokens are fine.
-- Remember unlayered CSS beats `@layer component`. Set every property your module relies on
-  explicitly on your own elements.
+- Remember unlayered CSS beats `@layer component`, and the theme's stylesheet is unlayered. So
+  the theme never sets a value on a component's element (no `[data-design]` rules): it defines
+  tokens, and the component reads them into its own `--_` values. Set every property your
+  module relies on explicitly on your own elements.
 - No global JS state; registries are instance-scoped.
 - Nothing the kit ships may reach outside its own parts. The alongside test found the theme
   doing it three ways: `color-scheme` on the product's own `light-theme` / `dark-theme` classes
@@ -125,21 +127,34 @@ rows, formatting a value, validating a schema. The table's core is the worked ex
 
 ## 7. Style on the CSS-modules pattern
 
-- One module, `@layer component`, states as data attributes, colour only via theme aliases you
-  add to `packages/theme/src/colors.aliases.css` (checked against the old kit).
-- **Custom properties are named for what they are, with the component's name first, and never
-  with an underscore:** `--button-height`, `--table-row-height`, `--table-cell-thumbnail-width`.
-  - **A value a product may want to change is a token in the theme** (`packages/theme/src/`:
-    `components.css` for sizes, `colors.aliases.css` for colour), so it can be customised there.
-  - **Where a value depends on a variant** (a density, an appearance), the theme has one token
-    per variant, `--<component>-<variant>-<thing>`, and the component has its own value,
-    `--<component>-<thing>`. The component sets its own value on its root to the standard
-    variant's token, then switches it by attribute:
-    `--table-row-height: var(--table-normal-row-height);` and
-    `&[data-density="compact"] { --table-row-height: var(--table-compact-row-height); }`.
-    Every instance sets its own, so one placed inside another does not take the outer one's.
+- One module, `@layer component`, states as data attributes, colour only via theme tokens you
+  add to `packages/theme/src/colors.aliases.css` (checked against the old kit). A product
+  overrides in `@layer overrides`, which it declares after `component` (see the README).
+- A `data-ui` name on every part, the parts inside it included: a product's styles and a port's
+  tests find parts by these names, never by the hashed class.
+- **Custom properties: a component's own values are `--_<thing>`; the theme's tokens are named
+  component-first.** The pattern from PR #12:
+  - **A component's own values are private, `--_<thing>`** (`--_height`, `--_row-height`,
+    `--_background-color`): set on the component's root, or on the part that owns them, and
+    read only inside the component. A component sets every `--_` value it reads, so one placed
+    inside another never takes the outer one's.
+  - **A value a product may want to change is a token in the theme**, public and named
+    component-first (`packages/theme/src/`: `components.css` for sizes, `colors.aliases.css` for
+    colour): `--button-normal-height`, `--button-secondary-background-color`.
+  - **Where a value depends on a variant** (a size, a design, a density, an appearance), the theme
+    has one token per variant, `--<component>-<variant>-<thing>`, and the component's own value
+    reads the standard variant's token, then switches by attribute:
+    `--_height: var(--button-normal-height);` and
+    `&[data-size="small"] { --_height: var(--button-small-height); }`;
+    `--_background-color: var(--button-primary-background-color);` and
+    `&[data-design="secondary"] { --_background-color: var(--button-secondary-background-color); }`.
+  - **The theme never sets a value on a component's own element** (no `[data-design]` rules in
+    the theme): its stylesheet is not in a layer, so such a rule would beat a product's
+    `@layer overrides`.
+  - **Retheming goes through the tokens** (every instance); **changing one instance sets its own
+    values** (`--_<thing>`), or a token, on it in `@layer overrides`.
   - **A value that belongs to one instance** (a table's maximum height, a pinned column's
-    offset) is a property set on that element, named the same way.
+    offset) is set by the component on that element, as one of its own: `--_max-height`.
 - **Container queries for responsiveness**, named breakpoints fixed in the module (they cannot read
   custom properties). Emit the breakpoint on the element (`data-visible-from`) and hide in CSS, so
   the DOM is identical at every width and no script runs on resize. Where a whole layout depends

@@ -80,7 +80,7 @@ export const Button = ({
       type={type}
       // Stable, un-hashed hook for targeted consumer overrides.
       data-ui='button'
-      // Theme-driven design — selected in the theme package via [data-design].
+      // The design: the button's stylesheet reads that design's colour tokens from the theme.
       data-design={design}
       data-size={size}
       data-icon-position={iconPosition}
@@ -100,17 +100,24 @@ export const Button = ({
           {children}
         </span>
       )}
-      {/* The icon's area, which is also where the spinner shows while loading. With no icon it is
-          folded away, and slides open while loading. */}
+      {/* The icon's area. While loading, the spinner shows over the icon. With no icon the area
+          is folded away, and slides open while loading. */}
       <span data-ui='button-area' className={styles.area} aria-hidden='true'>
-        {hasIcon && <span className={styles.icon}>{icon}</span>}
-        <span className={styles.busy}>
-          {/* A track and an arc that turns and changes length, as the V3 kit's spinner. */}
-          <svg className={styles.spinner} viewBox='0 0 16 16' aria-hidden='true'>
-            <circle className={styles.track} cx='8' cy='8' r='6.5' />
-            <circle className={styles.arc} cx='8' cy='8' r='6.5' pathLength='100' />
-          </svg>
-        </span>
+        {hasIcon && (
+          <span data-ui='button-icon' className={styles.icon}>
+            {icon}
+          </span>
+        )}
+        {/* A track and an arc that turns and changes length, as the V3 kit's spinner. */}
+        <svg
+          data-ui='button-spinner'
+          className={styles.spinner}
+          viewBox='0 0 16 16'
+          aria-hidden='true'
+        >
+          <circle className={styles.track} cx='8' cy='8' r='6.5' />
+          <circle className={styles.arc} cx='8' cy='8' r='6.5' pathLength='100' />
+        </svg>
       </span>
     </button>
   );

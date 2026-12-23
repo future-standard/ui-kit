@@ -4,7 +4,10 @@
   "description": "Design tokens as CSS custom properties, light and dark, with the useThemeToggle hook and the plain functions it is built on.",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/index.ts",
+    "./dist/index.js",
+    "./dist/index.cjs"
   ],
   "exports": {
     ".": {

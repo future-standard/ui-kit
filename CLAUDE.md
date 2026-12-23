@@ -57,20 +57,30 @@ Always use `pnpm` — never `npx`.
 - **A component file is markup; a hook is state.** If either grows a rule or a sum that could be tested by calling a function and looking at what comes back, move it to `core/`
 - What becomes a setting and what becomes a component: the same element with optional content is a setting (an icon, a loading state on `Button`); a different structure or behaviour is its own component (a split button, a toggle). Do not add a component that only wraps another to switch one thing on
 - One package per component. The table is one package: `DataTable`, the `Table.*` parts, `useTable`, the standard cells and the logic
-- Styling contract: `@layer component`, state as `data-*` attributes, an un-hashed `data-ui="<part>"` on every part (unique across packages, checked by `pnpm run check`), colour only through the theme's aliases
-- **Custom properties are named for what they are, with the component's name first, and never
-  with an underscore:** `--button-height`, `--table-row-height`, `--table-cell-thumbnail-width`.
-  - **A value a product may want to change is a token in the theme** (`packages/theme/src/`:
-    `components.css` for sizes, `colors.aliases.css` for colour), so it can be customised there.
-  - **Where a value depends on a variant** (a density, an appearance), the theme has one token
-    per variant, `--<component>-<variant>-<thing>`, and the component has its own value,
-    `--<component>-<thing>`. The component sets its own value on its root to the standard
-    variant's token, then switches it by attribute:
-    `--table-row-height: var(--table-normal-row-height);` and
-    `&[data-density="compact"] { --table-row-height: var(--table-compact-row-height); }`.
-    Every instance sets its own, so one placed inside another does not take the outer one's.
+- Styling contract (the pattern from PR #12): `@layer component`, and a product's own changes in `@layer overrides`, declared after it (`@layer component, overrides;`, first in the product's stylesheet; the theme declares it too); state as `data-*` attributes, not modifier classes; an un-hashed `data-ui="<part>"` on every part, the parts of child components included (unique across packages, checked by `pnpm run check`); colour only through the theme's tokens
+- **Custom properties: a component's own values are `--_<thing>`; the theme's tokens are named
+  component-first.** The pattern from PR #12:
+  - **A component's own values are private, `--_<thing>`** (`--_height`, `--_row-height`,
+    `--_background-color`): set on the component's root, or on the part that owns them, and
+    read only inside the component. A component sets every `--_` value it reads, so one placed
+    inside another never takes the outer one's.
+  - **A value a product may want to change is a token in the theme**, public and named
+    component-first (`packages/theme/src/`: `components.css` for sizes, `colors.aliases.css` for
+    colour): `--button-normal-height`, `--button-secondary-background-color`.
+  - **Where a value depends on a variant** (a size, a design, a density, an appearance), the theme
+    has one token per variant, `--<component>-<variant>-<thing>`, and the component's own value
+    reads the standard variant's token, then switches by attribute:
+    `--_height: var(--button-normal-height);` and
+    `&[data-size="small"] { --_height: var(--button-small-height); }`;
+    `--_background-color: var(--button-primary-background-color);` and
+    `&[data-design="secondary"] { --_background-color: var(--button-secondary-background-color); }`.
+  - **The theme never sets a value on a component's own element** (no `[data-design]` rules in
+    the theme): its stylesheet is not in a layer, so such a rule would beat a product's
+    `@layer overrides`.
+  - **Retheming goes through the tokens** (every instance); **changing one instance sets its own
+    values** (`--_<thing>`), or a token, on it in `@layer overrides`.
   - **A value that belongs to one instance** (a table's maximum height, a pinned column's
-    offset) is a property set on that element, named the same way.
+    offset) is set by the component on that element, as one of its own: `--_max-height`.
 
 ## Stories and tests
 

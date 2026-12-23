@@ -32,10 +32,9 @@
   --input-focused-box-shadow-blur: 3px;
   --input-focused-box-shadow-spread: 0;
 
-  /* Buttons: sizes per size, as the V3 kit's. A button sets its own `--button-height`,
-     `--button-h-padding`, `--button-font-size`, `--button-icon-size`, `--button-icon-h-padding`
-     and `--button-spinner-size` from the six for its size, as the Figma library's "Button Sizes"
-     modes give them. */
+  /* Buttons: sizes per size, as the V3 kit's. A button sets its own `--_height`, `--_h-padding`,
+     `--_font-size`, `--_icon-size`, `--_icon-h-padding` and `--_spinner-size` from the six for its
+     size, as the Figma library's "Button Sizes" modes give them. */
   --button-xsmall-height: 20px;
   --button-xsmall-h-padding: 4px;
   --button-xsmall-font-size: 12px;
