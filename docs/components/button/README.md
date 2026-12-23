@@ -161,7 +161,7 @@ publish: this library, and React.
 The button carries `data-ui="button"` and its state as `data-design`, `data-size`,
 `data-icon-position`, and, when they apply, `data-icon`, `data-icon-only`, `data-loading`,
 `data-full-width` and `data-shadow`. Its parts are `button-label`, `button-area` (the icon's
-area), `button-icon`, `button-busy` (the loading overlay in the area) and `button-spinner`.
+area), `button-icon` and `button-spinner` (shown over the icon while loading).
 
 Override in `@layer overrides`, declared after `component` (the README's "Styling: layers and
 overrides"):

@@ -315,8 +315,9 @@
     }
   }
 
-  /* The icon's area, at the start or the end, set off from the label by a divider. It is also
-     where the spinner shows while loading. */
+  /* The icon's area, at the start or the end, set off from the label by a divider. While
+     loading it takes the loading background, inside the divider, and the spinner shows over the
+     icon. */
   .area {
     position: relative;
     display: flex;
@@ -329,7 +330,10 @@
     overflow: hidden;
     border: 0 solid var(--_divider-color);
     border-inline-end-width: 1px;
-    transition: border-color var(--speed-fast) var(--easing-primary-out);
+    background-clip: padding-box;
+    transition:
+      border-color var(--speed-fast) var(--easing-primary-out),
+      background-color var(--speed-fast) var(--easing-primary-out);
 
     .button[data-icon-position="end"] & {
       order: 2;
@@ -339,6 +343,7 @@
 
     .button[data-loading] & {
       border-color: var(--_loading-area-divider-color);
+      background-color: var(--_loading-area-background-color);
     }
 
     /* Only an icon: the area is the whole button, with nothing to divide it from. */
@@ -354,7 +359,8 @@
       opacity: 0;
       transition:
         flex-basis var(--speed-slow) var(--easing-primary-in-out) var(--speed-slow),
-        opacity var(--speed-slow) var(--easing-primary-in-out);
+        opacity var(--speed-slow) var(--easing-primary-in-out),
+        background-color var(--speed-fast) var(--easing-primary-out);
     }
 
     .button:not([data-icon]):not([data-loading]) & {
@@ -366,7 +372,8 @@
       opacity: 1;
       transition:
         flex-basis var(--speed-slow) var(--easing-primary-in-out),
-        opacity var(--speed-slow) var(--easing-primary-in-out) var(--speed-slow);
+        opacity var(--speed-slow) var(--easing-primary-in-out) var(--speed-slow),
+        background-color var(--speed-fast) var(--easing-primary-out);
     }
   }
 
@@ -390,30 +397,21 @@
     }
   }
 
-  /* The spinner, on the loading area's own background, over the icon. */
-  .busy {
+  /* As the V3 kit's spinner: a track, and an arc that turns once a second while its length
+     swells and shrinks over four. Its stroke is a fifth of its size or so (3 of 16). */
+  .spinner {
+    /* Over the icon, in the middle of the area. */
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--_loading-area-background-color);
+    width: var(--_spinner-size);
+    height: var(--_spinner-size);
+    margin: auto;
     opacity: 0;
+    animation: button-spin 1s linear infinite paused;
     transition: opacity var(--speed-fast) var(--easing-primary-out);
 
     .button[data-loading] & {
       opacity: 1;
-    }
-  }
-
-  /* As the V3 kit's spinner: a track, and an arc that turns once a second while its length
-     swells and shrinks over four. Its stroke is a fifth of its size or so (3 of 16). */
-  .spinner {
-    width: var(--_spinner-size);
-    height: var(--_spinner-size);
-    animation: button-spin 1s linear infinite paused;
-
-    .button[data-loading] & {
       animation-play-state: running;
     }
   }

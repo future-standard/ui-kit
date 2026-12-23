@@ -6,24 +6,21 @@
     <span class="label" data-ui="button-label">
       "Composed"
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="busy" data-ui="button-busy">
-        <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
   <button aria-pressed="true" class="button" data-design="primary" data-icon-position="start" data-size="normal" data-ui="button" id="save" name="intent" title="Save changes" type="button">
     <span class="label" data-ui="button-label">
       "Save"
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="busy" data-ui="button-busy">
-        <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
   <button class="button" data-design="primary" data-icon-position="start" data-size="normal" data-ui="button" type="button">
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="busy" data-ui="button-busy">
-        <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
   <button aria-busy="true" class="button" data-design="primary" data-icon="true" data-icon-position="end" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
     <span class="label" data-ui="button-label">
       "Favourite"
@@ -33,15 +30,13 @@
           <path d="M12 3v12">
           <path d="M7 10l5 5 5-5">
           <path d="M5 21h14">
-      <span class="busy" data-ui="button-busy">
-        <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
   <button aria-busy="true" class="button" data-design="primary" data-icon-position="start" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
     <span class="label" data-ui="button-label">
       "Busy"
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="busy" data-ui="button-busy">
-        <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
