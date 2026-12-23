@@ -22,8 +22,10 @@ export const statusCell =
         data-tone={tones[key] ?? 'neutral'}
         data-variant={options.variant === 'badge' ? 'badge' : 'dot'}
       >
-        <span className={styles.statusDot} aria-hidden='true' />
-        <span className={styles.statusLabel}>{labels[key] ?? key}</span>
+        <span data-ui='cell-status-dot' className={styles.statusDot} aria-hidden='true' />
+        <span data-ui='cell-status-label' className={styles.statusLabel}>
+          {labels[key] ?? key}
+        </span>
       </span>
     );
   };

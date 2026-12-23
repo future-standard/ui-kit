@@ -27,77 +27,104 @@
     /* Density. The table's own sizes, from the theme's tokens: the standard density first,
        then the others by attribute. Every table sets these for itself, so a table inside
        another does not take the outer one's density. */
-    --table-row-height: var(--table-normal-row-height);
-    --table-cell-padding-x: var(--table-normal-cell-padding-x);
-    --table-font-size: var(--table-normal-font-size);
+    --_row-height: var(--table-normal-row-height);
+    --_cell-padding-x: var(--table-normal-cell-padding-x);
+    --_font-size: var(--table-normal-font-size);
 
     /* Appearance. The same way: `open` first, `boxed` by attribute further down. */
-    --table-header-font-size: var(--table-open-header-font-size);
-    --table-header-letter-spacing: var(--table-open-header-letter-spacing);
-    --table-cell-font-weight: var(--table-open-cell-font-weight);
-    --table-radius: var(--table-open-radius);
+    --_header-font-size: var(--table-open-header-font-size);
+    --_header-letter-spacing: var(--table-open-header-letter-spacing);
+    --_cell-font-weight: var(--table-open-cell-font-weight);
+    --_radius: var(--table-open-radius);
 
     /* This table's own values: set from its props, or worked out from the ones above. */
-    --table-max-height: none;
+    --_max-height: none;
     /* Where what is sticky rests. In a table that scrolls inside itself: its own top edge. */
-    --table-sticky-top: 0px;
-    --table-header-height: var(--table-row-height);
+    --_sticky-top: 0px;
+    --_header-height: var(--_row-height);
     /* The outer frame. Open tables have none; the 1px stays, transparent, so switching
        appearance never shifts the layout. */
-    --table-frame-color: transparent;
+    --_frame-color: transparent;
     /* What sits behind the table. Sticky parts paint it so scrolled content cannot show through. */
-    --table-surface: var(--table-surface-background);
+    --_surface: var(--table-surface-background);
+
+    /* Colour. The table's own values, from the theme's tokens: the open appearance's first, the
+       boxed one's by attribute, further down. Rows and cells pick among these by state. */
+    --_background: var(--table-open-background);
+    --_border-color: var(--table-open-border-color);
+    --_text-color: var(--table-open-text-color);
+    --_sort-icon-color: var(--table-open-sort-icon-color);
+    --_header-background: var(--table-open-header-background);
+    --_row-background: var(--table-open-row-background);
+    --_row-alt-background: var(--table-open-row-alt-background);
+    --_row-hover-background: var(--table-open-row-hover-background);
+    --_row-selected-background: var(--table-open-row-selected-background);
+    --_row-selected-hover-background: var(--table-open-row-selected-hover-background);
+    --_row-active-background: var(--table-open-row-active-background);
+    --_row-active-hover-background: var(--table-open-row-active-hover-background);
+    --_row-divider-color: var(--table-open-row-divider-color);
+    --_group-row-background: var(--table-open-group-row-background);
+    --_drawer-background: var(--table-open-drawer-background);
+    --_status-background: var(--table-open-status-background);
+    --_status-overlay-background: var(--table-open-status-overlay-background);
+    /* Tokens a row changes for its cells (a pending row dims them): read into the table's own. */
+    --_text-color-strong: var(--table-text-color-strong);
+    --_text-color-secondary: var(--table-text-color-secondary);
+    --_link-color: var(--table-link-color);
+    /* Where a sticky header rests below the top of the screen: the theme's, or this table's
+       `stickyOffset`. */
+    --_sticky-offset: var(--table-sticky-offset);
 
     position: relative;
     container: table / inline-size;
     box-sizing: border-box;
     width: 100%;
-    color: var(--table-text-color);
-    background: var(--table-background);
-    border: var(--table-border-width) solid var(--table-frame-color);
-    border-radius: var(--table-radius);
+    color: var(--_text-color);
+    background: var(--_background);
+    border: var(--table-border-width) solid var(--_frame-color);
+    border-radius: var(--_radius);
     font-family: var(--font-data);
-    font-size: var(--table-font-size);
+    font-size: var(--_font-size);
     line-height: 1.4;
 
     &[data-density="compact"] {
-      --table-row-height: var(--table-compact-row-height);
-      --table-cell-padding-x: var(--table-compact-cell-padding-x);
-      --table-font-size: var(--table-compact-font-size);
+      --_row-height: var(--table-compact-row-height);
+      --_cell-padding-x: var(--table-compact-cell-padding-x);
+      --_font-size: var(--table-compact-font-size);
     }
 
     &[data-density="comfortable"] {
-      --table-row-height: var(--table-comfortable-row-height);
-      --table-cell-padding-x: var(--table-comfortable-cell-padding-x);
-      --table-font-size: var(--table-comfortable-font-size);
+      --_row-height: var(--table-comfortable-row-height);
+      --_cell-padding-x: var(--table-comfortable-cell-padding-x);
+      --_font-size: var(--table-comfortable-font-size);
     }
 
     /* Boxed: a bordered box with its own surface. */
     &[data-appearance="boxed"] {
-      --table-header-font-size: var(--table-boxed-header-font-size);
-      --table-header-letter-spacing: var(--table-boxed-header-letter-spacing);
-      --table-cell-font-weight: var(--table-boxed-cell-font-weight);
-      --table-radius: var(--table-boxed-radius);
-      --table-frame-color: var(--table-border-color);
-      --table-surface: var(--table-background);
+      --_header-font-size: var(--table-boxed-header-font-size);
+      --_header-letter-spacing: var(--table-boxed-header-letter-spacing);
+      --_cell-font-weight: var(--table-boxed-cell-font-weight);
+      --_radius: var(--table-boxed-radius);
+      --_frame-color: var(--_border-color);
+      --_surface: var(--_background);
 
-      --table-background: var(--table-boxed-background);
-      --table-border-color: var(--table-boxed-border-color);
-      --table-text-color: var(--table-boxed-text-color);
-      --table-sort-icon-color: var(--table-boxed-sort-icon-color);
-      --table-header-background: var(--table-boxed-header-background);
-      --table-row-background: var(--table-boxed-row-background);
-      --table-row-alt-background: var(--table-boxed-row-alt-background);
-      --table-row-hover-background: var(--table-boxed-row-hover-background);
-      --table-row-selected-background: var(--table-boxed-row-selected-background);
-      --table-row-selected-hover-background: var(--table-boxed-row-selected-hover-background);
-      --table-row-active-background: var(--table-boxed-row-active-background);
-      --table-row-active-hover-background: var(--table-boxed-row-active-hover-background);
-      --table-row-divider-color: var(--table-boxed-row-divider-color);
-      --table-group-row-background: var(--table-boxed-group-row-background);
-      --table-drawer-background: var(--table-boxed-drawer-background);
-      --table-status-background: var(--table-boxed-status-background);
-      --table-status-overlay-background: var(--table-boxed-status-overlay-background);
+      --_background: var(--table-boxed-background);
+      --_border-color: var(--table-boxed-border-color);
+      --_text-color: var(--table-boxed-text-color);
+      --_sort-icon-color: var(--table-boxed-sort-icon-color);
+      --_header-background: var(--table-boxed-header-background);
+      --_row-background: var(--table-boxed-row-background);
+      --_row-alt-background: var(--table-boxed-row-alt-background);
+      --_row-hover-background: var(--table-boxed-row-hover-background);
+      --_row-selected-background: var(--table-boxed-row-selected-background);
+      --_row-selected-hover-background: var(--table-boxed-row-selected-hover-background);
+      --_row-active-background: var(--table-boxed-row-active-background);
+      --_row-active-hover-background: var(--table-boxed-row-active-hover-background);
+      --_row-divider-color: var(--table-boxed-row-divider-color);
+      --_group-row-background: var(--table-boxed-group-row-background);
+      --_drawer-background: var(--table-boxed-drawer-background);
+      --_status-background: var(--table-boxed-status-background);
+      --_status-overlay-background: var(--table-boxed-status-overlay-background);
     }
 
     &[data-status="loading"] {
@@ -107,7 +134,7 @@
 
   .scroll {
     overflow: auto;
-    max-height: var(--table-max-height);
+    max-height: var(--_max-height);
     border-radius: inherit;
   }
 
@@ -124,33 +151,33 @@
     font-family: var(--font-ui);
   }
 
-  /* A row carries its colour in `--table-row-background`; cells are clear and let it show. Only cells
+  /* A row carries its colour in `--_row-background`; cells are clear and let it show. Only cells
      that stay put while others scroll paint anything themselves (see "Sticky surfaces"). */
   .headerRow,
   .groupHeaderRow {
-    --table-row-background: var(--table-header-background);
-    background: var(--table-row-background);
+    --_row-background: var(--_header-background);
+    background: var(--_row-background);
   }
 
   .headerCell,
   .groupHeaderCell,
   .utilityHeader {
     box-sizing: border-box;
-    height: var(--table-row-height);
-    padding: 0 var(--table-cell-padding-x);
-    border-bottom: var(--table-border-width) solid var(--table-border-color);
+    height: var(--_row-height);
+    padding: 0 var(--_cell-padding-x);
+    border-bottom: var(--table-border-width) solid var(--_border-color);
     background: transparent;
     color: var(--table-header-text-color);
-    font-size: var(--table-header-font-size);
+    font-size: var(--_header-font-size);
     font-weight: 700;
-    letter-spacing: var(--table-header-letter-spacing);
+    letter-spacing: var(--_header-letter-spacing);
     text-align: start;
     vertical-align: middle;
     white-space: nowrap;
   }
 
   .groupHeaderCell {
-    height: calc(var(--table-row-height) * 0.75);
+    height: calc(var(--_row-height) * 0.75);
     border-bottom: none;
     color: var(--table-group-header-text-color);
     font-size: 12px;
@@ -212,7 +239,7 @@
 
   .sortIcon {
     flex: none;
-    color: var(--table-sort-icon-color);
+    color: var(--_sort-icon-color);
   }
 
   .sortIconUp,
@@ -231,64 +258,64 @@
      top of the table, with the rules here. In a table as tall as its rows (`page`) it has to
      stay at the top of the screen: see "Sticking to the page", further down. */
   .root:has(.groupHeaderRow) {
-    --table-header-height: calc(var(--table-row-height) * 1.75);
+    --_header-height: calc(var(--_row-height) * 1.75);
   }
 
   .root[data-sticky-header] .headerCell,
   .root[data-sticky-header] .utilityHeader,
   .root[data-sticky-header] .groupHeaderCell {
     position: sticky;
-    top: var(--table-sticky-top);
+    top: var(--_sticky-top);
     z-index: 2;
   }
 
   .root[data-sticky-header] .headerRow .headerCell,
   .root[data-sticky-header] .headerRow .utilityHeader {
-    top: calc(var(--table-sticky-top) + var(--table-header-height) - var(--table-row-height));
+    top: calc(var(--_sticky-top) + var(--_header-height) - var(--_row-height));
   }
 
   /* ---- Body ------------------------------------------------------------ */
 
   .row {
-    background: var(--table-row-background);
+    background: var(--_row-background);
     transition: background-color var(--speed-fast) var(--easing-primary-out);
 
     &:hover {
-      --table-row-background: var(--table-row-hover-background);
+      --_row-background: var(--_row-hover-background);
     }
 
     &[data-selected] {
-      --table-row-background: var(--table-row-selected-background);
+      --_row-background: var(--_row-selected-background);
 
       &:hover {
-        --table-row-background: var(--table-row-selected-hover-background);
+        --_row-background: var(--_row-selected-hover-background);
       }
     }
 
     /* Tones — semantic colouring supplied by the consumer via getRowHints. */
     &[data-tone="info"] {
-      --table-row-background: var(--table-row-tone-info);
+      --_row-background: var(--table-row-tone-info);
     }
 
     &[data-tone="success"] {
-      --table-row-background: var(--table-row-tone-success);
+      --_row-background: var(--table-row-tone-success);
     }
 
     &[data-tone="warning"] {
-      --table-row-background: var(--table-row-tone-warning);
+      --_row-background: var(--table-row-tone-warning);
     }
 
     &[data-tone="danger"] {
-      --table-row-background: var(--table-row-tone-danger);
+      --_row-background: var(--table-row-tone-danger);
     }
 
     /* The row open elsewhere on the screen (`activeRowKey`): after selection and tones, so the
        row whose details are showing is always the one that stands out. */
     &[data-active] {
-      --table-row-background: var(--table-row-active-background);
+      --_row-background: var(--_row-active-background);
 
       &:hover {
-        --table-row-background: var(--table-row-active-hover-background);
+        --_row-background: var(--_row-active-hover-background);
       }
     }
 
@@ -297,10 +324,10 @@
     &[data-state="disabled"] {
       /* Cells set their own colours from these, so the row passes the muted one down through
          them: plain, strong, secondary and link text all dim. Tones (status badges) keep theirs. */
-      --table-text-color: var(--table-text-color-muted);
-      --table-text-color-strong: var(--table-text-color-muted);
-      --table-text-color-secondary: var(--table-text-color-muted);
-      --table-link-color: var(--table-text-color-muted);
+      --_text-color: var(--table-text-color-muted);
+      --_text-color-strong: var(--table-text-color-muted);
+      --_text-color-secondary: var(--table-text-color-muted);
+      --_link-color: var(--table-text-color-muted);
       color: var(--table-text-color-muted);
     }
 
@@ -311,21 +338,21 @@
 
   /* Zebra: count only data rows so drawers and group rows do not break the rhythm. */
   .root[data-zebra] .row:nth-child(even of .row) {
-    --table-row-background: var(--table-row-alt-background);
+    --_row-background: var(--_row-alt-background);
 
     &:hover {
-      --table-row-background: var(--table-row-hover-background);
+      --_row-background: var(--_row-hover-background);
     }
 
     &[data-selected] {
-      --table-row-background: var(--table-row-selected-background);
+      --_row-background: var(--_row-selected-background);
     }
 
     &[data-active] {
-      --table-row-background: var(--table-row-active-background);
+      --_row-background: var(--_row-active-background);
 
       &:hover {
-        --table-row-background: var(--table-row-active-hover-background);
+        --_row-background: var(--_row-active-hover-background);
       }
     }
   }
@@ -334,14 +361,14 @@
   .utilityCell {
     /* Display is a variable so the stacked layout can switch cells to flex without outranking
        the breakpoint-visibility rules further down. */
-    display: var(--table-cell-display, table-cell);
+    display: var(--_cell-display, table-cell);
     box-sizing: border-box;
-    height: var(--table-row-height);
-    padding: 0 var(--table-cell-padding-x);
-    border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
+    height: var(--_row-height);
+    padding: 0 var(--_cell-padding-x);
+    border-bottom: var(--table-border-width) solid var(--_row-divider-color);
     background: transparent;
-    color: var(--table-text-color);
-    font-weight: var(--table-cell-font-weight);
+    color: var(--_text-color);
+    font-weight: var(--_cell-font-weight);
     text-align: start;
     vertical-align: middle;
   }
@@ -358,7 +385,7 @@
      so a picture and an icon side by side do not drift apart. The column's `width` sets the
      spacing; an icon sits in the middle of its column unless the column says otherwise. */
   :is(.cell, .headerCell):is([data-cell-type="thumbnail"], [data-cell-type="icon"]) {
-    padding-inline: calc(var(--table-cell-padding-x) / 2);
+    padding-inline: calc(var(--_cell-padding-x) / 2);
   }
 
   .cell[data-cell-type="icon"] {
@@ -387,13 +414,13 @@
   }
 
   .cell[data-emphasis="high"] {
-    color: var(--table-text-color-strong);
+    color: var(--_text-color-strong);
     font-weight: 700;
   }
 
   /* Our own anchors must not inherit the old kit's unlayered `a {}` rules. */
   .cell a {
-    color: var(--table-link-color);
+    color: var(--_link-color);
     text-decoration: none;
 
     &:hover {
@@ -406,7 +433,7 @@
   .utilityHeader,
   .utilityCell {
     position: sticky;
-    left: var(--table-pin-offset, 0px);
+    left: var(--_pin-offset, 0px);
     z-index: 1;
     /* Fixed, never flexible. An auto-layout table treats `width` as a hint: a squeezed table
        squashed these columns down to their controls (while pinned columns kept offsets computed
@@ -514,7 +541,7 @@
       color var(--speed-fast) var(--easing-primary-out);
 
     &:hover {
-      color: var(--table-text-color-strong);
+      color: var(--_text-color-strong);
     }
 
     &[aria-expanded="true"] {
@@ -538,25 +565,25 @@
   /* ---- Group rows ------------------------------------------------------ */
 
   .groupRow {
-    --table-row-background: var(--table-group-row-background);
-    background: var(--table-row-background);
+    --_row-background: var(--_group-row-background);
+    background: var(--_row-background);
   }
 
   .groupCell {
     box-sizing: border-box;
-    height: calc(var(--table-row-height) * 0.8);
-    padding: 0 var(--table-cell-padding-x);
-    border-bottom: var(--table-border-width) solid var(--table-border-color);
+    height: calc(var(--_row-height) * 0.8);
+    padding: 0 var(--_cell-padding-x);
+    border-bottom: var(--table-border-width) solid var(--_border-color);
     color: var(--table-group-row-text-color);
     font-family: var(--font-ui);
-    font-size: var(--table-header-font-size);
+    font-size: var(--_header-font-size);
     font-weight: 600;
   }
 
   .groupToggle {
     /* Stays in view while the table scrolls sideways. */
     position: sticky;
-    left: var(--table-cell-padding-x);
+    left: var(--_cell-padding-x);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -600,24 +627,24 @@
   /* Group section headers rest under the (sticky) column header when the schema asks for it. */
   .root[data-sticky-group-header] .groupCell {
     position: sticky;
-    top: var(--table-sticky-top);
+    top: var(--_sticky-top);
     z-index: 1;
   }
 
   .root[data-sticky-header][data-sticky-group-header] .groupCell {
-    top: calc(var(--table-sticky-top) + var(--table-header-height));
+    top: calc(var(--_sticky-top) + var(--_header-height));
   }
 
   /* ---- Drawer ---------------------------------------------------------- */
 
   .drawer {
-    background: var(--table-drawer-background);
+    background: var(--_drawer-background);
   }
 
   .drawerCell {
     padding: 0;
-    border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
-    color: var(--table-text-color);
+    border-bottom: var(--table-border-width) solid var(--_row-divider-color);
+    color: var(--_text-color);
   }
 
   /* A drawer that is the last thing before a group's header draws no line under it either. */
@@ -638,13 +665,13 @@
   }
 
   .drawerContent {
-    padding: var(--table-cell-padding-x);
+    padding: var(--_cell-padding-x);
   }
 
   /* ---- Status ---------------------------------------------------------- */
 
   .statusRow {
-    background: var(--table-status-background);
+    background: var(--_status-background);
   }
 
   .statusCell {
@@ -653,7 +680,7 @@
   }
 
   .statusContent {
-    padding: calc(var(--table-row-height) * 1.5) var(--table-cell-padding-x);
+    padding: calc(var(--_row-height) * 1.5) var(--_cell-padding-x);
     text-align: center;
   }
 
@@ -664,7 +691,7 @@
     display: grid;
     place-items: center;
     border-radius: inherit;
-    background: var(--table-status-overlay-background);
+    background: var(--_status-overlay-background);
     color: var(--table-text-color-muted);
   }
 
@@ -676,7 +703,7 @@
 
   @container table (min-width: 480px) {
     [data-visible-from="sm"] {
-      display: var(--table-cell-display, table-cell);
+      display: var(--_cell-display, table-cell);
     }
 
     [data-visible-until="sm"] {
@@ -686,7 +713,7 @@
 
   @container table (min-width: 720px) {
     [data-visible-from="md"] {
-      display: var(--table-cell-display, table-cell);
+      display: var(--_cell-display, table-cell);
     }
 
     [data-visible-until="md"] {
@@ -696,7 +723,7 @@
 
   @container table (min-width: 960px) {
     [data-visible-from="lg"] {
-      display: var(--table-cell-display, table-cell);
+      display: var(--_cell-display, table-cell);
     }
 
     [data-visible-until="lg"] {
@@ -706,7 +733,7 @@
 
   @container table (min-width: 1200px) {
     [data-visible-from="xl"] {
-      display: var(--table-cell-display, table-cell);
+      display: var(--_cell-display, table-cell);
     }
 
     [data-visible-until="xl"] {
@@ -715,30 +742,30 @@
   }
 
   /* ---- Pinned columns ---------------------------------------------------
-     Offsets come from the schema via `--table-pin-offset` (see `getPinLayout` in core); the edge
+     Offsets come from the schema via `--_pin-offset` (see `getPinLayout` in core); the edge
      column on each side draws the divider and shadow. */
 
   [data-pin="start"] {
     position: sticky;
-    left: var(--table-pin-offset, 0px);
+    left: var(--_pin-offset, 0px);
     z-index: 1;
   }
 
   [data-pin="end"] {
     position: sticky;
-    right: var(--table-pin-offset, 0px);
+    right: var(--_pin-offset, 0px);
     z-index: 1;
   }
 
   [data-pin="start"][data-pin-edge] {
     box-shadow:
-      inset calc(-1 * var(--table-border-width)) 0 0 var(--table-border-color),
+      inset calc(-1 * var(--table-border-width)) 0 0 var(--_border-color),
       6px 0 8px -6px var(--table-pinned-shadow-color);
   }
 
   [data-pin="end"][data-pin-edge] {
     box-shadow:
-      inset var(--table-border-width) 0 0 var(--table-border-color),
+      inset var(--table-border-width) 0 0 var(--_border-color),
       -6px 0 8px -6px var(--table-pinned-shadow-color);
   }
 
@@ -759,13 +786,13 @@
   .utilityHeader,
   .utilityCell {
     background:
-      linear-gradient(var(--table-row-background), var(--table-row-background)),
-      var(--table-surface) fixed;
+      linear-gradient(var(--_row-background), var(--_row-background)),
+      var(--_surface) fixed;
   }
 
   /* ---- Sticking to the page ----------------------------------------------
      A table with no height of its own (`page`) scrolls with the page, and what is sticky in it
-     has to stay at the top of the screen, `--table-sticky-offset` below it. There are two ways.
+     has to stay at the top of the screen, `--_sticky-offset` below it. There are two ways.
 
      1. The header follows the page. Inside a box that scrolls sideways, `position: sticky` can
         only ever stick to that box. So the header is moved instead: a scroll-driven animation
@@ -781,11 +808,11 @@
     .root[data-layout="page"][data-sticky-header]:not([data-sticky-group-header]) {
       /* Further than any table is tall. The header moves one pixel for each pixel scrolled, so
          the animation only needs a distance it never reaches the end of. */
-      --table-follow-distance: 1000000px;
+      --_follow-distance: 1000000px;
 
       /* The table's own progress past the top of the page, from the offset down. */
       view-timeline: --table-page block;
-      view-timeline-inset: var(--table-sticky-offset) auto;
+      view-timeline-inset: var(--_sticky-offset) auto;
 
       /* Nothing scrolls up and down in here. */
       & .scroll {
@@ -803,33 +830,27 @@
            it: the header leaves with the last row. */
         animation-range:
           exit-crossing var(--table-border-width) exit-crossing
-          calc(var(--table-border-width) + var(--table-follow-distance)),
-          exit-crossing calc(100% - var(--table-header-height) - var(--table-border-width))
-          exit-crossing
-          calc(
-            100% -
-            var(--table-header-height) -
-            var(--table-border-width) +
-            var(--table-follow-distance)
-          );
+          calc(var(--table-border-width) + var(--_follow-distance)),
+          exit-crossing calc(100% - var(--_header-height) - var(--table-border-width)) exit-crossing
+          calc(100% - var(--_header-height) - var(--table-border-width) + var(--_follow-distance));
       }
     }
   }
 
   @keyframes follow-page {
     to {
-      translate: 0 var(--table-follow-distance);
+      translate: 0 var(--_follow-distance);
     }
   }
 
   @keyframes leave-with-table {
     to {
-      translate: 0 calc(-1 * var(--table-follow-distance));
+      translate: 0 calc(-1 * var(--_follow-distance));
     }
   }
 
   .root[data-layout="page"][data-sticky-group-header] {
-    --table-sticky-top: var(--table-sticky-offset);
+    --_sticky-top: var(--_sticky-offset);
 
     & .scroll {
       overflow: visible;
@@ -845,7 +866,7 @@
   /* The same, for a sticky header where the first way is not there. */
   @supports not (animation-timeline: view()) {
     .root[data-layout="page"][data-sticky-header] {
-      --table-sticky-top: var(--table-sticky-offset);
+      --_sticky-top: var(--_sticky-offset);
 
       & .scroll {
         overflow: visible;
@@ -902,13 +923,13 @@
 
   .table {
     /* Every table says for itself whether it is stacked, so one inside another is not. */
-    --table-stacked: false;
+    --_stacked: false;
   }
 
   @container table (max-width: 479.98px) {
     .root[data-stacked-below="sm"] > .table,
     .root[data-stacked-below="sm"] > .scroll > .table {
-      --table-stacked: true;
+      --_stacked: true;
       display: block;
     }
   }
@@ -916,7 +937,7 @@
   @container table (max-width: 719.98px) {
     .root[data-stacked-below="md"] > .table,
     .root[data-stacked-below="md"] > .scroll > .table {
-      --table-stacked: true;
+      --_stacked: true;
       display: block;
     }
   }
@@ -924,7 +945,7 @@
   @container table (max-width: 959.98px) {
     .root[data-stacked-below="lg"] > .table,
     .root[data-stacked-below="lg"] > .scroll > .table {
-      --table-stacked: true;
+      --_stacked: true;
       display: block;
     }
   }
@@ -932,12 +953,12 @@
   @container table (max-width: 1199.98px) {
     .root[data-stacked-below="xl"] > .table,
     .root[data-stacked-below="xl"] > .scroll > .table {
-      --table-stacked: true;
+      --_stacked: true;
       display: block;
     }
   }
 
-  @container style(--table-stacked: true) {
+  @container style(--_stacked: true) {
     .root[data-stacked-below] {
       .body {
         display: block;
@@ -954,13 +975,13 @@
       }
 
       .row {
-        --table-cell-display: flex;
+        --_cell-display: flex;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 6px var(--table-cell-padding-x);
-        padding: var(--table-cell-padding-x);
-        border-bottom: var(--table-border-width) solid var(--table-row-divider-color);
+        gap: 6px var(--_cell-padding-x);
+        padding: var(--_cell-padding-x);
+        border-bottom: var(--table-border-width) solid var(--_row-divider-color);
       }
 
       /* As in the table: no line under the last card before a group's header. */
@@ -984,7 +1005,7 @@
         flex: 1 1 100%;
         justify-content: space-between;
         align-items: baseline;
-        gap: var(--table-cell-padding-x);
+        gap: var(--_cell-padding-x);
         height: auto;
         padding: 0;
         border-bottom: none;

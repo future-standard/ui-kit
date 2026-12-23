@@ -20,9 +20,7 @@ export const truncateCell =
         className={styles.truncate}
         data-ui='cell-truncate'
         title={text}
-        style={
-          maxWidth ? ({ '--table-cell-truncate-max-width': maxWidth } as CSSProperties) : undefined
-        }
+        style={maxWidth ? ({ '--_truncate-max-width': maxWidth } as CSSProperties) : undefined}
       >
         {text}
       </span>

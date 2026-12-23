@@ -7,70 +7,70 @@
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
           <th class="headerCell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "number"
           <th class="headerCell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "bytes"
           <th class="headerCell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "duration"
           <th class="headerCell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "progress"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
           <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="number" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "9,150"
-              <span class="unit">
+              <span class="unit" data-ui="cell-unit">
                 "f"
           <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="bytes" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "61.8 MB"
           <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="duration" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "05:05"
           <td class="cell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-label="progress" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="progress" data-tone="success" data-ui="cell-progress">
-                <span aria-label="Storage used" aria-valuemax="100" aria-valuemin="0" aria-valuenow="42" class="progressTrack" role="progressbar">
-                  <span class="progressFill" style="width: 42%">
-                <span class="progressValue">
+                <span aria-label="Storage used" aria-valuemax="100" aria-valuemin="0" aria-valuenow="42" class="progressTrack" data-ui="cell-progress-track" role="progressbar">
+                  <span class="progressFill" data-ui="cell-progress-fill" style="width: 42%">
+                <span class="progressValue" data-ui="cell-progress-value">
                   "42%"
         <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
           <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="number" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "12"
-              <span class="unit">
+              <span class="unit" data-ui="cell-unit">
                 "f"
           <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="bytes" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "1.5 GB"
           <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="duration" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "1:02:05"
           <td class="cell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-label="progress" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="progress" data-tone="danger" data-ui="cell-progress">
-                <span aria-label="Storage used" aria-valuemax="100" aria-valuemin="0" aria-valuenow="96" class="progressTrack" role="progressbar">
-                  <span class="progressFill" style="width: 96%">
-                <span class="progressValue">
+                <span aria-label="Storage used" aria-valuemax="100" aria-valuemin="0" aria-valuenow="96" class="progressTrack" data-ui="cell-progress-track" role="progressbar">
+                  <span class="progressFill" data-ui="cell-progress-fill" style="width: 96%">
+                <span class="progressValue" data-ui="cell-progress-value">
                   "96%"
         <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
           <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="number" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="bytes" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="duration" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-label="progress" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"

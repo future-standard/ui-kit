@@ -7,92 +7,92 @@
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "text"
           <th class="headerCell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "truncate"
           <th class="headerCell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "multiline"
           <th class="headerCell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "composite"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="text" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Incident 1000"
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="truncate" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="truncate" data-ui="cell-truncate" style="--table-cell-truncate-max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="truncate" data-ui="cell-truncate" style="--_truncate-max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
                 "A long descriptive note that will not fit in a narrow column"
           <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="multiline" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-multiline">
                 <span data-emphasis="high">
                   "Incident 1000"
                 <span data-emphasis="low">
                   "Camera: North gate"
           <td class="cell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-label="composite" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="composite">
-                <span class="compositePart">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="composite" data-ui="cell-composite">
+                <span class="compositePart" data-ui="cell-composite-part">
                   "9150"
-                  <span class="unit">
+                  <span class="unit" data-ui="cell-unit">
                     "f"
-                <span class="compositePart">
-                  <span class="compositeLabel">
+                <span class="compositePart" data-ui="cell-composite-part">
+                  <span class="compositeLabel" data-ui="cell-composite-label">
                     "Len"
                   "305"
         <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="text" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Incident 1001"
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="truncate" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="truncate" data-ui="cell-truncate" style="--table-cell-truncate-max-width: 160px" title="Short">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="truncate" data-ui="cell-truncate" style="--_truncate-max-width: 160px" title="Short">
                 "Short"
           <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="multiline" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-multiline">
                 <span data-emphasis="high">
                   "Incident 1001"
                 <span data-emphasis="low">
                   "Camera: South & east"
           <td class="cell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-label="composite" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="composite">
-                <span class="compositePart">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="composite" data-ui="cell-composite">
+                <span class="compositePart" data-ui="cell-composite-part">
                   "12"
-                  <span class="unit">
+                  <span class="unit" data-ui="cell-unit">
                     "f"
-                <span class="compositePart">
-                  <span class="compositeLabel">
+                <span class="compositePart" data-ui="cell-composite-part">
+                  <span class="compositeLabel" data-ui="cell-composite-label">
                     "Len"
                   "3725"
         <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="text" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
           <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="truncate" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="multiline" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-multiline">
                 <span data-emphasis="high">
                   "—"
                 <span data-emphasis="low">
                   "Camera: —"
           <td class="cell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-label="composite" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="composite">
-                <span class="compositePart">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="composite" data-ui="cell-composite">
+                <span class="compositePart" data-ui="cell-composite-part">
                   "—"
-                  <span class="unit">
+                  <span class="unit" data-ui="cell-unit">
                     "f"
-                <span class="compositePart">
-                  <span class="compositeLabel">
+                <span class="compositePart" data-ui="cell-composite-part">
+                  <span class="compositeLabel" data-ui="cell-composite-label">
                     "Len"
                   "—"

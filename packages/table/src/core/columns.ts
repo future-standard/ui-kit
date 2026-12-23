@@ -91,7 +91,7 @@ export const hasHeaderGroups = (columns: readonly ColumnSchema[]): boolean =>
   columns.some((column) => column.group !== undefined);
 
 /** Name of the CSS custom property renderers set on pinned cells; the CSS module reads it. */
-export const PIN_OFFSET_VAR = '--table-pin-offset';
+export const PIN_OFFSET_VAR = '--_pin-offset';
 /** Name of the CSS custom property holding the utility (select / expand) column width. */
 export const UTILITY_WIDTH_VAR = '--table-utility-width';
 

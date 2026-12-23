@@ -8,23 +8,23 @@
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "Device"
           <th class="headerCell" data-align="start" data-cell-type="shout" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "Status"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Device" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "North gate"
           <td class="cell" data-align="start" data-cell-type="shout" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "ONLINE"
         <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Device" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Concourse B"
           <td class="cell" data-align="start" data-cell-type="shout" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "DEGRADED"

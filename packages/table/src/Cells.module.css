@@ -31,7 +31,7 @@
   }
 
   .stack [data-emphasis="high"] {
-    color: var(--table-text-color-strong);
+    color: var(--_text-color-strong);
     font-weight: 700;
   }
 
@@ -45,13 +45,13 @@
     gap: 2px;
 
     & > :first-child:not(:only-child) {
-      color: var(--table-text-color-strong);
+      color: var(--_text-color-strong);
       font-size: 12px;
       font-weight: 600;
     }
 
     & > :nth-child(n + 2) {
-      color: var(--table-text-color-secondary);
+      color: var(--_text-color-secondary);
       font-size: 12px;
       font-weight: 400;
     }
@@ -60,34 +60,34 @@
   /* ---- status ---------------------------------------------------------- */
 
   .status {
-    --table-cell-tone: var(--table-cell-tone-neutral);
+    --_cell-tone: var(--table-cell-tone-neutral);
     display: inline-flex;
     align-items: center;
     gap: 8px;
     max-width: 100%;
 
     &[data-tone="info"] {
-      --table-cell-tone: var(--table-cell-tone-info);
+      --_cell-tone: var(--table-cell-tone-info);
     }
 
     &[data-tone="success"] {
-      --table-cell-tone: var(--table-cell-tone-success);
+      --_cell-tone: var(--table-cell-tone-success);
     }
 
     &[data-tone="warning"] {
-      --table-cell-tone: var(--table-cell-tone-warning);
+      --_cell-tone: var(--table-cell-tone-warning);
     }
 
     &[data-tone="danger"] {
-      --table-cell-tone: var(--table-cell-tone-danger);
+      --_cell-tone: var(--table-cell-tone-danger);
     }
 
     &[data-variant="badge"] {
       gap: 6px;
       padding: 2px 8px;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--table-cell-tone) 16%, transparent);
-      color: var(--table-cell-tone);
+      background: color-mix(in srgb, var(--_cell-tone) 16%, transparent);
+      color: var(--_cell-tone);
       font-size: 0.86em;
       font-weight: 600;
     }
@@ -98,8 +98,8 @@
     width: 8px;
     height: 8px;
     border-radius: 999px;
-    background: var(--table-cell-tone);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--table-cell-tone) 25%, transparent);
+    background: var(--_cell-tone);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--_cell-tone) 25%, transparent);
   }
 
   .status[data-variant="badge"] .statusDot {
@@ -116,7 +116,7 @@
 
   /* Open appearance: a quiet label; the dot carries the colour. */
   [data-appearance="open"] .status[data-variant="badge"] {
-    color: var(--table-text-color-strong);
+    color: var(--_text-color-strong);
     font-size: 12px;
     font-weight: 400;
   }
@@ -128,15 +128,15 @@
      makes the row taller and never touches its neighbours. */
   .thumbnail,
   .thumbnailPlaceholder {
-    margin-block: calc(var(--table-cell-padding-x, 12px) / 4);
+    margin-block: calc(var(--_cell-padding-x, 12px) / 4);
   }
 
   .thumbnail {
-    --table-cell-thumbnail-width: 64px;
-    --table-cell-thumbnail-height: 36px;
+    --_thumbnail-width: 64px;
+    --_thumbnail-height: 36px;
     display: block;
-    width: var(--table-cell-thumbnail-width);
-    height: var(--table-cell-thumbnail-height);
+    width: var(--_thumbnail-width);
+    height: var(--_thumbnail-height);
     border-radius: 3px;
     background: var(--table-cell-thumbnail-background);
     object-fit: cover;
@@ -147,8 +147,8 @@
   .thumbnailPlaceholder {
     display: grid;
     place-items: center;
-    width: var(--table-cell-thumbnail-width, 64px);
-    height: var(--table-cell-thumbnail-height, 36px);
+    width: var(--_thumbnail-width, 64px);
+    height: var(--_thumbnail-height, 36px);
     border-radius: 3px;
     background: var(--table-cell-thumbnail-background);
     color: var(--table-text-color-muted);
@@ -157,7 +157,7 @@
   /* ---- link ------------------------------------------------------------ */
 
   .link {
-    color: var(--table-link-color);
+    color: var(--_link-color);
     text-decoration: none;
     font: inherit;
     background: none;
@@ -196,7 +196,7 @@
     border: none;
     border-radius: 3px;
     background: transparent;
-    color: var(--table-text-color);
+    color: var(--_text-color);
     font: inherit;
     font-size: 0.93em;
     cursor: pointer;
@@ -206,7 +206,7 @@
 
     &:hover:not(:disabled) {
       background: var(--table-cell-action-hover-background);
-      color: var(--table-text-color-strong);
+      color: var(--_text-color-strong);
     }
 
     &[data-design="danger"]:hover:not(:disabled) {
@@ -232,7 +232,7 @@
 
   /* Open appearance: body text is bright, so actions step back. */
   [data-appearance="open"] .action {
-    color: var(--table-text-color-secondary);
+    color: var(--_text-color-secondary);
   }
 
   /* ---- switch ---------------------------------------------------------- */
@@ -315,6 +315,8 @@
   /* ---- progress -------------------------------------------------------- */
 
   .progress {
+    /* The bar's colour: the theme's, or a tone's past a threshold. */
+    --_progress-fill: var(--table-cell-progress-fill);
     display: inline-grid;
     grid-template-columns: minmax(60px, 1fr) auto;
     align-items: center;
@@ -323,15 +325,15 @@
     min-width: 90px;
 
     &[data-tone="warning"] {
-      --table-cell-progress-fill: var(--table-cell-tone-warning);
+      --_progress-fill: var(--table-cell-tone-warning);
     }
 
     &[data-tone="danger"] {
-      --table-cell-progress-fill: var(--table-cell-tone-danger);
+      --_progress-fill: var(--table-cell-tone-danger);
     }
 
     &[data-tone="success"] {
-      --table-cell-progress-fill: var(--table-cell-tone-success);
+      --_progress-fill: var(--table-cell-tone-success);
     }
   }
 
@@ -348,7 +350,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: var(--table-cell-progress-fill);
+    background: var(--_progress-fill);
     transition: width var(--speed-normal, 0.25s) var(--easing-primary-out);
   }
 
@@ -363,7 +365,7 @@
 
   .truncate {
     display: block;
-    max-width: var(--table-cell-truncate-max-width, 100%);
+    max-width: var(--_truncate-max-width, 100%);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -388,6 +390,6 @@
 
   /* Open appearance: icons step forward to match the brighter body text. */
   [data-appearance="open"] .icon {
-    color: var(--table-text-color-strong);
+    color: var(--_text-color-strong);
   }
 }

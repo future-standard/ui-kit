@@ -43,7 +43,17 @@ never write them by hand.
 | `table-select-row` | `input[type=checkbox]` | Per-row selection control. |
 | `table-expand-toggle` | `button` | Opens/closes the row's drawer. Present on every row of an expandable table; `disabled` on rows that cannot expand, and on every row when the table has no drawer content. |
 | `table-drawer` | `tr > td[colspan]` | Expanded content beneath a row. |
-| `table-status` | `tr > td[colspan]` or `div` | Loading / empty / error slot. |
+| `table-status` | `tr` | The loading / empty / error row, when there are no rows to show. |
+| `table-status-overlay` | `div` | Laid over the rows while loading, when there are rows. |
+
+Inside those, every part has a name too: `table-header-label` (a header's text), `table-sort-icon`
+with `table-sort-up` and `table-sort-down`, `table-utility-header` and `table-utility-cell` (the
+select and expand columns, with `data-utility`), `table-cell-content`, `table-group-cell`,
+`table-group-toggle`, `table-group-count`, `table-drawer-cell`, `table-drawer-content`,
+`table-status-cell` and `table-status-content`. The standard cells name theirs `cell-…`
+(`cell-action`, `cell-action-icon`, `cell-status-dot`, `cell-status-label`, `cell-progress-track`,
+`cell-progress-fill`, `cell-progress-value`, `cell-composite-part`, `cell-unit`,
+`cell-placeholder`, `cell-thumbnail-placeholder` and the rest).
 
 Group header cells (`table-group-header-cell`) also carry `data-visible-from` / `data-visible-until`
 when every column in the group shares them, plus `data-empty` for the placeholder cells above
@@ -115,13 +125,16 @@ Body cells add:
 
 ## Custom properties set on the table's elements
 
+The table's own values, set by its code on its elements. Like every value of the table's own they
+are named `--_<thing>`.
+
 | Property | On | Value | From |
 |---|---|---|---|
-| `--table-pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.pinLayout.get(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
-| `--table-max-height` | root | CSS length | `maxHeight` prop |
-| `--table-sticky-offset` | root | CSS length | `stickyOffset` prop. Also a theme token, for every table at once. Where a sticky header rests below the top of the screen, in the `page` layout |
-| `--table-cell-thumbnail-width`, `--table-cell-thumbnail-height` | a thumbnail cell's image or placeholder | CSS length | the column's `width`, `height` and `aspectRatio` options |
-| `--table-cell-truncate-max-width` | a truncate cell | CSS length | the column's `maxWidth` option |
+| `--_pin-offset` | pinned header/body cells, utility cells | CSS length expression for `left` (start) / `right` (end) | `table.pinLayout.get(id)` → `getPinStyle()`; utility cells use `0px` / `calc(var(--table-utility-width) * n)` |
+| `--_max-height` | root | CSS length | `maxHeight` prop |
+| `--_sticky-offset` | root | CSS length | `stickyOffset` prop. For every table at once, the theme's token `--table-sticky-offset`, which this otherwise takes. Where a sticky header rests below the top of the screen, in the `page` layout |
+| `--_thumbnail-width`, `--_thumbnail-height` | a thumbnail cell's image or placeholder | CSS length | the column's `width`, `height` and `aspectRatio` options |
+| `--_truncate-max-width` | a truncate cell | CSS length | the column's `maxWidth` option |
 
 Utility cells (select / expand) additionally carry `data-utility="select" \| "expand" \| "group"`.
 
@@ -133,7 +146,7 @@ serves every width and no script runs on resize. Named breakpoint widths are def
 module and mirrored in Figma.
 
 The stacked card layout is CSS too. Below the breakpoint the stylesheet marks the table element
-(`--table-stacked: true`) and the card layout follows from the mark.
+(`--_stacked: true`) and the card layout follows from the mark.
 
 ## For a kit ported from this one
 
@@ -150,7 +163,7 @@ contract's functions along with the table's other rules and has no React in it.
 ```css
 @layer overrides {
   [data-ui='table'] [data-ui='table-row'][data-tone='warning'] {
-    --table-row-background: var(--caution-3);
+    --_row-background: var(--caution-3);
   }
 }
 ```

@@ -144,7 +144,7 @@ rows, formatting a value, validating a schema. `packages/table/src/core/` is the
   custom properties). Emit the breakpoint on the element (`data-visible-from`) and hide in CSS, so
   the DOM is identical at every width and no script runs on resize. Where a whole layout depends
   on a breakpoint a schema chooses (the table's stacked cards), write one short rule per
-  breakpoint that only sets a mark (`--table-stacked: true`) and write the layout once, under a
+  breakpoint that only sets a mark (`--_stacked: true`) and write the layout once, under a
   style query for the mark. Do not copy the layout per breakpoint.
 - Set every property your own anchors / buttons / inputs rely on; unlayered old-kit CSS beats
   this layer.
@@ -266,7 +266,7 @@ Short, dated notes on what we learned the hard way, to feed back into the steps 
   value in a `const` before mapping over it.
 - **2026-09-03** — A layout mode that rewrites `display` (the stacked card layout) silently
   out-ranked the breakpoint-visibility rules and showed every column at once. Route the property
-  through a custom property (`display: var(--table-cell-display, table-cell)`) that the mode switches,
+  through a custom property (`display: var(--_cell-display, table-cell)`) that the mode switches,
   so the later, lower-specificity visibility rules keep winning. Screenshot caught it; tests didn't.
 - **2026-09-03** — Biome suppressions cannot target an attribute on a multi-line JSX tag. When a
   linter fights a deliberate attribute, ask whether the attribute belongs in the contract helpers

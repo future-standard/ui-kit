@@ -21,7 +21,10 @@ the packages carry their types.
 - A thumbnail whose picture does not load shows the placeholder, with the screen's `no-image`
   icon.
 
-**Theme.** Colour aliases and size tokens for the table (`--table-*`: one set of sizes per
-density and per appearance, and the row states).
+**Theme.** Colour and size tokens for the table (`--table-*`): one set of sizes per density,
+and where the open and boxed appearances differ, a token for each (`--table-open-row-background`,
+`--table-boxed-row-background`), with the row states. The table reads them into its own values,
+`--_<thing>` (`--_row-height`, `--_row-background`), which a product sets on one table in
+`@layer overrides`; every part of the table and its cells has a `data-ui` name.
 
 **UI kit.** Re-exports the table.

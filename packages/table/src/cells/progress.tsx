@@ -35,6 +35,7 @@ export const progressCell =
     return (
       <span className={styles.progress} data-ui='cell-progress' data-tone={tone}>
         <span
+          data-ui='cell-progress-track'
           className={styles.progressTrack}
           role='progressbar'
           aria-valuemin={0}
@@ -42,10 +43,16 @@ export const progressCell =
           aria-valuenow={percent}
           aria-label={str(options.label)}
         >
-          <span className={styles.progressFill} style={{ width: `${percent}%` }} />
+          <span
+            data-ui='cell-progress-fill'
+            className={styles.progressFill}
+            style={{ width: `${percent}%` }}
+          />
         </span>
         {(bool(options.showValue) ?? true) && (
-          <span className={styles.progressValue}>{valueText}</span>
+          <span data-ui='cell-progress-value' className={styles.progressValue}>
+            {valueText}
+          </span>
         )}
       </span>
     );

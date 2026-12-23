@@ -586,9 +586,9 @@
   --table-surface-background: var(--main-background-gradient);
 
   /* Open appearance (the default): no surface of its own. */
-  --table-background: transparent;
-  --table-border-color: var(--grey-4);
-  --table-text-color: var(--grey-12);
+  --table-open-background: transparent;
+  --table-open-border-color: var(--grey-4);
+  --table-open-text-color: var(--grey-12);
   --table-text-color-strong: var(--grey-12);
   --table-text-color-secondary: var(--grey-11);
   --table-text-color-muted: var(--grey-9);
@@ -598,38 +598,38 @@
   --table-focus-ring-color: var(--primary-8);
   --table-control-border-color: var(--grey-8);
 
-  --table-header-background: transparent;
+  --table-open-header-background: transparent;
   --table-header-text-color: var(--grey-11);
   --table-header-hover-text-color: var(--grey-12);
   --table-header-group-line-color: var(--grey-6);
   --table-group-header-text-color: var(--grey-a11);
-  --table-sort-icon-color: var(--grey-11);
+  --table-open-sort-icon-color: var(--grey-11);
   --table-sort-active-color: var(--primary-9);
 
-  --table-row-background: transparent;
-  --table-row-alt-background: var(--grey-a2);
-  --table-row-hover-background: var(--grey-a2);
+  --table-open-row-background: transparent;
+  --table-open-row-alt-background: var(--grey-a2);
+  --table-open-row-hover-background: var(--grey-a2);
   /* A ticked row: a light tint of the accent, apart from the active row's grey. */
-  --table-row-selected-background: var(--primary-a2);
-  --table-row-selected-hover-background: var(--primary-a3);
+  --table-open-row-selected-background: var(--primary-a2);
+  --table-open-row-selected-hover-background: var(--primary-a3);
   /* The row open in a side panel (activeRowKey): a step darker than hover. */
-  --table-row-active-background: var(--grey-a3);
-  --table-row-active-hover-background: var(--grey-a4);
-  --table-row-divider-color: var(--grey-6);
+  --table-open-row-active-background: var(--grey-a3);
+  --table-open-row-active-hover-background: var(--grey-a4);
+  --table-open-row-divider-color: var(--grey-6);
 
   --table-row-tone-info: var(--info-3);
   --table-row-tone-success: var(--success-3);
   --table-row-tone-warning: var(--caution-3);
   --table-row-tone-danger: var(--warning-3);
 
-  --table-group-row-background: var(--grey-a2);
+  --table-open-group-row-background: var(--grey-a2);
   --table-group-row-text-color: var(--grey-11);
   --table-badge-background: var(--grey-a4);
   --table-badge-text-color: var(--grey-11);
 
-  --table-drawer-background: var(--grey-a2);
-  --table-status-background: transparent;
-  --table-status-overlay-background: color-mix(in srgb, var(--grey-2) 70%, transparent);
+  --table-open-drawer-background: var(--grey-a2);
+  --table-open-status-background: transparent;
+  --table-open-status-overlay-background: color-mix(in srgb, var(--grey-2) 70%, transparent);
   --table-pinned-shadow-color: var(--black-a4);
 
   /* Boxed appearance: a bordered box with its own surface. The component maps these onto the
