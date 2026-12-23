@@ -61,7 +61,7 @@ describe('getPinLayout', () => {
   it('produces an inline style for renderers', () => {
     const layout = getPinLayout(schema, createInitialState(schema));
     expect(getPinStyle(layout.get('name'))).toEqual({
-      '--table-pin-offset': 'calc(var(--table-utility-width) * 2 + 64px)',
+      '--_pin-offset': 'calc(var(--table-utility-width) * 2 + 64px)',
     });
     expect(getPinStyle(undefined)).toBeUndefined();
   });

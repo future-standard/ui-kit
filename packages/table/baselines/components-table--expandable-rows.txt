@@ -6,103 +6,103 @@
     <table class="table" data-ui="table-element" role="table">
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
-          <th class="utilityHeader" data-utility="expand" scope="col" style="--table-pin-offset: 0px">
+          <th class="utilityHeader" data-ui="table-utility-header" data-utility="expand" scope="col" style="--_pin-offset: 0px">
             <span class="srOnly">
               "Expand"
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "Device"
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "Site"
           <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "Status"
           <th class="headerCell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "In"
           <th class="headerCell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "Out"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr aria-expanded="true" class="row" data-expanded="true" data-index="0" data-key="d1" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
+          <td class="utilityCell" data-ui="table-utility-cell" data-utility="expand" style="--_pin-offset: 0px">
             <button aria-expanded="true" aria-label="Collapse row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "North gate"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Shibuya"
           <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "online"
           <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "1280"
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "1175"
         <tr class="drawer" data-key="d1" data-ui="table-drawer">
-          <td class="drawerCell" colspan="6">
-            <div class="drawerContent">
+          <td class="drawerCell" colspan="6" data-ui="table-drawer-cell">
+            <div class="drawerContent" data-ui="table-drawer-content">
               "Firmware 4.2.1, last seen 2026-09-03T09:00:00Z"
         <tr aria-expanded="false" class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
+          <td class="utilityCell" data-ui="table-utility-cell" data-utility="expand" style="--_pin-offset: 0px">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Concourse B"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Shibuya"
           <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "degraded"
           <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "310"
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
         <tr class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
+          <td class="utilityCell" data-ui="table-utility-cell" data-utility="expand" style="--_pin-offset: 0px">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" disabled="" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Loading dock"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Shinjuku"
           <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "offline"
           <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
         <tr aria-expanded="false" class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
-          <td class="utilityCell" data-utility="expand" style="--table-pin-offset: 0px">
+          <td class="utilityCell" data-ui="table-utility-cell" data-utility="expand" style="--_pin-offset: 0px">
             <button aria-expanded="false" aria-label="Expand row" class="expandToggle" data-ui="table-expand-toggle" type="button">
               <svg aria-hidden="true" fill="none" focusable="false" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 12 12" width="12">
                 <path d="M4 2l4 4-4 4">
           <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Atrium"
           <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "Shinjuku"
           <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "online"
           <td class="cell" data-align="end" data-cell-type="text" data-column="ingress" data-emphasis="normal" data-label="In" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "2045"
           <td class="cell" data-align="end" data-cell-type="text" data-column="egress" data-emphasis="normal" data-label="Out" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               "1990"

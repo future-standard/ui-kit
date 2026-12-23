@@ -34,6 +34,7 @@ export const actionsCell =
               <button
                 key={spec.id}
                 type='button'
+                data-ui='cell-action'
                 className={styles.action}
                 data-action={spec.id}
                 data-design={spec.design}
@@ -42,7 +43,11 @@ export const actionsCell =
                 disabled={!evaluateCondition(spec.enabledWhen, row.original)}
                 onClick={() => emit(spec.id)}
               >
-                {glyph !== null && <span className={styles.actionIcon}>{glyph}</span>}
+                {glyph !== null && (
+                  <span data-ui='cell-action-icon' className={styles.actionIcon}>
+                    {glyph}
+                  </span>
+                )}
                 {!spec.iconOnly && spec.label}
               </button>
             );

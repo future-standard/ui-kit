@@ -23,7 +23,11 @@ export const iconCell =
         data-icon={name}
         title={labels[name] ?? name}
       >
-        {kit.icon(names[name] ?? name) ?? <span className={styles.placeholder}>{name}</span>}
+        {kit.icon(names[name] ?? name) ?? (
+          <span data-ui='cell-placeholder' className={styles.placeholder}>
+            {name}
+          </span>
+        )}
       </span>
     );
   };

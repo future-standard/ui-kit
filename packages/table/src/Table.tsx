@@ -98,9 +98,9 @@ const Chevron = ({ className }: { className?: string }) => (
 
 /** Two stacked chevrons; the active one is emphasised through `[data-sort]` on the header cell. */
 const SortIcon = () => (
-  <svg className={styles.sortIcon} aria-hidden='true' {...STROKE}>
-    <path className={styles.sortIconUp} d='M3 5l3-3 3 3' />
-    <path className={styles.sortIconDown} d='M3 7l3 3 3-3' />
+  <svg data-ui={PARTS.sortIcon} className={styles.sortIcon} aria-hidden='true' {...STROKE}>
+    <path data-ui={PARTS.sortUp} className={styles.sortIconUp} d='M3 5l3-3 3 3' />
+    <path data-ui={PARTS.sortDown} className={styles.sortIconDown} d='M3 7l3 3 3-3' />
   </svg>
 );
 
@@ -205,8 +205,8 @@ export const Root = <TRow,>({
         className={cx(styles.root, className)}
         style={
           {
-            '--table-max-height': maxHeight,
-            '--table-sticky-offset': stickyOffset,
+            '--_max-height': maxHeight,
+            '--_sticky-offset': stickyOffset,
             ...style,
           } as CSSProperties
         }
@@ -214,7 +214,7 @@ export const Root = <TRow,>({
       >
         {children}
         {showOverlay && (
-          <div data-ui={PARTS.status} data-status='loading' className={styles.statusOverlay}>
+          <div data-ui={PARTS.statusOverlay} data-status='loading' className={styles.statusOverlay}>
             {value.slots.loading}
           </div>
         )}
@@ -282,6 +282,7 @@ export const Head = ({ children, className, ...props }: ComponentPropsWithRef<'t
               {utilityCount > 0 && (
                 <th
                   colSpan={utilityCount}
+                  data-ui={PARTS.utilityHeader}
                   className={styles.utilityHeader}
                   {...utility('group', 0)}
                 />
@@ -309,13 +310,19 @@ export const Head = ({ children, className, ...props }: ComponentPropsWithRef<'t
           )}
           <tr data-ui={PARTS.headerRow} className={styles.headerRow}>
             {selectable && (
-              <th scope='col' className={styles.utilityHeader} {...utility('select', 0)}>
+              <th
+                scope='col'
+                data-ui={PARTS.utilityHeader}
+                className={styles.utilityHeader}
+                {...utility('select', 0)}
+              >
                 <SelectAll />
               </th>
             )}
             {features.expandable && (
               <th
                 scope='col'
+                data-ui={PARTS.utilityHeader}
                 className={styles.utilityHeader}
                 {...utility('expand', selectable ? 1 : 0)}
               >
@@ -340,7 +347,11 @@ export type HeaderCellProps = ComponentPropsWithRef<'th'> & {
 export const HeaderCell = ({ column, children, className, style, ...props }: HeaderCellProps) => {
   const { table } = useTableContext();
   const pin = table.pinLayout.get(column.id);
-  const label = <span className={styles.headerText}>{children ?? column.header}</span>;
+  const label = (
+    <span data-ui={PARTS.headerLabel} className={styles.headerText}>
+      {children ?? column.header}
+    </span>
+  );
 
   return (
     <th
@@ -471,7 +482,11 @@ export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow
       {children ?? (
         <>
           {selectable && (
-            <td className={styles.utilityCell} {...utility('select', 0)}>
+            <td
+              data-ui={PARTS.utilityCell}
+              className={styles.utilityCell}
+              {...utility('select', 0)}
+            >
               <input
                 type='checkbox'
                 data-ui={PARTS.selectRow}
@@ -483,7 +498,11 @@ export const Row = <TRow,>({ row, children, className, ...props }: RowProps<TRow
             </td>
           )}
           {features.expandable && (
-            <td className={styles.utilityCell} {...utility('expand', selectable ? 1 : 0)}>
+            <td
+              data-ui={PARTS.utilityCell}
+              className={styles.utilityCell}
+              {...utility('expand', selectable ? 1 : 0)}
+            >
               <ExpandToggle row={row} />
             </td>
           )}
@@ -521,7 +540,7 @@ export const Cell = <TRow,>({
       style={pinStyle || style ? ({ ...pinStyle, ...style } as CSSProperties) : undefined}
       {...props}
     >
-      <span className={styles.cellContent}>
+      <span data-ui={PARTS.cellContent} className={styles.cellContent}>
         {children ??
           draw({
             value: row.getValue(column.id),
@@ -549,7 +568,11 @@ export const GroupRow = <TRow,>({ group, children, className, ...props }: GroupR
   const { table, renderGroupHeader } = useTableContext<TRow>();
   const collapsible = table.schema.features?.grouping?.collapsible ?? false;
   const label = <span>{children ?? renderGroupHeader?.(group) ?? String(group.value)}</span>;
-  const count = <span className={styles.groupCount}>{group.rows.length}</span>;
+  const count = (
+    <span data-ui={PARTS.groupCount} className={styles.groupCount}>
+      {group.rows.length}
+    </span>
+  );
 
   return (
     <tr
@@ -559,10 +582,11 @@ export const GroupRow = <TRow,>({ group, children, className, ...props }: GroupR
       className={cx(styles.groupRow, className)}
       {...props}
     >
-      <td colSpan={fullSpan(table)} className={styles.groupCell}>
+      <td colSpan={fullSpan(table)} data-ui={PARTS.groupCell} className={styles.groupCell}>
         {collapsible ? (
           <button
             type='button'
+            data-ui={PARTS.groupToggle}
             className={styles.groupToggle}
             aria-expanded={!group.isCollapsed}
             onClick={() => table.toggleGroupCollapsed(group.key)}
@@ -572,7 +596,7 @@ export const GroupRow = <TRow,>({ group, children, className, ...props }: GroupR
             {count}
           </button>
         ) : (
-          <span className={styles.groupToggle}>
+          <span data-ui={PARTS.groupToggle} className={styles.groupToggle}>
             {label}
             {count}
           </span>
@@ -596,9 +620,11 @@ export const Drawer = <TRow,>({ row, children, className, ...props }: DrawerProp
       className={cx(styles.drawer, className)}
       {...props}
     >
-      <td colSpan={fullSpan(table)} className={styles.drawerCell}>
+      <td colSpan={fullSpan(table)} data-ui={PARTS.drawerCell} className={styles.drawerCell}>
         {/* The wrapper keeps the content in view when the table scrolls sideways. */}
-        <div className={styles.drawerContent}>{children}</div>
+        <div data-ui={PARTS.drawerContent} className={styles.drawerContent}>
+          {children}
+        </div>
       </td>
     </tr>
   );
@@ -618,8 +644,10 @@ export const Status = ({ status, children, className, ...props }: StatusProps) =
       className={cx(styles.statusRow, className)}
       {...props}
     >
-      <td colSpan={fullSpan(table)} className={styles.statusCell}>
-        <div className={styles.statusContent}>{children}</div>
+      <td colSpan={fullSpan(table)} data-ui={PARTS.statusCell} className={styles.statusCell}>
+        <div data-ui={PARTS.statusContent} className={styles.statusContent}>
+          {children}
+        </div>
       </td>
     </tr>
   );

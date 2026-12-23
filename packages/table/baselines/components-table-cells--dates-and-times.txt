@@ -7,40 +7,40 @@
       <thead class="head" data-ui="table-head" role="rowgroup">
         <tr class="headerRow" data-ui="table-header-row">
           <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "timestamp"
           <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "date, then how long ago"
           <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "date only"
           <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
-            <span class="headerText">
+            <span class="headerText" data-ui="table-header-label">
               "how long ago"
       <tbody class="body" data-ui="table-body" role="rowgroup">
         <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="timestamp" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-03T09:00:00.000Z">
                   "09:00"
                 <span>
                   "03/09/2026"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-label="date, then how long ago" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-03T09:00:00.000Z">
                   "03/09/2026"
                 <span>
                   "3 hours ago"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="date only" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-03T09:00:00.000Z">
                   "03/09/2026"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="how long ago" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-03T09:00:00.000Z">
                   "3 hours ago"
@@ -48,26 +48,26 @@
                   "03/09/2026"
         <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="timestamp" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-02T23:30:00.000Z">
                   "23:30"
                 <span>
                   "02/09/2026"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-label="date, then how long ago" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-02T23:30:00.000Z">
                   "02/09/2026"
                 <span>
                   "12 hours ago"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="date only" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-02T23:30:00.000Z">
                   "02/09/2026"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="how long ago" data-ui="table-cell" role="cell">
-            <span class="cellContent">
+            <span class="cellContent" data-ui="table-cell-content">
               <span class="stack" data-ui="cell-timestamp">
                 <time datetime="2026-09-02T23:30:00.000Z">
                   "12 hours ago"
@@ -75,18 +75,18 @@
                   "02/09/2026"
         <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="timestamp" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-label="date, then how long ago" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="date only" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"
           <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="how long ago" data-ui="table-cell" role="cell">
-            <span class="cellContent">
-              <span class="placeholder">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
                 "—"

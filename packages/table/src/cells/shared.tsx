@@ -41,7 +41,11 @@ export const createCellKit = (config: CreateTableCellsOptions = {}): CellKit => 
     timeZone,
     now,
     placeholder,
-    empty: <span className={styles.placeholder}>{placeholder}</span>,
+    empty: (
+      <span data-ui='cell-placeholder' className={styles.placeholder}>
+        {placeholder}
+      </span>
+    ),
     icon: (name) => (typeof name === 'string' && icons[name] !== undefined ? icons[name] : null),
   };
 };

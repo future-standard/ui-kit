@@ -48,14 +48,15 @@ export const thumbnailCell =
   ({ value, row, options }) => {
     const { width, height } = thumbnailSize(options);
     const size = {
-      '--table-cell-thumbnail-width': `${width}px`,
-      '--table-cell-thumbnail-height': `${height}px`,
+      '--_thumbnail-width': `${width}px`,
+      '--_thumbnail-height': `${height}px`,
     } as CSSProperties;
     const altAccessor = str(options.altAccessor);
     const alt = altAccessor ? String(resolvePath(row.original, altAccessor) ?? '') : '';
     // A picture that did not load keeps its description; an empty value has none to keep.
     const placeholder = (label: string) => (
       <span
+        data-ui='cell-thumbnail-placeholder'
         className={styles.thumbnailPlaceholder}
         {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}
         style={size}

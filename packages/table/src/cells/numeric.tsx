@@ -21,7 +21,11 @@ export const numberCell =
     return (
       <>
         {text}
-        {unit && <span className={styles.unit}>{unit}</span>}
+        {unit && (
+          <span data-ui='cell-unit' className={styles.unit}>
+            {unit}
+          </span>
+        )}
       </>
     );
   };

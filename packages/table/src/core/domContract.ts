@@ -40,6 +40,22 @@ export const PARTS = {
   expandToggle: 'table-expand-toggle',
   drawer: 'table-drawer',
   status: 'table-status',
+  // Inside those: every part has a name, for a product's styles and a port's tests.
+  headerLabel: 'table-header-label',
+  sortIcon: 'table-sort-icon',
+  sortUp: 'table-sort-up',
+  sortDown: 'table-sort-down',
+  utilityHeader: 'table-utility-header',
+  utilityCell: 'table-utility-cell',
+  cellContent: 'table-cell-content',
+  groupCell: 'table-group-cell',
+  groupToggle: 'table-group-toggle',
+  groupCount: 'table-group-count',
+  drawerCell: 'table-drawer-cell',
+  drawerContent: 'table-drawer-content',
+  statusCell: 'table-status-cell',
+  statusContent: 'table-status-content',
+  statusOverlay: 'table-status-overlay',
 } as const;
 
 export type Part = (typeof PARTS)[keyof typeof PARTS];

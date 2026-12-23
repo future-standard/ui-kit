@@ -18,22 +18,32 @@ export const compositeCell: CellRenderer = ({ row, options }) => {
   const parts = Array.isArray(options.parts) ? (options.parts as CompositePart[]) : [];
   const separator = typeof options.separator === 'string' ? options.separator : undefined;
   return (
-    <span className={styles.composite}>
+    <span data-ui='cell-composite' className={styles.composite}>
       {parts.map((part, index) => {
         const value = resolvePath(row.original, part.accessor);
         return (
           <Fragment key={part.accessor}>
             {index > 0 && separator !== undefined && (
-              <span className={styles.compositeSeparator} aria-hidden='true'>
+              <span
+                data-ui='cell-composite-separator'
+                className={styles.compositeSeparator}
+                aria-hidden='true'
+              >
                 {separator}
               </span>
             )}
-            <span className={styles.compositePart}>
+            <span data-ui='cell-composite-part' className={styles.compositePart}>
               {part.label !== undefined && (
-                <span className={styles.compositeLabel}>{part.label}</span>
+                <span data-ui='cell-composite-label' className={styles.compositeLabel}>
+                  {part.label}
+                </span>
               )}
               {value === null || value === undefined ? '—' : String(value)}
-              {part.unit !== undefined && <span className={styles.unit}>{part.unit}</span>}
+              {part.unit !== undefined && (
+                <span data-ui='cell-unit' className={styles.unit}>
+                  {part.unit}
+                </span>
+              )}
             </span>
           </Fragment>
         );

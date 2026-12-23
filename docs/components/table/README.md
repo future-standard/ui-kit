@@ -300,45 +300,47 @@ them. They paint `--table-surface-background`, which defaults to the page backgr
 }
 ```
 
-**Tinting selected rows in an open table** is two tokens:
+**A different tint for ticked rows in every open table** is two tokens:
 
 ```css
-@layer overrides {
-  [data-ui='table'][data-appearance='open'] {
-    --table-row-selected-background: var(--primary-a3);
-    --table-row-selected-hover-background: var(--primary-a4);
-  }
+:root {
+  --table-open-row-selected-background: var(--primary-a3);
+  --table-open-row-selected-hover-background: var(--primary-a4);
 }
 ```
 
 **Media columns.** `thumbnail` and `icon` columns have half the usual side padding (in the header
 too) and an icon sits in the middle of its column, so the column's `width` alone sets the spacing.
 
-To restyle the boxed appearance, override the `--table-boxed-*` tokens; the component maps them
-onto the working tokens when `appearance` is `boxed`.
+The colours that differ between the appearances are a token per appearance,
+`--table-open-<thing>` and `--table-boxed-<thing>` (`--table-open-row-hover-background`); the
+table takes its appearance's token into its own value, `--_<thing>` (`--_row-hover-background`).
+Colours that do not differ are one token (`--table-accent-color`).
 
 ## Overriding styles
 
-Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `overrides` layer:
+Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `overrides` layer,
+declared after the kit's (the README's "Styling: layers and overrides"). For one table, set the
+table's own values, `--_<thing>`:
 
 ```css
 @layer component, overrides;
 
 @layer overrides {
-  /* Colour: retarget the theme aliases the module reads. */
+  /* Colour: the table's own values, which it otherwise takes from the theme's tokens. */
   [data-ui='table'].my-table {
-    --table-header-background: var(--primary-2);
-    --table-row-hover-background: var(--primary-3);
+    --_header-background: var(--primary-2);
+    --_row-hover-background: var(--primary-3);
   }
 
   /* Structure: the same way. */
-  [data-ui='table'][data-density='compact'] {
-    --table-row-height: 32px;
+  [data-ui='table'].my-table[data-density='compact'] {
+    --_row-height: 32px;
   }
 
-  /* A project-specific tone. */
+  /* A project-specific tone: a row's own background. */
   [data-ui='table-row'][data-tone='maintenance'] {
-    --table-row-background: var(--orange-3);
+    --_row-background: var(--orange-3);
   }
 }
 ```
@@ -353,20 +355,20 @@ can change them for every table at once:
 }
 ```
 
-| What the table uses | Theme tokens it is set from |
+| The table's own value | Theme tokens it is set from |
 |---|---|
-| `--table-row-height` | `--table-normal-row-height` 48px · `--table-compact-row-height` 36px · `--table-comfortable-row-height` 56px |
-| `--table-cell-padding-x` | `--table-normal-cell-padding-x` 12px · `--table-compact-cell-padding-x` 8px · `--table-comfortable-cell-padding-x` 16px |
-| `--table-font-size` | `--table-normal-font-size` 14px · `--table-compact-font-size` 13px · `--table-comfortable-font-size` 14px |
-| `--table-header-font-size` | `--table-open-header-font-size` 14px · `--table-boxed-header-font-size` 13px |
-| `--table-header-letter-spacing` | `--table-open-header-letter-spacing` 0.4px · `--table-boxed-header-letter-spacing` 0.02em |
-| `--table-cell-font-weight` | `--table-open-cell-font-weight` 400 · `--table-boxed-cell-font-weight` 500 |
-| `--table-radius` | `--table-open-radius` 0px · `--table-boxed-radius` 4px |
+| `--_row-height` | `--table-normal-row-height` 48px · `--table-compact-row-height` 36px · `--table-comfortable-row-height` 56px |
+| `--_cell-padding-x` | `--table-normal-cell-padding-x` 12px · `--table-compact-cell-padding-x` 8px · `--table-comfortable-cell-padding-x` 16px |
+| `--_font-size` | `--table-normal-font-size` 14px · `--table-compact-font-size` 13px · `--table-comfortable-font-size` 14px |
+| `--_header-font-size` | `--table-open-header-font-size` 14px · `--table-boxed-header-font-size` 13px |
+| `--_header-letter-spacing` | `--table-open-header-letter-spacing` 0.4px · `--table-boxed-header-letter-spacing` 0.02em |
+| `--_cell-font-weight` | `--table-open-cell-font-weight` 400 · `--table-boxed-cell-font-weight` 500 |
+| `--_radius` | `--table-open-radius` 0px · `--table-boxed-radius` 4px |
 | `--table-border-width`, `--table-utility-width` | used as they are: 1px, 40px |
-| `--table-sticky-offset` | used as it is: 0px. How far below the top of the screen a sticky header rests |
+| `--_sticky-offset` | `--table-sticky-offset` 0px, or the table's `stickyOffset`: how far below the top of the screen a sticky header rests |
 
-Change a theme token to change every table of that density or appearance. Set the left-hand
-name on one table (as in the block above) to change only that table.
+Change a theme token to change every table of that density or appearance. Set the table's own
+value, the left-hand name, on one table (as in the block above) to change only that table.
 
 ## Without React
 
