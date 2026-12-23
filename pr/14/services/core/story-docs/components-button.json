@@ -297,7 +297,7 @@
             },
             "</Button>;"
           ],
-          "description": "A product changes a button by setting the values the button reads, in a layer of its own named\nafter the kit's. Here the product's stylesheet makes one button taller and green:\n\n```css\n@layer component, overrides;\n\n@layer overrides {\n  [data-ui=\"button\"].product-confirm {\n    --button-height: 56px;\n    --button-background-color: var(--green-9);\n    --button-border-color: var(--green-9);\n    --button-text-color: var(--white-1);\n  }\n}\n```\n\n`data-ui=\"button\"` is the button's name for styling and does not change between versions. The\nhover and active colours are set the same way."
+          "description": "A product changes one button by setting the button's own values (`--_<thing>`) in a layer of its\nown, declared after the kit's. Here the product's stylesheet makes a button taller and green,\nwhatever its design:\n\n```css\n@layer component, overrides;\n\n@layer overrides {\n  [data-ui=\"button\"].product-confirm {\n    --_height: 56px;\n    --_background-color: var(--green-9);\n    --_border-color: var(--green-9);\n    --_text-color: var(--white-1);\n  }\n}\n```\n\n`data-ui=\"button\"` is the button's name for styling and does not change between versions. The\nhover and active colours are set the same way. To change every button of a design, set the\ntheme's tokens instead (`--button-secondary-background-color`)."
         },
         "components-button--pressed": {
           "id": "components-button--pressed",

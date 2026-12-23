@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{d as t,f as n,k as r,p as i,u as a}from"./iframe-CF2-auOK.js";import{n as o,t as s}from"./RepoDoc-CHass0FH.js";var c;function l(){return(l=e((()=>{c=`# Tables in Figma — the generator, and how to use it
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{d as t,f as n,k as r,p as i,u as a}from"./iframe-rKdkXYo9.js";import{n as o,t as s}from"./RepoDoc-Shhza1vX.js";var c;function l(){return(l=e((()=>{c=`# Tables in Figma — the generator, and how to use it
 
 A table in Figma is built from **the same JSON schema that drives the table in code**. A script
 in this repository, the generator, reads a schema and some sample rows and writes a second

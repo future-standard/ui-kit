@@ -819,24 +819,26 @@ equal width line up their labels whatever each label&#39;s length.</div>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A product changes a button by setting the values the button reads, in a layer of its own named
-after the kit&#39;s. Here the product&#39;s stylesheet makes one button taller and green:
+              <div class="hint">A product changes one button by setting the button&#39;s own values (`--_&lt;thing&gt;`) in a layer of its
+own, declared after the kit&#39;s. Here the product&#39;s stylesheet makes a button taller and green,
+whatever its design:
 
 ```css
 @layer component, overrides;
 
 @layer overrides {
   [data-ui=&quot;button&quot;].product-confirm {
-    --button-height: 56px;
-    --button-background-color: var(--green-9);
-    --button-border-color: var(--green-9);
-    --button-text-color: var(--white-1);
+    --_height: 56px;
+    --_background-color: var(--green-9);
+    --_border-color: var(--green-9);
+    --_text-color: var(--white-1);
   }
 }
 ```
 
 `data-ui=&quot;button&quot;` is the button&#39;s name for styling and does not change between versions. The
-hover and active colours are set the same way.</div>
+hover and active colours are set the same way. To change every button of a design, set the
+theme&#39;s tokens instead (`--button-secondary-background-color`).</div>
               <pre><code>const Customised = () =&gt; &lt;Button onClick={fn()}&gt;Confirm&lt;/Button&gt;;</code></pre>
               
             </div>
