@@ -1,0 +1,561 @@
+{
+  "components": {
+    "components-table-cells": {
+      "id": "components-table-cells",
+      "name": "DataTable as (props: Props & CellSettings) => ReturnType<typeof DataTable>",
+      "path": "./packages/table/src/TableCells.stories.tsx",
+      "import": "import { DataTable } from '@future-standard-ui/table';\nimport { clips } from './stories.shared';",
+      "stories": {
+        "components-table-cells--default": {
+          "id": "components-table-cells--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'Preview',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        {\n          id: 'name',\n          header: 'Clip',\n          emphasis: 'high',\n          cell: { type: 'link', options: { action: 'open-clip' } },\n        },\n        { id: 'camera', header: 'Camera', accessor: 'camera.name' },\n        {\n          id: 'status',\n          header: 'Status',\n          cell: { type: 'status', options: { tones: statusTones, variant: 'badge' } },\n        },\n        { id: 'start', header: 'Started', cell: { type: 'timestamp' } },\n        { id: 'durationSec', header: 'Length', align: 'end', cell: { type: 'duration' } },\n        { id: 'sizeBytes', header: 'Size', align: 'end', cell: { type: 'bytes' } },\n        {\n          id: 'actions',\n          header: 'Actions',\n          cell: {\n            type: 'actions',\n            options: {\n              actions: [\n                { id: 'play', label: 'Play', icon: 'play' },\n                { id: 'delete', label: 'Delete', icon: 'delete', iconOnly: true, design: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'Preview',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        {\n          id: 'name',\n          header: 'Clip',\n          emphasis: 'high',\n          cell: { type: 'link', options: { action: 'open-clip' } },\n        },\n        { id: 'camera', header: 'Camera', accessor: 'camera.name' },\n        {\n          id: 'status',\n          header: 'Status',\n          cell: { type: 'status', options: { tones: statusTones, variant: 'badge' } },\n        },\n        { id: 'start', header: 'Started', cell: { type: 'timestamp' } },\n        { id: 'durationSec', header: 'Length', align: 'end', cell: { type: 'duration' } },\n        { id: 'sizeBytes', header: 'Size', align: 'end', cell: { type: 'bytes' } },\n        {\n          id: 'actions',\n          header: 'Actions',\n          cell: {\n            type: 'actions',\n            options: {\n              actions: [\n                { id: 'play', label: 'Play', icon: 'play' },\n                { id: 'delete', label: 'Delete', icon: 'delete', iconOnly: true, design: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A table of clips using the cells most screens need: a picture, a link, a status, a time, a\nlength, a size and a row of actions. The controls are the settings the cells are made with.",
+          "warning": "Incomplete snippet: `...callbacks()`, `statusTones` could not be resolved statically."
+        },
+        "components-table-cells--text": {
+          "id": "components-table-cells--text",
+          "name": "Text",
+          "snippet": "const Text = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'text' },\n        {\n          id: 'note',\n          header: 'truncate',\n          cell: { type: 'truncate', options: { maxWidth: '160px' } },\n        },\n        {\n          id: 'summary',\n          header: 'multiline',\n          cell: {\n            type: 'multiline',\n            options: {\n              lines: [\n                { accessor: 'name', emphasis: 'high' },\n                { accessor: 'camera.name', emphasis: 'low', prefix: 'Camera: ' },\n              ],\n            },\n          },\n        },\n        {\n          id: 'pair',\n          header: 'composite',\n          cell: {\n            type: 'composite',\n            options: {\n              parts: [\n                { accessor: 'frames', unit: 'f' },\n                { accessor: 'durationSec', label: 'Len' },\n              ],\n            },\n          },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const Text = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'text' },\n        {\n          id: 'note',\n          header: 'truncate',\n          cell: { type: 'truncate', options: { maxWidth: '160px' } },\n        },\n        {\n          id: 'summary',\n          header: 'multiline',\n          cell: {\n            type: 'multiline',\n            options: {\n              lines: [\n                { accessor: 'name', emphasis: 'high' },\n                { accessor: 'camera.name', emphasis: 'low', prefix: 'Camera: ' },\n              ],\n            },\n          },\n        },\n        {\n          id: 'pair',\n          header: 'composite',\n          cell: {\n            type: 'composite',\n            options: {\n              parts: [\n                { accessor: 'frames', unit: 'f' },\n                { accessor: 'durationSec', label: 'Len' },\n              ],\n            },\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`text` is the cell a column gets when it names none. `truncate` cuts long text to a width,\n`multiline` stacks several values of the row, and `composite` puts several on one line.",
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        },
+        "components-table-cells--numbers": {
+          "id": "components-table-cells--numbers",
+          "name": "Numbers",
+          "snippet": "const Numbers = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'frames',\n          header: 'number',\n          align: 'end',\n          cell: { type: 'number', options: { unit: 'f' } },\n        },\n        { id: 'sizeBytes', header: 'bytes', align: 'end', cell: { type: 'bytes' } },\n        { id: 'durationSec', header: 'duration', align: 'end', cell: { type: 'duration' } },\n        {\n          id: 'storage',\n          header: 'progress',\n          accessor: 'storage.used',\n          cell: {\n            type: 'progress',\n            options: {\n              maxAccessor: 'storage.total',\n              label: 'Storage used',\n              thresholds: [\n                { from: 0, tone: 'success' },\n                { from: 75, tone: 'warning' },\n                { from: 90, tone: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const Numbers = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'frames',\n          header: 'number',\n          align: 'end',\n          cell: { type: 'number', options: { unit: 'f' } },\n        },\n        { id: 'sizeBytes', header: 'bytes', align: 'end', cell: { type: 'bytes' } },\n        { id: 'durationSec', header: 'duration', align: 'end', cell: { type: 'duration' } },\n        {\n          id: 'storage',\n          header: 'progress',\n          accessor: 'storage.used',\n          cell: {\n            type: 'progress',\n            options: {\n              maxAccessor: 'storage.total',\n              label: 'Storage used',\n              thresholds: [\n                { from: 0, tone: 'success' },\n                { from: 75, tone: 'warning' },\n                { from: 90, tone: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`number` follows the locale and can carry a unit; `bytes` and `duration` choose their own\nunits; `progress` is a bar against a maximum, toned by thresholds.",
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        },
+        "components-table-cells--dates-and-times": {
+          "id": "components-table-cells--dates-and-times",
+          "name": "Dates and times",
+          "snippet": "const DatesAndTimes = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'start', header: 'timestamp', cell: { type: 'timestamp' } },\n        {\n          id: 'started',\n          header: 'date, then how long ago',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'relative' } },\n        },\n        {\n          id: 'day',\n          header: 'date only',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'none' } },\n        },\n        {\n          id: 'ago',\n          header: 'how long ago',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'relative' } },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const DatesAndTimes = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'start', header: 'timestamp', cell: { type: 'timestamp' } },\n        {\n          id: 'started',\n          header: 'date, then how long ago',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'relative' } },\n        },\n        {\n          id: 'day',\n          header: 'date only',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'none' } },\n        },\n        {\n          id: 'ago',\n          header: 'how long ago',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'relative' } },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`timestamp` shows a time, a date, or how long ago, on one line or two. The examples treat\nnoon on 3 September 2026 as now.",
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        },
+        "components-table-cells--status-and-flags": {
+          "id": "components-table-cells--status-and-flags",
+          "name": "Status and flags",
+          "snippet": "const StatusAndFlags = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'state',\n          header: 'status',\n          accessor: 'status',\n          cell: { type: 'status', options: { tones: statusTones } },\n        },\n        {\n          id: 'status',\n          header: 'status, as a badge',\n          cell: {\n            type: 'status',\n            options: {\n              tones: statusTones,\n              labels: { failed: 'Failed to process' },\n              variant: 'badge',\n            },\n          },\n        },\n        {\n          id: 'starred',\n          header: 'boolean',\n          cell: { type: 'boolean', options: { yes: 'Starred' } },\n        },\n        {\n          id: 'kind',\n          header: 'icon',\n          cell: {\n            type: 'icon',\n            options: { icons: { video: 'play', snapshot: 'camera' }, labels: { video: 'Video' } },\n          },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const StatusAndFlags = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'state',\n          header: 'status',\n          accessor: 'status',\n          cell: { type: 'status', options: { tones: statusTones } },\n        },\n        {\n          id: 'status',\n          header: 'status, as a badge',\n          cell: {\n            type: 'status',\n            options: {\n              tones: statusTones,\n              labels: { failed: 'Failed to process' },\n              variant: 'badge',\n            },\n          },\n        },\n        {\n          id: 'starred',\n          header: 'boolean',\n          cell: { type: 'boolean', options: { yes: 'Starred' } },\n        },\n        {\n          id: 'kind',\n          header: 'icon',\n          cell: {\n            type: 'icon',\n            options: { icons: { video: 'play', snapshot: 'camera' }, labels: { video: 'Video' } },\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`status` maps a value to a tone and a label, as a dot or a badge. `boolean` shows a yes or a\nno, and `icon` maps a value to one of the icons the cells were made with.",
+          "warning": "Incomplete snippet: `...callbacks()`, `statusTones` could not be resolved statically."
+        },
+        "components-table-cells--pictures-and-links": {
+          "id": "components-table-cells--pictures-and-links",
+          "name": "Pictures and links",
+          "snippet": "const PicturesAndLinks = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'thumbnail',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        {\n          id: 'still',\n          header: 'thumbnail, 4 by 3',\n          accessor: 'thumb',\n          cell: { type: 'thumbnail', options: { aspectRatio: '4/3', width: 48 } },\n        },\n        {\n          id: 'camera',\n          header: 'link to a URL',\n          accessor: 'camera.name',\n          cell: { type: 'link', options: { href: '/cameras/{camera.id}/overview' } },\n        },\n        {\n          id: 'open',\n          header: 'link that reports an action',\n          accessor: 'name',\n          cell: { type: 'link', options: { action: 'open-clip' } },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const PicturesAndLinks = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'thumbnail',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        {\n          id: 'still',\n          header: 'thumbnail, 4 by 3',\n          accessor: 'thumb',\n          cell: { type: 'thumbnail', options: { aspectRatio: '4/3', width: 48 } },\n        },\n        {\n          id: 'camera',\n          header: 'link to a URL',\n          accessor: 'camera.name',\n          cell: { type: 'link', options: { href: '/cameras/{camera.id}/overview' } },\n        },\n        {\n          id: 'open',\n          header: 'link that reports an action',\n          accessor: 'name',\n          cell: { type: 'link', options: { action: 'open-clip' } },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`thumbnail` is a picture at a fixed size, with a placeholder when there is none or it does not\nload; the placeholder shows the `no-image` icon when the screen supplies one. `link` goes to a\nURL made from the row, or reports an action for the screen to handle.",
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        },
+        "components-table-cells--row-lines": {
+          "id": "components-table-cells--row-lines",
+          "name": "Row lines",
+          "snippet": "const RowLines = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [lineColumns.thumb, lineColumns.kind, lineColumns.name, lineColumns.status],\n    }}\n  />\n);",
+          "template": [
+            "const RowLines = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [lineColumns.thumb, lineColumns.kind, lineColumns.name, lineColumns.status],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The line under a row starts at the first text column: the pictures before it, `thumbnail` and\n`icon` cells, draw none, nor do the select and expand columns. A column's `divider` overrides\nthat, in its header too: `true` draws the line under it, `false` leaves it out. In the boxed\nappearance every column draws it.",
+          "warning": "Incomplete snippet: `...callbacks()`, `lineColumns` could not be resolved statically."
+        },
+        "components-table-cells--switches-and-actions": {
+          "id": "components-table-cells--switches-and-actions",
+          "name": "Switches and actions",
+          "snippet": "const SwitchesAndActions = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Clip' },\n        {\n          id: 'enabled',\n          header: 'switch',\n          cell: {\n            type: 'switch',\n            options: { label: 'Enable clip', enabledWhen: { accessor: 'status', not: 'failed' } },\n          },\n        },\n        {\n          id: 'actions',\n          header: 'actions',\n          cell: {\n            type: 'actions',\n            options: {\n              actions: [\n                {\n                  id: 'play',\n                  label: 'Play',\n                  icon: 'play',\n                  visibleWhen: { accessor: 'kind', equals: 'video' },\n                },\n                {\n                  id: 'download',\n                  label: 'Download',\n                  enabledWhen: { accessor: 'status', equals: 'completed' },\n                },\n                { id: 'delete', label: 'Delete', icon: 'delete', iconOnly: true, design: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const SwitchesAndActions = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Clip' },\n        {\n          id: 'enabled',\n          header: 'switch',\n          cell: {\n            type: 'switch',\n            options: { label: 'Enable clip', enabledWhen: { accessor: 'status', not: 'failed' } },\n          },\n        },\n        {\n          id: 'actions',\n          header: 'actions',\n          cell: {\n            type: 'actions',\n            options: {\n              actions: [\n                {\n                  id: 'play',\n                  label: 'Play',\n                  icon: 'play',\n                  visibleWhen: { accessor: 'kind', equals: 'video' },\n                },\n                {\n                  id: 'download',\n                  label: 'Download',\n                  enabledWhen: { accessor: 'status', equals: 'completed' },\n                },\n                { id: 'delete', label: 'Delete', icon: 'delete', iconOnly: true, design: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`switch` and `actions` are the cells a user presses. Neither changes anything itself: each\nreports to `onCellAction`, and a condition on the row can disable or hide a control.",
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        },
+        "components-table-cells--cells-gallery": {
+          "id": "components-table-cells--cells-gallery",
+          "name": "Cells Gallery",
+          "snippet": "const CellsGallery = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'Preview',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        {\n          id: 'still',\n          header: 'Still',\n          accessor: 'thumb',\n          cell: { type: 'thumbnail', options: { aspectRatio: '4/3', width: 48 } },\n        },\n        { id: 'name', header: 'Clip' },\n        {\n          id: 'camera',\n          header: 'Camera',\n          accessor: 'camera.name',\n          cell: {\n            type: 'link',\n            options: { href: '/cameras/{camera.id}/overview', target: '_blank' },\n          },\n        },\n        {\n          id: 'open',\n          header: 'Open',\n          accessor: 'name',\n          // No `action` option: the action is named after the column.\n          cell: { type: 'link' },\n        },\n        {\n          id: 'status',\n          header: 'Status',\n          cell: {\n            type: 'status',\n            options: {\n              tones: { completed: 'success', processing: 'info', failed: 'danger' },\n              labels: { failed: 'Failed to process' },\n              variant: 'badge',\n            },\n          },\n        },\n        {\n          id: 'state',\n          header: 'State',\n          accessor: 'status',\n          cell: { type: 'status', options: { tones: { completed: 'success' } } },\n        },\n        { id: 'start', header: 'Start', cell: { type: 'timestamp', options: { bold: true } } },\n        {\n          id: 'started',\n          header: 'Started',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'relative' } },\n        },\n        {\n          id: 'day',\n          header: 'Day',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'none' } },\n        },\n        {\n          id: 'ago',\n          header: 'Ago',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'relative' } },\n        },\n        {\n          id: 'frames',\n          header: 'Frames',\n          align: 'end',\n          cell: { type: 'number', options: { unit: 'f' } },\n        },\n        { id: 'sizeBytes', header: 'Size', align: 'end', cell: { type: 'bytes' } },\n        { id: 'durationSec', header: 'Length', align: 'end', cell: { type: 'duration' } },\n        {\n          id: 'starred',\n          header: 'Starred',\n          cell: { type: 'boolean', options: { yes: 'Starred' } },\n        },\n        {\n          id: 'summary',\n          header: 'Summary',\n          cell: {\n            type: 'multiline',\n            options: {\n              lines: [\n                { accessor: 'name', emphasis: 'high' },\n                { accessor: 'camera.name', emphasis: 'low', prefix: 'Camera: ' },\n              ],\n            },\n          },\n        },\n        {\n          id: 'pair',\n          header: 'Pair',\n          cell: {\n            type: 'composite',\n            options: {\n              parts: [\n                { accessor: 'frames', unit: 'f' },\n                { accessor: 'durationSec', label: 'Len' },\n              ],\n            },\n          },\n        },\n        {\n          id: 'enabled',\n          header: 'Enabled',\n          cell: {\n            type: 'switch',\n            options: { label: 'Enable clip', enabledWhen: { accessor: 'status', not: 'failed' } },\n          },\n        },\n        {\n          id: 'storage',\n          header: 'Storage',\n          accessor: 'storage.used',\n          cell: {\n            type: 'progress',\n            options: {\n              maxAccessor: 'storage.total',\n              label: 'Storage used',\n              thresholds: [\n                { from: 0, tone: 'success' },\n                { from: 75, tone: 'warning' },\n                { from: 90, tone: 'danger' },\n              ],\n            },\n          },\n        },\n        { id: 'note', header: 'Note', cell: { type: 'truncate', options: { maxWidth: '160px' } } },\n        {\n          id: 'kind',\n          header: 'Kind',\n          cell: {\n            type: 'icon',\n            options: { icons: { video: 'play', snapshot: 'camera' }, labels: { video: 'Video' } },\n          },\n        },\n        {\n          id: 'actions',\n          header: 'Actions',\n          pin: 'end',\n          width: '160px',\n          cell: {\n            type: 'actions',\n            options: {\n              actions: [\n                {\n                  id: 'play',\n                  label: 'Play',\n                  icon: 'play',\n                  visibleWhen: { accessor: 'kind', equals: 'video' },\n                },\n                {\n                  id: 'download',\n                  label: 'Download',\n                  enabledWhen: { accessor: 'status', equals: 'completed' },\n                },\n                { id: 'delete', label: 'Delete', icon: 'delete', iconOnly: true, design: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const CellsGallery = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'Preview',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        {\n          id: 'still',\n          header: 'Still',\n          accessor: 'thumb',\n          cell: { type: 'thumbnail', options: { aspectRatio: '4/3', width: 48 } },\n        },\n        { id: 'name', header: 'Clip' },\n        {\n          id: 'camera',\n          header: 'Camera',\n          accessor: 'camera.name',\n          cell: {\n            type: 'link',\n            options: { href: '/cameras/{camera.id}/overview', target: '_blank' },\n          },\n        },\n        {\n          id: 'open',\n          header: 'Open',\n          accessor: 'name',\n          // No `action` option: the action is named after the column.\n          cell: { type: 'link' },\n        },\n        {\n          id: 'status',\n          header: 'Status',\n          cell: {\n            type: 'status',\n            options: {\n              tones: { completed: 'success', processing: 'info', failed: 'danger' },\n              labels: { failed: 'Failed to process' },\n              variant: 'badge',\n            },\n          },\n        },\n        {\n          id: 'state',\n          header: 'State',\n          accessor: 'status',\n          cell: { type: 'status', options: { tones: { completed: 'success' } } },\n        },\n        { id: 'start', header: 'Start', cell: { type: 'timestamp', options: { bold: true } } },\n        {\n          id: 'started',\n          header: 'Started',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'relative' } },\n        },\n        {\n          id: 'day',\n          header: 'Day',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'date', secondary: 'none' } },\n        },\n        {\n          id: 'ago',\n          header: 'Ago',\n          accessor: 'start',\n          cell: { type: 'timestamp', options: { primary: 'relative' } },\n        },\n        {\n          id: 'frames',\n          header: 'Frames',\n          align: 'end',\n          cell: { type: 'number', options: { unit: 'f' } },\n        },\n        { id: 'sizeBytes', header: 'Size', align: 'end', cell: { type: 'bytes' } },\n        { id: 'durationSec', header: 'Length', align: 'end', cell: { type: 'duration' } },\n        {\n          id: 'starred',\n          header: 'Starred',\n          cell: { type: 'boolean', options: { yes: 'Starred' } },\n        },\n        {\n          id: 'summary',\n          header: 'Summary',\n          cell: {\n            type: 'multiline',\n            options: {\n              lines: [\n                { accessor: 'name', emphasis: 'high' },\n                { accessor: 'camera.name', emphasis: 'low', prefix: 'Camera: ' },\n              ],\n            },\n          },\n        },\n        {\n          id: 'pair',\n          header: 'Pair',\n          cell: {\n            type: 'composite',\n            options: {\n              parts: [\n                { accessor: 'frames', unit: 'f' },\n                { accessor: 'durationSec', label: 'Len' },\n              ],\n            },\n          },\n        },\n        {\n          id: 'enabled',\n          header: 'Enabled',\n          cell: {\n            type: 'switch',\n            options: { label: 'Enable clip', enabledWhen: { accessor: 'status', not: 'failed' } },\n          },\n        },\n        {\n          id: 'storage',\n          header: 'Storage',\n          accessor: 'storage.used',\n          cell: {\n            type: 'progress',\n            options: {\n              maxAccessor: 'storage.total',\n              label: 'Storage used',\n              thresholds: [\n                { from: 0, tone: 'success' },\n                { from: 75, tone: 'warning' },\n                { from: 90, tone: 'danger' },\n              ],\n            },\n          },\n        },\n        { id: 'note', header: 'Note', cell: { type: 'truncate', options: { maxWidth: '160px' } } },\n        {\n          id: 'kind',\n          header: 'Kind',\n          cell: {\n            type: 'icon',\n            options: { icons: { video: 'play', snapshot: 'camera' }, labels: { video: 'Video' } },\n          },\n        },\n        {\n          id: 'actions',\n          header: 'Actions',\n          pin: 'end',\n          width: '160px',\n          cell: {\n            type: 'actions',\n            options: {\n              actions: [\n                {\n                  id: 'play',\n                  label: 'Play',\n                  icon: 'play',\n                  visibleWhen: { accessor: 'kind', equals: 'video' },\n                },\n                {\n                  id: 'download',\n                  label: 'Download',\n                  enabledWhen: { accessor: 'status', equals: 'completed' },\n                },\n                { id: 'delete', label: 'Delete', icon: 'delete', iconOnly: true, design: 'danger' },\n              ],\n            },\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        },
+        "components-table-cells--picture-that-fails-to-load": {
+          "id": "components-table-cells--picture-that-fails-to-load",
+          "name": "Picture that fails to load",
+          "snippet": "const PictureThatFailsToLoad = () => (\n  <DataTable\n    data={clips}\n    locale=\"en-GB\"\n    timeZone=\"UTC\"\n    placeholder=\"—\"\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'Preview',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        { id: 'name', header: 'Clip' },\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const PictureThatFailsToLoad = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={clips}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"en-GB\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"UTC\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"—\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        {\n          id: 'thumb',\n          header: 'Preview',\n          cell: { type: 'thumbnail', options: { altAccessor: 'name' } },\n        },\n        { id: 'name', header: 'Clip' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "locale",
+                "timeZone",
+                "placeholder",
+                "schema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `...callbacks()` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
