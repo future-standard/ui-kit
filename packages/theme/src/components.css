@@ -68,8 +68,8 @@
   --button-focus-ring-width: 2px;
   --button-focus-ring-offset: 2px;
 
-  /* Tables: sizes per density. A table sets its own `--table-row-height`,
-     `--table-cell-padding-x` and `--table-font-size` from the three for its density. */
+  /* Tables: sizes per density. A table sets its own `--_row-height`, `--_cell-padding-x` and
+     `--_font-size` from the three for its density. */
   --table-normal-row-height: 48px;
   --table-normal-cell-padding-x: 12px;
   --table-normal-font-size: 14px;
@@ -82,9 +82,9 @@
   --table-comfortable-cell-padding-x: 16px;
   --table-comfortable-font-size: 14px;
 
-  /* Tables: structure per appearance. A table sets its own `--table-header-font-size`,
-     `--table-header-letter-spacing`, `--table-cell-font-weight` and `--table-radius` from the
-     four for its appearance. */
+  /* Tables: structure per appearance. A table sets its own `--_header-font-size`,
+     `--_header-letter-spacing`, `--_cell-font-weight` and `--_radius` from the four for its
+     appearance. */
   --table-open-header-font-size: 14px;
   --table-open-header-letter-spacing: 0.4px;
   --table-open-cell-font-weight: 400;

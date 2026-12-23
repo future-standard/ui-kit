@@ -308,7 +308,7 @@ order in `.storybook/main.ts`. A link to a document that has no page is shown as
 | `DocsContainer.tsx`, `theme.ts` | Docs pages follow the toolbar's light or dark theme, and so does an example in a window of its own |
 | `guides/` | Markdown documents shown as pages |
 | `baselines.vitest.ts` | Lets a test run read and write the recorded files |
-| `product.css` | A stand-in for a product's stylesheet, for the Button page's example of a product's override |
+| `product.css` | A stand-in for a product's stylesheet, for the Button and Table pages' examples of a product's override |
 | `raw.d.ts` | Lets a stories file import an example's source as text |
 
 `vitest.config.ts` at the root runs the stories in Chromium.

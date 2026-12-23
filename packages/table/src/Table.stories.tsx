@@ -536,6 +536,53 @@ const { data, isLoading } = useDevices({ sorting });
   },
 });
 
+/**
+ * A product changes one table by setting the table's own values (`--_<thing>`) in a layer of its
+ * own, declared after the kit's. Here the product's stylesheet gives a table shorter rows and a
+ * green header and hover, whatever its density and appearance, and its own colour for the rows
+ * the screen marks as a problem (`getRowHints` gives the offline device the `danger` tone):
+ *
+ * ```css
+ * @layer component, overrides;
+ *
+ * @layer overrides {
+ *   [data-ui="table"].product-sites {
+ *     --_row-height: 40px;
+ *     --_header-background: var(--green-a3);
+ *     --_row-hover-background: var(--green-a2);
+ *   }
+ *
+ *   [data-ui="table"].product-sites [data-ui="table-row"][data-tone="danger"] {
+ *     --_row-background: var(--orange-a3);
+ *   }
+ * }
+ * ```
+ *
+ * `data-ui="table"` and the names of the table's parts (`table-row`, `table-header-cell` and the
+ * rest, in the DOM contract) are for styling and do not change between versions. To change every
+ * table, set the theme's tokens instead (`--table-normal-row-height`,
+ * `--table-open-header-background`).
+ */
+export const Customised = meta.story({
+  name: 'Customised by a product',
+  tags: ['!dev'],
+  args: {
+    schema: {
+      rowKey: 'id',
+      columns: [
+        { id: 'name', header: 'Device', emphasis: 'high' },
+        { id: 'site', header: 'Site' },
+        { id: 'status', header: 'Status' },
+      ],
+    },
+    data: devices,
+    getRowHints: rowHints,
+  },
+  parameters: {
+    each: [{}, { className: 'product-sites' }] satisfies Each<Props>,
+  },
+});
+
 // ---- Scenarios: scripted, recorded and compared; not shown on the docs page -------
 //
 // Each one pins down a part of the table's behaviour. `parameters.covers` says which, and heads

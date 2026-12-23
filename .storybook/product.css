@@ -1,5 +1,5 @@
-/* A product's own stylesheet, standing in for one: what the Button page's example "Customised by
-   a product" shows. Nothing else in Storybook uses it.
+/* A product's own stylesheet, standing in for one: what the Button and Table pages' examples
+   "Customised by a product" show. Nothing else in Storybook uses it.
 
    The kit's styles are in the layer `component`. A product names its own layer after it, and
    anything in that layer wins whatever the selectors are: no `!important`, no extra weight. */
@@ -22,5 +22,21 @@
     --_hover-border-color: var(--green-10);
     --_active-background-color: var(--green-10);
     --_active-border-color: var(--green-10);
+  }
+
+  /* A table, the same way: its own values, whatever its density and appearance. */
+  [data-ui="table"].product-sites {
+    /* A size: the table's own row height. */
+    --_row-height: 40px;
+
+    /* Colours: the table's own, which it otherwise takes from its appearance's tokens. */
+    --_header-background: var(--green-a3);
+    --_row-hover-background: var(--green-a2);
+  }
+
+  /* A part, by its name and its state: the rows the screen marks as a problem. A row's
+     background is the row's own value. */
+  [data-ui="table"].product-sites [data-ui="table-row"][data-tone="danger"] {
+    --_row-background: var(--orange-a3);
   }
 }
