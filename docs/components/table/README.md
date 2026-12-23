@@ -321,7 +321,8 @@ Colours that do not differ are one token (`--table-accent-color`).
 
 Target the un-hashed parts from the [DOM contract](./dom-contract.md) in an `overrides` layer,
 declared after the kit's (the README's "Styling: layers and overrides"). For one table, set the
-table's own values, `--_<thing>`:
+table's own values, `--_<thing>`. The Table page's example "Customised by a product" draws a
+table changed this way beside a standard one.
 
 ```css
 @layer component, overrides;
