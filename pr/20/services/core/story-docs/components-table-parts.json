@@ -1,0 +1,60 @@
+{
+  "components": {
+    "components-table-parts": {
+      "id": "components-table-parts",
+      "name": "SiteSections as (props: TableOptions<Device>) => ReturnType<typeof SiteSections>",
+      "path": "./packages/table/src/TableParts.stories.tsx",
+      "import": "import { SiteSections } from '@future-standard-ui/table';\nimport { fn } from 'storybook/test';\nimport { devices } from './stories.shared';",
+      "stories": {
+        "components-table-parts--default": {
+          "id": "components-table-parts--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SiteSections\n    onSortingChange={fn()}\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n      ],\n    }}\n    data={devices}\n    clientSorting\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SiteSections",
+            {
+              "kind": "attr",
+              "arg": "onSortingChange",
+              "text": "\n    onSortingChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clientSorting",
+              "text": "\n    clientSorting",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSortingChange",
+                "schema",
+                "data",
+                "clientSorting"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "One header, and a body for each site. Sorting still works: the header is the usual one."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

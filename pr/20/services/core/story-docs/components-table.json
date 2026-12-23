@@ -1,0 +1,1015 @@
+{
+  "components": {
+    "components-table": {
+      "id": "components-table",
+      "name": "DataTable as (props: Props & Switches) => ReturnType<typeof DataTable>",
+      "path": "./packages/table/src/Table.stories.tsx",
+      "import": "import { DataTable } from '@future-standard-ui/table';\nimport { devices, manyDevices, twoDevices } from './stories.shared';",
+      "stories": {
+        "components-table--default": {
+          "id": "components-table--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n        { id: 'firmware', header: 'Firmware', accessor: 'meta.firmware', emphasis: 'low' },\n      ],\n    }}\n    data={devices}\n    clientSorting\n    renderDrawer={(row: Row<Device>) =>\n      `Firmware ${row.original.meta.firmware}, last seen ${row.original.meta.seen ?? 'never'}`}\n    appearance=\"open\"\n    density=\"normal\"\n    zebra={false}\n    selection={false}\n    expandable={false}\n    grouping={false}\n    stacked\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n        { id: 'firmware', header: 'Firmware', accessor: 'meta.firmware', emphasis: 'low' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clientSorting",
+              "text": "\n    clientSorting",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderDrawer",
+              "text": "\n    renderDrawer={(row: Row<Device>) =>\n      `Firmware ${row.original.meta.firmware}, last seen ${row.original.meta.seen ?? 'never'}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "appearance",
+              "text": "\n    appearance=\"open\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "density",
+              "text": "\n    density=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "zebra",
+              "text": "\n    zebra={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "selection",
+              "text": "\n    selection={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "expandable",
+              "text": "\n    expandable={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "grouping",
+              "text": "\n    grouping={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stacked",
+              "text": "\n    stacked",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "clientSorting",
+                "renderDrawer",
+                "appearance",
+                "density",
+                "zebra",
+                "selection",
+                "expandable",
+                "grouping",
+                "stacked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A schema and the rows are enough for a table. The schema is plain JSON: it names the columns and\nswitches features on. Use the controls to switch one on and see what it adds to the schema.",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--pinned-columns": {
+          "id": "components-table--pinned-columns",
+          "name": "Pinned columns",
+          "snippet": "const PinnedColumns = () => (\n  <DataTable\n    schema={{ rowKey: 'id', columns: wideColumns }}\n    data={devices}\n    clientSorting\n  />\n);",
+          "template": [
+            "const PinnedColumns = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{ rowKey: 'id', columns: wideColumns }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clientSorting",
+              "text": "\n    clientSorting",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "clientSorting"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "A column with `pin` stays put at the start or the end while the others scroll sideways. Here\nthe device stays at the start and the firmware at the end.\n\nThe same schema shows the other things a column says about itself: the group its header sits\nunder (`group`), its alignment, emphasis and width, and that it sorts.",
+          "warning": "Incomplete snippet: `args: callbacks()`, `wideColumns` could not be resolved statically."
+        },
+        "components-table--expandable-rows": {
+          "id": "components-table--expandable-rows",
+          "name": "Expandable rows",
+          "snippet": "const ExpandableRows = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { expandable: { when: { accessor: 'status', not: 'offline' } } },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end' },\n        { id: 'egress', header: 'Out', align: 'end' },\n      ],\n    }}\n    data={devices}\n    renderDrawer={(row: Row<Device>) =>\n      `Firmware ${row.original.meta.firmware}, last seen ${row.original.meta.seen ?? 'never'}`}\n    getRowHints={(row: Row<Device>) =>\n      row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined}\n    initialState={{ expanded: { d1: true } }}\n  />\n);",
+          "template": [
+            "const ExpandableRows = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { expandable: { when: { accessor: 'status', not: 'offline' } } },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end' },\n        { id: 'egress', header: 'Out', align: 'end' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderDrawer",
+              "text": "\n    renderDrawer={(row: Row<Device>) =>\n      `Firmware ${row.original.meta.firmware}, last seen ${row.original.meta.seen ?? 'never'}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "getRowHints",
+              "text": "\n    getRowHints={(row: Row<Device>) =>\n      row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialState",
+              "text": "\n    initialState={{ expanded: { d1: true } }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "renderDrawer",
+                "getRowHints",
+                "initialState"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With `expandable` on, each row has a toggle that opens a drawer under it. What the drawer\nshows is yours (`renderDrawer`): text here, any content in a screen. A table given no\n`renderDrawer` has nothing to open, so its toggles are disabled.\n\n`expandable.when` says which rows can open. The offline device cannot: it keeps its toggle, so\nthe column stays aligned, but the toggle is disabled. That row also carries a hint\n(`getRowHints`), which tones and disables the whole row without styling its cells.",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--active-row": {
+          "id": "components-table--active-row",
+          "name": "Active row",
+          "snippet": "const ActiveRow = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { selection: true },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n      ],\n    }}\n    data={devices}\n    activeRowKey=\"d3\"\n    initialState={{ rowSelection: { d2: true } }}\n  />\n);",
+          "template": [
+            "const ActiveRow = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { selection: true },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeRowKey",
+              "text": "\n    activeRowKey=\"d3\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialState",
+              "text": "\n    initialState={{ rowSelection: { d2: true } }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "activeRowKey",
+                "initialState"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The row open elsewhere on the screen, in a side panel or a quick view, is the active row\n(`activeRowKey`): highlighted, and announced as the current one. The screen holds it, setting\nit when its panel opens and clearing it when it closes. It is not selection: here Concourse B\nis ticked (an accent tint) and Loading dock is open (grey), in the open appearance and the boxed\none.",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--sticky-header": {
+          "id": "components-table--sticky-header",
+          "name": "Sticky header",
+          "snippet": "const StickyHeader = () => (\n  <DataTable\n    schema={{ rowKey: 'id', features: { stickyHeader: true }, columns: wideColumns }}\n    data={manyDevices}\n    stickyOffset=\"48px\"\n  />\n);",
+          "template": [
+            "const StickyHeader = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{ rowKey: 'id', features: { stickyHeader: true }, columns: wideColumns }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={manyDevices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyOffset",
+              "text": "\n    stickyOffset=\"48px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "stickyOffset"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "With `stickyHeader`, the header stays at the top of the screen once the page has scrolled the\ntable that far, and leaves with the table's last row. The table still scrolls sideways in its\nown box, and its pinned columns stay put: scroll the example both ways.\n\n`stickyOffset` is how far below the top of the screen the header rests: the height of a bar\nfixed across the top of the product, 48px here. For every table in a product, set the\ntheme's `--table-sticky-offset` once instead.",
+          "warning": "Incomplete snippet: `args: callbacks()`, `wideColumns` could not be resolved statically."
+        },
+        "components-table--sticky-group-headers": {
+          "id": "components-table--sticky-group-headers",
+          "name": "Sticky group headers",
+          "snippet": "const StickyGroupHeaders = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: {\n        stickyHeader: true,\n        grouping: { by: 'site', stickyGroupHeader: true },\n      },\n      columns: stickyColumns,\n    }}\n    data={manyDevices}\n    stickyOffset=\"48px\"\n  />\n);",
+          "template": [
+            "const StickyGroupHeaders = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: {\n        stickyHeader: true,\n        grouping: { by: 'site', stickyGroupHeader: true },\n      },\n      columns: stickyColumns,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={manyDevices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyOffset",
+              "text": "\n    stickyOffset=\"48px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "stickyOffset"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "`grouping.stickyGroupHeader` keeps each group's header in view as well. It rests under the\ncolumn header when that is sticky, and at the offset when it is not.\n\nA table whose group headers stick to the screen does not scroll sideways by itself, and\npinned columns in it are plain columns. Give it a height (`maxHeight`) if it needs both.",
+          "warning": "Incomplete snippet: `args: callbacks()`, `stickyColumns` could not be resolved statically."
+        },
+        "components-table--sticky-header-inside": {
+          "id": "components-table--sticky-header-inside",
+          "name": "Sticky header, in a table with a height",
+          "snippet": "const StickyHeaderInside = () => (\n  <DataTable\n    schema={{ rowKey: 'id', features: { stickyHeader: true }, columns: stickyColumns }}\n    data={devices}\n    maxHeight=\"180px\"\n  />\n);",
+          "template": [
+            "const StickyHeaderInside = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{ rowKey: 'id', features: { stickyHeader: true }, columns: stickyColumns }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n    maxHeight=\"180px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "maxHeight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Give the table a height (`maxHeight`) and it scrolls inside itself: the header stays at the\ntop of the table, not of the screen.",
+          "warning": "Incomplete snippet: `args: callbacks()`, `stickyColumns` could not be resolved statically."
+        },
+        "components-table--states": {
+          "id": "components-table--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n      ],\n    }}\n    slots={{\n      loading: 'Loading devices…',\n      empty: 'No devices yet',\n      error: 'Could not load devices',\n    }}\n    data={[]}\n  />\n);",
+          "template": [
+            "const States = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        { id: 'status', header: 'Status' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "slots",
+              "text": "\n    slots={{\n      loading: 'Loading devices…',\n      empty: 'No devices yet',\n      error: 'Could not load devices',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "slots",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Loading, no rows, and an error, each with your own content in `slots`. With no rows the state\ntakes the rows' place; while rows are shown, loading is laid over them.",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--responsive": {
+          "id": "components-table--responsive",
+          "name": "Responsive",
+          "snippet": "const Responsive = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { stacked: { below: 'sm' } },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        {\n          id: 'traffic',\n          header: 'Traffic',\n          visibleUntil: 'md',\n          cell: {\n            type: 'composite',\n            options: {\n              separator: '/',\n              parts: [\n                { accessor: 'ingress', label: 'In' },\n                { accessor: 'egress', label: 'Out' },\n              ],\n            },\n          },\n        },\n        { id: 'ingress', header: 'In', align: 'end', visibleFrom: 'md' },\n        { id: 'egress', header: 'Out', align: 'end', visibleFrom: 'md' },\n      ],\n    }}\n    data={devices}\n  />\n);",
+          "template": [
+            "const Responsive = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { stacked: { below: 'sm' } },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        { id: 'site', header: 'Site' },\n        {\n          id: 'traffic',\n          header: 'Traffic',\n          visibleUntil: 'md',\n          cell: {\n            type: 'composite',\n            options: {\n              separator: '/',\n              parts: [\n                { accessor: 'ingress', label: 'In' },\n                { accessor: 'egress', label: 'Out' },\n              ],\n            },\n          },\n        },\n        { id: 'ingress', header: 'In', align: 'end', visibleFrom: 'md' },\n        { id: 'egress', header: 'Out', align: 'end', visibleFrom: 'md' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "The table answers to the width of what it is in, not of the window. A column can be shown from\na breakpoint up (`visibleFrom`) or only below one (`visibleUntil`): here In and Out are one\ncombined column until there is room for two. Below `stacked.below` each row becomes a card.\n\nDrag the edge of the box to change its width, or press a button above it to jump to a width in\neach range.",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--server-sorting": {
+          "id": "components-table--server-sorting",
+          "name": "Sorted by a server",
+          "snippet": "const ServerSorting = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'site', header: 'Site', sortable: true },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n      ],\n    }}\n    data={devices}\n    state={{ sorting: [] }}\n    slots={{ loading: 'Loading devices…' }}\n  />\n);",
+          "template": [
+            "const ServerSorting = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'site', header: 'Site', sortable: true },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "state",
+              "text": "\n    state={{ sorting: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "slots",
+              "text": "\n    slots={{ loading: 'Loading devices…' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "state",
+                "slots"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "When a server sorts the rows, the screen holds the sort: pass it in `state` and the table\nstops sorting for itself. A click on a header is only reported (`onSortingChange`). The screen\nasks the server for the rows in that order, shows the table as loading meanwhile, and passes\nthe new rows when they arrive.\n\nThe table never talks to a server, so none is needed to show this. In this example Storybook\nplays the screen and the server: click a header and the rows come back sorted after a moment.",
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--sorting": {
+          "id": "components-table--sorting",
+          "name": "Sorting",
+          "snippet": "const Sorting = () => (\n  <DataTable\n    schema={{\n      id: 'devices',\n      rowKey: 'id',\n      features: { zebra: true, density: 'compact', stickyHeader: true },\n      columns: [\n        ...deviceColumns,\n        { id: 'seen', header: 'Seen', accessor: 'meta.seen', cell: { type: 'not-registered' } },\n      ],\n    }}\n    data={devices}\n    clientSorting\n    maxHeight=\"320px\"\n  />\n);",
+          "template": [
+            "const Sorting = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      id: 'devices',\n      rowKey: 'id',\n      features: { zebra: true, density: 'compact', stickyHeader: true },\n      columns: [\n        ...deviceColumns,\n        { id: 'seen', header: 'Seen', accessor: 'meta.seen', cell: { type: 'not-registered' } },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "clientSorting",
+              "text": "\n    clientSorting",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n    maxHeight=\"320px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "clientSorting",
+                "maxHeight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically."
+        },
+        "components-table--selection-expansion": {
+          "id": "components-table--selection-expansion",
+          "name": "Selection Expansion",
+          "snippet": "const SelectionExpansion = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: {\n        selection: true,\n        expandable: { when: { accessor: 'status', not: 'offline' } },\n      },\n      columns: deviceColumns.slice(0, 3),\n    }}\n    data={devices}\n    labels={{\n      selectAll: 'Select every device',\n      selectRow: (row) => `Select ${(row.original as Device).name}`,\n      expandRow: 'Show details',\n      collapseRow: 'Hide details',\n      expandColumn: 'Details',\n    }}\n    getRowHints={(row: Row<Device>) =>\n      row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined}\n    renderDrawer={(row: Row<Device>) => `Firmware ${row.original.meta.firmware}`}\n  />\n);",
+          "template": [
+            "const SelectionExpansion = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: {\n        selection: true,\n        expandable: { when: { accessor: 'status', not: 'offline' } },\n      },\n      columns: deviceColumns.slice(0, 3),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "labels",
+              "text": "\n    labels={{\n      selectAll: 'Select every device',\n      selectRow: (row) => `Select ${(row.original as Device).name}`,\n      expandRow: 'Show details',\n      collapseRow: 'Hide details',\n      expandColumn: 'Details',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "getRowHints",
+              "text": "\n    getRowHints={(row: Row<Device>) =>\n      row.original.status === 'offline' ? ({ tone: 'danger', state: 'disabled' } as const) : undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderDrawer",
+              "text": "\n    renderDrawer={(row: Row<Device>) => `Firmware ${row.original.meta.firmware}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "labels",
+                "getRowHints",
+                "renderDrawer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns`, `Device` could not be resolved statically."
+        },
+        "components-table--grouping": {
+          "id": "components-table--grouping",
+          "name": "Grouping",
+          "snippet": "const Grouping = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: {\n        selection: true,\n        grouping: { by: 'site', collapsible: true, stickyGroupHeader: true },\n        stickyHeader: true,\n      },\n      columns: deviceColumns.slice(0, 4),\n    }}\n    data={devices}\n    renderGroupHeader={(group: RowGroup<Device>) => `Site: ${String(group.value)}`}\n    maxHeight=\"320px\"\n  />\n);",
+          "template": [
+            "const Grouping = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: {\n        selection: true,\n        grouping: { by: 'site', collapsible: true, stickyGroupHeader: true },\n        stickyHeader: true,\n      },\n      columns: deviceColumns.slice(0, 4),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderGroupHeader",
+              "text": "\n    renderGroupHeader={(group: RowGroup<Device>) => `Site: ${String(group.value)}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n    maxHeight=\"320px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "renderGroupHeader",
+                "maxHeight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically."
+        },
+        "components-table--grouping-static": {
+          "id": "components-table--grouping-static",
+          "name": "Grouping Static",
+          "snippet": "const GroupingStatic = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { grouping: { by: 'site' } },\n      columns: deviceColumns.slice(0, 2),\n    }}\n    data={devices}\n  />\n);",
+          "template": [
+            "const GroupingStatic = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { grouping: { by: 'site' } },\n      columns: deviceColumns.slice(0, 2),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically."
+        },
+        "components-table--pinned-contained": {
+          "id": "components-table--pinned-contained",
+          "name": "Pinned Contained",
+          "snippet": "const PinnedContained = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { selection: true, expandable: true, stickyHeader: true },\n      columns: pinnedColumns,\n    }}\n    data={twoDevices}\n    initialState={{ columnVisibility: { egress: false } }}\n    maxHeight=\"240px\"\n  />\n);",
+          "template": [
+            "const PinnedContained = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { selection: true, expandable: true, stickyHeader: true },\n      columns: pinnedColumns,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={twoDevices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialState",
+              "text": "\n    initialState={{ columnVisibility: { egress: false } }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n    maxHeight=\"240px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "initialState",
+                "maxHeight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `pinnedColumns` could not be resolved statically."
+        },
+        "components-table--appearance-boxed": {
+          "id": "components-table--appearance-boxed",
+          "name": "Appearance Boxed",
+          "snippet": "const AppearanceBoxed = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { appearance: 'boxed', selection: true },\n      columns: deviceColumns.slice(0, 2),\n    }}\n    data={twoDevices}\n  />\n);",
+          "template": [
+            "const AppearanceBoxed = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { appearance: 'boxed', selection: true },\n      columns: deviceColumns.slice(0, 2),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={twoDevices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically."
+        },
+        "components-table--sticky-offset": {
+          "id": "components-table--sticky-offset",
+          "name": "Sticky Offset",
+          "snippet": "const StickyOffset = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { selection: true, stickyHeader: true },\n      columns: pinnedColumns,\n    }}\n    data={twoDevices}\n    stickyOffset=\"56px\"\n  />\n);",
+          "template": [
+            "const StickyOffset = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { selection: true, stickyHeader: true },\n      columns: pinnedColumns,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={twoDevices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "stickyOffset",
+              "text": "\n    stickyOffset=\"56px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "stickyOffset"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `pinnedColumns` could not be resolved statically."
+        },
+        "components-table--status-states": {
+          "id": "components-table--status-states",
+          "name": "Status States",
+          "snippet": "const StatusStates = () => (\n  <DataTable\n    schema={{ rowKey: 'id', columns: deviceColumns.slice(0, 2) }}\n    data={[]}\n    status=\"loading\"\n    slots={{ loading: 'Loading devices', empty: 'No devices yet', error: 'Could not load devices' }}\n  />\n);",
+          "template": [
+            "const StatusStates = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{ rowKey: 'id', columns: deviceColumns.slice(0, 2) }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "slots",
+              "text": "\n    slots={{ loading: 'Loading devices', empty: 'No devices yet', error: 'Could not load devices' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "status",
+                "slots"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically."
+        },
+        "components-table--stacked-composite": {
+          "id": "components-table--stacked-composite",
+          "name": "Stacked Composite",
+          "snippet": "const StackedComposite = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      features: { stacked: { below: 'sm' }, selection: true, expandable: true },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        {\n          id: 'traffic',\n          header: 'Traffic',\n          visibleUntil: 'lg',\n          cell: {\n            type: 'composite',\n            options: {\n              separator: '/',\n              parts: [\n                { accessor: 'ingress', label: 'In', unit: 'veh' },\n                { accessor: 'egress', label: 'Out', unit: 'veh' },\n              ],\n            },\n          },\n        },\n        { id: 'ingress', header: 'In', align: 'end', visibleFrom: 'lg' },\n        { id: 'egress', header: 'Out', align: 'end', visibleFrom: 'lg' },\n      ],\n    }}\n    data={devices.slice(0, 3)}\n    renderDrawer={(row: Row<Device>) => `Last seen ${row.original.meta.seen ?? 'never'}`}\n  />\n);",
+          "template": [
+            "const StackedComposite = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      features: { stacked: { below: 'sm' }, selection: true, expandable: true },\n      columns: [\n        { id: 'name', header: 'Device', emphasis: 'high' },\n        {\n          id: 'traffic',\n          header: 'Traffic',\n          visibleUntil: 'lg',\n          cell: {\n            type: 'composite',\n            options: {\n              separator: '/',\n              parts: [\n                { accessor: 'ingress', label: 'In', unit: 'veh' },\n                { accessor: 'egress', label: 'Out', unit: 'veh' },\n              ],\n            },\n          },\n        },\n        { id: 'ingress', header: 'In', align: 'end', visibleFrom: 'lg' },\n        { id: 'egress', header: 'Out', align: 'end', visibleFrom: 'lg' },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices.slice(0, 3)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderDrawer",
+              "text": "\n    renderDrawer={(row: Row<Device>) => `Last seen ${row.original.meta.seen ?? 'never'}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "renderDrawer"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--controlled-sorting": {
+          "id": "components-table--controlled-sorting",
+          "name": "Controlled Sorting",
+          "snippet": "const ControlledSorting = () => (\n  <DataTable\n    schema={{ rowKey: 'id', columns: deviceColumns.slice(0, 2) }}\n    data={devices}\n    state={{ sorting: [] }}\n  />\n);",
+          "template": [
+            "const ControlledSorting = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{ rowKey: 'id', columns: deviceColumns.slice(0, 2) }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "state",
+              "text": "\n    state={{ sorting: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "state"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically."
+        },
+        "components-table--server-sorting-steps": {
+          "id": "components-table--server-sorting-steps",
+          "name": "Server Sorting Steps",
+          "snippet": "const ServerSortingSteps = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'site', header: 'Site', sortable: true },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n      ],\n    }}\n    data={devices}\n    state={{ sorting: [] }}\n    slots={{ loading: 'Loading devices…' }}\n  />\n);",
+          "template": [
+            "const ServerSortingSteps = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device', sortable: true, emphasis: 'high' },\n        { id: 'site', header: 'Site', sortable: true },\n        { id: 'status', header: 'Status' },\n        { id: 'ingress', header: 'In', align: 'end', sortable: true },\n        { id: 'egress', header: 'Out', align: 'end', sortable: true },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={devices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "state",
+              "text": "\n    state={{ sorting: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "slots",
+              "text": "\n    slots={{ loading: 'Loading devices…' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "state",
+                "slots"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        },
+        "components-table--custom-cells": {
+          "id": "components-table--custom-cells",
+          "name": "Custom Cells",
+          "snippet": "const CustomCells = () => (\n  <DataTable\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device' },\n        { id: 'status', header: 'Status', cell: { type: 'shout' } },\n      ],\n    }}\n    data={twoDevices}\n    cells={{ shout: ({ value }) => String(value).toUpperCase() }}\n  />\n);",
+          "template": [
+            "const CustomCells = () => (\n  <DataTable",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      rowKey: 'id',\n      columns: [\n        { id: 'name', header: 'Device' },\n        { id: 'status', header: 'Status', cell: { type: 'shout' } },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={twoDevices}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cells",
+              "text": "\n    cells={{ shout: ({ value }) => String(value).toUpperCase() }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "data",
+                "cells"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `args: callbacks()` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,53 @@
+{
+  "v": 1,
+  "docs": {
+    "guides-table--docs": {
+      "id": "guides-table--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-table--docs.json#/components/guides-table--docs/docs/guides-table--docs"
+      },
+      "title": "Guides/Table"
+    },
+    "guides-table-schema--docs": {
+      "id": "guides-table-schema--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-table-schema--docs.json#/components/guides-table-schema--docs/docs/guides-table-schema--docs"
+      },
+      "title": "Guides/Table schema"
+    },
+    "guides-table-schema-quickstart--docs": {
+      "id": "guides-table-schema-quickstart--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-table-schema-quickstart--docs.json#/components/guides-table-schema-quickstart--docs/docs/guides-table-schema-quickstart--docs"
+      },
+      "title": "Guides/Table schema quickstart"
+    },
+    "guides-table-cells--docs": {
+      "id": "guides-table-cells--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-table-cells--docs.json#/components/guides-table-cells--docs/docs/guides-table-cells--docs"
+      },
+      "title": "Guides/Table cells"
+    },
+    "guides-table-dom-contract--docs": {
+      "id": "guides-table-dom-contract--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-table-dom-contract--docs.json#/components/guides-table-dom-contract--docs/docs/guides-table-dom-contract--docs"
+      },
+      "title": "Guides/Table DOM contract"
+    },
+    "guides-tables-in-figma--docs": {
+      "id": "guides-tables-in-figma--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/guides-tables-in-figma--docs.json#/components/guides-tables-in-figma--docs/docs/guides-tables-in-figma--docs"
+      },
+      "title": "Guides/Tables in Figma"
+    }
+  }
+}
