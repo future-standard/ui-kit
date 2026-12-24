@@ -49,7 +49,7 @@ The new kit runs alongside the old one. Before naming anything:
   doing it three ways: `color-scheme` on the product's own `light-theme` / `dark-theme` classes
   (the menu logo went white in dark mode), its own `@font-face` for a family the product also
   declares (V3's text moved by a pixel or two), and page-wide `body` rules. A product next to V3
-  imports the theme's tokens only.
+  imports the theme's tokens only ([the notes](../plans/alongside-v3.md), 2–5).
 
 ## 3. Housekeeping (Phase 0)
 
@@ -221,7 +221,8 @@ Direction is code → Figma; Code Connect is the link back.
 ## 11. Try it in a product
 
 Before a release, swap the component into real screens of a product that keeps the V3 kit, and
-work in cycles until a pass finds nothing new.
+work in cycles until a pass finds nothing new. The table's first run is written up in
+[Using the kit alongside the V3 kit](../plans/alongside-v3.md).
 
 - **The product as it is, with only the component changed.** Its usual back end, a real
   sign-in, every other view untouched. No sample data, stand-in users or blocked requests: they
