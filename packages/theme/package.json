@@ -4,7 +4,10 @@
   "description": "Design tokens as CSS custom properties, light and dark, with the useThemeToggle hook and the plain functions it is built on. Its fonts (Noto Sans, Noto Sans JP, Lato) are a separate import, `@future-standard-ui/theme/fonts.css`.",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/index.ts",
+    "./dist/index.js",
+    "./dist/index.cjs"
   ],
   "exports": {
     ".": {

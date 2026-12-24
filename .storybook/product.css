@@ -6,18 +6,21 @@
 @layer component, overrides;
 
 @layer overrides {
-  /* Through the part's `data-ui` name, which never changes, and the product's own class. */
+  /* Through the part's `data-ui` name, which never changes, and the product's own class. The
+     values are the button's own (`--_<thing>`), so this works whatever the button's design. */
   [data-ui="button"].product-confirm {
-    /* A size: the value the button reads for its height. */
-    --button-height: 56px;
+    /* A size: the button's own height. */
+    --_height: 56px;
 
-    /* Colours: the theme's values the button reads. */
-    --button-background-color: var(--green-9);
-    --button-border-color: var(--green-9);
-    --button-text-color: var(--white-1);
-    --button-hover-background-color: var(--green-10);
-    --button-hover-border-color: var(--green-10);
-    --button-active-background-color: var(--green-10);
-    --button-active-border-color: var(--green-10);
+    /* Colours: the button's own, which it otherwise takes from its design's tokens. */
+    --_background-color: var(--green-9);
+    --_border-color: var(--green-9);
+    --_text-color: var(--white-1);
+    --_gradient-start: var(--green-9);
+    --_gradient-end: var(--green-10);
+    --_hover-background-color: var(--green-10);
+    --_hover-border-color: var(--green-10);
+    --_active-background-color: var(--green-10);
+    --_active-border-color: var(--green-10);
   }
 }
