@@ -1,0 +1,17 @@
+{
+  "components": {
+    "guides-table-cells--docs": {
+      "id": "guides-table-cells--docs",
+      "name": "guides-table-cells--docs",
+      "docs": {
+        "guides-table-cells--docs": {
+          "id": "guides-table-cells--docs",
+          "name": "Docs",
+          "path": "./.storybook/guides/table-cells.mdx",
+          "title": "Guides/Table cells",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport text from '../../docs/components/table/cells.md?raw';\nimport { RepoDoc } from './RepoDoc';\n\n<Meta title='Guides/Table cells' />\n\n<RepoDoc path='docs/components/table/cells.md'>{text}</RepoDoc>\n"
+        }
+      }
+    }
+  }
+}
