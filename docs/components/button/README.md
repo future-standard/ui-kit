@@ -73,7 +73,7 @@ disabled state and the shadow are the same to the pixel in both themes. What dif
 
 The kit briefly had `Button`, `IconButton` and `LoadingButton`, following the old kit's `Button`,
 `ButtonWithIcon`, `ButtonWithLoading` and `IconButton`. They were merged (2026-12-11) on this
-evidence from the cameras product (`mlit-cctv/ui`):
+evidence from a product that uses the V3 kit:
 
 | Old component | Uses | What it adds to `Button` |
 |---|---|---|

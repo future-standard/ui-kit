@@ -17,14 +17,14 @@ Do this before touching a file. Write findings down; they justify decisions late
 - **Read the spec** (Notion feature page) and the **strategy docs** (Foundations, Pitch, CSS pattern).
 - **Read the old implementation** (`../scorer-ui-kit`): props, types, features, and especially
   hacks, TODOs and `biome-ignore` comments. They are the debt list.
-- **Read real usage** (`../mlit-cctv`): every call site, what cell/content kinds are actually used,
+- **Read real usage** (a product that uses the V3 kit): every call site, what cell/content kinds are actually used,
   what consumers fake or override (`nth-child` selectors, `key=` remounts, wrapper components).
   Real usage beats the spec when they disagree.
 - **Check for hidden work**: remote branches, draft PRs, stale scaffolds.
 - **Ask the strategic questions** as a short list with a recommended answer each. Record the
   answers as locked decisions with a one-line *why*.
 
-Table example: 12 call sites in mlit-cctv, 13 distinct cell kinds, 3 screens remounting the table
+Table example: 12 call sites in one product, 13 distinct cell kinds, 3 screens remounting the table
 to work around mount-time state. Those three facts shaped the whole API.
 
 ## 1. Write the plan as a repo document

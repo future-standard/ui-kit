@@ -953,7 +953,7 @@ before we really push this through."
 | 1 | **The plain JS repository is an experiment**, not the official base of the plain JS kit. It may be redone | "for now, I want to consider our vanilla repo an experiment, not our official base for that, as we might re-do it" |
 | 2 | **The button is a scaffold**, not the production button. It is to be removed, or replaced with one ported from the designs and the existing kit and brought up to these standards | "that button was intended to be an example to scaffold around and not the full production version" |
 | 3 | **The table gets a pass** to make sure it is ready | "we will want to do a pass on the tables to ensure they're ready" |
-| 4 | **First, the alongside test.** The kit is meant to be used next to the V3 kit (scorer-ui-kit), so a product can start using it without feature parity and without migrating whole projects. The new table goes into a view of mlit-cctv, on a local branch that is never pushed, to see both kits living in one code base and drawing in one UI | "the intention of this UI Kit was to be able to use it alongside the V3 UI Kit… This branch is an experiment and not intended to push to the gh at all, just local" |
+| 4 | **First, the alongside test.** The kit is meant to be used next to the V3 kit (scorer-ui-kit), so a product can start using it without feature parity and without migrating whole projects. The new table goes into a view of a product, on a local branch that is never pushed, to see both kits living in one code base and drawing in one UI | "the intention of this UI Kit was to be able to use it alongside the V3 UI Kit… This branch is an experiment and not intended to push to the gh at all, just local" |
 
 Order: the alongside test, then the decision on the button, then the table's pass.
 
@@ -1047,7 +1047,7 @@ port of the V3 kit's button (scorer-ui-kit, `main` at 3.1.1), brought to this ki
 **What V3 has.** Four components in styled-components, sized and coloured through `--button-*`
 variables that classes switch (`button-design-*`, `button-size-*`):
 
-| V3 | What it is | Used in mlit-cctv |
+| V3 | What it is | Used in a product |
 |---|---|---|
 | `Button` | `design` (primary, secondary, warning, `danger` deprecated for warning, text-only, outline), `size` (xsmall to large), `shadow`, `loading`, and `noPadding` for the composites below. A gradient sweeps on hover and an inner shadow animates when pressed | 74 times |
 | `ButtonWithIcon` | `Button` plus an icon (a V3 icon name) in an area of its own, set off by a divider, on the left or right; `loading` swaps the icon for a spinner. Also `weight` and `isFullWidth` | 36, always with a position, never with weight, full width, shadow or loading |
