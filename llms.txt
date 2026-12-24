@@ -30,10 +30,33 @@ un-hashed `data-ui="<part>"` attributes each component emits.
 - [Button](docs/components/button/README.md): the smallest complete example of a component.
 - [Meta-package strategy](docs/META_PACKAGES.md): how packages group.
 
+## Table
+
+- [Schema quickstart for agents](docs/components/table/schema-quickstart.md): produce a valid
+  table schema quickly — rules, template, recipes, checklist.
+- [Schema reference](docs/components/table/schema.md): every property, default and runtime option.
+- [JSON Schema](packages/table/schema/table.schema.json): machine-readable definition
+  (`@future-standard-ui/table/schema.json`).
+- [Standard cells](docs/components/table/cells.md): cell types and their JSON options; the
+  `onCellAction` channel.
+- [Table guide](docs/components/table/README.md): install, usage, props, sticky headers,
+  composing from the parts, overrides, accessibility, migration from the old kit's `TypeTable`.
+- [DOM contract](docs/components/table/dom-contract.md): the parts and attributes a product, a
+  stylesheet or a port may rely on.
+- [Plan and decisions](docs/plans/table.md): why the table is built this way.
+- [Tables in Figma: the generator](docs/playbooks/figma-table-workflow.md): what
+  `pnpm figma:table` does, how to use it, its limits, and the rules for working in the Figma
+  file. An agent builds a table in Figma from the same schema the code takes.
+- [The record of the Figma file](docs/figma/table-build-state.json): its address and the id of
+  every component, variable and style. Read before changing the file; update after.
+- [Design/code consolidation log](docs/plans/design-code-consolidation.md).
+
 ## Packages
 
 - `@future-standard-ui/theme`: tokens (colours, fonts, spacing) as CSS custom properties, light/dark.
 - `@future-standard-ui/button`.
+- `@future-standard-ui/table`: `DataTable`, `Table.*` parts, `useTable`, `createTableCells`; its
+  logic alone as `@future-standard-ui/table/core`.
 - `@future-standard-ui/ui-kit`: kitchen-sink re-export of everything.
 
 ## Examples

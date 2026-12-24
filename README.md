@@ -7,6 +7,7 @@ A React 19 component library built as independently versioned, individually inst
 | Package | Description |
 |---|---|
 | `@future-standard-ui/button` | Button: a label, an icon or both, in any design and size, with a loading state |
+| `@future-standard-ui/table` | Schema-driven data table: `DataTable`, composable parts, `useTable`, the standard cells. Its logic is plain TypeScript, also importable as `@future-standard-ui/table/core` |
 | `@future-standard-ui/theme` | Design tokens as CSS custom properties, light and dark, and `useThemeToggle` |
 | `@future-standard-ui/ui-kit` | Everything above in one install |
 
@@ -35,7 +36,7 @@ const App = () => <Button design='primary'>Click me</Button>;
 With the kitchen-sink package:
 
 ```tsx
-import { Button } from '@future-standard-ui/ui-kit';
+import { Button, DataTable } from '@future-standard-ui/ui-kit';
 ```
 
 CSS is automatically injected when you import a component — no separate style import needed.
@@ -194,6 +195,7 @@ packages/
   build-config/     # Shared Vite 8 library config (internal, not published)
   button/           # @future-standard-ui/button
   theme/            # @future-standard-ui/theme
+  table/            # @future-standard-ui/table (logic in src/core/, also @future-standard-ui/table/core)
   ui-kit/           # @future-standard-ui/ui-kit
 ```
 

@@ -1,6 +1,6 @@
 # Playbook — Building a Component
 
-Status: **v1 — formed while building the table**. This is the
+Status: **v1 — formed while building the table** ([plan](../plans/table.md)). This is the
 process every component follows, for humans and agents alike. It will keep changing; when it does,
 change it here and date the lesson that caused it.
 
@@ -81,7 +81,7 @@ The new kit runs alongside the old one. Before naming anything:
 
 What a component decides and works out is written as plain functions, in the package's
 `src/core/` folder: what the next sort is after a click, what "select all" means, building the
-rows, formatting a value, validating a schema. The table's core is the worked example.
+rows, formatting a value, validating a schema. `packages/table/src/core/` is the example.
 
 - **No React and no CSS imports there.** `pnpm run check` fails on one. This folder is copied,
   unchanged, to the vanilla kit, so a rule written here is written once for both kits.
@@ -159,7 +159,7 @@ rows, formatting a value, validating a schema. The table's core is the worked ex
   custom properties). Emit the breakpoint on the element (`data-visible-from`) and hide in CSS, so
   the DOM is identical at every width and no script runs on resize. Where a whole layout depends
   on a breakpoint a schema chooses (the table's stacked cards), write one short rule per
-  breakpoint that only sets a mark (`--table-stacked: true`) and write the layout once, under a
+  breakpoint that only sets a mark (`--_stacked: true`) and write the layout once, under a
   style query for the mark. Do not copy the layout per breakpoint.
 - Set every property your own anchors / buttons / inputs rely on; unlayered old-kit CSS beats
   this layer.
@@ -221,8 +221,7 @@ Direction is code → Figma; Code Connect is the link back.
 ## 11. Try it in a product
 
 Before a release, swap the component into real screens of a product that keeps the V3 kit, and
-work in cycles until a pass finds nothing new. The table's first run is written up with the
-table.
+work in cycles until a pass finds nothing new.
 
 - **The product as it is, with only the component changed.** Its usual back end, a real
   sign-in, every other view untouched. No sample data, stand-in users or blocked requests: they
@@ -281,7 +280,7 @@ Short, dated notes on what we learned the hard way, to feed back into the steps 
   value in a `const` before mapping over it.
 - **2026-09-03** — A layout mode that rewrites `display` (the stacked card layout) silently
   out-ranked the breakpoint-visibility rules and showed every column at once. Route the property
-  through a custom property (`display: var(--table-cell-display, table-cell)`) that the mode switches,
+  through a custom property (`display: var(--_cell-display, table-cell)`) that the mode switches,
   so the later, lower-specificity visibility rules keep winning. Screenshot caught it; tests didn't.
 - **2026-09-03** — Biome suppressions cannot target an attribute on a multi-line JSX tag. When a
   linter fights a deliberate attribute, ask whether the attribute belongs in the contract helpers

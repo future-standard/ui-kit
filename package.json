@@ -19,6 +19,8 @@
     "test": "turbo run test",
     "test:stories": "vitest run --project=storybook",
     "typecheck:stories": "tsc -p .storybook/tsconfig.json",
+    "figma:table": "node scripts/figma/generate-table.mjs",
+    "figma:icons": "node scripts/figma/generate-icons.mjs",
     "figma:connect": "figma connect publish --exit-on-unreadable-files --skip-update-check",
     "typecheck:figma": "tsc -p tsconfig.figma.json"
   },
@@ -37,6 +39,7 @@
     "@types/react-dom": "19.2.3",
     "@vitest/browser": "4.1.11",
     "@vitest/browser-playwright": "4.1.11",
+    "lucide-static": "1.43.0",
     "playwright": "1.66.0",
     "react": "19.2.4",
     "react-docgen": "^8.0.5",

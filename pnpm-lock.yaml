@@ -41,6 +41,9 @@ importers:
       '@vitest/browser-playwright':
         specifier: 4.1.11
         version: 4.1.11(playwright@1.66.0)(vite@8.4.2(esbuild@0.28.2))(vitest@4.1.11)
+      lucide-static:
+        specifier: 1.43.0
+        version: 1.43.0
       playwright:
         specifier: 1.66.0
         version: 1.66.0
@@ -121,6 +124,45 @@ importers:
         specifier: 4.1.11
         version: 4.1.11(@vitest/browser-playwright@4.1.11)(jsdom@30.0.1)(vite@8.4.2(esbuild@0.28.2))
 
+  packages/table:
+    devDependencies:
+      '@future-standard-ui/build-config':
+        specifier: workspace:*
+        version: link:../build-config
+      '@testing-library/dom':
+        specifier: 10.4.1
+        version: 10.4.1
+      '@testing-library/jest-dom':
+        specifier: 7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.1)(vitest@4.1.11)
+      '@testing-library/react':
+        specifier: 16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      '@types/react':
+        specifier: 19.2.14
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.14)
+      jsdom:
+        specifier: 30.0.1
+        version: 30.0.1
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.4.2
+        version: 8.4.2(esbuild@0.28.2)
+      vitest:
+        specifier: 4.1.11
+        version: 4.1.11(@vitest/browser-playwright@4.1.11)(jsdom@30.0.1)(vite@8.4.2(esbuild@0.28.2))
+
   packages/theme:
     dependencies:
       '@fontsource-variable/noto-sans':
@@ -151,6 +193,9 @@ importers:
       '@future-standard-ui/button':
         specifier: workspace:*
         version: link:../button
+      '@future-standard-ui/table':
+        specifier: workspace:*
+        version: link:../table
       '@future-standard-ui/theme':
         specifier: workspace:*
         version: link:../theme
@@ -1887,6 +1932,9 @@ packages:
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
+
+  lucide-static@1.43.0:
+    resolution: {integrity: sha512-w7vdVFqh4vv7RxWHN4sSeylA0s3GHV5vpyGqZI0q22MINKJyhMNWSMd90RyTUYWBRNYqdZVZzrMmijVxU3Cl9A==}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -4124,6 +4172,8 @@ snapshots:
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
+
+  lucide-static@1.43.0: {}
 
   lz-string@1.5.0: {}
 

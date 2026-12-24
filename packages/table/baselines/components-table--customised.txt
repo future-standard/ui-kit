@@ -1,0 +1,116 @@
+# customised
+
+## initial
+<div class="kit-stack">
+  <div class="kit-item">
+    <div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText" data-ui="table-header-label">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText" data-ui="table-header-label">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText" data-ui="table-header-label">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "online"
+            <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "degraded"
+            <tr class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "offline"
+            <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "online"
+  <div class="kit-item">
+    <div class="root product-sites" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+      <div class="scroll" data-ui="table-scroll">
+        <table class="table" data-ui="table-element" role="table">
+          <thead class="head" data-ui="table-head" role="rowgroup">
+            <tr class="headerRow" data-ui="table-header-row">
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText" data-ui="table-header-label">
+                  "Device"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText" data-ui="table-header-label">
+                  "Site"
+              <th class="headerCell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+                <span class="headerText" data-ui="table-header-label">
+                  "Status"
+          <tbody class="body" data-ui="table-body" role="rowgroup">
+            <tr class="row" data-index="0" data-key="d1" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "North gate"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "online"
+            <tr class="row" data-index="1" data-key="d2" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Concourse B"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shibuya"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "degraded"
+            <tr class="row" data-index="2" data-key="d3" data-state="disabled" data-tone="danger" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Loading dock"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "offline"
+            <tr class="row" data-index="3" data-key="d4" data-ui="table-row" role="row">
+              <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="high" data-label="Device" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Atrium"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="site" data-emphasis="normal" data-label="Site" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "Shinjuku"
+              <td class="cell" data-align="start" data-cell-type="text" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+                <span class="cellContent" data-ui="table-cell-content">
+                  "online"

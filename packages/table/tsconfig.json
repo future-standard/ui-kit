@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src", "../build-config/css-modules.d.ts"],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.fixtures.ts",
+    "src/**/*.stories.tsx",
+    "src/**/stories.shared.tsx",
+    "src/examples"
+  ]
+}

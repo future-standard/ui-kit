@@ -729,7 +729,7 @@ What is not finished, not checked, or left as it is on purpose, as the React kit
 |---|---|
 | Publishing the library | Waiting for a person. What is waiting is listed under `pending` in `docs/figma/table-build-state.json` (the review fixes of 2026-12-10) |
 | The Figma components against today's table | Not checked since the table changed: single selection is gone, and `selection` is on/off. The generator and the example schemas were updated; the components in the Figma file were not opened |
-| The generator | A prototype with the limits listed in its guide. Sticky headers and row tones are not drawn |
+| The generator | A prototype with the limits listed in [its guide](../playbooks/figma-table-workflow.md). Sticky headers and row tones are not drawn |
 | Code Connect | Not set up |
 
 ### 12.4 Documents

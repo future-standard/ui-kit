@@ -1,7 +1,7 @@
 # Table — Framework-Free Core Plan
 
 Status: **All phases complete (2026-12-10); buttons converted and the shared `view` package extracted (2026-12-11)** — awaiting the decision on direction ([comparison](../diagrams/table-architecture-options.pdf)) · Branch: `feature/table-framework-free-core` (off `feature/table`) ·
-Follows the Table plan · Picture of the starting point:
+Follows the [Table plan](./table.md) · Picture of the starting point:
 [core vs React diagram](../diagrams/table-core-vs-react.pdf)
 
 Some future projects will have to cut open-source dependencies such as React to reduce exploit

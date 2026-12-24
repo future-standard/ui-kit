@@ -1,0 +1,433 @@
+# cells-gallery
+# Every standard cell type from JSON options, with typical, threshold-tripping and empty values, and the actions cells report
+
+## initial
+<div class="root" data-appearance="open" data-density="normal" data-layout="page" data-stacked-below="md" data-status="idle" data-ui="table">
+  <div class="scroll" data-ui="table-scroll">
+    <table class="table" data-ui="table-element" role="table">
+      <thead class="head" data-ui="table-head" role="rowgroup">
+        <tr class="headerRow" data-ui="table-header-row">
+          <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Preview"
+          <th class="headerCell" data-align="start" data-cell-type="thumbnail" data-column="still" data-divider="none" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Still"
+          <th class="headerCell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Clip"
+          <th class="headerCell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Camera"
+          <th class="headerCell" data-align="start" data-cell-type="link" data-column="open" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Open"
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Status"
+          <th class="headerCell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "State"
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Start"
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Started"
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Day"
+          <th class="headerCell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Ago"
+          <th class="headerCell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Frames"
+          <th class="headerCell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Size"
+          <th class="headerCell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Length"
+          <th class="headerCell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Starred"
+          <th class="headerCell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Summary"
+          <th class="headerCell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Pair"
+          <th class="headerCell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Enabled"
+          <th class="headerCell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Storage"
+          <th class="headerCell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Note"
+          <th class="headerCell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-ui="table-header-cell" role="columnheader" scope="col">
+            <span class="headerText" data-ui="table-header-label">
+              "Kind"
+          <th class="headerCell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-pin="end" data-pin-edge="true" data-ui="table-header-cell" role="columnheader" scope="col" style="--_pin-offset: 0px; max-width: 160px; min-width: 160px; width: 160px">
+            <span class="headerText" data-ui="table-header-label">
+              "Actions"
+      <tbody class="body" data-ui="table-body" role="rowgroup">
+        <tr class="row" data-index="0" data-key="c1" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <img alt="Incident 1000" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_thumbnail-height: 36px; --_thumbnail-width: 64px" width="64">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-divider="none" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%233d6fb4%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec1%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_thumbnail-height: 36px; --_thumbnail-width: 48px" width="48">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "Incident 1000"
+          <td class="cell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <a class="link" data-ui="cell-link" href="/cameras/7/overview" target="_blank">
+                "North gate"
+          <td class="cell" data-align="start" data-cell-type="link" data-column="open" data-emphasis="normal" data-label="Open" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <button class="link" data-ui="cell-link" type="button">
+                "Incident 1000"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="status" data-tone="success" data-ui="cell-status" data-variant="badge">
+                <span aria-hidden="true" class="statusDot" data-ui="cell-status-dot">
+                <span class="statusLabel" data-ui="cell-status-label">
+                  "completed"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-label="State" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="status" data-tone="success" data-ui="cell-status" data-variant="dot">
+                <span aria-hidden="true" class="statusDot" data-ui="cell-status-dot">
+                <span class="statusLabel" data-ui="cell-status-label">
+                  "completed"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="Start" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time data-emphasis="high" datetime="2026-09-03T09:00:00.000Z">
+                  "09:00"
+                <span>
+                  "03/09/2026"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-label="Started" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-03T09:00:00.000Z">
+                  "03/09/2026"
+                <span>
+                  "3 hours ago"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="Day" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-03T09:00:00.000Z">
+                  "03/09/2026"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="Ago" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-03T09:00:00.000Z">
+                  "3 hours ago"
+                <span>
+                  "03/09/2026"
+          <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="Frames" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "9,150"
+              <span class="unit" data-ui="cell-unit">
+                "f"
+          <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="Size" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "61.8 MB"
+          <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="Length" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "05:05"
+          <td class="cell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-label="Starred" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "Starred"
+          <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="Summary" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-multiline">
+                <span data-emphasis="high">
+                  "Incident 1000"
+                <span data-emphasis="low">
+                  "Camera: North gate"
+          <td class="cell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-label="Pair" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="composite" data-ui="cell-composite">
+                <span class="compositePart" data-ui="cell-composite-part">
+                  "9150"
+                  <span class="unit" data-ui="cell-unit">
+                    "f"
+                <span class="compositePart" data-ui="cell-composite-part">
+                  <span class="compositeLabel" data-ui="cell-composite-label">
+                    "Len"
+                  "305"
+          <td class="cell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-label="Enabled" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <input :checked="true" aria-checked="true" aria-label="Enable clip" class="switch" data-ui="cell-switch" role="switch" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-label="Storage" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="progress" data-tone="success" data-ui="cell-progress">
+                <span aria-label="Storage used" aria-valuemax="100" aria-valuemin="0" aria-valuenow="42" class="progressTrack" data-ui="cell-progress-track" role="progressbar">
+                  <span class="progressFill" data-ui="cell-progress-fill" style="width: 42%">
+                <span class="progressValue" data-ui="cell-progress-value">
+                  "42%"
+          <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="Note" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="truncate" data-ui="cell-truncate" style="--_truncate-max-width: 160px" title="A long descriptive note that will not fit in a narrow column">
+                "A long descriptive note that will not fit in a narrow column"
+          <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="Kind" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="icon" data-icon="video" data-ui="cell-icon" title="Video">
+                <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M4 2.5v11l9-5.5z">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="play" data-ui="cell-action" type="button">
+                  <span class="actionIcon" data-ui="cell-action-icon">
+                    <svg aria-hidden="true" data-icon="play" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M4 2.5v11l9-5.5z">
+                  "Play"
+                <button class="action" data-action="download" data-ui="cell-action" type="button">
+                  "Download"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" data-ui="cell-action" title="Delete" type="button">
+                  <span class="actionIcon" data-ui="cell-action-icon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+        <tr class="row" data-index="1" data-key="c2" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <img alt="Incident 1001" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_thumbnail-height: 36px; --_thumbnail-width: 64px" width="64">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-divider="none" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <img alt="" class="thumbnail" data-ui="cell-thumbnail" height="36" loading="lazy" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2036%22%3E%3Crect%20width%3D%2264%22%20height%3D%2236%22%20fill%3D%22%23b4563d%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2223%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3Ec2%3C%2Ftext%3E%3C%2Fsvg%3E" style="--_thumbnail-height: 36px; --_thumbnail-width: 48px" width="48">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "Incident 1001"
+          <td class="cell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <a class="link" data-ui="cell-link" href="/cameras/8/overview" target="_blank">
+                "South & east"
+          <td class="cell" data-align="start" data-cell-type="link" data-column="open" data-emphasis="normal" data-label="Open" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <button class="link" data-ui="cell-link" type="button">
+                "Incident 1001"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="status" data-tone="danger" data-ui="cell-status" data-variant="badge">
+                <span aria-hidden="true" class="statusDot" data-ui="cell-status-dot">
+                <span class="statusLabel" data-ui="cell-status-label">
+                  "Failed to process"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-label="State" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="status" data-tone="neutral" data-ui="cell-status" data-variant="dot">
+                <span aria-hidden="true" class="statusDot" data-ui="cell-status-dot">
+                <span class="statusLabel" data-ui="cell-status-label">
+                  "failed"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="Start" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time data-emphasis="high" datetime="2026-09-02T23:30:00.000Z">
+                  "23:30"
+                <span>
+                  "02/09/2026"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-label="Started" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-02T23:30:00.000Z">
+                  "02/09/2026"
+                <span>
+                  "12 hours ago"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="Day" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-02T23:30:00.000Z">
+                  "02/09/2026"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="Ago" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-timestamp">
+                <time datetime="2026-09-02T23:30:00.000Z">
+                  "12 hours ago"
+                <span>
+                  "02/09/2026"
+          <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="Frames" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "12"
+              <span class="unit" data-ui="cell-unit">
+                "f"
+          <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="Size" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "1.5 GB"
+          <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="Length" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              "1:02:05"
+          <td class="cell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-label="Starred" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="Summary" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-multiline">
+                <span data-emphasis="high">
+                  "Incident 1001"
+                <span data-emphasis="low">
+                  "Camera: South & east"
+          <td class="cell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-label="Pair" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="composite" data-ui="cell-composite">
+                <span class="compositePart" data-ui="cell-composite-part">
+                  "12"
+                  <span class="unit" data-ui="cell-unit">
+                    "f"
+                <span class="compositePart" data-ui="cell-composite-part">
+                  <span class="compositeLabel" data-ui="cell-composite-label">
+                    "Len"
+                  "3725"
+          <td class="cell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-label="Enabled" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <input :checked="false" aria-checked="false" aria-label="Enable clip" class="switch" data-ui="cell-switch" disabled="" role="switch" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-label="Storage" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="progress" data-tone="danger" data-ui="cell-progress">
+                <span aria-label="Storage used" aria-valuemax="100" aria-valuemin="0" aria-valuenow="96" class="progressTrack" data-ui="cell-progress-track" role="progressbar">
+                  <span class="progressFill" data-ui="cell-progress-fill" style="width: 96%">
+                <span class="progressValue" data-ui="cell-progress-value">
+                  "96%"
+          <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="Note" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="truncate" data-ui="cell-truncate" style="--_truncate-max-width: 160px" title="Short">
+                "Short"
+          <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="Kind" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="icon" data-icon="snapshot" data-ui="cell-icon" title="snapshot">
+                <svg aria-hidden="true" data-icon="camera" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M2 5h3l1.5-2h3L11 5h3v8H2z">
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="download" data-ui="cell-action" disabled="" type="button">
+                  "Download"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" data-ui="cell-action" title="Delete" type="button">
+                  <span class="actionIcon" data-ui="cell-action-icon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+        <tr class="row" data-index="2" data-key="c3" data-ui="table-row" role="row">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="thumb" data-divider="none" data-emphasis="normal" data-label="Preview" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span aria-hidden="true" class="thumbnailPlaceholder" data-ui="cell-thumbnail-placeholder" style="--_thumbnail-height: 36px; --_thumbnail-width: 64px">
+                <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
+          <td class="cell" data-align="start" data-cell-type="thumbnail" data-column="still" data-divider="none" data-emphasis="normal" data-label="Still" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span aria-hidden="true" class="thumbnailPlaceholder" data-ui="cell-thumbnail-placeholder" style="--_thumbnail-height: 36px; --_thumbnail-width: 48px">
+                <svg aria-hidden="true" data-icon="no-image" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                  <path d="M2.5 3.5h11v9h-11zM2.5 10l3-3 3 3 2-2 3 3M2 2l12 12">
+          <td class="cell" data-align="start" data-cell-type="text" data-column="name" data-emphasis="normal" data-label="Clip" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+          <td class="cell" data-align="start" data-cell-type="link" data-column="camera" data-emphasis="normal" data-label="Camera" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="link" data-column="open" data-emphasis="normal" data-label="Open" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="status" data-emphasis="normal" data-label="Status" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="status" data-column="state" data-emphasis="normal" data-label="State" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="start" data-emphasis="normal" data-label="Start" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="started" data-emphasis="normal" data-label="Started" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="day" data-emphasis="normal" data-label="Day" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="timestamp" data-column="ago" data-emphasis="normal" data-label="Ago" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="end" data-cell-type="number" data-column="frames" data-emphasis="normal" data-label="Frames" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="end" data-cell-type="bytes" data-column="sizeBytes" data-emphasis="normal" data-label="Size" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="end" data-cell-type="duration" data-column="durationSec" data-emphasis="normal" data-label="Length" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="boolean" data-column="starred" data-emphasis="normal" data-label="Starred" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="multiline" data-column="summary" data-emphasis="normal" data-label="Summary" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="stack" data-ui="cell-multiline">
+                <span data-emphasis="high">
+                  "—"
+                <span data-emphasis="low">
+                  "Camera: —"
+          <td class="cell" data-align="start" data-cell-type="composite" data-column="pair" data-emphasis="normal" data-label="Pair" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="composite" data-ui="cell-composite">
+                <span class="compositePart" data-ui="cell-composite-part">
+                  "—"
+                  <span class="unit" data-ui="cell-unit">
+                    "f"
+                <span class="compositePart" data-ui="cell-composite-part">
+                  <span class="compositeLabel" data-ui="cell-composite-label">
+                    "Len"
+                  "—"
+          <td class="cell" data-align="start" data-cell-type="switch" data-column="enabled" data-emphasis="normal" data-label="Enabled" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <input :checked="false" aria-checked="false" aria-label="Enable clip" class="switch" data-ui="cell-switch" role="switch" type="checkbox">
+          <td class="cell" data-align="start" data-cell-type="progress" data-column="storage" data-emphasis="normal" data-label="Storage" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="truncate" data-column="note" data-emphasis="normal" data-label="Note" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="icon" data-column="kind" data-emphasis="normal" data-label="Kind" data-ui="table-cell" role="cell">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="placeholder" data-ui="cell-placeholder">
+                "—"
+          <td class="cell" data-align="start" data-cell-type="actions" data-column="actions" data-emphasis="normal" data-label="Actions" data-pin="end" data-pin-edge="true" data-ui="table-cell" role="cell" style="--_pin-offset: 0px">
+            <span class="cellContent" data-ui="table-cell-content">
+              <span class="actions" data-ui="cell-actions">
+                <button class="action" data-action="download" data-ui="cell-action" disabled="" type="button">
+                  "Download"
+                <button aria-label="Delete" class="action" data-action="delete" data-design="danger" data-ui="cell-action" title="Delete" type="button">
+                  <span class="actionIcon" data-ui="cell-action-icon">
+                    <svg aria-hidden="true" data-icon="delete" fill="none" height="16" stroke="currentColor" viewBox="0 0 16 16" width="16">
+                      <path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9h5.6l.7-9">
+
+## click the play action on the first row
+! cellAction play row=c1 column=actions
+(markup unchanged)
+
+## click the icon-only delete on the second row
+! cellAction delete row=c2 column=actions
+(markup unchanged)
+
+## flip the switch on the first row
+! cellAction switch row=c1 column=enabled detail=false
+(markup unchanged)
+
+## click a link that has no URL: the action is named after its column
+! cellAction navigate:open row=c1 column=open
+(markup unchanged)
