@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.0.1",
-    "vite": "8.0.0"
+    "vite": "8.4.2"
   },
   "devDependencies": {
     "vite-plugin-lib-inject-css": "^2.2.2"

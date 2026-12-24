@@ -1,0 +1,20 @@
+# starts-loading-without-icon
+
+## initial
+<button class="button" data-design="primary" data-icon-position="start" data-size="normal" data-ui="button" type="button">
+  <span class="label" data-ui="button-label">
+    "Save"
+  <span aria-hidden="true" class="area" data-ui="button-area">
+    <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+      <circle class="track" cx="8" cy="8" r="6.5">
+      <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+
+## starts loading
+@@ line 1
+- <button class="button" data-design="primary" data-icon-position="start" data-size="normal" data-ui="button" type="button">
++ <button aria-busy="true" class="button" data-design="primary" data-icon-position="start" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
+
+## finishes
+@@ line 1
+- <button aria-busy="true" class="button" data-design="primary" data-icon-position="start" data-loading="true" data-size="normal" data-ui="button" disabled="" type="button">
++ <button class="button" data-design="primary" data-icon-position="start" data-size="normal" data-ui="button" type="button">

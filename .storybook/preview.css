@@ -1,0 +1,132 @@
+/* Layout for Storybook itself. Nothing here styles a component. */
+
+/* A component that fills the width: its examples sit one under the other. */
+.kit-story[data-fill] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Several settings of one component shown together in one example. */
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.kit-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.kit-example {
+  margin-bottom: 28px;
+}
+
+/* A component with `layout: 'fullscreen'` reaches the edges of its story: a table drawn on the
+   page itself. One that has a box of its own keeps a margin from them. */
+.kit-story:has([data-appearance="boxed"]) {
+  padding: 16px;
+}
+
+/* A story in a box that can be made narrower and wider (`parameters.widths`): buttons for the
+   widths the story names, the width the box has now, and an edge to drag. */
+.kit-resizable {
+  /* Room for the edge to be dragged, so the box at full width is not under it. */
+  padding-inline-end: 20px;
+}
+
+.kit-resizable-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--grey-11);
+}
+
+.kit-resizable-bar button {
+  padding: 3px 10px;
+  border: 1px solid var(--grey-7);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.kit-resizable-bar button[aria-pressed="true"] {
+  border-color: var(--grey-12);
+  background: var(--grey-12);
+  color: var(--grey-1);
+}
+
+.kit-resizable-bar output {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.kit-resizable-box {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 240px;
+  max-width: 100%;
+  border-inline-end: 1px dashed var(--grey-7);
+}
+
+.kit-resizable-edge {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -17px;
+  width: 16px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+/* The grip in the middle of the edge. */
+.kit-resizable-edge::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 20px);
+  inset-inline-start: 6px;
+  width: 4px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--grey-8);
+}
+
+.kit-resizable-edge:is(:hover, :focus-visible, :active)::after {
+  background: var(--grey-12);
+}
+
+.kit-resizable-edge:focus-visible {
+  outline: 2px solid var(--grey-12);
+  outline-offset: -2px;
+}
+
+/* A bar fixed across the top of a story's page (`parameters.page.topBar`). */
+.kit-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 16px;
+  background: var(--grey-12);
+  color: var(--grey-1);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+/* Under a page that is a markdown file from the repository: where to edit it. */
+.kit-source {
+  margin-top: 48px;
+  padding-top: 12px;
+  border-top: 1px solid var(--grey-6);
+  font-size: 13px;
+  color: var(--grey-11);
+}

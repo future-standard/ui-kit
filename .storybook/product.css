@@ -1,0 +1,26 @@
+/* A product's own stylesheet, standing in for one: what the Button page's example "Customised by
+   a product" shows. Nothing else in Storybook uses it.
+
+   The kit's styles are in the layer `component`. A product names its own layer after it, and
+   anything in that layer wins whatever the selectors are: no `!important`, no extra weight. */
+@layer component, overrides;
+
+@layer overrides {
+  /* Through the part's `data-ui` name, which never changes, and the product's own class. The
+     values are the button's own (`--_<thing>`), so this works whatever the button's design. */
+  [data-ui="button"].product-confirm {
+    /* A size: the button's own height. */
+    --_height: 56px;
+
+    /* Colours: the button's own, which it otherwise takes from its design's tokens. */
+    --_background-color: var(--green-9);
+    --_border-color: var(--green-9);
+    --_text-color: var(--white-1);
+    --_gradient-start: var(--green-9);
+    --_gradient-end: var(--green-10);
+    --_hover-background-color: var(--green-10);
+    --_hover-border-color: var(--green-10);
+    --_active-background-color: var(--green-10);
+    --_active-border-color: var(--green-10);
+  }
+}

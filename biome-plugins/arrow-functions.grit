@@ -1,0 +1,11 @@
+language js
+
+// Kit style: named functions are arrow functions held in a constant, never `function`
+// declarations. Generators are the exception (they cannot be arrows).
+or {
+  JsFunctionDeclaration() as $function,
+  JsFunctionExportDefaultDeclaration() as $function
+} where {
+  $function <: not contains `function* $name($parameters) { $body }`,
+  register_diagnostic(span=$function, message="Write this as an arrow function: const name = (…) => { … }. The kit does not use function declarations.", severity="error")
+}

@@ -6,7 +6,7 @@
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "check": "biome check .",
+    "check": "biome check . && node scripts/check-data-ui.mjs",
     "check:fix": "biome check --write .",
     "format": "biome format --write .",
     "lint": "biome lint .",
@@ -14,7 +14,13 @@
     "changeset": "changeset",
     "version": "changeset version",
     "release": "pnpm build && changeset publish",
-    "dev": "pnpm --filter @future-standard-ui/dev dev"
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test": "turbo run test",
+    "test:stories": "vitest run --project=storybook",
+    "typecheck:stories": "tsc -p .storybook/tsconfig.json",
+    "figma:connect": "figma connect publish",
+    "typecheck:figma": "tsc -p tsconfig.figma.json"
   },
   "engines": {
     "node": ">=24"
@@ -22,7 +28,23 @@
   "devDependencies": {
     "@biomejs/biome": "2.4.12",
     "@changesets/cli": "2.30.0",
+    "@figma/code-connect": "^2.2.0",
+    "@storybook/addon-a11y": "11.0.4",
+    "@storybook/addon-docs": "11.0.4",
+    "@storybook/addon-vitest": "11.0.4",
+    "@storybook/react-vite": "11.0.4",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitest/browser": "4.1.11",
+    "@vitest/browser-playwright": "4.1.11",
+    "playwright": "1.66.0",
+    "react": "19.2.4",
+    "react-docgen": "^8.0.5",
+    "react-dom": "19.2.4",
+    "storybook": "11.0.4",
     "turbo": "2.8.17",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "8.4.2",
+    "vitest": "4.1.11"
   }
 }
