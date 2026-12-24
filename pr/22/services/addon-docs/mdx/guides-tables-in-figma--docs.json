@@ -1,0 +1,17 @@
+{
+  "components": {
+    "guides-tables-in-figma--docs": {
+      "id": "guides-tables-in-figma--docs",
+      "name": "guides-tables-in-figma--docs",
+      "docs": {
+        "guides-tables-in-figma--docs": {
+          "id": "guides-tables-in-figma--docs",
+          "name": "Docs",
+          "path": "./.storybook/guides/tables-in-figma.mdx",
+          "title": "Guides/Tables in Figma",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport text from '../../docs/playbooks/figma-table-workflow.md?raw';\nimport { RepoDoc } from './RepoDoc';\n\n<Meta title='Guides/Tables in Figma' />\n\n<RepoDoc path='docs/playbooks/figma-table-workflow.md'>{text}</RepoDoc>\n"
+        }
+      }
+    }
+  }
+}

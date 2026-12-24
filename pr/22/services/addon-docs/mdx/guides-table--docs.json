@@ -1,0 +1,17 @@
+{
+  "components": {
+    "guides-table--docs": {
+      "id": "guides-table--docs",
+      "name": "guides-table--docs",
+      "docs": {
+        "guides-table--docs": {
+          "id": "guides-table--docs",
+          "name": "Docs",
+          "path": "./.storybook/guides/table.mdx",
+          "title": "Guides/Table",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport text from '../../docs/components/table/README.md?raw';\nimport { RepoDoc } from './RepoDoc';\n\n<Meta title='Guides/Table' />\n\n<RepoDoc path='docs/components/table/README.md'>{text}</RepoDoc>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "guides-table-dom-contract--docs": {
+      "id": "guides-table-dom-contract--docs",
+      "name": "guides-table-dom-contract--docs",
+      "docs": {
+        "guides-table-dom-contract--docs": {
+          "id": "guides-table-dom-contract--docs",
+          "name": "Docs",
+          "path": "./.storybook/guides/table-dom-contract.mdx",
+          "title": "Guides/Table DOM contract",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks';\nimport text from '../../docs/components/table/dom-contract.md?raw';\nimport { RepoDoc } from './RepoDoc';\n\n<Meta title='Guides/Table DOM contract' />\n\n<RepoDoc path='docs/components/table/dom-contract.md'>{text}</RepoDoc>\n"
+        }
+      }
+    }
+  }
+}
