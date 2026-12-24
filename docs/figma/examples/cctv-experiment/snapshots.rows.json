@@ -3,7 +3,7 @@
     "id": "snap-0",
     "thumbnailUrl": "https://example.invalid/snap-0.jpg",
     "kind": "snapshot",
-    "name": "mima-ic1_20240606_1155.png",
+    "name": "camera-a1_20240606_1155.png",
     "createdAt": "2024-06-09T03:33:30.000Z",
     "snapshotTime": "2024-06-06T11:55:00+09:00"
   },
@@ -11,7 +11,7 @@
     "id": "snap-1",
     "thumbnailUrl": "https://example.invalid/snap-1.jpg",
     "kind": "snapshot",
-    "name": "mima-ic1_20240606_1150.png",
+    "name": "camera-a1_20240606_1150.png",
     "createdAt": "2024-06-09T03:24:00.000Z",
     "snapshotTime": "2024-06-06T11:50:00+09:00"
   },
@@ -19,7 +19,7 @@
     "id": "snap-2",
     "thumbnailUrl": "https://example.invalid/snap-2.jpg",
     "kind": "snapshot",
-    "name": "kurihayashi_20240606_1145.png",
+    "name": "camera-b_20240606_1145.png",
     "createdAt": "2024-06-09T01:34:00.000Z",
     "snapshotTime": "2024-06-06T11:45:00+09:00"
   },
