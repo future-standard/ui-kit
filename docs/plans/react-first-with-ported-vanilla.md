@@ -976,7 +976,7 @@ Order: the alongside test, then the decision on the button, then the table's pas
 
 - **For people using the table:** the table guide brought up to date, with the "Migration from
   the old kit" section its own format calls for; a guide to using the kit alongside V3, summed up
-  from the alongside notes (what to import, adapting sort and selection,
+  from [the alongside notes](./alongside-v3.md) (what to import, adapting sort and selection,
   widths, deriving rows in render, icons); the schema, cells and DOM contract references checked
   against the final table; Storybook published as the documentation site; `llms.txt` for agents.
 - **For people building the kit:** `approach.md`, the playbook, `storybook.md` and `CLAUDE.md`
