@@ -156,31 +156,37 @@ export const FullWidth = meta.story({
 });
 
 /**
- * A product changes a button by setting the values the button reads, in a layer of its own named
- * after the kit's. Here the product's stylesheet makes one button taller and green:
+ * A product changes one button by setting the button's own values (`--_<thing>`) in a layer of its
+ * own, declared after the kit's. Here the product's stylesheet makes a button taller and green,
+ * whatever its design:
  *
  * ```css
  * @layer component, overrides;
  *
  * @layer overrides {
  *   [data-ui="button"].product-confirm {
- *     --button-height: 56px;
- *     --button-background-color: var(--green-9);
- *     --button-border-color: var(--green-9);
- *     --button-text-color: var(--white-1);
+ *     --_height: 56px;
+ *     --_background-color: var(--green-9);
+ *     --_border-color: var(--green-9);
+ *     --_text-color: var(--white-1);
  *   }
  * }
  * ```
  *
  * `data-ui="button"` is the button's name for styling and does not change between versions. The
- * hover and active colours are set the same way.
+ * hover and active colours are set the same way. To change every button of a design, set the
+ * theme's tokens instead (`--button-secondary-background-color`).
  */
 export const Customised = meta.story({
   name: 'Customised by a product',
   tags: ['!dev'],
   args: { children: 'Confirm' },
   parameters: {
-    each: [{}, { className: 'product-confirm' }] satisfies Each<ButtonProps>,
+    each: [
+      {},
+      { className: 'product-confirm' },
+      { className: 'product-confirm', design: 'secondary' },
+    ] satisfies Each<ButtonProps>,
   },
 });
 
