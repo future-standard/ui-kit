@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">1 components ok</span><span class="filter-pill ok" aria-disabled="true">15 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">1/15 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/4 API error</a><span class="filter-pill ok" aria-disabled="true">49 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">34/49 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">6 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -926,9 +926,2144 @@ button with nothing in it, and loading combined with an icon after the label and
     
   </div>
 </article>
+<article
+  id="components-table-cells"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DataTable as (props: Props &amp; CellSettings) =&gt; ReturnType&lt;typeof DataTable&gt;">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DataTable as (props: Props &amp; CellSettings) =&gt; ReturnType&lt;typeof DataTable&gt;</h2>
+      <div class="badges">
+        <label for="c-1-components-table-cells-props" class="badge ok as-toggle">27 prop types</label>
+        
+        <label for="c-1-components-table-cells-stories" class="badge ok as-toggle">10 stories · 10 incomplete</label>
+        
+        
+      </div>
     </div>
+    <div class="meta" title="./packages/table/src/TableCells.stories.tsx">components-table-cells · ./packages/table/src/TableCells.stories.tsx</div>
+    
+    <div class="hint">The schema-driven table for the common case: pass a schema and data, wire up the state you
+want to control, and get a full table. Compose the parts (`Table.Root` and the rest) yourself
+when you need a different structure.
+
+The table is as tall as its rows and scrolls with the page, unless it is given a height
+(`maxHeight`): then it scrolls inside itself. A sticky header (`features.stickyHeader`) stays
+at the top of whichever scrolls.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-1-components-table-cells-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-components-table-cells-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
     
     
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">27 prop types</span>
+            </div>
+            <pre><code>Component: packages/table/src/DataTable.tsx::DataTable</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>accessors?: Record&lt;string, Accessor&lt;TRow&gt;&gt;
+
+/**
+ * The key of the row open elsewhere on the screen, in a side panel or a quick view. That row is
+ * highlighted and marked as the current one. It is the screen&#39;s to hold: set it when the panel
+ * opens, clear it when it closes. Separate from selection, which is the rows ticked.
+ */
+activeRowKey?: string
+
+/**
+ * Third header click clears the sort. Default `false`.
+ */
+allowSortClear?: boolean
+
+/**
+ * Cell type name → renderer. Merged over the built-in `text` and `composite`.
+ */
+cells?: CellRenderers&lt;TRow&gt;
+
+/**
+ * Sort `data` in the table from `state.sorting`. Default `false` (the screen sorts).
+ */
+clientSorting?: boolean
+
+comparators?: Record&lt;string, Comparator&gt;
+
+data: readonly TRow[]
+
+/**
+ * Per-row `tone` / `state` hints, e.g. dim a pending row.
+ */
+getRowHints?: (row: Row&lt;TRow&gt;) =&gt; RowAttributeOptions | undefined
+
+/**
+ * Seeds for uncontrolled slices.
+ */
+initialState?: Partial&lt;TableState&gt;
+
+/**
+ * Override accessible names for controls without visible text.
+ */
+labels?: Partial&lt;TableLabels&gt;
+
+/**
+ * A height for the table to scroll in. A sticky header then stays at the top of the table.
+ * Without it the table is as tall as its rows, the page scrolls, and a sticky header stays at
+ * the top of the screen.
+ */
+maxHeight?: string
+
+/**
+ * Allow several sorted columns. Default `false`.
+ */
+multiSort?: boolean
+
+/**
+ * Receives actions emitted by cells (action buttons, switches, links without a URL).
+ */
+onCellAction?: (event: CellActionEvent&lt;TRow&gt;) =&gt; void
+
+onCollapsedGroupsChange?: (value: CollapsedGroupsState) =&gt; void
+
+onColumnPinningChange?: (value: ColumnPinningState) =&gt; void
+
+onColumnVisibilityChange?: (value: ColumnVisibilityState) =&gt; void
+
+onExpandedChange?: (value: ExpandedState) =&gt; void
+
+onRowSelectionChange?: (value: RowSelectionState) =&gt; void
+
+onSortingChange?: (value: SortingState) =&gt; void
+
+/**
+ * Fired with the full resolved state after any change, controlled or not.
+ */
+onStateChange?: (state: TableState) =&gt; void
+
+/**
+ * Content for an open row&#39;s drawer. Without it there is nothing to open, so an expandable
+ * table&#39;s toggles are disabled.
+ */
+renderDrawer?: (row: Row&lt;TRow&gt;) =&gt; ReactNode
+
+/**
+ * Custom group header content. Defaults to the group value as text.
+ */
+renderGroupHeader?: (group: RowGroup&lt;TRow&gt;) =&gt; ReactNode
+
+schema: TableSchema
+
+/**
+ * Content for loading / empty / error.
+ */
+slots?: TableSlots
+
+/**
+ * Controlled state. Any slice present here is owned by the screen: the table reports changes
+ * through `on&lt;Slice&gt;Change` and waits to be given the new value. Slices left `undefined` are
+ * kept by the table itself.
+ */
+state?: Partial&lt;TableState&gt;
+
+/**
+ * Async status of `data`, surfaced as `data-status` on the root.
+ */
+status?: &quot;idle&quot; | &quot;loading&quot; | &quot;empty&quot; | &quot;error&quot;
+
+/**
+ * How far below the top of the screen a sticky header rests: the height of a bar fixed across
+ * the top, for example. For every table in a product, set the theme&#39;s `--table-sticky-offset`
+ * instead. It has no effect in a table with `maxHeight`, whose header sticks inside it.
+ */
+stickyOffset?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DataTable } from '@future-standard-ui/table';
+import { clips } from './stories.shared';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A table of clips using the cells most screens need: a picture, a link, a status, a time, a
+length, a size and a row of actions. The controls are the settings the cells are made with.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        {
+          id: &#39;thumb&#39;,
+          header: &#39;Preview&#39;,
+          cell: { type: &#39;thumbnail&#39;, options: { altAccessor: &#39;name&#39; } },
+        },
+        {
+          id: &#39;name&#39;,
+          header: &#39;Clip&#39;,
+          emphasis: &#39;high&#39;,
+          cell: { type: &#39;link&#39;, options: { action: &#39;open-clip&#39; } },
+        },
+        { id: &#39;camera&#39;, header: &#39;Camera&#39;, accessor: &#39;camera.name&#39; },
+        {
+          id: &#39;status&#39;,
+          header: &#39;Status&#39;,
+          cell: { type: &#39;status&#39;, options: { tones: statusTones, variant: &#39;badge&#39; } },
+        },
+        { id: &#39;start&#39;, header: &#39;Started&#39;, cell: { type: &#39;timestamp&#39; } },
+        { id: &#39;durationSec&#39;, header: &#39;Length&#39;, align: &#39;end&#39;, cell: { type: &#39;duration&#39; } },
+        { id: &#39;sizeBytes&#39;, header: &#39;Size&#39;, align: &#39;end&#39;, cell: { type: &#39;bytes&#39; } },
+        {
+          id: &#39;actions&#39;,
+          header: &#39;Actions&#39;,
+          cell: {
+            type: &#39;actions&#39;,
+            options: {
+              actions: [
+                { id: &#39;play&#39;, label: &#39;Play&#39;, icon: &#39;play&#39; },
+                { id: &#39;delete&#39;, label: &#39;Delete&#39;, icon: &#39;delete&#39;, iconOnly: true, design: &#39;danger&#39; },
+              ],
+            },
+          },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()`, `statusTones` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Text</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`text` is the cell a column gets when it names none. `truncate` cuts long text to a width,
+`multiline` stacks several values of the row, and `composite` puts several on one line.</div>
+              <pre><code>const Text = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;text&#39; },
+        {
+          id: &#39;note&#39;,
+          header: &#39;truncate&#39;,
+          cell: { type: &#39;truncate&#39;, options: { maxWidth: &#39;160px&#39; } },
+        },
+        {
+          id: &#39;summary&#39;,
+          header: &#39;multiline&#39;,
+          cell: {
+            type: &#39;multiline&#39;,
+            options: {
+              lines: [
+                { accessor: &#39;name&#39;, emphasis: &#39;high&#39; },
+                { accessor: &#39;camera.name&#39;, emphasis: &#39;low&#39;, prefix: &#39;Camera: &#39; },
+              ],
+            },
+          },
+        },
+        {
+          id: &#39;pair&#39;,
+          header: &#39;composite&#39;,
+          cell: {
+            type: &#39;composite&#39;,
+            options: {
+              parts: [
+                { accessor: &#39;frames&#39;, unit: &#39;f&#39; },
+                { accessor: &#39;durationSec&#39;, label: &#39;Len&#39; },
+              ],
+            },
+          },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Numbers</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`number` follows the locale and can carry a unit; `bytes` and `duration` choose their own
+units; `progress` is a bar against a maximum, toned by thresholds.</div>
+              <pre><code>const Numbers = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        {
+          id: &#39;frames&#39;,
+          header: &#39;number&#39;,
+          align: &#39;end&#39;,
+          cell: { type: &#39;number&#39;, options: { unit: &#39;f&#39; } },
+        },
+        { id: &#39;sizeBytes&#39;, header: &#39;bytes&#39;, align: &#39;end&#39;, cell: { type: &#39;bytes&#39; } },
+        { id: &#39;durationSec&#39;, header: &#39;duration&#39;, align: &#39;end&#39;, cell: { type: &#39;duration&#39; } },
+        {
+          id: &#39;storage&#39;,
+          header: &#39;progress&#39;,
+          accessor: &#39;storage.used&#39;,
+          cell: {
+            type: &#39;progress&#39;,
+            options: {
+              maxAccessor: &#39;storage.total&#39;,
+              label: &#39;Storage used&#39;,
+              thresholds: [
+                { from: 0, tone: &#39;success&#39; },
+                { from: 75, tone: &#39;warning&#39; },
+                { from: 90, tone: &#39;danger&#39; },
+              ],
+            },
+          },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dates and times</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`timestamp` shows a time, a date, or how long ago, on one line or two. The examples treat
+noon on 3 September 2026 as now.</div>
+              <pre><code>const DatesAndTimes = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;start&#39;, header: &#39;timestamp&#39;, cell: { type: &#39;timestamp&#39; } },
+        {
+          id: &#39;started&#39;,
+          header: &#39;date, then how long ago&#39;,
+          accessor: &#39;start&#39;,
+          cell: { type: &#39;timestamp&#39;, options: { primary: &#39;date&#39;, secondary: &#39;relative&#39; } },
+        },
+        {
+          id: &#39;day&#39;,
+          header: &#39;date only&#39;,
+          accessor: &#39;start&#39;,
+          cell: { type: &#39;timestamp&#39;, options: { primary: &#39;date&#39;, secondary: &#39;none&#39; } },
+        },
+        {
+          id: &#39;ago&#39;,
+          header: &#39;how long ago&#39;,
+          accessor: &#39;start&#39;,
+          cell: { type: &#39;timestamp&#39;, options: { primary: &#39;relative&#39; } },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Status and flags</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`status` maps a value to a tone and a label, as a dot or a badge. `boolean` shows a yes or a
+no, and `icon` maps a value to one of the icons the cells were made with.</div>
+              <pre><code>const StatusAndFlags = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        {
+          id: &#39;state&#39;,
+          header: &#39;status&#39;,
+          accessor: &#39;status&#39;,
+          cell: { type: &#39;status&#39;, options: { tones: statusTones } },
+        },
+        {
+          id: &#39;status&#39;,
+          header: &#39;status, as a badge&#39;,
+          cell: {
+            type: &#39;status&#39;,
+            options: {
+              tones: statusTones,
+              labels: { failed: &#39;Failed to process&#39; },
+              variant: &#39;badge&#39;,
+            },
+          },
+        },
+        {
+          id: &#39;starred&#39;,
+          header: &#39;boolean&#39;,
+          cell: { type: &#39;boolean&#39;, options: { yes: &#39;Starred&#39; } },
+        },
+        {
+          id: &#39;kind&#39;,
+          header: &#39;icon&#39;,
+          cell: {
+            type: &#39;icon&#39;,
+            options: { icons: { video: &#39;play&#39;, snapshot: &#39;camera&#39; }, labels: { video: &#39;Video&#39; } },
+          },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()`, `statusTones` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pictures and links</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`thumbnail` is a picture at a fixed size, with a placeholder when there is none or it does not
+load; the placeholder shows the `no-image` icon when the screen supplies one. `link` goes to a
+URL made from the row, or reports an action for the screen to handle.</div>
+              <pre><code>const PicturesAndLinks = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        {
+          id: &#39;thumb&#39;,
+          header: &#39;thumbnail&#39;,
+          cell: { type: &#39;thumbnail&#39;, options: { altAccessor: &#39;name&#39; } },
+        },
+        {
+          id: &#39;still&#39;,
+          header: &#39;thumbnail, 4 by 3&#39;,
+          accessor: &#39;thumb&#39;,
+          cell: { type: &#39;thumbnail&#39;, options: { aspectRatio: &#39;4/3&#39;, width: 48 } },
+        },
+        {
+          id: &#39;camera&#39;,
+          header: &#39;link to a URL&#39;,
+          accessor: &#39;camera.name&#39;,
+          cell: { type: &#39;link&#39;, options: { href: &#39;/cameras/{camera.id}/overview&#39; } },
+        },
+        {
+          id: &#39;open&#39;,
+          header: &#39;link that reports an action&#39;,
+          accessor: &#39;name&#39;,
+          cell: { type: &#39;link&#39;, options: { action: &#39;open-clip&#39; } },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Row lines</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The line under a row starts at the first text column: the pictures before it, `thumbnail` and
+`icon` cells, draw none, nor do the select and expand columns. A column&#39;s `divider` overrides
+that, in its header too: `true` draws the line under it, `false` leaves it out. In the boxed
+appearance every column draws it.</div>
+              <pre><code>const RowLines = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [lineColumns.thumb, lineColumns.kind, lineColumns.name, lineColumns.status],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()`, `lineColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Switches and actions</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`switch` and `actions` are the cells a user presses. Neither changes anything itself: each
+reports to `onCellAction`, and a condition on the row can disable or hide a control.</div>
+              <pre><code>const SwitchesAndActions = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Clip&#39; },
+        {
+          id: &#39;enabled&#39;,
+          header: &#39;switch&#39;,
+          cell: {
+            type: &#39;switch&#39;,
+            options: { label: &#39;Enable clip&#39;, enabledWhen: { accessor: &#39;status&#39;, not: &#39;failed&#39; } },
+          },
+        },
+        {
+          id: &#39;actions&#39;,
+          header: &#39;actions&#39;,
+          cell: {
+            type: &#39;actions&#39;,
+            options: {
+              actions: [
+                {
+                  id: &#39;play&#39;,
+                  label: &#39;Play&#39;,
+                  icon: &#39;play&#39;,
+                  visibleWhen: { accessor: &#39;kind&#39;, equals: &#39;video&#39; },
+                },
+                {
+                  id: &#39;download&#39;,
+                  label: &#39;Download&#39;,
+                  enabledWhen: { accessor: &#39;status&#39;, equals: &#39;completed&#39; },
+                },
+                { id: &#39;delete&#39;, label: &#39;Delete&#39;, icon: &#39;delete&#39;, iconOnly: true, design: &#39;danger&#39; },
+              ],
+            },
+          },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Cells Gallery</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const CellsGallery = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        {
+          id: &#39;thumb&#39;,
+          header: &#39;Preview&#39;,
+          cell: { type: &#39;thumbnail&#39;, options: { altAccessor: &#39;name&#39; } },
+        },
+        {
+          id: &#39;still&#39;,
+          header: &#39;Still&#39;,
+          accessor: &#39;thumb&#39;,
+          cell: { type: &#39;thumbnail&#39;, options: { aspectRatio: &#39;4/3&#39;, width: 48 } },
+        },
+        { id: &#39;name&#39;, header: &#39;Clip&#39; },
+        {
+          id: &#39;camera&#39;,
+          header: &#39;Camera&#39;,
+          accessor: &#39;camera.name&#39;,
+          cell: {
+            type: &#39;link&#39;,
+            options: { href: &#39;/cameras/{camera.id}/overview&#39;, target: &#39;_blank&#39; },
+          },
+        },
+        {
+          id: &#39;open&#39;,
+          header: &#39;Open&#39;,
+          accessor: &#39;name&#39;,
+          // No `action` option: the action is named after the column.
+          cell: { type: &#39;link&#39; },
+        },
+        {
+          id: &#39;status&#39;,
+          header: &#39;Status&#39;,
+          cell: {
+            type: &#39;status&#39;,
+            options: {
+              tones: { completed: &#39;success&#39;, processing: &#39;info&#39;, failed: &#39;danger&#39; },
+              labels: { failed: &#39;Failed to process&#39; },
+              variant: &#39;badge&#39;,
+            },
+          },
+        },
+        {
+          id: &#39;state&#39;,
+          header: &#39;State&#39;,
+          accessor: &#39;status&#39;,
+          cell: { type: &#39;status&#39;, options: { tones: { completed: &#39;success&#39; } } },
+        },
+        { id: &#39;start&#39;, header: &#39;Start&#39;, cell: { type: &#39;timestamp&#39;, options: { bold: true } } },
+        {
+          id: &#39;started&#39;,
+          header: &#39;Started&#39;,
+          accessor: &#39;start&#39;,
+          cell: { type: &#39;timestamp&#39;, options: { primary: &#39;date&#39;, secondary: &#39;relative&#39; } },
+        },
+        {
+          id: &#39;day&#39;,
+          header: &#39;Day&#39;,
+          accessor: &#39;start&#39;,
+          cell: { type: &#39;timestamp&#39;, options: { primary: &#39;date&#39;, secondary: &#39;none&#39; } },
+        },
+        {
+          id: &#39;ago&#39;,
+          header: &#39;Ago&#39;,
+          accessor: &#39;start&#39;,
+          cell: { type: &#39;timestamp&#39;, options: { primary: &#39;relative&#39; } },
+        },
+        {
+          id: &#39;frames&#39;,
+          header: &#39;Frames&#39;,
+          align: &#39;end&#39;,
+          cell: { type: &#39;number&#39;, options: { unit: &#39;f&#39; } },
+        },
+        { id: &#39;sizeBytes&#39;, header: &#39;Size&#39;, align: &#39;end&#39;, cell: { type: &#39;bytes&#39; } },
+        { id: &#39;durationSec&#39;, header: &#39;Length&#39;, align: &#39;end&#39;, cell: { type: &#39;duration&#39; } },
+        {
+          id: &#39;starred&#39;,
+          header: &#39;Starred&#39;,
+          cell: { type: &#39;boolean&#39;, options: { yes: &#39;Starred&#39; } },
+        },
+        {
+          id: &#39;summary&#39;,
+          header: &#39;Summary&#39;,
+          cell: {
+            type: &#39;multiline&#39;,
+            options: {
+              lines: [
+                { accessor: &#39;name&#39;, emphasis: &#39;high&#39; },
+                { accessor: &#39;camera.name&#39;, emphasis: &#39;low&#39;, prefix: &#39;Camera: &#39; },
+              ],
+            },
+          },
+        },
+        {
+          id: &#39;pair&#39;,
+          header: &#39;Pair&#39;,
+          cell: {
+            type: &#39;composite&#39;,
+            options: {
+              parts: [
+                { accessor: &#39;frames&#39;, unit: &#39;f&#39; },
+                { accessor: &#39;durationSec&#39;, label: &#39;Len&#39; },
+              ],
+            },
+          },
+        },
+        {
+          id: &#39;enabled&#39;,
+          header: &#39;Enabled&#39;,
+          cell: {
+            type: &#39;switch&#39;,
+            options: { label: &#39;Enable clip&#39;, enabledWhen: { accessor: &#39;status&#39;, not: &#39;failed&#39; } },
+          },
+        },
+        {
+          id: &#39;storage&#39;,
+          header: &#39;Storage&#39;,
+          accessor: &#39;storage.used&#39;,
+          cell: {
+            type: &#39;progress&#39;,
+            options: {
+              maxAccessor: &#39;storage.total&#39;,
+              label: &#39;Storage used&#39;,
+              thresholds: [
+                { from: 0, tone: &#39;success&#39; },
+                { from: 75, tone: &#39;warning&#39; },
+                { from: 90, tone: &#39;danger&#39; },
+              ],
+            },
+          },
+        },
+        { id: &#39;note&#39;, header: &#39;Note&#39;, cell: { type: &#39;truncate&#39;, options: { maxWidth: &#39;160px&#39; } } },
+        {
+          id: &#39;kind&#39;,
+          header: &#39;Kind&#39;,
+          cell: {
+            type: &#39;icon&#39;,
+            options: { icons: { video: &#39;play&#39;, snapshot: &#39;camera&#39; }, labels: { video: &#39;Video&#39; } },
+          },
+        },
+        {
+          id: &#39;actions&#39;,
+          header: &#39;Actions&#39;,
+          pin: &#39;end&#39;,
+          width: &#39;160px&#39;,
+          cell: {
+            type: &#39;actions&#39;,
+            options: {
+              actions: [
+                {
+                  id: &#39;play&#39;,
+                  label: &#39;Play&#39;,
+                  icon: &#39;play&#39;,
+                  visibleWhen: { accessor: &#39;kind&#39;, equals: &#39;video&#39; },
+                },
+                {
+                  id: &#39;download&#39;,
+                  label: &#39;Download&#39;,
+                  enabledWhen: { accessor: &#39;status&#39;, equals: &#39;completed&#39; },
+                },
+                { id: &#39;delete&#39;, label: &#39;Delete&#39;, icon: &#39;delete&#39;, iconOnly: true, design: &#39;danger&#39; },
+              ],
+            },
+          },
+        },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Picture that fails to load</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const PictureThatFailsToLoad = () =&gt; (
+  &lt;DataTable
+    data={clips}
+    locale=&quot;en-GB&quot;
+    timeZone=&quot;UTC&quot;
+    placeholder=&quot;—&quot;
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        {
+          id: &#39;thumb&#39;,
+          header: &#39;Preview&#39;,
+          cell: { type: &#39;thumbnail&#39;, options: { altAccessor: &#39;name&#39; } },
+        },
+        { id: &#39;name&#39;, header: &#39;Clip&#39; },
+      ],
+    }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `...callbacks()` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-table"
+  class="card 
+  no-error
+  no-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="DataTable as (props: Props &amp; Switches) =&gt; ReturnType&lt;typeof DataTable&gt;">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> DataTable as (props: Props &amp; Switches) =&gt; ReturnType&lt;typeof DataTable&gt;</h2>
+      <div class="badges">
+        <label for="c-2-components-table-props" class="badge ok as-toggle">27 prop types</label>
+        
+        <label for="c-2-components-table-stories" class="badge ok as-toggle">23 stories · 23 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/table/src/Table.stories.tsx">components-table · ./packages/table/src/Table.stories.tsx</div>
+    
+    <div class="hint">The schema-driven table for the common case: pass a schema and data, wire up the state you
+want to control, and get a full table. Compose the parts (`Table.Root` and the rest) yourself
+when you need a different structure.
+
+The table is as tall as its rows and scrolls with the page, unless it is given a height
+(`maxHeight`): then it scrolls inside itself. A sticky header (`features.stickyHeader`) stays
+at the top of whichever scrolls.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-2-components-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-components-table-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">27 prop types</span>
+            </div>
+            <pre><code>Component: packages/table/src/DataTable.tsx::DataTable</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>accessors?: Record&lt;string, Accessor&lt;TRow&gt;&gt;
+
+/**
+ * The key of the row open elsewhere on the screen, in a side panel or a quick view. That row is
+ * highlighted and marked as the current one. It is the screen&#39;s to hold: set it when the panel
+ * opens, clear it when it closes. Separate from selection, which is the rows ticked.
+ */
+activeRowKey?: string
+
+/**
+ * Third header click clears the sort. Default `false`.
+ */
+allowSortClear?: boolean
+
+/**
+ * Cell type name → renderer. Merged over the built-in `text` and `composite`.
+ */
+cells?: CellRenderers&lt;TRow&gt;
+
+/**
+ * Sort `data` in the table from `state.sorting`. Default `false` (the screen sorts).
+ */
+clientSorting?: boolean
+
+comparators?: Record&lt;string, Comparator&gt;
+
+data: readonly TRow[]
+
+/**
+ * Per-row `tone` / `state` hints, e.g. dim a pending row.
+ */
+getRowHints?: (row: Row&lt;TRow&gt;) =&gt; RowAttributeOptions | undefined
+
+/**
+ * Seeds for uncontrolled slices.
+ */
+initialState?: Partial&lt;TableState&gt;
+
+/**
+ * Override accessible names for controls without visible text.
+ */
+labels?: Partial&lt;TableLabels&gt;
+
+/**
+ * A height for the table to scroll in. A sticky header then stays at the top of the table.
+ * Without it the table is as tall as its rows, the page scrolls, and a sticky header stays at
+ * the top of the screen.
+ */
+maxHeight?: string
+
+/**
+ * Allow several sorted columns. Default `false`.
+ */
+multiSort?: boolean
+
+/**
+ * Receives actions emitted by cells (action buttons, switches, links without a URL).
+ */
+onCellAction?: (event: CellActionEvent&lt;TRow&gt;) =&gt; void
+
+onCollapsedGroupsChange?: (value: CollapsedGroupsState) =&gt; void
+
+onColumnPinningChange?: (value: ColumnPinningState) =&gt; void
+
+onColumnVisibilityChange?: (value: ColumnVisibilityState) =&gt; void
+
+onExpandedChange?: (value: ExpandedState) =&gt; void
+
+onRowSelectionChange?: (value: RowSelectionState) =&gt; void
+
+onSortingChange?: (value: SortingState) =&gt; void
+
+/**
+ * Fired with the full resolved state after any change, controlled or not.
+ */
+onStateChange?: (state: TableState) =&gt; void
+
+/**
+ * Content for an open row&#39;s drawer. Without it there is nothing to open, so an expandable
+ * table&#39;s toggles are disabled.
+ */
+renderDrawer?: (row: Row&lt;TRow&gt;) =&gt; ReactNode
+
+/**
+ * Custom group header content. Defaults to the group value as text.
+ */
+renderGroupHeader?: (group: RowGroup&lt;TRow&gt;) =&gt; ReactNode
+
+schema: TableSchema
+
+/**
+ * Content for loading / empty / error.
+ */
+slots?: TableSlots
+
+/**
+ * Controlled state. Any slice present here is owned by the screen: the table reports changes
+ * through `on&lt;Slice&gt;Change` and waits to be given the new value. Slices left `undefined` are
+ * kept by the table itself.
+ */
+state?: Partial&lt;TableState&gt;
+
+/**
+ * Async status of `data`, surfaced as `data-status` on the root.
+ */
+status?: &quot;idle&quot; | &quot;loading&quot; | &quot;empty&quot; | &quot;error&quot;
+
+/**
+ * How far below the top of the screen a sticky header rests: the height of a bar fixed across
+ * the top, for example. For every table in a product, set the theme&#39;s `--table-sticky-offset`
+ * instead. It has no effect in a table with `maxHeight`, whose header sticks inside it.
+ */
+stickyOffset?: string</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { DataTable } from '@future-standard-ui/table';
+import { devices, manyDevices, twoDevices } from './stories.shared';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A schema and the rows are enough for a table. The schema is plain JSON: it names the columns and
+switches features on. Use the controls to switch one on and see what it adds to the schema.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;firmware&#39;, header: &#39;Firmware&#39;, accessor: &#39;meta.firmware&#39;, emphasis: &#39;low&#39; },
+      ],
+    }}
+    data={devices}
+    clientSorting
+    renderDrawer={(row: Row&lt;Device&gt;) =&gt;
+      `Firmware ${row.original.meta.firmware}, last seen ${row.original.meta.seen ?? &#39;never&#39;}`}
+    appearance=&quot;open&quot;
+    density=&quot;normal&quot;
+    zebra={false}
+    selection={false}
+    expandable={false}
+    grouping={false}
+    stacked
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pinned columns</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A column with `pin` stays put at the start or the end while the others scroll sideways. Here
+the device stays at the start and the firmware at the end.
+
+The same schema shows the other things a column says about itself: the group its header sits
+under (`group`), its alignment, emphasis and width, and that it sorts.</div>
+              <pre><code>const PinnedColumns = () =&gt; (
+  &lt;DataTable
+    schema={{ rowKey: &#39;id&#39;, columns: wideColumns }}
+    data={devices}
+    clientSorting
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `wideColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Expandable rows</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">With `expandable` on, each row has a toggle that opens a drawer under it. What the drawer
+shows is yours (`renderDrawer`): text here, any content in a screen. A table given no
+`renderDrawer` has nothing to open, so its toggles are disabled.
+
+`expandable.when` says which rows can open. The offline device cannot: it keeps its toggle, so
+the column stays aligned, but the toggle is disabled. That row also carries a hint
+(`getRowHints`), which tones and disables the whole row without styling its cells.</div>
+              <pre><code>const ExpandableRows = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { expandable: { when: { accessor: &#39;status&#39;, not: &#39;offline&#39; } } },
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39; },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39; },
+      ],
+    }}
+    data={devices}
+    renderDrawer={(row: Row&lt;Device&gt;) =&gt;
+      `Firmware ${row.original.meta.firmware}, last seen ${row.original.meta.seen ?? &#39;never&#39;}`}
+    getRowHints={(row: Row&lt;Device&gt;) =&gt;
+      row.original.status === &#39;offline&#39; ? ({ tone: &#39;danger&#39;, state: &#39;disabled&#39; } as const) : undefined}
+    initialState={{ expanded: { d1: true } }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Active row</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The row open elsewhere on the screen, in a side panel or a quick view, is the active row
+(`activeRowKey`): highlighted, and announced as the current one. The screen holds it, setting
+it when its panel opens and clearing it when it closes. It is not selection: here Concourse B
+is ticked (an accent tint) and Loading dock is open (grey), in the open appearance and the boxed
+one.</div>
+              <pre><code>const ActiveRow = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { selection: true },
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+      ],
+    }}
+    data={devices}
+    activeRowKey=&quot;d3&quot;
+    initialState={{ rowSelection: { d2: true } }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sticky header</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">With `stickyHeader`, the header stays at the top of the screen once the page has scrolled the
+table that far, and leaves with the table&#39;s last row. The table still scrolls sideways in its
+own box, and its pinned columns stay put: scroll the example both ways.
+
+`stickyOffset` is how far below the top of the screen the header rests: the height of a bar
+fixed across the top of the product, 48px here. For every table in a product, set the
+theme&#39;s `--table-sticky-offset` once instead.</div>
+              <pre><code>const StickyHeader = () =&gt; (
+  &lt;DataTable
+    schema={{ rowKey: &#39;id&#39;, features: { stickyHeader: true }, columns: wideColumns }}
+    data={manyDevices}
+    stickyOffset=&quot;48px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `wideColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sticky group headers</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">`grouping.stickyGroupHeader` keeps each group&#39;s header in view as well. It rests under the
+column header when that is sticky, and at the offset when it is not.
+
+A table whose group headers stick to the screen does not scroll sideways by itself, and
+pinned columns in it are plain columns. Give it a height (`maxHeight`) if it needs both.</div>
+              <pre><code>const StickyGroupHeaders = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: {
+        stickyHeader: true,
+        grouping: { by: &#39;site&#39;, stickyGroupHeader: true },
+      },
+      columns: stickyColumns,
+    }}
+    data={manyDevices}
+    stickyOffset=&quot;48px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `stickyColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sticky header, in a table with a height</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Give the table a height (`maxHeight`) and it scrolls inside itself: the header stays at the
+top of the table, not of the screen.</div>
+              <pre><code>const StickyHeaderInside = () =&gt; (
+  &lt;DataTable
+    schema={{ rowKey: &#39;id&#39;, features: { stickyHeader: true }, columns: stickyColumns }}
+    data={devices}
+    maxHeight=&quot;180px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `stickyColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">States</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">Loading, no rows, and an error, each with your own content in `slots`. With no rows the state
+takes the rows&#39; place; while rows are shown, loading is laid over them.</div>
+              <pre><code>const States = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+      ],
+    }}
+    slots={{
+      loading: &#39;Loading devices…&#39;,
+      empty: &#39;No devices yet&#39;,
+      error: &#39;Could not load devices&#39;,
+    }}
+    data={[]}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Responsive</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">The table answers to the width of what it is in, not of the window. A column can be shown from
+a breakpoint up (`visibleFrom`) or only below one (`visibleUntil`): here In and Out are one
+combined column until there is room for two. Below `stacked.below` each row becomes a card.
+
+Drag the edge of the box to change its width, or press a button above it to jump to a width in
+each range.</div>
+              <pre><code>const Responsive = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { stacked: { below: &#39;sm&#39; } },
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        {
+          id: &#39;traffic&#39;,
+          header: &#39;Traffic&#39;,
+          visibleUntil: &#39;md&#39;,
+          cell: {
+            type: &#39;composite&#39;,
+            options: {
+              separator: &#39;/&#39;,
+              parts: [
+                { accessor: &#39;ingress&#39;, label: &#39;In&#39; },
+                { accessor: &#39;egress&#39;, label: &#39;Out&#39; },
+              ],
+            },
+          },
+        },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, visibleFrom: &#39;md&#39; },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, visibleFrom: &#39;md&#39; },
+      ],
+    }}
+    data={devices}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sorted by a server</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">When a server sorts the rows, the screen holds the sort: pass it in `state` and the table
+stops sorting for itself. A click on a header is only reported (`onSortingChange`). The screen
+asks the server for the rows in that order, shows the table as loading meanwhile, and passes
+the new rows when they arrive.
+
+The table never talks to a server, so none is needed to show this. In this example Storybook
+plays the screen and the server: click a header and the rows come back sorted after a moment.</div>
+              <pre><code>const ServerSorting = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39;, sortable: true },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+      ],
+    }}
+    data={devices}
+    state={{ sorting: [] }}
+    slots={{ loading: &#39;Loading devices…&#39; }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Customised by a product</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              <div class="hint">A product changes one table by setting the table&#39;s own values (`--_&lt;thing&gt;`) in a layer of its
+own, declared after the kit&#39;s. Here the product&#39;s stylesheet gives a table shorter rows and a
+green header and hover, whatever its density and appearance, and its own colour for the rows
+the screen marks as a problem (`getRowHints` gives the offline device the `danger` tone):
+
+```css
+@layer component, overrides;
+
+@layer overrides {
+  [data-ui=&quot;table&quot;].product-sites {
+    --_row-height: 40px;
+    --_header-background: var(--green-a3);
+    --_row-hover-background: var(--green-a2);
+  }
+
+  [data-ui=&quot;table&quot;].product-sites [data-ui=&quot;table-row&quot;][data-tone=&quot;danger&quot;] {
+    --_row-background: var(--orange-a3);
+  }
+}
+```
+
+`data-ui=&quot;table&quot;` and the names of the table&#39;s parts (`table-row`, `table-header-cell` and the
+rest, in the DOM contract) are for styling and do not change between versions. To change every
+table, set the theme&#39;s tokens instead (`--table-normal-row-height`,
+`--table-open-header-background`).</div>
+              <pre><code>const Customised = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+      ],
+    }}
+    data={devices}
+    getRowHints={(row: Row&lt;Device&gt;) =&gt;
+      row.original.status === &#39;offline&#39; ? ({ tone: &#39;danger&#39;, state: &#39;disabled&#39; } as const) : undefined}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sorting</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Sorting = () =&gt; (
+  &lt;DataTable
+    schema={{
+      id: &#39;devices&#39;,
+      rowKey: &#39;id&#39;,
+      features: { zebra: true, density: &#39;compact&#39;, stickyHeader: true },
+      columns: [
+        ...deviceColumns,
+        { id: &#39;seen&#39;, header: &#39;Seen&#39;, accessor: &#39;meta.seen&#39;, cell: { type: &#39;not-registered&#39; } },
+      ],
+    }}
+    data={devices}
+    clientSorting
+    maxHeight=&quot;320px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Selection Expansion</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const SelectionExpansion = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: {
+        selection: true,
+        expandable: { when: { accessor: &#39;status&#39;, not: &#39;offline&#39; } },
+      },
+      columns: deviceColumns.slice(0, 3),
+    }}
+    data={devices}
+    labels={{
+      selectAll: &#39;Select every device&#39;,
+      selectRow: (row) =&gt; `Select ${(row.original as Device).name}`,
+      expandRow: &#39;Show details&#39;,
+      collapseRow: &#39;Hide details&#39;,
+      expandColumn: &#39;Details&#39;,
+    }}
+    getRowHints={(row: Row&lt;Device&gt;) =&gt;
+      row.original.status === &#39;offline&#39; ? ({ tone: &#39;danger&#39;, state: &#39;disabled&#39; } as const) : undefined}
+    renderDrawer={(row: Row&lt;Device&gt;) =&gt; `Firmware ${row.original.meta.firmware}`}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns`, `Device` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Grouping</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const Grouping = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: {
+        selection: true,
+        grouping: { by: &#39;site&#39;, collapsible: true, stickyGroupHeader: true },
+        stickyHeader: true,
+      },
+      columns: deviceColumns.slice(0, 4),
+    }}
+    data={devices}
+    renderGroupHeader={(group: RowGroup&lt;Device&gt;) =&gt; `Site: ${String(group.value)}`}
+    maxHeight=&quot;320px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Grouping Static</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const GroupingStatic = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { grouping: { by: &#39;site&#39; } },
+      columns: deviceColumns.slice(0, 2),
+    }}
+    data={devices}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pinned Contained</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const PinnedContained = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { selection: true, expandable: true, stickyHeader: true },
+      columns: pinnedColumns,
+    }}
+    data={twoDevices}
+    initialState={{ columnVisibility: { egress: false } }}
+    maxHeight=&quot;240px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `pinnedColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Appearance Boxed</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const AppearanceBoxed = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { appearance: &#39;boxed&#39;, selection: true },
+      columns: deviceColumns.slice(0, 2),
+    }}
+    data={twoDevices}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sticky Offset</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const StickyOffset = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { selection: true, stickyHeader: true },
+      columns: pinnedColumns,
+    }}
+    data={twoDevices}
+    stickyOffset=&quot;56px&quot;
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `pinnedColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Status States</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const StatusStates = () =&gt; (
+  &lt;DataTable
+    schema={{ rowKey: &#39;id&#39;, columns: deviceColumns.slice(0, 2) }}
+    data={[]}
+    status=&quot;loading&quot;
+    slots={{ loading: &#39;Loading devices&#39;, empty: &#39;No devices yet&#39;, error: &#39;Could not load devices&#39; }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Stacked Composite</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const StackedComposite = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      features: { stacked: { below: &#39;sm&#39; }, selection: true, expandable: true },
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, emphasis: &#39;high&#39; },
+        {
+          id: &#39;traffic&#39;,
+          header: &#39;Traffic&#39;,
+          visibleUntil: &#39;lg&#39;,
+          cell: {
+            type: &#39;composite&#39;,
+            options: {
+              separator: &#39;/&#39;,
+              parts: [
+                { accessor: &#39;ingress&#39;, label: &#39;In&#39;, unit: &#39;veh&#39; },
+                { accessor: &#39;egress&#39;, label: &#39;Out&#39;, unit: &#39;veh&#39; },
+              ],
+            },
+          },
+        },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, visibleFrom: &#39;lg&#39; },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, visibleFrom: &#39;lg&#39; },
+      ],
+    }}
+    data={devices.slice(0, 3)}
+    renderDrawer={(row: Row&lt;Device&gt;) =&gt; `Last seen ${row.original.meta.seen ?? &#39;never&#39;}`}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controlled Sorting</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const ControlledSorting = () =&gt; (
+  &lt;DataTable
+    schema={{ rowKey: &#39;id&#39;, columns: deviceColumns.slice(0, 2) }}
+    data={devices}
+    state={{ sorting: [] }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()`, `deviceColumns` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Server Sorting Steps</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const ServerSortingSteps = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;site&#39;, header: &#39;Site&#39;, sortable: true },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+      ],
+    }}
+    data={devices}
+    state={{ sorting: [] }}
+    slots={{ loading: &#39;Loading devices…&#39; }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Custom Cells</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const CustomCells = () =&gt; (
+  &lt;DataTable
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39;, cell: { type: &#39;shout&#39; } },
+      ],
+    }}
+    data={twoDevices}
+    cells={{ shout: ({ value }) =&gt; String(value).toUpperCase() }}
+  /&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `args: callbacks()` could not be resolved statically.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="components-table-parts"
+  class="card 
+  has-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;</h2>
+      <div class="badges">
+        <label for="c-3-components-table-parts-err" class="badge err as-toggle">API error</label>
+        
+        <label for="c-3-components-table-parts-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/table/src/TableParts.stories.tsx">components-table-parts · ./packages/table/src/TableParts.stories.tsx</div>
+    
+    <div class="hint">A table composed from its parts, for a structure `DataTable` does not offer: one header, then
+a body of its own for each site, under a row that names it.
+
+`useTable` holds the state and works out the rows. The parts draw them. A part given no
+children draws its usual content, so only what differs from `DataTable` is written out.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-3-components-table-parts-err" class="tg tg-err" type="checkbox" hidden />
+  
+  <input id="c-3-components-table-parts-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;&quot; component.
+
+./packages/table/src/TableParts.stories.tsx:
+import { fn } from &#39;storybook/test&#39;;
+import preview from &#39;../../../.storybook/preview&#39;;
+import type { TableOptions } from &#39;./core&#39;;
+import { SiteSections } from &#39;./examples/SiteSections&#39;;
+import source from &#39;./examples/SiteSections.tsx?raw&#39;;
+import { type Device, devices, reports } from &#39;./stories.shared&#39;;
+
+/**
+ * The parts `DataTable` is made of, for a structure it does not offer. `useTable` holds the
+ * table&#39;s state and you arrange the parts: `Table.Root`, `Table.Scroll`, `Table.Element`,
+ * `Table.Head`, `Table.HeaderCell`, `Table.Body`, `Table.Row`, `Table.Cell`, `Table.GroupRow`,
+ * `Table.Drawer` and `Table.Status`.
+ *
+ * The schema still says what the columns and cells are. What you write yourself is the
+ * arrangement. The example is a component of its own (`examples/SiteSections.tsx`), because a
+ * story holds only settings; the code under it is that file.
+ */
+const meta = preview.meta({
+  // Under Table in the sidebar.
+  title: &#39;Components/Table/Parts&#39;,
+  component: SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;,
+  args: { onSortingChange: fn() },
+  parameters: {
+    layout: &#39;fullscreen&#39;,
+    report: reports,
+    kit: {
+      imports: &quot;import { Table, useTable } from &#39;@future-standard-ui/table&#39;;&quot;,
+      // The page is about the example: its code is the point, and its settings are not props
+      // of the parts.
+      example: true,
+      guides: {
+        &#39;Guide: composing your own structure, and what each part draws&#39;: &#39;guides-table--docs&#39;,
+        &#39;DOM contract: the parts and attributes to style against&#39;:
+          &#39;guides-table-dom-contract--docs&#39;,
+      },
+    },
+    snippet: { code: source },
+  },
+});
+
+/** One header, and a body for each site. Sorting still works: the header is the usual one. */
+export const Default = meta.story({
+  args: {
+    schema: {
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+      ],
+    },
+    data: devices,
+    clientSorting: true,
+  },
+});
+</code></pre></div>
+    </div>
+        </div>
+    
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { SiteSections } from '@future-standard-ui/table';
+import { fn } from 'storybook/test';
+import { devices } from './stories.shared';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">One header, and a body for each site. Sorting still works: the header is the usual one.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;SiteSections
+    onSortingChange={fn()}
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+      ],
+    }}
+    data={devices}
+    clientSorting
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-import-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-import-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component import found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  no-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;</h2>
+      <div class="badges">
+        <label for="c-error-0-components-table-parts-err" class="badge err as-toggle">API error</label>
+        
+        <label for="c-error-0-components-table-parts-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./packages/table/src/TableParts.stories.tsx">components-table-parts · ./packages/table/src/TableParts.stories.tsx</div>
+    
+    <div class="hint">A table composed from its parts, for a structure `DataTable` does not offer: one header, then
+a body of its own for each site, under a row that names it.
+
+`useTable` holds the state and works out the rows. The parts draw them. A part given no
+children draws its usual content, so only what differs from `DataTable` is written out.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-components-table-parts-err" class="tg tg-err" type="checkbox" hidden />
+  
+  <input id="c-error-0-components-table-parts-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;&quot; component.
+
+./packages/table/src/TableParts.stories.tsx:
+import { fn } from &#39;storybook/test&#39;;
+import preview from &#39;../../../.storybook/preview&#39;;
+import type { TableOptions } from &#39;./core&#39;;
+import { SiteSections } from &#39;./examples/SiteSections&#39;;
+import source from &#39;./examples/SiteSections.tsx?raw&#39;;
+import { type Device, devices, reports } from &#39;./stories.shared&#39;;
+
+/**
+ * The parts `DataTable` is made of, for a structure it does not offer. `useTable` holds the
+ * table&#39;s state and you arrange the parts: `Table.Root`, `Table.Scroll`, `Table.Element`,
+ * `Table.Head`, `Table.HeaderCell`, `Table.Body`, `Table.Row`, `Table.Cell`, `Table.GroupRow`,
+ * `Table.Drawer` and `Table.Status`.
+ *
+ * The schema still says what the columns and cells are. What you write yourself is the
+ * arrangement. The example is a component of its own (`examples/SiteSections.tsx`), because a
+ * story holds only settings; the code under it is that file.
+ */
+const meta = preview.meta({
+  // Under Table in the sidebar.
+  title: &#39;Components/Table/Parts&#39;,
+  component: SiteSections as (props: TableOptions&lt;Device&gt;) =&gt; ReturnType&lt;typeof SiteSections&gt;,
+  args: { onSortingChange: fn() },
+  parameters: {
+    layout: &#39;fullscreen&#39;,
+    report: reports,
+    kit: {
+      imports: &quot;import { Table, useTable } from &#39;@future-standard-ui/table&#39;;&quot;,
+      // The page is about the example: its code is the point, and its settings are not props
+      // of the parts.
+      example: true,
+      guides: {
+        &#39;Guide: composing your own structure, and what each part draws&#39;: &#39;guides-table--docs&#39;,
+        &#39;DOM contract: the parts and attributes to style against&#39;:
+          &#39;guides-table-dom-contract--docs&#39;,
+      },
+    },
+    snippet: { code: source },
+  },
+});
+
+/** One header, and a body for each site. Sorting still works: the header is the usual one. */
+export const Default = meta.story({
+  args: {
+    schema: {
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+      ],
+    },
+    data: devices,
+    clientSorting: true,
+  },
+});
+</code></pre></div>
+    </div>
+        </div>
+    
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { SiteSections } from '@future-standard-ui/table';
+import { fn } from 'storybook/test';
+import { devices } from './stories.shared';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">One header, and a body for each site. Sorting still works: the header is the usual one.</div>
+              <pre><code>const Default = () =&gt; (
+  &lt;SiteSections
+    onSortingChange={fn()}
+    schema={{
+      rowKey: &#39;id&#39;,
+      columns: [
+        { id: &#39;name&#39;, header: &#39;Device&#39;, sortable: true, emphasis: &#39;high&#39; },
+        { id: &#39;status&#39;, header: &#39;Status&#39; },
+        { id: &#39;ingress&#39;, header: &#39;In&#39;, align: &#39;end&#39;, sortable: true },
+        { id: &#39;egress&#39;, header: &#39;Out&#39;, align: &#39;end&#39;, sortable: true },
+      ],
+    }}
+    data={devices}
+    clientSorting
+  /&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    <h2 class="section-title">Unattached Docs</h2>
+    <div class="grid" role="list">
+      
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Table</h2>
+      <div class="badges">
+        
+        <label for="doc-0-guides-table-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./.storybook/guides/table.mdx">guides-table--docs · ./.storybook/guides/table.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-0-guides-table-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import text from &#39;../../docs/components/table/README.md?raw&#39;;
+import { RepoDoc } from &#39;./RepoDoc&#39;;
+
+&lt;Meta title=&#39;Guides/Table&#39; /&gt;
+
+&lt;RepoDoc path=&#39;docs/components/table/README.md&#39;&gt;{text}&lt;/RepoDoc&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Table schema</h2>
+      <div class="badges">
+        
+        <label for="doc-1-guides-table-schema-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./.storybook/guides/table-schema.mdx">guides-table-schema--docs · ./.storybook/guides/table-schema.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-1-guides-table-schema-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import text from &#39;../../docs/components/table/schema.md?raw&#39;;
+import { RepoDoc } from &#39;./RepoDoc&#39;;
+
+&lt;Meta title=&#39;Guides/Table schema&#39; /&gt;
+
+&lt;RepoDoc path=&#39;docs/components/table/schema.md&#39;&gt;{text}&lt;/RepoDoc&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Table schema quickstart</h2>
+      <div class="badges">
+        
+        <label for="doc-2-guides-table-schema-quickstart-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./.storybook/guides/table-schema-quickstart.mdx">guides-table-schema-quickstart--docs · ./.storybook/guides/table-schema-quickstart.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-2-guides-table-schema-quickstart-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import text from &#39;../../docs/components/table/schema-quickstart.md?raw&#39;;
+import { RepoDoc } from &#39;./RepoDoc&#39;;
+
+&lt;Meta title=&#39;Guides/Table schema quickstart&#39; /&gt;
+
+&lt;RepoDoc path=&#39;docs/components/table/schema-quickstart.md&#39;&gt;{text}&lt;/RepoDoc&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Table cells</h2>
+      <div class="badges">
+        
+        <label for="doc-3-guides-table-cells-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./.storybook/guides/table-cells.mdx">guides-table-cells--docs · ./.storybook/guides/table-cells.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-3-guides-table-cells-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import text from &#39;../../docs/components/table/cells.md?raw&#39;;
+import { RepoDoc } from &#39;./RepoDoc&#39;;
+
+&lt;Meta title=&#39;Guides/Table cells&#39; /&gt;
+
+&lt;RepoDoc path=&#39;docs/components/table/cells.md&#39;&gt;{text}&lt;/RepoDoc&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Table DOM contract</h2>
+      <div class="badges">
+        
+        <label for="doc-4-guides-table-dom-contract-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./.storybook/guides/table-dom-contract.mdx">guides-table-dom-contract--docs · ./.storybook/guides/table-dom-contract.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-4-guides-table-dom-contract-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import text from &#39;../../docs/components/table/dom-contract.md?raw&#39;;
+import { RepoDoc } from &#39;./RepoDoc&#39;;
+
+&lt;Meta title=&#39;Guides/Table DOM contract&#39; /&gt;
+
+&lt;RepoDoc path=&#39;docs/components/table/dom-contract.md&#39;&gt;{text}&lt;/RepoDoc&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+<article
+  class="card is-doc no-doc-error"
+  role="listitem"
+  aria-label="Docs">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Guides/Tables in Figma</h2>
+      <div class="badges">
+        
+        <label for="doc-5-guides-tables-in-figma-docs-content" class="badge ok as-toggle">view content</label>
+      </div>
+    </div>
+    <div class="meta" title="./.storybook/guides/tables-in-figma.mdx">guides-tables-in-figma--docs · ./.storybook/guides/tables-in-figma.mdx</div>
+    
+  </div>
+
+  <!-- Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="doc-5-guides-tables-in-figma-docs-content" class="tg tg-content" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-content">
+          <div class="mdx-content">
+            <pre><code>import { Meta } from &#39;@storybook/addon-docs/blocks&#39;;
+import text from &#39;../../docs/playbooks/figma-table-workflow.md?raw&#39;;
+import { RepoDoc } from &#39;./RepoDoc&#39;;
+
+&lt;Meta title=&#39;Guides/Tables in Figma&#39; /&gt;
+
+&lt;RepoDoc path=&#39;docs/playbooks/figma-table-workflow.md&#39;&gt;{text}&lt;/RepoDoc&gt;
+</code></pre>
+          </div>
+        </div>
+  </div>
+</article>
+    </div>
     
   </div>
 </main>

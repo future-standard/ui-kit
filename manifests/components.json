@@ -11,6 +11,39 @@
       "stories": {
         "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
       }
+    },
+    "components-table": {
+      "id": "components-table",
+      "name": "DataTable as (props: Props & Switches) => ReturnType<typeof DataTable>",
+      "description": "The schema-driven table for the common case: pass a schema and data, wire up the state you\nwant to control, and get a full table. Compose the parts (`Table.Root` and the rest) yourself\nwhen you need a different structure.\n\nThe table is as tall as its rows and scrolls with the page, unless it is given a height\n(`maxHeight`): then it scrolls inside itself. A sticky header (`features.stickyHeader`) stays\nat the top of whichever scrolls.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-table.json#/components/components-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-table.json#/components/components-table"
+      }
+    },
+    "components-table-cells": {
+      "id": "components-table-cells",
+      "name": "DataTable as (props: Props & CellSettings) => ReturnType<typeof DataTable>",
+      "description": "The schema-driven table for the common case: pass a schema and data, wire up the state you\nwant to control, and get a full table. Compose the parts (`Table.Root` and the rest) yourself\nwhen you need a different structure.\n\nThe table is as tall as its rows and scrolls with the page, unless it is given a height\n(`maxHeight`): then it scrolls inside itself. A sticky header (`features.stickyHeader`) stays\nat the top of whichever scrolls.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-table-cells.json#/components/components-table-cells"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-table-cells.json#/components/components-table-cells"
+      }
+    },
+    "components-table-parts": {
+      "id": "components-table-parts",
+      "name": "SiteSections as (props: TableOptions<Device>) => ReturnType<typeof SiteSections>",
+      "description": "A table composed from its parts, for a structure `DataTable` does not offer: one header, then\na body of its own for each site, under a row that names it.\n\n`useTable` holds the state and works out the rows. The parts draw them. A part given no\nchildren draws its usual content, so only what differs from `DataTable` is written out.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-table-parts.json#/components/components-table-parts"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-table-parts.json#/components/components-table-parts"
+      }
     }
   },
   "meta": {
