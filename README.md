@@ -167,8 +167,10 @@ Follow the prompts to select which packages changed and whether it's a patch, mi
 #### Stable release
 
 1. Changesets accumulate on `main` as PRs are merged
-2. The Publish workflow automatically creates a "Version Packages" PR that bumps versions and updates changelogs
-3. Review and merge that PR — this triggers publishing to npm under the `latest` tag
+2. The Publish workflow opens, and keeps up to date, a "chore: version packages" PR that bumps versions and updates changelogs
+3. Review and merge that PR. This publishes to npm under the `latest` tag, then publishes the Code Connect templates to Figma
+
+GitHub does not run CI on a PR opened by a workflow. To run it, close and reopen the version PR.
 
 #### Beta release
 
@@ -178,18 +180,17 @@ Two ways to publish a beta:
 
 **Option B — Push to a release branch:** Push to the `beta` or `rc` branch and the workflow runs automatically, using the branch name as the identifier.
 
-Either way, packages are published under the pre-release tag:
+Either way, packages with pending changesets are published under the pre-release tag. The version is the next one, with the identifier and the date and time, so each run publishes a new version and nothing is committed:
 
 ```bash
 npm install @future-standard-ui/button@beta
-npm install @future-standard-ui/button@1.2.0-beta.0  # specific version
+npm install @future-standard-ui/button@1.2.0-beta.20270115093000  # specific version
 ```
 
 **Beta release from a feature branch:**
 
 1. Create your changesets as usual (`pnpm changeset`)
 2. Push your branch to `beta`: `git push origin my-feature:beta`
-3. The workflow publishes all packages with pending changesets as beta versions
 
 #### Setting up trusted publishers
 
@@ -199,7 +200,7 @@ Each package needs a trusted publisher on npmjs.com so GitHub Actions can publis
 pnpm setup-trust
 ```
 
-Run this whenever you add a new package. It skips packages that are already configured.
+Run it from an up-to-date `main`, signed in to npm (`npm login`) with publish rights to `@future-standard-ui`. A package must exist on npm before it can have a trusted publisher, so a new package is first published from your machine at its current version. Run this whenever you add a package; it skips the ones already configured.
 
 ### Publishing to Figma
 
@@ -237,10 +238,11 @@ If a run failed because of the token, replace it, then open the run in GitHub Ac
 
 | Workflow | Trigger | Description |
 |---|---|---|
-| CI | Pull request | Biome checks, build, typecheck |
-| PR Deploy Preview | Pull request | Deploys dev app preview to GitHub Pages |
-| Deploy gh-pages | Push to main | Deploys dev app to GitHub Pages, cleans up stale PR previews |
-| Publish | Push to main | Creates version PR or publishes to npm |
+| CI | Pull request | Biome checks, build, typecheck, tests, stories |
+| PR Deploy Preview | Pull request | Deploys a Storybook preview to GitHub Pages |
+| Deploy gh-pages | Push to main | Deploys Storybook to GitHub Pages, cleans up stale PR previews |
+| Publish | Push to main | Creates version PR or publishes to npm, then to Figma |
+| Publish to Figma | Called by Publish, or manual dispatch | Publishes the Code Connect templates |
 | Publish Beta | Manual dispatch or push to `beta`/`rc` branch | Publishes beta/alpha/rc to npm |
 
 ### Project structure
@@ -257,7 +259,7 @@ packages/
 ### Creating a new component package
 
 1. Copy an existing package directory (e.g. `packages/button`)
-2. Update `package.json` with the new package name and dependencies
+2. Update `package.json` with the new package name, `repository.directory` and dependencies
 3. Update `vite.config.ts` — add any inter-package deps to `additionalExternal`
 4. Add the component to `packages/ui-kit/src/index.ts`
 5. Run `pnpm setup-trust` to configure npm trusted publishers for the new package

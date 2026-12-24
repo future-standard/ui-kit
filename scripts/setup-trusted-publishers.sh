@@ -10,10 +10,10 @@ pkg_dirs=()
 while IFS=$'\t' read -r name dir; do
   packages+=("$name")
   pkg_dirs+=("$dir")
-done < <(pnpm -r exec -- node -e "
-  const p = require('./package.json');
-  if (!p.private) console.log(p.name + '\t' + process.cwd());
-" 2>/dev/null | sort -u)
+done < <(pnpm -r list --depth -1 --json | node -e "
+  const all = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+  for (const p of all) if (!p.private) console.log(p.name + '\t' + p.path);
+")
 
 if [ ${#packages[@]} -eq 0 ]; then
   echo "No publishable packages found"
@@ -39,18 +39,20 @@ for i in "${!packages[@]}"; do
   # Check if the package exists on npm
   if ! npm view "$pkg" version &>/dev/null; then
     echo "⬆ $pkg — not on npm yet, publishing initial version..."
-    (cd "$dir" && npm publish --access public)
+    # pnpm, not npm: it replaces the workspace:* dependencies with real versions.
+    (cd "$dir" && pnpm publish --access public)
     sleep 2
   fi
 
   # Check existing trusted publishers for this package
-  existing=$(npm trust list "$pkg" --json 2>/dev/null || echo "[]")
+  existing=$(npm trust list "$pkg" --json 2>/dev/null || true)
 
   for wf in "${WORKFLOWS[@]}"; do
+    # npm prints one JSON object per publisher, not an array.
     if echo "$existing" | node -e "
-      const data = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-      const match = Array.isArray(data) && data.some(t =>
-        t.repository === '${REPO}' && t.workflow_filename === '${wf}'
+      const found = require('fs').readFileSync(0, 'utf8').match(/\{[^{}]*\}/g) ?? [];
+      const match = found.map((text) => JSON.parse(text)).some(
+        (t) => t.repository === '${REPO}' && t.file === '${wf}'
       );
       process.exit(match ? 0 : 1);
     " 2>/dev/null; then
