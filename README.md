@@ -40,6 +40,16 @@ import { Button } from '@future-standard-ui/ui-kit';
 
 CSS is automatically injected when you import a component — no separate style import needed.
 
+The fonts are a separate import, so a product chooses whether the kit brings them:
+
+```tsx
+import '@future-standard-ui/theme/fonts.css';
+```
+
+The UI font is Noto Sans, and Noto Sans JP where the page is Japanese (`<html lang="ja">`, or
+`lang="ja"` on any part of it); numbers and data are in Lato. The browser downloads only the
+character ranges the page uses. A product that keeps the V3 kit's fonts leaves the import out.
+
 ### Styling: layers and overrides
 
 The kit's component styles are in a cascade layer named `component`. A product declares the order
