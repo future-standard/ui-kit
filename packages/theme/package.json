@@ -2,6 +2,11 @@
   "name": "@future-standard-ui/theme",
   "version": "0.0.0",
   "description": "Design tokens as CSS custom properties, light and dark, with the useThemeToggle hook and the plain functions it is built on. Its fonts (Noto Sans, Noto Sans JP, Lato) are a separate import, `@future-standard-ui/theme/fonts.css`.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/future-standard/ui-kit.git",
+    "directory": "packages/theme"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css",

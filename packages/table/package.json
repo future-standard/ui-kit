@@ -2,6 +2,11 @@
   "name": "@future-standard-ui/table",
   "version": "0.0.0",
   "description": "Schema-driven data table for React: DataTable, composable parts, useTable and the standard cells. Its logic is plain TypeScript, also importable on its own as /core.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/future-standard/ui-kit.git",
+    "directory": "packages/table"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"

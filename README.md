@@ -150,11 +150,57 @@ This project uses [Biome](https://biomejs.dev/) for linting, formatting, and imp
 
 This gives you format-on-save, auto-fix lint issues, and import sorting on every save.
 
-### Adding a changeset
+### Releasing
+
+This project uses [changesets](https://github.com/changesets/changesets) for versioning and npm [Trusted Publishers](https://docs.npmjs.com/trusted-publishers) for tokenless publishing via OIDC.
+
+#### Adding a changeset
+
+Run this when you make a change that should be released:
 
 ```bash
 pnpm changeset
 ```
+
+Follow the prompts to select which packages changed and whether it's a patch, minor, or major bump. Commit the generated changeset file with your PR.
+
+#### Stable release
+
+1. Changesets accumulate on `main` as PRs are merged
+2. The Publish workflow opens, and keeps up to date, a "chore: version packages" PR that bumps versions and updates changelogs
+3. Review and merge that PR. This publishes to npm under the `latest` tag, then publishes the Code Connect templates to Figma
+
+GitHub does not run CI on a PR opened by a workflow. To run it, close and reopen the version PR.
+
+#### Beta release
+
+Two ways to publish a beta:
+
+**Option A — Manual dispatch:** Go to Actions > "Publish Beta" > "Run workflow". Pick the identifier (`beta`, `alpha`, `rc`) and the branch to publish from.
+
+**Option B — Push to a release branch:** Push to the `beta` or `rc` branch and the workflow runs automatically, using the branch name as the identifier.
+
+Either way, packages with pending changesets are published under the pre-release tag. The version is the next one, with the identifier and the date and time, so each run publishes a new version and nothing is committed:
+
+```bash
+npm install @future-standard-ui/button@beta
+npm install @future-standard-ui/button@1.2.0-beta.20270115093000  # specific version
+```
+
+**Beta release from a feature branch:**
+
+1. Create your changesets as usual (`pnpm changeset`)
+2. Push your branch to `beta`: `git push origin my-feature:beta`
+
+#### Setting up trusted publishers
+
+Each package needs a trusted publisher on npmjs.com so GitHub Actions can publish without tokens. This discovers all publishable packages in the workspace, checks which ones are already configured, and sets up the rest:
+
+```bash
+pnpm setup-trust
+```
+
+Run it from an up-to-date `main`, signed in to npm (`npm login`) with publish rights to `@future-standard-ui`. A package must exist on npm before it can have a trusted publisher, so a new package is first published from your machine at its current version. Run this whenever you add a package; it skips the ones already configured.
 
 ### Publishing to Figma
 
@@ -188,6 +234,17 @@ To set it up, or to replace it before it expires:
 
 If a run failed because of the token, replace it, then open the run in GitHub Actions and choose **Re-run failed jobs**.
 
+### CI/CD
+
+| Workflow | Trigger | Description |
+|---|---|---|
+| CI | Pull request | Biome checks, build, typecheck, tests, stories |
+| PR Deploy Preview | Pull request | Deploys a Storybook preview to GitHub Pages |
+| Deploy gh-pages | Push to main | Deploys Storybook to GitHub Pages, cleans up stale PR previews |
+| Publish | Push to main | Creates version PR or publishes to npm, then to Figma |
+| Publish to Figma | Called by Publish, or manual dispatch | Publishes the Code Connect templates |
+| Publish Beta | Manual dispatch or push to `beta`/`rc` branch | Publishes beta/alpha/rc to npm |
+
 ### Project structure
 
 ```
@@ -202,6 +259,7 @@ packages/
 ### Creating a new component package
 
 1. Copy an existing package directory (e.g. `packages/button`)
-2. Update `package.json` with the new package name and dependencies
+2. Update `package.json` with the new package name, `repository.directory` and dependencies
 3. Update `vite.config.ts` — add any inter-package deps to `additionalExternal`
 4. Add the component to `packages/ui-kit/src/index.ts`
+5. Run `pnpm setup-trust` to configure npm trusted publishers for the new package

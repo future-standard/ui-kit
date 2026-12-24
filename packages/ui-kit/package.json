@@ -1,6 +1,11 @@
 {
   "name": "@future-standard-ui/ui-kit",
   "version": "0.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/future-standard/ui-kit.git",
+    "directory": "packages/ui-kit"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css",

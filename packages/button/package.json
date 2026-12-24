@@ -2,6 +2,11 @@
   "name": "@future-standard-ui/button",
   "version": "0.0.0",
   "description": "Button: a label, an icon or both, in any design and size, with a loading state.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/future-standard/ui-kit.git",
+    "directory": "packages/button"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"

@@ -1,0 +1,58 @@
+name: Publish Beta
+
+on:
+  workflow_dispatch:
+    inputs:
+      preid:
+        description: 'Pre-release identifier'
+        type: choice
+        options: [beta, alpha, rc]
+        default: beta
+  push:
+    branches: ['beta', 'rc']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-beta:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Determine pre-release identifier
+        id: preid
+        env:
+          PREID: ${{ inputs.preid || github.ref_name }}
+        run: |
+          case "$PREID" in
+            alpha|beta|rc) echo "id=$PREID" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Unknown pre-release identifier '$PREID': use alpha, beta or rc."; exit 1 ;;
+          esac
+
+      # Snapshot versions (1.2.0-beta.<datetime>), not changesets' pre mode: nothing is committed
+      # back, so pre mode would give every run the same version and publish only the first.
+      - name: Version
+        env:
+          PREID: ${{ steps.preid.outputs.id }}
+        run: pnpm changeset version --snapshot "$PREID"
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Publish to npm with pre-release tag
+        env:
+          PREID: ${{ steps.preid.outputs.id }}
+        run: pnpm changeset publish --no-git-tag --tag "$PREID"
