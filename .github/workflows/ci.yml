@@ -26,6 +26,9 @@ jobs:
       - name: Biome check
         run: pnpm run check
 
+      - name: Typecheck the Code Connect templates
+        run: pnpm typecheck:figma
+
   build:
     name: Build & Typecheck
     runs-on: ubuntu-latest

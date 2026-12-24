@@ -155,6 +155,38 @@ This gives you format-on-save, auto-fix lint issues, and import sorting on every
 pnpm changeset
 ```
 
+### Publishing to Figma
+
+[Code Connect](https://developers.figma.com/docs/code-connect/) shows a component's real code in Figma's Dev Mode. The templates are the `*.figma.ts` files beside the components. The **Publish to Figma** workflow (`.github/workflows/publish-figma.yml`) publishes them, and everyone in the Figma organisation sees the result immediately. It only runs from `main`:
+
+- **After a stable npm release**, called by the release workflow, so Figma shows the props of the version people can install. Beta releases do not call it.
+- **By hand**, from **Actions > Publish to Figma > Run workflow**, for example to fix a wrong snippet between releases.
+
+To check the templates without publishing, run `pnpm typecheck:figma`, or `pnpm figma:connect --dry-run` with a token in `FIGMA_ACCESS_TOKEN` (the shell, or a git-ignored `.env` file at the root).
+
+Publishing does not remove mappings. Before deleting a template, unpublish it with `pnpm figma connect unpublish --node <figma url> --label React`.
+
+#### Figma token
+
+The workflow reads its token from the `FIGMA_ACCESS_TOKEN` GitHub Actions secret. The token expires and has to be replaced by hand.
+
+| Token | Lifetime | Created by |
+|---|---|---|
+| Figma CLI token (recommended): belongs to the organisation, not to a person | Up to 365 days | A Figma organisation admin |
+| Personal access token: stops working if its owner loses access | Up to 90 days | Anyone with a Dev or Full seat and access to the library |
+
+To set it up, or to replace it before it expires:
+
+1. Create the new token.
+   - **Figma CLI token:** open <https://www.figma.com/developers/tokens> as an admin and use the **Figma CLI** tab. Its scopes are fixed.
+   - **Personal access token:** in Figma, open **Settings > Security > Personal access tokens > Generate new token**. Set **Code Connect** to Write and **File content** to Read.
+2. Copy it straight away, because Figma shows it only once.
+3. In GitHub, open **Settings > Secrets and variables > Actions** and create or update `FIGMA_ACCESS_TOKEN`. Never commit the token or paste it into a chat, an issue or a pull request.
+4. Set a reminder for a week before the new token expires.
+5. Revoke the old token in Figma.
+
+If a run failed because of the token, replace it, then open the run in GitHub Actions and choose **Re-run failed jobs**.
+
 ### Project structure
 
 ```

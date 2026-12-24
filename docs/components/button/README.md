@@ -147,14 +147,13 @@ old Button.
 
 **Code Connect.** `src/Button.figma.ts` is what Dev Mode shows as the code for a Button in the
 library: `<Button design="warning" icon={…} loading shadow>Label</Button>`, from the properties
-above. Check it with `pnpm typecheck:figma`; publish it with `pnpm figma:connect`. The command reads a Figma
-access token (Code Connect: Write, File content: Read) from `FIGMA_ACCESS_TOKEN` in a `.env`
-file at the repository's root, which git ignores. Not in the snippet: the size
+above. Check it with `pnpm typecheck:figma`. The `Publish to Figma` workflow publishes it (see
+"Publishing to Figma" in the repository's README). Not in the snippet: the size
 (a variable mode, which Code Connect cannot read), Hover, Active and the focus ring (the
 browser's states), and the icon until the icons are mapped too: an icon with no Code Connect of
-its own is left out of the snippet, and one that has it shows up with no change to the template. The team's Figma
-plan (Professional) allows one Code Connect library and one framework, set by the first
-publish: this library, and React.
+its own is left out of the snippet, and one that has it shows up with no change to the template.
+The SCORER Icons library is mapped by `scorer-ui-kit`, so a button given one of those older icons
+shows that kit's `Icon` in its snippet. Do not publish mappings for that library from here.
 
 ## Overriding styles
 
