@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./src/index.ts",
+    "./dist/index.js",
+    "./dist/index.cjs"
   ],
   "exports": {
     ".": {

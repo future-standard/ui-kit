@@ -46,8 +46,9 @@ Keyboard focus draws a ring (`--button-focus-ring-*`).
 | `noPadding`, `weight` | gone: `noPadding` was internal to V3's own composites, and `weight` is unused |
 | `IconButton` (an icon with no button around it), `SplitButton` | not this component; to come as components of their own |
 
-The two kits share their `--button-*` variables, so where both are loaded one kit's theme sets
-both kits' button colours. That is intended: a product moves from one kit to the other over time.
+The two kits' button colours no longer share variables: this kit's theme has a set per design
+(`--button-secondary-background-color` and so on), read by the button into its own values, so
+V3's theme does not change this kit's buttons, or the other way round.
 
 **Where it differs from V3, on purpose.** Measured side by side, every design and size, the
 disabled state and the shadow are the same to the pixel in both themes. What differs:
@@ -57,8 +58,7 @@ disabled state and the shadow are the same to the pixel in both themes. What dif
   the label's padding, so at the small size its area was 20px; in an app without V3's
   `BaseStyles` (which sets `box-sizing: border-box` on everything) it counted twice, 47px at the
   normal size. And while loading the label dims per design (V3 left the secondary button's label
-  white on grey). Products that load V3's theme after this kit's keep V3's loading colours for the
-  designs V3 sets, since the two share their variables.
+  white on grey).
 
 - The icon goes at the start when no position is given. V3 puts it on the right, but the cameras
   product sets `left` in 34 of 36 uses, and 11 of 18 for the spinner.
@@ -73,7 +73,7 @@ disabled state and the shadow are the same to the pixel in both themes. What dif
 
 The kit briefly had `Button`, `IconButton` and `LoadingButton`, following the old kit's `Button`,
 `ButtonWithIcon`, `ButtonWithLoading` and `IconButton`. They were merged (2026-12-11) on this
-evidence from the cameras product (`mlit-cctv/ui`):
+evidence from a product that uses the V3 kit:
 
 | Old component | Uses | What it adds to `Button` |
 |---|---|---|
@@ -137,7 +137,8 @@ old Button.
 | `Label` | the children |
 
 - **Sizes are variable modes, not a variant.** The Button Sizes variables carry the code's
-  names in their code syntax (`var(--button-height)` and so on), one mode per size.
+  names in their code syntax: the button's own values (`var(--_height)` and so on), one mode per
+  size.
 - **The focus ring takes no space.** It is drawn outside the button, positioned absolutely, so
   a focused button is the same size as any other, as the code's outline is.
 - **An icon takes the label's colour**, whichever icon is swapped in: the icon is a mask over
@@ -158,5 +159,17 @@ shows that kit's `Icon` in its snippet. Do not publish mappings for that library
 
 The button carries `data-ui="button"` and its state as `data-design`, `data-size`,
 `data-icon-position`, and, when they apply, `data-icon`, `data-icon-only`, `data-loading`,
-`data-full-width` and `data-shadow`. Its parts are `data-ui="button-label"` and
-`data-ui="button-area"`. Override in `@layer overrides`, as with every kit component.
+`data-full-width` and `data-shadow`. Its parts are `button-label`, `button-area` (the icon's
+area), `button-icon` and `button-spinner` (shown over the icon while loading).
+
+Override in `@layer overrides`, declared after `component` (the README's "Styling: layers and
+overrides"):
+
+- **Every button of a design or size:** the theme's tokens, `--button-<design>-<thing>`
+  (`--button-secondary-background-color`, `--button-outline-border-width`) and
+  `--button-<size>-<thing>` (`--button-small-height`).
+- **One button:** its own values, which it reads from those tokens: `--_height`, `--_h-padding`,
+  `--_font-size`, `--_icon-size`, `--_icon-h-padding`, `--_spinner-size`, and the colours
+  `--_background-color`, `--_border-color`, `--_text-color`, `--_gradient-start`,
+  `--_gradient-end`, with `--_hover-…`, `--_active-…`, `--_loading-…` and `--_disabled-…`
+  versions. The story "Customised by a product" sets them on a primary and a secondary button.

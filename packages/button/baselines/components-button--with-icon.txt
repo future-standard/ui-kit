@@ -6,36 +6,33 @@
     <span class="label" data-ui="button-label">
       "Export"
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="icon">
+      <span class="icon" data-ui="button-icon">
         <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
           <path d="M12 3v12">
           <path d="M7 10l5 5 5-5">
           <path d="M5 21h14">
-      <span class="busy">
-        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
   <button class="button" data-design="secondary" data-icon="true" data-icon-position="end" data-size="normal" data-ui="button" type="button">
     <span class="label" data-ui="button-label">
       "Export"
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="icon">
+      <span class="icon" data-ui="button-icon">
         <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
           <path d="M12 3v12">
           <path d="M7 10l5 5 5-5">
           <path d="M5 21h14">
-      <span class="busy">
-        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
   <button aria-label="Export" class="button" data-design="secondary" data-icon="true" data-icon-only="true" data-icon-position="start" data-size="normal" data-ui="button" type="button">
     <span aria-hidden="true" class="area" data-ui="button-area">
-      <span class="icon">
+      <span class="icon" data-ui="button-icon">
         <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
           <path d="M12 3v12">
           <path d="M7 10l5 5 5-5">
           <path d="M5 21h14">
-      <span class="busy">
-        <svg aria-hidden="true" class="spinner" viewBox="0 0 16 16">
-          <circle class="track" cx="8" cy="8" r="6.5">
-          <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">
+      <svg aria-hidden="true" class="spinner" data-ui="button-spinner" viewBox="0 0 16 16">
+        <circle class="track" cx="8" cy="8" r="6.5">
+        <circle class="arc" cx="8" cy="8" pathLength="100" r="6.5">

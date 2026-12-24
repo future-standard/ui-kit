@@ -1,0 +1,5 @@
+/* The cascade layers' order: the kit's components, then a product's overrides. A layer's place is
+   set where it is first named, so this comes first in the theme. A product declares the same line
+   first in its own stylesheet, which is what guarantees it (README, "Styling: layers and
+   overrides"). */
+@layer component, overrides;
