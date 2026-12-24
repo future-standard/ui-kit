@@ -20,13 +20,13 @@ Strategy:
 | 1 | Core engine | **Own headless core, zero runtime deps.** TanStack Table is the conceptual reference (column defs, row model, feature state, `manual*` flags) so a future swap stays possible. | Growing need to avoid dependencies; the spec's feature set is modest; a familiar shape helps engineers and agents who know TanStack. |
 | 2 | Non-React | **Headless core + CSS contract.** React is the first-class renderer. A small vanilla DOM renderer in `apps/dev` proves the core and the CSS contract are framework-free. | Keeps one source of truth for behaviour and styling without committing to Web Components. |
 | 3 | Configuration | **Schema-first.** A table is described by a JSON-serialisable schema (string accessors, cell *type names*, CSS lengths). Functions are the escape hatch, supplied at runtime through a registry, never inside the schema. | Designers, agents, saved views and Figma can all produce or consume the same artefact. |
-| 4 | Data ownership | **Controlled-first.** The table emits sort / selection / expansion changes and never reorders or filters data by default. Client-side helpers are opt-in. | mlit-cctv is mixed server/client per screen; one API must serve both. |
+| 4 | Data ownership | **Controlled-first.** The table emits sort / selection / expansion changes and never reorders or filters data by default. Client-side helpers are opt-in. | Products mix server and client per screen; one API must serve both. |
 | 5 | Docs surface | **Examples pages in `apps/dev` + `.md`/`.mdx` in repo now. Storybook later** (light setup, Shadcn-style pages). `origin/add-storybook` is a stale Storybook 10 scaffold (pre-theme, old `@future-standard/` scope): reference only, do not merge. | Get the component right first. |
 | 6 | Browsers | **Evergreen only.** Container queries, CSS nesting, `:has()`, `position: sticky` used directly. No Lightning CSS. | Closes the parked question from `open-questions.md`. |
 | 7 | Override hook | Keep **`data-ui="table"`** (and `data-ui="table-row"` etc.) as Button already ships `data-ui`. | Consistency with the CSS-modules pattern on this branch. |
 | 8 | Theme aliases | **Colours at theme level** (`--table-*` in `packages/theme`), **structure at component level** (`--_row-height` etc. inside the module). | The split the parked question already leaned towards. |
 | 9 | Tests | **Vitest + Testing Library** added to the repo. Core logic is unit-tested from day one; React primitives get behaviour tests. | "Build it like it's for production." |
-| 10 | Strings | No text inside components. Loading, empty, aria labels are props/slots. | Consumers are i18n'd (i18next in mlit-cctv). |
+| 10 | Strings | No text inside components. Loading, empty, aria labels are props/slots. | Consumers are i18n'd (i18next, for example). |
 | 11 | Icons | **Lucide** (open source, ISC) is the kit's icon set — decided 2026-09-09. The kit still ships no icon dependency: screens inject Lucide components via `createTableCells({ icons })` (`lucide-react`); Figma gets `Icon/<name>` components generated from `lucide-static` SVGs (`pnpm figma:icons`), custom icons go through the same SVG path. The existing icon library is being retired. | Large, consistent, actively maintained; trivially extended with our own SVGs; same source for code and Figma. Details (package wrapper, naming, custom-icon home) to be worked out later. |
 
 ---
@@ -35,11 +35,11 @@ Strategy:
 
 **Old kit (`scorer-ui-kit` `TypeTable`)**
 - Config-object API with **positional coupling**: `columnConfig[i]` ↔ `row.columns[i]`. A mismatch crashes render.
-- Header copies `columnConfig` into state on mount and never re-reads it. mlit-cctv remounts the whole table via `key=` on every sort change in three screens.
+- Header copies `columnConfig` into state on mount and never re-reads it. One product remounts the whole table via `key=` on every sort change in three screens.
 - Empty state needs a fake `[{ columns: [] }]` row (9 of 12 call sites). `width` is declared, never implemented. Boolean flags (`hasStatus`, `hasThumbnail`, `hasTypeIcon`, `selectable`) each hard-code a leading column.
 - No responsive behaviour, no sticky header, no row-level style hook, no headerless/grouped mode, no relationship to `Pagination` at all.
 
-**Real usage (`mlit-cctv`, 12 tables)**
+**Real usage (one product, 12 tables)**
 - Grouped cameras = one header-only table + N headerless tables with a `-59px` margin. Sticky header = `nth-child` selector into kit DOM. Dimmed rows = per-cell wrapper. Deep `div > div > div:nth-child(2)` overrides in four files. One screen abandoned the kit for a hand-rolled `<table>`.
 - Cell content actually used: text, text + unit, two-line stacked, timestamp (relative over absolute), thumbnail, type icon, checkbox, switch, action icon cluster, internal link, status dot/pill, progress bar, truncated text with tooltip, hover-revealed affordance.
 - Filter / sort / page / page-size state lives in a per-screen `useXList` hook, persisted to localStorage. Server-side vs client-side processing differs per screen. Page size options duplicated in five files.
@@ -193,7 +193,7 @@ type ListViewState = {
 };
 ```
 
-The table consumes `sorting`, `rowSelection`, `expanded` and emits `on*Change`. Pagination will consume `pagination`. Filters will own `filters`. A `useListViewState` helper (URL/localStorage persistence) is a later package, not part of this experiment, but the shape is fixed here so mlit-cctv's `useXList` hooks have a target.
+The table consumes `sorting`, `rowSelection`, `expanded` and emits `on*Change`. Pagination will consume `pagination`. Filters will own `filters`. A `useListViewState` helper (URL/localStorage persistence) is a later package, not part of this experiment, but the shape is fixed here so a product's `useXList` hooks have a target.
 
 ---
 
@@ -225,7 +225,7 @@ Each phase ends with: green `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm b
 - [x] Primitives (`Table.Root/Scroll/Element/Head/HeaderCell/Body/Row/Cell/GroupRow/Drawer/Status`) + `useTable` + `DataTable`.
 - [x] `Table.module.css` on the CSS-modules pattern; `--table-*` aliases added to theme (verified absent from the old kit).
 - [x] Features: fluid layout, column widths on header cells, alignment, emphasis, sortable headers with `aria-sort`, single/multiple selection with select-all + indeterminate, `status` slots (loading overlay / empty / error), hover, zebra (`:nth-child(even of .row)`), density, sticky header, row tone/state hints, expandable drawers, header groups, grouped rows, container-query column visibility, basic pinning.
-- [x] Example pages in `apps/dev` (`#/table-cameras` schema-driven, `#/table-clips` controlled + server-sorted, `#/table-primitives`) with mlit-cctv-shaped mock data.
+- [x] Example pages in `apps/dev` (`#/table-cameras` schema-driven, `#/table-clips` controlled + server-sorted, `#/table-primitives`) with product-shaped mock data.
 - [x] 18 React tests (Testing Library + jsdom) on top of 90 core tests.
 - [x] Duplicate-`data-ui` check in `pnpm check` (`scripts/check-data-ui.mjs`).
 - [x] Visual check in Chromium at 1280 / 760 px: container queries, header groups, pinned column, sort round trip, status overlay. Safari/Firefox pass still to do.
@@ -244,7 +244,7 @@ Each phase ends with: green `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm b
 - [x] Header groups (adjacent `group` titles merge; visibility rule enforced).
 - [x] Foldable grouping (`features.grouping`, collapsible sections, count badge); `stickyGroupHeader` rests the section header under the sticky column header.
 - [x] Expandable row drawer (`Table.Drawer`, `<td colspan>`), controlled via `expanded`.
-- [x] Examples: `#/table-cameras` "Group by status"; `#/table-primitives` hand-composed one-header/many-bodies layout replacing mlit-cctv's header-only + headerless hack.
+- [x] Examples: `#/table-cameras` "Group by status"; `#/table-primitives` hand-composed one-header/many-bodies layout replacing a product's header-only + headerless hack.
 
 ### Phase 5 — Vanilla renderer proof ✅ 2026-09-03
 - [x] **CSS module and `getEffectiveStatus` moved into `table-core`** (`tableClasses` export; importing the core injects the stylesheet). The React package consumes them from there — "headless core + CSS contract" is now literally true.
@@ -290,7 +290,7 @@ Pulled in from the spec's "later stage" list at Leonard's request.
 
 - Filters and Pagination against the §5 list-view contract — crosses into other component streams; pick up when those libraries are in scope.
 - Standard sample data package (`@future-standard-ui/sample-data`) — nice to have; the dev app's mock data serves for now. Task notes in `docs/playbooks/figma-table-workflow.md`.
-- Trial adoption in mlit-cctv (users list first), `llms.txt` growth per component, virtualisation, inline editing, saved views.
+- Trial adoption in a product (users list first), `llms.txt` growth per component, virtualisation, inline editing, saved views.
 
 ### Figma track — runs alongside Phases 2–7
 

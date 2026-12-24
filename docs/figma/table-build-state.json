@@ -556,7 +556,7 @@
     "4. Code Connect, Blocks page, Getting Started / Guidelines pages, publish as team library",
     "5. Rough documentation pass (agent guide)",
     "6. Storybook (inspect origin/add-storybook first)",
-    "FUTURES: sample-data package; Filters/Pagination; mlit-cctv adoption"
+    "FUTURES: sample-data package; Filters/Pagination; product adoption"
   ],
   "keys": {
     "readme": "Publish keys (figma.importComponentByKeyAsync / importComponentSetByKeyAsync / importVariableByKeyAsync / importStyleByKeyAsync) for consumer files. Collected 2026-09-09.",

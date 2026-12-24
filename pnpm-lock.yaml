@@ -15,7 +15,7 @@ importers:
         specifier: 2.30.0
         version: 2.30.0
       '@figma/code-connect':
-        specifier: ^2.2.0
+        specifier: 2.2.0
         version: 2.2.0
       '@storybook/addon-a11y':
         specifier: 11.0.4
@@ -165,6 +165,12 @@ importers:
 
   packages/theme:
     dependencies:
+      '@fontsource-variable/noto-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-sans-jp':
+        specifier: ^5.3.2
+        version: 5.3.2
       react:
         specifier: ^19.0.0
         version: 19.2.4
@@ -731,6 +737,12 @@ packages:
     resolution: {integrity: sha512-RDV9LgWm551GNoz6k6+Vd1YOxgmCFRPKOcVrNWglJ64EtrYDYrRQpKAW6IJ3mLYdMja07rE1ywLIANh7w8ZVhg==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@fontsource-variable/noto-sans-jp@5.3.2':
+    resolution: {integrity: sha512-cTSTDvPrhRmsn1Ks55chkQ364Tem6a0MVrFhgscMPf62CP6+vK27s3mLSZMyB0hwte7HafZ+g1EBtltPZGaJIA==}
+
+  '@fontsource-variable/noto-sans@5.3.1':
+    resolution: {integrity: sha512-0gTcGz9cgdVkek5D/eg611+2tb+cksWMBU76i/FJZmBIUraTDUDJKRiyxWGneubCbOUY1aQURcNzvzMFJBvQug==}
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -3124,6 +3136,10 @@ snapshots:
       - canvas
       - supports-color
       - utf-8-validate
+
+  '@fontsource-variable/noto-sans-jp@5.3.2': {}
+
+  '@fontsource-variable/noto-sans@5.3.1': {}
 
   '@inquirer/external-editor@1.0.3':
     dependencies:

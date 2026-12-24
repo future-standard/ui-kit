@@ -1,8 +1,22 @@
 /* ============================================================
    Fonts
-   ============================================================ */
+   ============================================================
+   Imported on their own, so a product chooses whether the kit brings its fonts:
 
-/* --- Lato (variable font) --- */
+     import '@future-standard-ui/theme/fonts.css';
+
+   A product that keeps the V3 kit's fonts leaves this out. The theme's tokens name the families
+   either way (`--font-ui`, `--font-data` in components.css).
+
+   The UI font is Noto Sans, and Noto Sans JP where the page or a part of it is Japanese
+   (`lang="ja"`). Both are variable fonts split into character ranges: the browser downloads only
+   the ranges the text on the page uses, so an English page fetches no Japanese glyphs unless it
+   shows some. Noto Sans and Noto Sans JP: SIL Open Font License 1.1, from Fontsource. */
+
+@import "@fontsource-variable/noto-sans/index.css";
+@import "@fontsource-variable/noto-sans-jp/index.css";
+
+/* --- Lato (variable font): numbers and data --- */
 
 @font-face {
   font-family: "Lato";
@@ -19,126 +33,4 @@
     url("./fonts/Lato3Ita3M-VF.woff2") format("woff2 supports variations"),
     url("./fonts/Lato3Ita3M-VF.woff2") format("woff2-variations");
   font-weight: 100 900;
-}
-
-/* --- Monorale --- */
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 100;
-  font-style: normal;
-  src: url("./fonts/Monorale-Thin.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 100;
-  font-style: italic;
-  src: url("./fonts/Monorale-ThinItalic.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 200;
-  font-style: normal;
-  src: url("./fonts/Monorale-ExtraLight.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 200;
-  font-style: italic;
-  src: url("./fonts/Monorale-ExtraLightItalic.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 300;
-  font-style: normal;
-  src: url("./fonts/Monorale-Light.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 300;
-  font-style: italic;
-  src: url("./fonts/Monorale-LightItalic.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 400;
-  font-style: normal;
-  src: url("./fonts/Monorale-Regular.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 400;
-  font-style: italic;
-  src: url("./fonts/Monorale-Italic.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 500;
-  font-style: normal;
-  src: url("./fonts/Monorale-Medium.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 500;
-  font-style: italic;
-  src: url("./fonts/Monorale-MediumItalic.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 600;
-  font-style: normal;
-  src: url("./fonts/Monorale-SemiBold.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 600;
-  font-style: italic;
-  src: url("./fonts/Monorale-SemiBoldItalic.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 700;
-  font-style: normal;
-  src: url("./fonts/Monorale-Bold.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 800;
-  font-style: normal;
-  src: url("./fonts/Monorale-ExtraBold.woff") format("woff");
-  font-display: fallback;
-}
-
-@font-face {
-  font-family: Monorale;
-  font-weight: 900;
-  font-style: normal;
-  src: url("./fonts/Monorale-Black.woff") format("woff");
-  font-display: fallback;
 }

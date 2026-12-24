@@ -1,7 +1,7 @@
 {
   "name": "@future-standard-ui/theme",
   "version": "0.0.0",
-  "description": "Design tokens as CSS custom properties, light and dark, with the useThemeToggle hook and the plain functions it is built on.",
+  "description": "Design tokens as CSS custom properties, light and dark, with the useThemeToggle hook and the plain functions it is built on. Its fonts (Noto Sans, Noto Sans JP, Lato) are a separate import, `@future-standard-ui/theme/fonts.css`.",
   "type": "module",
   "sideEffects": [
     "**/*.css",
@@ -20,7 +20,8 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./styles.css": "./dist/index.css"
+    "./styles.css": "./dist/index.css",
+    "./fonts.css": "./dist/fonts.css"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -29,7 +30,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build && tsc --emitDeclarationOnly",
+    "build": "vite build && tsc --emitDeclarationOnly && node scripts/copy-fonts.mjs",
     "typecheck": "tsc --emitDeclarationOnly"
   },
   "peerDependencies": {
@@ -45,5 +46,9 @@
     "@types/react": "19.2.14",
     "typescript": "5.9.3",
     "vite": "8.4.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-jp": "^5.3.2"
   }
 }

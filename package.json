@@ -21,7 +21,7 @@
     "typecheck:stories": "tsc -p .storybook/tsconfig.json",
     "figma:table": "node scripts/figma/generate-table.mjs",
     "figma:icons": "node scripts/figma/generate-icons.mjs",
-    "figma:connect": "figma connect publish",
+    "figma:connect": "figma connect publish --exit-on-unreadable-files --skip-update-check",
     "typecheck:figma": "tsc -p tsconfig.figma.json"
   },
   "engines": {
@@ -30,7 +30,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.4.12",
     "@changesets/cli": "2.30.0",
-    "@figma/code-connect": "^2.2.0",
+    "@figma/code-connect": "2.2.0",
     "@storybook/addon-a11y": "11.0.4",
     "@storybook/addon-docs": "11.0.4",
     "@storybook/addon-vitest": "11.0.4",

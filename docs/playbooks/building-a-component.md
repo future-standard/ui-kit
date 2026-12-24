@@ -17,14 +17,14 @@ Do this before touching a file. Write findings down; they justify decisions late
 - **Read the spec** (Notion feature page) and the **strategy docs** (Foundations, Pitch, CSS pattern).
 - **Read the old implementation** (`../scorer-ui-kit`): props, types, features, and especially
   hacks, TODOs and `biome-ignore` comments. They are the debt list.
-- **Read real usage** (`../mlit-cctv`): every call site, what cell/content kinds are actually used,
+- **Read real usage** (a product that uses the V3 kit): every call site, what cell/content kinds are actually used,
   what consumers fake or override (`nth-child` selectors, `key=` remounts, wrapper components).
   Real usage beats the spec when they disagree.
 - **Check for hidden work**: remote branches, draft PRs, stale scaffolds.
 - **Ask the strategic questions** as a short list with a recommended answer each. Record the
   answers as locked decisions with a one-line *why*.
 
-Table example: 12 call sites in mlit-cctv, 13 distinct cell kinds, 3 screens remounting the table
+Table example: 12 call sites in one product, 13 distinct cell kinds, 3 screens remounting the table
 to work around mount-time state. Those three facts shaped the whole API.
 
 ## 1. Write the plan as a repo document
@@ -49,7 +49,7 @@ The new kit runs alongside the old one. Before naming anything:
   doing it three ways: `color-scheme` on the product's own `light-theme` / `dark-theme` classes
   (the menu logo went white in dark mode), its own `@font-face` for a family the product also
   declares (V3's text moved by a pixel or two), and page-wide `body` rules. A product next to V3
-  imports the theme's tokens only ([the notes](../plans/alongside-v3.md), 2–5).
+  imports the theme's tokens only.
 
 ## 3. Housekeeping (Phase 0)
 
@@ -221,8 +221,7 @@ Direction is code → Figma; Code Connect is the link back.
 ## 11. Try it in a product
 
 Before a release, swap the component into real screens of a product that keeps the V3 kit, and
-work in cycles until a pass finds nothing new. The table's first run is written up in
-[Using the kit alongside the V3 kit](../plans/alongside-v3.md).
+work in cycles until a pass finds nothing new.
 
 - **The product as it is, with only the component changed.** Its usual back end, a real
   sign-in, every other view untouched. No sample data, stand-in users or blocked requests: they

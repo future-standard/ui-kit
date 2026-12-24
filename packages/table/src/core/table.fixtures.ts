@@ -1,6 +1,6 @@
 import type { TableSchema } from './schema';
 
-/** Shaped like a camera row in mlit-cctv, so tests exercise realistic nesting. */
+/** Shaped like a camera row in a real product, so tests exercise realistic nesting. */
 export type Camera = {
   id: number;
   name: string;

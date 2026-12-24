@@ -33,6 +33,7 @@
   --info-a10: var(--secondary-a10);
   --info-a11: var(--secondary-a11);
   --info-a12: var(--secondary-a12);
+  --info-contrast: var(--secondary-contrast);
 
   --success-1: var(--green-1);
   --success-2: var(--green-2);
@@ -58,6 +59,7 @@
   --success-a10: var(--green-a10);
   --success-a11: var(--green-a11);
   --success-a12: var(--green-a12);
+  --success-contrast: var(--green-contrast);
 
   --caution-1: var(--orange-1);
   --caution-2: var(--orange-2);
@@ -83,6 +85,7 @@
   --caution-a10: var(--orange-a10);
   --caution-a11: var(--orange-a11);
   --caution-a12: var(--orange-a12);
+  --caution-contrast: var(--orange-contrast);
 
   --warning-1: var(--red-1);
   --warning-2: var(--red-2);
@@ -108,6 +111,7 @@
   --warning-a10: var(--red-a10);
   --warning-a11: var(--red-a11);
   --warning-a12: var(--red-a12);
+  --warning-contrast: var(--red-contrast);
 }
 
 /* --- Component Aliases --- */
@@ -443,10 +447,10 @@
 [data-theme="light"],
 .dark-theme,
 [data-theme="dark"] {
-  --filter-button-text-color: var(--grey-11);
-  --filter-button-icon-color: var(--grey-10);
-  --filter-button-background-color: var(--grey-2);
-  --filter-button-stroke-color: var(--grey-a5);
+  --filter-button-text-color: var(--grey-12);
+  --filter-button-icon-color: var(--grey-11);
+  --filter-button-background-color: var(--grey-3);
+  --filter-button-stroke-color: var(--grey-7);
   --filter-button-shadow-color: var(--primary-a3);
 
   --filter-dropdown-background-color: color-mix(in srgb, var(--grey-1) 82%, transparent);
@@ -460,41 +464,42 @@
 }
 
 /* --- Switches --- */
+/* As the Figma library's HC Beta themes: the same in light and dark. */
 
 .light-theme,
 [data-theme="light"],
 .dark-theme,
 [data-theme="dark"] {
   /* Background */
-  --switch-default-off-background: var(--grey-4);
+  --switch-default-off-background: var(--grey-3);
   --switch-default-on-background: var(--primary-9);
   --switch-default-danger-background: var(--warning-9);
 
   --switch-disabled-off-background: var(--grey-3);
-  --switch-disabled-on-background: var(--primary-8);
-  --switch-disabled-danger-background: var(--warning-8);
+  --switch-disabled-on-background: var(--grey-3);
+  --switch-disabled-danger-background: var(--grey-3);
 
   /* Border */
-  --switch-default-off-border: var(--grey-7);
+  --switch-default-off-border: var(--grey-9);
   --switch-default-on-border: var(--primary-9);
   --switch-default-danger-border: var(--warning-9);
 
   --switch-disabled-off-border: var(--grey-6);
-  --switch-disabled-on-border: var(--primary-a6);
-  --switch-disabled-danger-border: var(--warning-a6);
+  --switch-disabled-on-border: var(--grey-6);
+  --switch-disabled-danger-border: var(--grey-6);
 
   /* Inner */
-  --switch-default-off-inner: var(--primary-9);
-  --switch-default-on-inner: var(--white-12);
-  --switch-default-danger-inner: var(--white-12);
+  --switch-default-off-inner: var(--grey-11);
+  --switch-default-on-inner: var(--primary-contrast);
+  --switch-default-danger-inner: var(--warning-contrast);
 
-  --switch-disabled-off-inner: var(--grey-7);
-  --switch-disabled-on-inner: var(--primary-a9);
-  --switch-disabled-danger-inner: var(--warning-a9);
+  --switch-disabled-off-inner: var(--grey-8);
+  --switch-disabled-on-inner: var(--grey-8);
+  --switch-disabled-danger-inner: var(--grey-8);
 
   /* Special States */
   --switch-special-locked-background: var(--grey-3);
-  --switch-special-locked-border: var(--grey-11);
+  --switch-special-locked-border: var(--grey-9);
   --switch-special-locked-inner: transparent;
   --switch-special-locked-icon: var(--grey-11);
 
@@ -502,42 +507,6 @@
   --switch-special-failure-border: var(--warning-9);
   --switch-special-failure-inner: var(--white-12);
   --switch-special-failure-icon: var(--warning-8);
-}
-
-.light-theme,
-[data-theme="light"] {
-  /* Background */
-  --switch-default-off-background: var(--grey-2);
-  --switch-default-on-background: var(--primary-7);
-  --switch-default-danger-background: var(--warning-9);
-
-  --switch-disabled-off-background: var(--grey-3);
-  --switch-disabled-on-background: var(--primary-6);
-  --switch-disabled-danger-background: var(--warning-8);
-
-  /* Border */
-  --switch-default-off-border: var(--grey-6);
-  --switch-default-on-border: var(--primary-7);
-  --switch-default-danger-border: var(--warning-9);
-
-  --switch-disabled-off-border: var(--grey-6);
-  --switch-disabled-on-border: var(--primary-7);
-  --switch-disabled-danger-border: var(--warning-a5);
-
-  /* Inner */
-  --switch-default-off-inner: var(--primary-9);
-  --switch-default-on-inner: var(--white-12);
-  --switch-default-danger-inner: var(--white-12);
-
-  --switch-disabled-off-inner: var(--grey-7);
-  --switch-disabled-on-inner: var(--primary-9);
-  --switch-disabled-danger-inner: var(--warning-a8);
-
-  /* Special States */
-  --switch-special-locked-background: var(--grey-3);
-  --switch-special-locked-border: var(--grey-8);
-  --switch-special-locked-inner: transparent;
-  --switch-special-locked-icon: var(--grey-11);
 }
 
 /* --- Tables --- */
